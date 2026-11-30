@@ -1,3 +1,0 @@
-conditions
-gamerules Default
-	"lock gamerules" 0

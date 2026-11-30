@@ -1,1 +1,0 @@
-/home/lucky/workspace/endless-sky/build/tests/integration_configs/Conditional Test/saves/Three Earthly Barges Save.txt

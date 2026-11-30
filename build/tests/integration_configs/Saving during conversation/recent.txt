@@ -1,1 +1,0 @@
-/home/lucky/workspace/endless-sky/build/tests/integration_configs/Saving during conversation/saves/Three Earthly Barges Save.txt
