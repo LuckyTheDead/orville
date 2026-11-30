@@ -1456,7 +1456,7 @@ planet "Cloudfire"
 planet "Cold Horizon"
 	"display name" "Kelij"
 	description `Frost holds on Kelij's trees until midmorning, then falls off in a fine rain of ice. The survey beacon stands on a ridge above the forest, where the crews could see it from the landing path.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The landing pad is a cleared shelf of frozen ground above the forest. Survey crews stamp the meltwater from their boots before the beacon logs their names; by noon the ridge is dripping and the path is mud.`
 
 
 
@@ -1522,7 +1522,7 @@ planet "Covert"
 	government "Republic"
 	"display name" "Loxa"
 	description `Loxa's bands run broad and fast, their edges frayed into storms that overtake the cloud tops. Its gravity bends every trade lane in the system into a long curve.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `The berths hang above the fast broad bands, where the buoy line marks a curve the giant's gravity forces on every approach. Storms overtake the cloud tops below; the platforms stay high and log the wind rather than fight it.`
 
 
 
@@ -1695,7 +1695,7 @@ planet "Darkstone"
 planet "Darkwaste"
 	"display name" "Lobi"
 	description `Lobi is an airless moon of grey regolith, bright with reflected light from its parent. The footprints of the first Union survey team are still there — preserved by vacuum.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The beacon sits beside the first survey team's boot prints, still sharp in the vacuum. The berth is a marker on the regolith; crews step carefully around the prints, which the Union has left exactly where they fell.`
 
 
 
@@ -1775,7 +1775,7 @@ planet "Deep Water"
 planet "Deka Dathnak"
 	"display name" "Loda"
 	description `Loda's iron ridges rise black against a cloudless sky. Every peak the survey crews sample holds rare earths, and every valley between them holds an abandoned claim stake.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The port is a ring of claim-shacks around a single fueled berth. Stakers leave their stakes in the ground when they go — the Union surveys the seams, and the empty claims are a record of who tried and who left.`
 
 
 
@@ -1824,7 +1824,7 @@ planet "Delodir"
 	government "Republic"
 	"display name" "Karna"
 	description `Karna is belt upon belt of dull brass cloud, split by a dark storm that has held its latitude for longer than the surveys have kept records. Ships give the giant room; its gravity will not let them hold a straight course.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `Buoys hold a patient arc around Karna's brass bands, well clear of the dark storm that has sat at its latitude longer than the surveys have kept records. Ships follow the arc; nobody tries to hold a straight course.`
 
 
 
@@ -1904,7 +1904,7 @@ planet "Devru Kaska"
 planet "Diligent Hand"
 	"display name" "Galald"
 	description `Galald's iron ridges run in parallel walls so straight they look laid out by hand. The rare earths lie in the crests, where claim stakes stand older than any crew that raised them.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `Berths are cut into the crest of one wall, aligned with the others as if by a ruler. The harbor master keeps a map of every claim stake on the range; the gaps between them are recorded as carefully as the seams.`
 
 
 
@@ -1936,7 +1936,7 @@ planet "Disara"
 planet "Dlia Jzaur"
 	"display name" "Pyris"
 	description `Pyris bears the scars of a billion impacts, each crater overlapping the last. A Union survey drone found anomalous magnetic readings in the northern basin — classified, pending review.`
-	spaceport `The landing beacon on Pyris is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The beacon is bolted to the rim of the northern basin, where the survey drone's magnetic readings came back strange. The harbor log marks the basin 'pending review' — nobody lands there, but every crew checks the needle.`
 
 
 
@@ -1952,7 +1952,7 @@ planet "Dlia Jzaur"
 planet "Dokimi Range"
 	"display name" "Liva"
 	description `Liva is all iron spines and sterile sky. Rare earths sit in the higher seams; the claim stakes follow the seams upward and stop where the rock breaks down to dust.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The dock clings to the lowest spine, where the air still holds a suit seal. Above it the claim stakes march up the seams and simply stop — the survey crews mark each last stake and leave the rest to the thin air.`
 
 
 
@@ -2111,7 +2111,7 @@ planet "Earth"
 planet "Eavine"
 	"display name" "Luga"
 	description `The desert of Luga is crushed basalt, not sand — the wind doesn't move it, it screams over it. The survey beacons here are buried to their antennas; only the masts show.`
-	spaceport `The landing beacon on Luga is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The beacons are buried to their antennas in the crushed basalt, so only the masts show above the plain. The berth is a flagged circle; the wind screams over it, and crews keep their comms on the mast to be heard.`
 
 
 
@@ -2143,7 +2143,7 @@ planet "Echo"
 planet "Eeu Mnai"
 	"display name" "List"
 	description `List is a broken rock world of stepped canyon walls. Each ledge marks an older landslide; the newest are still sharp enough to cut a suit.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The port sits on the newest ledge, the one still sharp enough to shave a glove. Survey teams rope down from berth to ledge; the older, softer steps above are left to the weather that made them.`
 
 
 
@@ -2236,7 +2236,7 @@ planet "Elthe"
 planet "Ember Gegno"
 	"display name" "Lawa"
 	description `Lawa's desert is crushed basalt, not sand. The wind doesn't move it — it screams over it, and the sound carries for kilometers. Nothing grows; nothing has ever needed to.`
-	spaceport `The landing beacon on Lawa is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `Basalt dust, not sand, covers the landing field; the wind screams across it and carries for kilometres. The beacon is set low behind a rock lip, and crews raise the mast before they can hear their own tower.`
 
 
 
@@ -2252,7 +2252,7 @@ planet "Ember Gegno"
 planet "Ember Graveyard"
 	"display name" "Jebus"
 	description `Jebus has no clear horizon, only layer on layer of overcast and the occasional storm breaking through. Its gravity gathers the system's trade lanes and bends them around the planet.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `There is no horizon at Jebus, only overcast and the occasional storm tearing through it. The port is a mooring above the cloud deck, and approach lanes bend inward toward the giant before they straighten.`
 
 
 
@@ -2536,7 +2536,7 @@ planet "Essime"
 planet "Esstch"
 	"display name" "Caelos"
 	description `Caelos is an airless moon of grey regolith, bright with reflected light from its parent. The footprints of the first Union survey team are still there — preserved by vacuum.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `No wind has touched the landing site since the first survey crew left. Their prints run from the ladder to the beacon and back; the port is a fenced square of regolith, and nobody parks a ship on the trail.`
 
 
 
@@ -2568,7 +2568,7 @@ planet "Everhope"
 planet "Exotic Metal Garden"
 	"display name" "Lena"
 	description `Lena is an airless moon of grey regolith, bright with reflected light from its parent. The footprints of the first Union survey team are still there — preserved by vacuum.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The regolith holds every mark and gives nothing back. Survey crews arrive, log their names at the beacon, and leave a clean line of prints for the next team to find — the port's only rule is not to scuff them.`
 
 
 
@@ -2615,7 +2615,7 @@ planet "Faliete"
 planet "Far Garden"
 	"display name" "Belesh"
 	description `Belesh's iron ridges catch the sun like edges of cast metal. Surveyors sample the shaded slopes, where the rare earths gather, and leave the glaring crests to the claim stakes.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The berths face the shaded slopes, where the survey crews find the rare earths and the metal never glares. At local noon the ridges flash like a foundry; the harbor crew keeps its visors down and its samples in the shade.`
 
 
 
@@ -2774,7 +2774,7 @@ planet "Fek Rembatu"
 planet "Felorap"
 	"display name" "Korsa"
 	description `Iron ridges break Korsa's horizon into a sawtooth line. The rare earths are thin but widespread, so claim-stakers work the whole range and seldom keep a stake for long.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `Landing is on the floor of the sawtooth, where claim-stakers from the whole range converge. The ore is thin here, so nobody stakes a ridge — they stake a route, and the port logs each one.`
 
 
 
@@ -2838,7 +2838,7 @@ planet "Fertriery"
 planet "Firefall"
 	"display name" "Bruidian Deep"
 	description `Bruidian Deep is an airless moon of grey regolith, bright with reflected light from its parent. The footprints of the first Union survey team are still there — preserved by vacuum.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The landing pad is a numbered square in the grey dust, lit by reflected light from the parent world. The first survey team's footprints are still there; the beacon counts them each pass as if they were arrivals.`
 
 
 
@@ -2902,7 +2902,7 @@ planet "Flood"
 planet "Flowing Fields"
 	"display name" "Velar"
 	description `Velar bears the scars of a billion impacts, each crater overlapping the last. A Union survey drone found anomalous magnetic readings in the northern basin — classified, pending review.`
-	spaceport `The landing beacon on Velar is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `Craters overlap the landing approach in every direction, so the berth sits on the one patch of old floor still flat. The beacon carries the drone's flagged reading; crews log their own compass drift before they step out.`
 
 
 
@@ -2967,7 +2967,7 @@ planet "Foundry"
 planet "Fourth Shadow"
 	"display name" "Syria"
 	description `The ridges of Syria are quarry cuts older than the city below them. The mountain seams still show where stone was taken out in regular blocks.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The port occupies an old quarry cut above the city. The seams behind it still show the straight faces where stone was taken out millennia ago; the Union surveyors measure the cuts as carefully as the ore.`
 
 
 
@@ -3049,7 +3049,7 @@ planet "Gagarin"
 planet "Gamla"
 	"display name" "Lipo"
 	description `The ground of Lipo is basalt ground to powder, and the wind treats it like a wire. A signal tower leans at the old survey camp, still transmitting into an empty sky.`
-	spaceport `The landing beacon on Lipo is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The old survey camp's signal tower leans over the powder-fine basalt, still transmitting into an empty sky. Berths are marked by stakes, because the ground gives no echo to navigate by.`
 
 
 
@@ -3144,7 +3144,7 @@ planet "Gentle Rain"
 planet "Gestli"
 	"display name" "Bimen"
 	description `Bimen's northern band breaks into a chain of small storms that chase one another around the pole. Its gravity well sets the rhythm of every lane that passes.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `The buoys sit outside the chain of small storms chasing one another around Bimen's pole. Each berth is timed to the northern band's rhythm; crews approach on the curve the gravity well sets and never cut across it.`
 
 
 
@@ -3160,7 +3160,7 @@ planet "Gestli"
 planet "Geyser"
 	"display name" "Dorvan"
 	description `Dorvan's storms are brief and violent, boiling up and dissolving within a season. Only its gravity is constant, holding the system's routes in a slow bend.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `Dorvan's storms boil up and dissolve inside a season, so the moorings are moved whenever the weather reshapes. The only constant is the pull that holds the system's routes in a slow bend — and the buoy line that follows it.`
 
 
 
@@ -3176,7 +3176,7 @@ planet "Geyser"
 planet "Ghneoe"
 	"display name" "Orgar"
 	description `For most of its cycle Orgar's hills are bare and silent. When the short wet season comes, the same slopes green over within days and go dormant again just as quickly.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `For most of the cycle the berths sit in a brown silence. When the rains come the hills green within days, and the port fills with survey crews racing to sample the bloom before it dries again.`
 
 
 
@@ -3240,7 +3240,7 @@ planet "Giiq-Oj-Sol"
 planet "Giiq-Sou-Kella"
 	"display name" "New Houses Landing"
 	description `New Houses Landing sits under a sky the survey logs call empty. Iron ridges ring it, rich in rare earths enough to draw claim-stakers and poor enough that most claims are quietly given up.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The landing field is named for the houses its first survey crews never built — the claims were richer than the town. Now the berths serve the stakers, and the sky above them is as empty as the survey logs describe.`
 
 
 
@@ -3594,7 +3594,7 @@ planet "Haven"
 	government "Republic"
 	"display name" "Hanva"
 	description `Hanva bears the scars of a billion impacts, each crater overlapping the last. A Union survey drone found anomalous magnetic readings in the northern basin — classified, pending review.`
-	spaceport `The landing beacon on Hanva is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The pad is a cleared disc inside the youngest crater. The survey drone's anomaly is recorded but not explained, and the beacon repeats the same advisory: keep to the marked disc, and report any pull on the compass.`
 
 
 
@@ -3626,7 +3626,7 @@ planet "Haze"
 planet "Heartland"
 	"display name" "Kadula"
 	description `Kadula's iron ridges are weathered to a dull red, their crests split by frost. Rare earths show in the fracture lines, and the claim stakes stand in rows no one has bothered to remove.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The port huddles under red ridges split by frost. Survey crews work the fracture lines at dawn, before the thaw loosens the crests; the beacon is bolted to the one outcrop that has not moved in a century.`
 
 
 
@@ -3753,7 +3753,7 @@ planet "Hestia"
 planet "Hilothire"
 	"display name" "Vaelesh"
 	description `Vaelesh was surveyed and passed over — soil too thin, seasons too violent. A frozen moon of black rock and blue ice, lit by the glare of its giant parent. Nitrogen frost coats every crater rim; the sun never warms anything here. The Hilothire survey beacon still transmits.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The Hilothire beacon still transmits from a rim of blue ice, though the survey wrote the world off. The berth is a cleared patch of nitrogen frost; crews land, confirm the beacon, and leave the rest as found.`
 
 
 
@@ -3770,7 +3770,7 @@ planet "Hippocrates"
 	government "Republic"
 	"display name" "Lufo"
 	description `Lufo's iron ridges stand in isolated towers, each capped with harder rock. Surveyors find rare earths beneath the caps; claim-stakers work the towers one at a time and then move on.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `Berths are spaced between the towers, each one in the shadow of a harder cap. The survey crews find the ore under the caps and leave the towers standing — the stakers who tried to cut them through are long gone.`
 
 
 
@@ -3849,7 +3849,7 @@ planet "Humo"
 	government "Republic"
 	"display name" "Kunda"
 	description `Kunda's heavy air leaves a yellow stain on the rocks after every rain. Survey crews time their excursions by the atmosphere gauge, not by the clock.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The port schedules everything by the atmosphere gauge, not the clock. After rain the rocks come out yellow, the air grows too thick for long excursions, and the beacon transmitter is tuned low to carry through it.`
 
 
 
@@ -3978,7 +3978,7 @@ planet "Igna"
 planet "Ijra-Ea, Shimmering Veil"
 	"display name" "Gennes"
 	description `Gennes is a station whose docking collar has been patched so often that none of the original profile is visible. Its berths are numbered in three different systems.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The docking collar has been patched so many times that no two berths share a profile. The harbor master numbers them by hand and keeps a drawer of old fittings; the Union survey team that left the spares is remembered in the logbook.`
 
 
 
@@ -4059,7 +4059,7 @@ planet "Ingot"
 planet "Inmost Blue"
 	"display name" "Iloij"
 	description `Crushed basalt covers Iloij in grey dunes that never shift. Survey crews navigate by the echo of their own comms — the cliffs return it a second later.`
-	spaceport `The landing beacon on Iloij is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `Grey basalt dunes never shift, so survey crews navigate by the echo of their own comms off the cliffs. The berth is set where the echo returns cleanest; the beacon repeats the count once each minute.`
 
 
 
@@ -4091,7 +4091,7 @@ planet "Into White"
 planet "Iritoroost"
 	"display name" "Jynis"
 	description `The desert of Jynis is basalt dust, not sand; the wind doesn't shift it, it sings through it. The old survey trail is marked by cairns that no one maintains.`
-	spaceport `The landing beacon on Jynis is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The wind sings through the basalt dust, and the old survey trail is marked by cairns nobody maintains. The berth sits beside the first cairn; crews refresh the stacks before they leave.`
 
 
 
@@ -4140,7 +4140,7 @@ planet "Jakobsen"
 	government "Republic"
 	"display name" "Harrow"
 	description `Harrow is an airless moon of grey regolith, bright with reflected light from its parent. The footprints of the first Union survey team are still there — preserved by vacuum.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The berth is a ring of marker flags around the old beacon. In the vacuum the first crew's prints have not faded at all, so the harbor log records them as present — the only residents Harrow has ever had.`
 
 
 
@@ -4172,7 +4172,7 @@ planet "Janalos"
 planet "Janiculum"
 	"display name" "Kovan"
 	description `Kovan's ridges run north to south under a colourless sky. The rare-earth seams are narrow, so claim stakes cluster along a few kilometres of ridge and leave the rest alone.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The berths line up with the narrow seams, north to south under a colourless sky. Claim stakes cluster along a few kilometres and stop; the port marks the end of the cluster and leaves the rest of the range unsurveyed.`
 
 
 
@@ -4236,7 +4236,7 @@ planet "Kaeyin"
 planet "Kalakil"
 	"display name" "Laira"
 	description `Laira's pale belts are quiet for a giant, with one dark vortex turning slowly in the south. Its gravity still pulls every lane in the system out of true.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `The port keeps its distance from the slow dark vortex in Laira's south. Pale belts turn below; the buoys mark where the giant's pull takes every lane off true, and ships follow the markers rather than their compasses.`
 
 
 
@@ -4252,7 +4252,7 @@ planet "Kalakil"
 planet "Kalbai"
 	"display name" "Rinelle"
 	description `Rinelle has no permanent population — Union survey team visits once a decade. A frozen moon of black rock and blue ice, lit by the glare of its giant parent. Nitrogen frost coats every crater rim; the sun never warms anything here. The Kalbai beacon still transmits.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `A decade passes between visits, and the Kalbai beacon outlasts each interval. The pad is scraped into the blue ice at the crater rim; the survey team that comes every ten years records the frost depth and goes.`
 
 
 
@@ -4269,7 +4269,7 @@ planet "Kapnos"
 	government "Republic"
 	"display name" "Kraven"
 	description `Kraven is an airless moon of grey regolith, bright with reflected light from its parent. The footprints of the first Union survey team are still there — preserved by vacuum.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `There is no atmosphere to carry sound, so the port is all hand signals and beacon flashes. The survey team's prints lead from the ladder to the transmitter; crews follow them in, and no one walks off the path.`
 
 
 
@@ -4381,7 +4381,7 @@ planet "Kella-Uuoru-Sossa"
 	government "Republic"
 	"display name" "Laud"
 	description `Laud's desert is a sheet of fine grit that erases footprints between one survey pass and the next. The beacon is weighted against the wind and checked from orbit.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The dock is a slab half-buried in moving grit. Footprints vanish between one survey pass and the next, so the crews mark their routes with weighted flags — and the beacon is weighted too, against the wind.`
 
 
 
@@ -4428,7 +4428,7 @@ planet "Kessel Sepret"
 planet "Khora-Uurau-Uuoru"
 	"display name" "Calivon Foundry"
 	description `Calivon Foundry rolls with rust-coloured storms that never quite settle, the bands sliding past one another like molten metal. Its gravity draws the system's traffic into a wide, patient arc.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `The moorings ride above rust-coloured bands that slide past one another like molten metal. The buoy line sweeps a wide, patient arc around the giant; survey platforms sample the storm tops and keep well inside it.`
 
 
 
@@ -4460,7 +4460,7 @@ planet "Khora-Vasa-Reyyaa"
 planet "Khosa-Kella-Oa"
 	"display name" "Dorovar"
 	description `Dorovar is an uninhabited world — left as found by first survey ships. A frozen moon of black rock and blue ice, lit by the glare of its giant parent. Nitrogen frost coats every crater rim; the sun never warms anything here. The Khosa-Kella-Oa claim is recorded.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The first survey ships left Dorovar as they found it, and the port is no more than a marker on the ice. The claim is recorded but unworked; crews land to log the crater rims and then break orbit.`
 
 
 
@@ -4571,7 +4571,7 @@ planet "Kort Vek'kri"
 planet "Kraken Station"
 	"display name" "Kylma"
 	description `Kylma's ridges are dark iron, and the rock pulls hard enough on a compass needle to spoil a survey reading. The rare earths lie beyond that distortion, where the claim stakes are.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The station's compasses are useless here; the ridges pull harder than north. Survey crews navigate by the beacon and by eye, and the port keeps no magnetic charts — only a hand-drawn map of the dark-iron seams.`
 
 
 
@@ -4618,7 +4618,7 @@ planet "Kuj-Sol-Nnesa"
 planet "Kumkapi"
 	"display name" "Lida"
 	description `Lida is an airless moon of grey regolith, bright with reflected light from its parent. The footprints of the first Union survey team are still there — preserved by vacuum.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The beacon stands at the end of a single line of boot prints. Nothing has disturbed them in the years since the first survey, and the port's standing order is to land clear of the trail and leave it as found.`
 
 
 
@@ -4973,7 +4973,7 @@ planet "Mars"
 planet "Martini"
 	"display name" "Kjand"
 	description `Kjand is an airless moon of grey regolith, bright with reflected light from its parent. The footprints of the first Union survey team are still there — preserved by vacuum.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `Landing is a matter of setting down beside the beacon and not one step further. The first crew's prints are preserved perfectly in the dust; the survey log treats them as a landmark, more reliable than any chart.`
 
 
 
@@ -5102,7 +5102,7 @@ planet "Meligara"
 planet "Memory"
 	"display name" "Lasar"
 	description `Access tracks from the research stations cross the badlands of Lasar in straight lines. The oldest are no longer used, but they remain the easiest way across the basins.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `Straight access tracks cross the badlands to the berths, one for each research station. The oldest are abandoned but still marked; the port keeps them on the map, because the Union does not forget the crews who cut them.`
 
 
 
@@ -5118,7 +5118,7 @@ planet "Memory"
 planet "Mendez Station"
 	"display name" "Kush"
 	description `Kush is a station with one working berth and a second that has been closed since the survey left. Its windows face the same side of the system's star.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `One berth works; the second has been sealed since the survey team left and is kept as they left it. The windows on both face the same side of the star, and the harbor master will tell you why if you ask.`
 
 
 
@@ -5150,7 +5150,7 @@ planet "Merask Fortuno"
 planet "Mere"
 	"display name" "Lobe"
 	description `A bright oval storm wider than any world in the system turns in Lobe's southern band. Its gravity pulls every approach around that turning eye.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `Approaches curve around Lobe's great oval storm, which is wider than any world in the system. The port is moored clear of the turning eye; buoys mark the safe arc, and no ship crosses the eye to save distance.`
 
 
 
@@ -5263,7 +5263,7 @@ planet "Millrace"
 	government "Republic"
 	"display name" "Liti"
 	description `Liti bears the scars of a billion impacts, each crater overlapping the last. A Union survey drone found anomalous magnetic readings in the northern basin — classified, pending review.`
-	spaceport `The landing beacon on Liti is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `Every approach crosses a crater rim, so the berth is set where the old floor shows through. The drone's magnetic note is still 'pending review'; each crew adds a compass reading to the same file.`
 
 
 
@@ -5328,7 +5328,7 @@ planet "Mordente-Bridi"
 	government "Republic"
 	"display name" "Lori"
 	description `Lori's bands shift visibly from one watch to the next, a slow churn of pale and dark. Its gravity well folds the system's trade lanes into a single curve.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `Lori's bands churn visibly from one watch to the next, so the berths are re-marked each shift. Every lane through the system folds into one curve around the giant; the buoys lie on that curve and nowhere else.`
 
 
 
@@ -5360,7 +5360,7 @@ planet "Mosaa-Oa-Vyret"
 planet "Muninn Station"
 	"display name" "Halla"
 	description `Halla keeps a ring of high, still cloud at its equator with a storm belt on either side. Its gravity makes a straight line through the system impossible.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `Halla holds a ring of still cloud at its equator with a storm belt on either flank. The port sits in the still ring; buoys trace the only route that works, since a straight line through this system does not exist.`
 
 
 
@@ -5534,7 +5534,7 @@ planet "Nearby Jade"
 planet "Nepheritis"
 	"display name" "Lezo"
 	description `Lezo's iron ridges are sharp enough to cut a boot sole. Rare earths sit in the talus at their feet, which is why every claim stake stands on the flat ground and none on the crest.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The berths sit at the foot of the sharpest ridge, among the claim stakes that never climbed it. The ore is in the talus here, easy to gather and quick to run out — the stakers move on, and the port remains.`
 
 
 
@@ -5646,7 +5646,7 @@ planet "New China"
 planet "New Finding"
 	"display name" "Xanos"
 	description `Xanos is an airless moon of grey regolith, bright with reflected light from its parent. The footprints of the first Union survey team are still there — preserved by vacuum.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The pad is a scraped circle in the regolith, bright with reflected light from its parent. The first survey team's prints run outward from it in all directions; crews land in the middle and follow one set, never crossing the others.`
 
 
 
@@ -5678,7 +5678,7 @@ planet "New Greenland"
 planet "New Holland"
 	"display name" "Benzar"
 	description `Benzar's storms flash from within, lighting the cloud tops in slow, dull pulses. The giant's pull bends every lane that runs past it.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `The cloud tops pulse from within in slow dull flashes. Moorings stay above the flashes; the buoy line follows the giant's bend, and survey crews log each pulse as the storm breathes beneath them.`
 
 
 
@@ -5892,7 +5892,7 @@ planet "Nilokep"
 	government "Republic"
 	"display name" "Laxa"
 	description `Laxa is all crushed basalt and screaming wind. A weather station left by the first survey still reports a temperature no one has bothered to explain.`
-	spaceport `The landing beacon on Laxa is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The weather station left by the first survey still reports a temperature no one has explained. The berth is downwind of it, and every crew adds a reading to the station's long, puzzled log.`
 
 
 
@@ -5925,7 +5925,7 @@ planet "Nimbus"
 planet "Nisos Cylinder"
 	"display name" "Vaelune"
 	description `Vaelune is a cylinder habitat with an observation deck that looks out along the spin axis. The docking side carries the scars of a century of traffic.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The observation deck looks out along the spin axis, where the stars do not move. The docking side carries a century of scars, and the port log records each repair as a year in the habitat's life.`
 
 
 
@@ -5956,7 +5956,7 @@ planet "Noluc"
 planet "Norn"
 	"display name" "Lho"
 	description `Lho bears the scars of a billion impacts, each crater overlapping the last. A Union survey drone found anomalous magnetic readings in the northern basin — classified, pending review.`
-	spaceport `The landing beacon on Lho is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The beacon sits on the highest crater rim, above a basin the survey drone flagged and left. Crews land on the rim, not in the basin, and the log keeps a running tally of how often the needle twitches.`
 
 
 
@@ -5988,7 +5988,7 @@ planet "O-Vasa-Oa"
 planet "Oasis"
 	"display name" "Kyros"
 	description `Kyros is banded grey and blue, the seams between belts alive with small, restless vortices. Its gravity well governs every route through the system.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `Small vortices run the seams between Kyros's grey and blue belts. The berths sit above the busiest seam; buoys mark the route the gravity well dictates, and crews watch the vortices rather than the horizon.`
 
 
 
@@ -6068,7 +6068,7 @@ planet "Ochrescoop"
 planet "Ogmur"
 	"display name" "Losa"
 	description `Losa is an airless moon of grey regolith, bright with reflected light from its parent. The footprints of the first Union survey team are still there — preserved by vacuum.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The beacon transmits on a loop that never changes. Around it the first crew's prints are as fresh as the day they were made; the port keeps a rope line to the ladder so no newcomer steps where they walked.`
 
 
 
@@ -6116,7 +6116,7 @@ planet "Okoity"
 planet "Olohoa"
 	"display name" "Ostion"
 	description `Ostion's cloud layer never clears. The survey beacon transmits from a platform moored above it, and the deck below it is permanently in shadow.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `Nothing on the surface is ever seen. The beacon hangs on a moored platform above the permanent cloud, and the berth deck stays in shadow; crews step from ship to platform and never touch the world below.`
 
 
 
@@ -6211,7 +6211,7 @@ planet "Oup Je"
 planet "Oura"
 	"display name" "Lifu"
 	description `Lifu has no surface to map. The survey teams chart its cloud belts instead, and the beacons are anchored to the tops of the highest storms.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `There is no ground to land on. Survey teams chart the cloud belts and anchor their beacons to the tops of the tallest storms; the port is a mooring in the sky, and the berths rise and fall with the weather.`
 
 
 
@@ -6432,7 +6432,7 @@ planet "Pearl"
 planet "Pelubta Station"
 	"display name" "Pelubta Station"
 	description `Pelubta Station's research decks are built around a spine of old coolant pipe. The outer berths still carry the fittings of the original survey vessels.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The research decks are built around a spine of old coolant pipe, and the outer berths still carry the original fittings. The station keeps both — the new decks for the surveys, the old berths as a record of the first crew.`
 
 
 
@@ -6496,7 +6496,7 @@ planet "Phoenix Station"
 planet "Pil"
 	"display name" "Lenta"
 	description `Lenta is a small moon whose regolith keeps a clean record of every impact. The freshest crater has a rim of exposed ice that has not yet sublimated away.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The regolith here keeps a clean tally of every impact. The port is set back from the freshest crater, whose rim is still exposed ice; survey crews measure the new scar before the frost seals it.`
 
 
 
@@ -6528,7 +6528,7 @@ planet "Pilot"
 planet "Pincian"
 	"display name" "Ketris"
 	description `Ketris has no permanent population — Union survey team visits once a decade. A frozen moon of black rock and blue ice, lit by the glare of its giant parent. Nitrogen frost coats every crater rim; the sun never warms anything here. The Pincian beacon still transmits.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The Pincian beacon is visited once a decade and otherwise speaks to an empty sky. The berth is a slab set on black rock above the nitrogen frost; visiting crews measure the ice and leave no permanent camp.`
 
 
 
@@ -6625,7 +6625,7 @@ planet "Pon'tes"
 planet "Poseidos"
 	"display name" "Lear"
 	description `Lear is an airless moon of grey regolith, bright with reflected light from its parent. The footprints of the first Union survey team are still there — preserved by vacuum.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The berth is little more than a placard bolted to a stone. Beyond it the vacuum keeps the first survey team's footprints untouched — a record of two people who came, looked, and left a mark on a world with no weather.`
 
 
 
@@ -6657,7 +6657,7 @@ planet "Prime"
 planet "Pug Wormhole"
 	"display name" "Lenn"
 	description `Lenn's ridges look like iron poured into waves and left to cool. The rare earths are patchy; claim-stakers follow the bright seams and abandon them where the seams end.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The berths sit where the iron waves flatten out. Rare earths are patchy, so claim-stakers follow the bright seams and abandon them without ceremony; the port keeps a ledger of every seam worked, bright or not.`
 
 
 
@@ -6721,7 +6721,7 @@ planet "Pyriphlegethon"
 planet "Qasa-Sija-Iri"
 	"display name" "Caly"
 	description `Caly has no permanent population — Union survey team visits once a decade. A frozen moon of black rock and blue ice, lit by the glare of its giant parent. Nitrogen frost coats every crater rim; the sun never warms anything here. The Qasa-Sija-Iri beacon still transmits.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The Qasa-Sija-Iri beacon still transmits across a world the sun never warms. Berths are cut into the blue ice at the crater rim; the survey team that comes each decade refreshes the log and leaves the frost untouched.`
 
 
 
@@ -6802,7 +6802,7 @@ planet "Raaqa-Puan-Uuoru"
 planet "Raaqa-Uur-Kaav"
 	"display name" "Kura"
 	description `Kura's desert is basalt ground fine as ash. The wind howls over it without moving a single grain; the surveyors named the sound 'the world's complaint.'`
-	spaceport `The landing beacon on Kura is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `Basalt fine as ash covers the pad; the wind howls over it without lifting a grain. The surveyors named the sound 'the world's complaint,' and the beacon transmits through it on a steady, patient carrier.`
 
 
 
@@ -6850,7 +6850,7 @@ planet "Redias"
 planet "Redwatch"
 	"display name" "Pelyn"
 	description `Pelyn's docking ring is quiet, but its traffic lights still cycle on schedule. The maintenance roster is left in the airlock for any ship that needs it.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The ring is quiet, but the traffic lights still cycle on schedule. A maintenance roster is left in the airlock for any ship that needs it — left by a crew that left, for a crew that has not arrived yet.`
 
 
 
@@ -6866,7 +6866,7 @@ planet "Redwatch"
 planet "Refuge of Belugt"
 	"display name" "Xyrande"
 	description `Xyrande's basaltic plains are crossed by dry channels that the wind carved and then abandoned. Survey teams follow them, because the channels always lead downhill to water.`
-	spaceport `The landing beacon on Xyrande is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `Dry channels crossed by the wind lead downhill to water, and survey teams simply follow them. The berth sits where two channels meet; the beacon marks the junction and the trail continues below.`
 
 
 
@@ -6897,7 +6897,7 @@ planet "Rekat Moraski"
 planet "Relic"
 	"display name" "Kestra"
 	description `Kestra's iron ridges hold their heat long after dark, and survey crews time their samples for dawn. Rare earths run through the warmer seams, marked by the oldest claim stakes.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The berths are timed to the dawn sample, when the ridges still hold the day's heat. Survey crews work the warmer seams first and log the temperature with every core; by full dark the port is empty.`
 
 
 
@@ -7091,7 +7091,7 @@ planet "Ruelogakk"
 planet "Ruin"
 	"display name" "Luto"
 	description `Luto is an airless moon of grey regolith, bright with reflected light from its parent. The footprints of the first Union survey team are still there — preserved by vacuum.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `Survey crews land short of the beacon and walk in along the old prints. Nothing erases them here; the port log marks each visit by how many steps the new crew takes before they reach the transmitter.`
 
 
 
@@ -7330,7 +7330,7 @@ planet "Saska-Aa-Noorr"
 planet "Sebarep Atarkis"
 	"display name" "Lodu"
 	description `Lodu bears the scars of a billion impacts, each crater overlapping the last. A Union survey drone found anomalous magnetic readings in the northern basin — classified, pending review.`
-	spaceport `The landing beacon on Lodu is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The berth is a flat place among the overlapping scars, chosen because the drone's reading was weakest there. The anomaly stays classified; the beacon simply tells every arrival which way the marked path runs.`
 
 
 
@@ -7535,7 +7535,7 @@ planet "Septar Lorku"
 planet "Seraglio"
 	"display name" "Livu"
 	description `Livu is an uninhabited world — left as found by first survey ships. A frozen moon of black rock and blue ice, lit by the glare of its giant parent. Nitrogen frost coats every crater rim; the sun never warms anything here. The Seraglio beacon still transmits.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The Seraglio claim is on record but nothing has been built on it. The port is a marker in the frost, and crews land only to confirm that the ice and the beacon are both still as the first survey left them.`
 
 
 
@@ -7665,7 +7665,7 @@ planet "Shangri-La"
 	government "Republic"
 	"display name" "Langal"
 	description `Langal's great storm has outlasted every survey of the system and still turns, deep in the southern band. The giant's gravity bends the trade lanes around it.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `Langal's great storm has outlasted every survey and still turns in the south. The port is moored above it; trade lanes bend around the giant and around the storm, and the buoys have never needed to move.`
 
 
 
@@ -7713,7 +7713,7 @@ planet "Shifting Sand"
 planet "Shih's Locker"
 	"display name" "Hryyan"
 	description `Hryyan bears the scars of a billion impacts, each crater overlapping the last. A Union survey drone found anomalous magnetic readings in the northern basin — classified, pending review.`
-	spaceport `The landing beacon on Hryyan is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `Landing is on the one crater floor the survey mapped as stable. Beyond it the magnetic readings go strange and stay flagged; the port's standing instruction is to sample only what the beacon already knows.`
 
 
 
@@ -7876,7 +7876,7 @@ planet "Siteria"
 	government "Republic"
 	"display name" "Luja"
 	description `The desert of Luja is crushed basalt, not sand — it cuts boot soles rather than filling them. A survey rover sits half-buried at the edge of the mapped grid.`
-	spaceport `The landing beacon on Luja is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The basalt cuts boot soles rather than filling them, and a survey rover sits half-buried at the edge of the mapped grid. The berth is inside the grid; beyond it the beacon warns crews to turn back.`
 
 
 
@@ -7892,7 +7892,7 @@ planet "Siteria"
 planet "Skillet"
 	"display name" "Quelys"
 	description `Quelys is a shallow bowl of iron ridges around a flat centre. Rare earths wash into the basin, where the claim stakes crowd together and the rock is easiest to reach.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `Landing is on the flat centre of the bowl, where the rare earths wash down and the claim stakes crowd thickest. The port assigns berths by claim order, so the newest staker lands furthest from the seam.`
 
 
 
@@ -7941,7 +7941,7 @@ planet "Slylandro"
 	government "Republic"
 	"display name" "Tovan"
 	description `Tovan is an airless moon of grey regolith, bright with reflected light from its parent. The footprints of the first Union survey team are still there — preserved by vacuum.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The grey regolith is bright enough to read by. The first crew's prints go from the ladder to the beacon and stop; each arriving team adds a parallel track, so the site is slowly becoming a map of every visit.`
 
 
 
@@ -8085,7 +8085,7 @@ planet "Spera Anatrusk"
 planet "Spiraling Indigo"
 	"display name" "Hidra"
 	description `Hidra is an airless moon of grey regolith, bright with reflected light from its parent. The footprints of the first Union survey team are still there — preserved by vacuum.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The port is a single flagged berth and a transmitter that has never needed repair. The vacuum holds the first survey team's prints exactly; crews say the place feels less empty once you can see where someone stood.`
 
 
 
@@ -8215,7 +8215,7 @@ planet "Steamwater"
 planet "Steli"
 	"display name" "Lora"
 	description `Lora's upper haze is thin enough to show the darker belts beneath, a layered deck that changes with the light. Its gravity draws the system's lanes into a curve.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `The upper haze is thin enough to show the darker belts below, a layered deck that changes with the light. Berths ride above the haze; buoys mark the curve, and crews time their surveys to when the belts are visible.`
 
 
 
@@ -8265,7 +8265,7 @@ planet "Stormhold"
 	government "Republic"
 	"display name" "Lecco"
 	description `Lecco's desert is black basalt under a sky the colour of old tin. The wind screams over the flats without lifting the dust; readings come back unchanged year after year.`
-	spaceport `The landing beacon on Lecco is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `Black basalt lies under a sky the colour of old tin, and the readings come back unchanged year after year. The berth is a slab on the flats; the beacon has nothing new to report and says so.`
 
 
 
@@ -8314,7 +8314,7 @@ planet "Sundive"
 	government "Republic"
 	"display name" "Legan"
 	description `Legan's reservoirs sit between forest belts, and the research outpost draws its power from the current between them. The surrounding farmland is terraced into the hills.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The outpost draws its power from the current between the reservoirs, and the berths are moored above the water. Survey crews come for the forest belts; the farms below trade quietly with anyone who lands.`
 
 
 
@@ -8570,7 +8570,7 @@ planet "Tibernia"
 planet "Tik Klai"
 	"display name" "Loya"
 	description `Erosion channels cross Loya's badlands in parallel runs. The research station uses them as windbreaks, and its antenna field follows one of the oldest.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The research station uses the parallel erosion channels as windbreaks, and its antenna field runs along one of them. Berths sit in the lee; the survey crews say the channels are older than any wind they have measured.`
 
 
 
@@ -8619,7 +8619,7 @@ planet "Treser"
 	government "Republic"
 	"display name" "Lies"
 	description `The air on Lies is thick enough that the survey teams log their excursions by gauge pressure rather than elapsed time. Nothing above the landing field is kept unmonitored.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The air is thick enough that excursions are logged by gauge pressure, not hours. Nothing above the cloud layer has been confirmed, so the berths are sealed to the outside and the port runs on recirculation.`
 
 
 
@@ -8635,7 +8635,7 @@ planet "Treser"
 planet "Trinket"
 	"display name" "Hibar"
 	description `Hibar's ridges are low and rounded, worn to iron-red gravel between them. The rare earths are spread too thin for most claims; a few stakes still mark the best of the gravel.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The berths are a low scatter on the iron-red gravel. The ore is too thin for most claims; the few stakers who stay work the rounding ridges by hand, and the port keeps a kettle on for them.`
 
 
 
@@ -8786,7 +8786,7 @@ planet "Tuur-Aasa-Kaska"
 planet "Tuur-Oa-Sola"
 	"display name" "Keselle"
 	description `Keselle's bands run uneven, as though some old storm had torn through them and never healed. Its gravity well sets the shape of every approach.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `Keselle's bands run uneven where some old storm tore through and never healed. The port follows that broken seam; the gravity well sets the shape of every approach, and the buoys sit on the only line that holds.`
 
 
 
@@ -8897,7 +8897,7 @@ planet "Uuoru-Veldt-Stir"
 planet "Uye Mpi"
 	"display name" "Lash"
 	description `Basalt gravel covers Lash in ridges the wind has aligned like combed hair. The survey log records a dozen landing sites and not one thing worth collecting.`
-	spaceport `The landing beacon on Lash is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `Basalt gravel lies in ridges combed by the wind. The survey log lists a dozen landing sites and nothing worth collecting; the berth is the newest of them, marked only because a crew once stopped here.`
 
 
 
@@ -8961,7 +8961,7 @@ planet "Valhalla"
 planet "Valley of the Damned"
 	"display name" "Iridia"
 	description `Iridia bears the scars of a billion impacts, each crater overlapping the last. A Union survey drone found anomalous magnetic readings in the northern basin — classified, pending review.`
-	spaceport `The landing beacon on Iridia is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The pad is ringed by the rims of older impacts. The drone's anomaly is entered in the log but left open; crews compare their own instruments against the beacon before they leave the berth.`
 
 
 
@@ -8977,7 +8977,7 @@ planet "Valley of the Damned"
 planet "Vanikos"
 	"display name" "Lakra"
 	description `Lakra turns beneath a pale canopy with only the darker storms showing through. Its gravity will not permit a direct route across the system.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `A pale canopy hides most of Lakra, with only the darker storms showing through. No direct route crosses the system, so the buoy line arcs around the giant and the port waits at the end of it.`
 
 
 
@@ -8993,7 +8993,7 @@ planet "Vanikos"
 planet "Var Oti"
 	"display name" "Luus"
 	description `Luus is an airless moon of grey regolith, bright with reflected light from its parent. The footprints of the first Union survey team are still there — preserved by vacuum.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `There is no dock to speak of — only a marked patch of regolith and the beacon. The first crew's prints are still there under the reflected glare, and the survey standing order is to leave them undisturbed.`
 
 
 
@@ -9009,7 +9009,7 @@ planet "Var Oti"
 planet "Var' Kar'i'i"
 	"display name" "Leis"
 	description `Leis is a valley world where the settled belts follow the river terraces. The upper slopes are left to the wind, and the old roads climb them only at the passes.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The settled belts follow the river terraces, and the port sits on the lowest one. Above it the old roads climb into the wind with nothing at their end; the survey crews walk them anyway, to map where they once led.`
 
 
 
@@ -9042,7 +9042,7 @@ planet "Var' Kayi"
 planet "Var' Roi"
 	"display name" "Rinth"
 	description `Rinth's iron ridges stand in three broken chains beneath a sterile sky. Rare earths appear in the middle chain alone, and the claim stakes there are the only sign anyone has ever stayed.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `Three broken chains cross the sky, but only the middle one carries ore. The berths are on that chain, ringed by claim stakes; the port marks the other two as surveyed and leaves them to the sterile sky.`
 
 
 
@@ -9074,7 +9074,7 @@ planet "Vara K'chrai"
 planet "Vara Ke'sok"
 	"display name" "Maren"
 	description `Maren bears the scars of a billion impacts, each crater overlapping the last. A Union survey drone found anomalous magnetic readings in the northern basin — classified, pending review.`
-	spaceport `The landing beacon on Maren is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The beacon stands where the northern basin's readings first turned odd. The berth is marked, the anomaly is still 'pending review,' and every survey crew adds one more line to the same unfinished report.`
 
 
 
@@ -9187,7 +9187,7 @@ planet "Varu K'est"
 planet "Varu K'prai"
 	"display name" "Kagh"
 	description `Kagh's storms gather at the poles in long spirals that hold for years. The giant's gravity bends the system's traffic into a slow, wide sweep.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `Long polar spirals hold Kagh's storms for years at a time. The port is set on the wide sweep the giant's gravity forces on traffic; buoys follow the sweep north, and the spirals turn below untouched.`
 
 
 
@@ -9236,7 +9236,7 @@ planet "Varu Tek'kai"
 planet "Varu Tev'kei"
 	"display name" "Luss"
 	description `Luss bears the scars of a billion impacts, each crater overlapping the last. A Union survey drone found anomalous magnetic readings in the northern basin — classified, pending review.`
-	spaceport `The landing beacon on Luss is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The scars run to the horizon, and the berth is the only flat circle among them. The drone's note is classified, so the port says only that the needle behaves differently inside the basin — and asks crews not to go in.`
 
 
 
@@ -9395,7 +9395,7 @@ planet "Viso"
 planet "Vivid Aether"
 	"display name" "Gettrix"
 	description `Gettrix bears the scars of a billion impacts, each crater overlapping the last. A Union survey drone found anomalous magnetic readings in the northern basin — classified, pending review.`
-	spaceport `The landing beacon on Gettrix is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The approach threads between crater rims to a pad laid out on the old floor. The survey drone's magnetic flag remains unreviewed; the beacon logs each landing and each deviation of the compass.`
 
 
 
@@ -9428,7 +9428,7 @@ planet "Vulpa"
 planet "Vyraa-Giiq-Sora"
 	"display name" "Halira"
 	description `Halira's belts are narrow and many, ridged like a shell and sliding constantly past one another. Its gravity well draws every trade lane into its curve.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `Halira's belts are narrow and many, ridged like a shell and sliding past one another. Berths sit above the ridges; the gravity well draws every lane into its curve, and the buoys trace it exactly.`
 
 
 
@@ -9509,7 +9509,7 @@ planet "Warm Wind"
 planet "Watcher"
 	"display name" "Vessal"
 	description `Vessal bears the scars of a billion impacts, each crater overlapping the last. A Union survey drone found anomalous magnetic readings in the northern basin — classified, pending review.`
-	spaceport `The landing beacon on Vessal is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The berth sits on a rim high enough to see the whole northern basin below. That is where the anomaly is, still pending review; crews survey the rim and leave the basin to its classified reading.`
 
 
 
@@ -9621,7 +9621,7 @@ planet "Wormhole Alpha"
 planet "Wormhole Barren Alpha"
 	"display name" "Cheleb"
 	description `Cheleb's cloud tops are pale gold, marbled by a storm that circles the equator. The giant's gravity shapes every lane that crosses the system.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `Pale gold cloud tops are marbled by a storm circling Cheleb's equator. The port keeps above the marbling; buoys mark the lanes the giant shapes, and survey crews sample the gold haze as they pass.`
 
 
 
@@ -9844,7 +9844,7 @@ planet "Zenith"
 planet "Zug"
 	"display name" "Leap"
 	description `Leap is an airless moon of grey regolith, bright with reflected light from its parent. The footprints of the first Union survey team are still there — preserved by vacuum.`
-	spaceport `The landing beacon is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The beacon pulse is the only thing that moves on Leap. The first survey team's prints wait in the dust beside it, preserved by the vacuum; each crew adds its own log entry and takes nothing away.`
 
 
 
@@ -9866,7 +9866,7 @@ planet "Zydee"
 # (inner rock, desert world, ringed gas giant with moons, ice world) at
 # scaled orbital distances, giving each system several landing points.
 	description `Loei is an ice moon, its cracks sealed with fresh frost. The survey beacon is set on the one ridge that stays above the seasonal haze.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The berth is carved into the one ridge that stays above the seasonal haze. Around it the ice cracks are sealed with fresh frost; survey crews resurvey them each pass, because the moon rewrites its own surface.`
 
 
 
@@ -9963,7 +9963,7 @@ planet "Bender II"
 	attributes "uninhabited"
 	landscape land/dune3
 	description `Sargun II is a sea of dunes, each crest sharp as a blade. The sand is magnetic — compasses spin uselessly. Union survey teams navigate by star-sight alone.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `Compasses spin uselessly in the magnetic dunes, so the berths are aligned by the stars instead. Survey teams navigate by star sight and by the beacon; the port warns every newcomer to mark their trail.`
 
 
 
@@ -9998,7 +9998,7 @@ planet "Bender IV"
 	"display name" "Sargun IV"
 	attributes "uninhabited"
 	description `Sargun IV's desert is crushed basalt; the wind doesn't move it, it screams over it. A geological beacon marks the site where the first core sample came up empty.`
-	spaceport `The landing beacon on Sargun IV is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `A geological beacon marks where the first core sample came up empty. The berth is a flagged patch beside it; the wind screams over the crushed basalt, and nobody has drilled a second core.`
 
 
 
@@ -10734,7 +10734,7 @@ planet "Goth II"
 	attributes "uninhabited"
 	landscape land/canyon4
 	description `Basalt and salt line the canyon floors of Nyxian II, white scars on red rock. The landing beacon is the only mark anyone has made here in a million years.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The landing beacon is the only mark anyone has made in generations. The canyon floors are basalt and salt, white scars on red rock; the port keeps the beacon lit as if someone might still be coming.`
 
 
 
@@ -10769,7 +10769,7 @@ planet "Goth IV"
 	"display name" "Nyxian IV"
 	attributes "uninhabited"
 	description `Nyxian IV's iron ridges are striped with pale dust that the wind keeps shifting. Rare earths show in the exposed bands, and claim-stakers dig wherever the dust thins.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The pale dust shifts across the iron ridges and exposes a new band each season. Claim-stakers follow the exposed bands, and the berths are moved with them — the port is wherever the wind last uncovered ore.`
 
 
 
@@ -10837,7 +10837,7 @@ planet "Kael III"
 	attributes "uninhabited"
 	landscape land/mountain8
 	description `Dorahlian III's iron ridges rise out of a grey plain, each casting a long shadow at local noon. Rare earths lie on the shaded side, and the claim stakes keep to the shadows too.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The ridges throw long shadows at local noon, and the rare earths lie on the shaded side. Berths sit in that shadow; survey crews sample in the cool and mark each ridge whose shadow has shifted.`
 
 
 
@@ -11097,7 +11097,7 @@ planet "Meridian Collective IV"
 	"display name" "Thetan Reach IV"
 	attributes "uninhabited"
 	description `The desert of the Thetan Reach is basalt, not sand. The wind will not shift it — it only screams, and the duelling codes have never had to govern a duel here. There is nothing to contest.`
-	spaceport `The landing beacon on Thetan Reach IV is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The wind will not shift the basalt, only scream across it, and the duelling codes have never had a duel to govern here. The berth is a neutral square; the harbor log records arrivals, nothing more.`
 
 
 
@@ -11277,7 +11277,7 @@ planet "Orfan Tribes IV"
 	"display name" "Navidian Drift IV"
 	attributes "uninhabited"
 	description `The Navidians call this desert a road: basalt plain, wind-screamed, no landmarks. Survey caravans cross it by compass and arrive exactly where they meant to.`
-	spaceport `The landing beacon on Navidian Drift IV is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The Navidians call this plain a road — basalt, wind-screamed, no landmarks. Survey caravans cross by compass and arrive where they meant to; the berth is the compass-zero the caravans use.`
 
 
 
@@ -11691,7 +11691,7 @@ planet "Silurians II"
 	attributes "uninhabited"
 	landscape land/badlands2
 	description `Frizzian II sits so still against the stars that surveyors use it as a zero point for the system's navigation grid. Its dayside is baked to ceramic hardness.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `Surveyors use the world as a zero point for the system's navigation grid — it barely moves against the stars. The berths sit on the terminator, between a baked dayside and a night the survey logs leave cold.`
 
 
 
@@ -11726,7 +11726,7 @@ planet "Silurians IV"
 	"display name" "Frizzian IV"
 	attributes "uninhabited"
 	description `Frizzian IV's ridges are iron-black and sharp under a dry sky. Rare earths gather in the lower seams, where Frizzian claim-stakers work; the crests are left to the wind.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The berths are cut into the lower seams, where the ore gathers. Above them the iron-black ridges are sharp under a dry sky; stakers work the seams below and leave the ridges to the weather.`
 
 
 
@@ -11811,7 +11811,7 @@ planet "Successor Houses IV"
 	"display name" "Calivon IV"
 	attributes "uninhabited"
 	description `Calivon IV bears the scars of a billion impacts, each crater overlapping the last. A Union survey drone found anomalous magnetic readings in the northern basin — classified, pending review.`
-	spaceport `The landing beacon on Calivon IV is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The pad is set on the rim above the flagged basin. The drone's readings are still under review, so the harbor log keeps the answer closed and the approach path short — land, sample the rim, depart.`
 
 
 
@@ -11861,7 +11861,7 @@ planet "Tandoga II"
 	attributes "uninhabited"
 	landscape land/badlands2
 	description `Regorian II bears the scars of a billion impacts, each crater overlapping the last. A Union survey drone found anomalous magnetic readings in the northern basin — classified, pending review.`
-	spaceport `The landing beacon on Regorian II is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `Every crater here overlaps the last, but the berth sits on a patch of floor the survey called quiet. The magnetic anomaly is recorded and unreviewed; crews check their compass against the beacon before walking the rim.`
 
 
 
@@ -11879,7 +11879,7 @@ planet "Tandoga III"
 	attributes "uninhabited"
 	landscape land/canyon4
 	description `Red dust chokes the canyons of Regorian III, driven by winds that strip paint from hulls in hours. Prospectors call it the ledger — it keeps every debt.`
-	spaceport `The landing beacon on Regorian III is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `Red dust strips paint from hulls in hours, and prospectors call the canyons 'the ledger' because they keep every debt. The berth is under an overhang; crews check their hull before they check their log.`
 
 
 
@@ -11896,7 +11896,7 @@ planet "Tandoga IV"
 	"display name" "Regorian IV"
 	attributes "uninhabited"
 	description `Regorian IV's storms are distant and cold, turning in faint bands under a weak sun. Its gravity still bends every route through the system.`
-	spaceport `The navigation buoys orbit at a respectful distance. The gas-mining platforms harvest helium-3 for the fleet. The storms ignore them.`
+	spaceport `The storms here are distant and cold, faint bands under a weak sun. The port is a quiet mooring; buoys trace the bend the gravity imposes on every route, and little else moves.`
 
 
 
@@ -11946,7 +11946,7 @@ planet "Them II"
 	attributes "uninhabited"
 	landscape land/dune3
 	description `The dunes of Eldorian II sing in the wind — a low resonance the locals call 'the planet's voice.' There are no locals. The Union xenolinguists recorded it anyway.`
-	spaceport `The landing beacon on Eldorian II is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The dunes sing in a low resonance the xenolinguists recorded and called the planet's voice. The berth sits clear of the singing ground; the beacon carries the recording for every crew to hear.`
 
 
 
@@ -11964,7 +11964,7 @@ planet "Them III"
 	attributes "uninhabited"
 	landscape land/canyon7
 	description `Eldorian III is carved by canyons that remember water — ancient, brief, gone. The riverbeds hold mineral deposits the Union surveys but doesn't mine.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The canyons remember water that is ancient, brief, and gone. The riverbeds hold minerals the Union surveys but does not mine — the berths are set above them, and the port log explains why.`
 
 
 
@@ -11981,7 +11981,7 @@ planet "Them IV"
 	"display name" "Eldorian IV"
 	attributes "uninhabited"
 	description `Eldorian IV's basalt desert holds the print of every survey boot that has crossed it — the dust does not blow, so the tracks stay for centuries.`
-	spaceport `The landing beacon on Eldorian IV is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The basalt dust does not blow, so every survey boot print stays for centuries. The berth is set at the edge of the oldest trail; crews add their own prints and leave the old ones intact.`
 
 
 
@@ -12031,7 +12031,7 @@ planet "Tzenketh II"
 	attributes "uninhabited"
 	landscape land/badlands2
 	description `Janisi scrap-drones skim the terminator of Janisi II for rare earths, radiation-baked and never retrieved. The dayside behind them is glass.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `Scrap-drones skim the terminator for rare earths and are never retrieved. The berths face the glass dayside; the harbor master sells no charts of the drone lanes, and warns ships to keep to the light.`
 
 
 
@@ -12066,7 +12066,7 @@ planet "Tzenketh IV"
 	"display name" "Janisi IV"
 	attributes "uninhabited"
 	description `The desert of Janisi IV is crushed basalt, not sand; the wind doesn't move it, it screams over it. Janisi scrap crews cross it in sealed crawlers and never stop for the night.`
-	spaceport `The landing beacon on Janisi IV is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `Crawlers cross the basalt plain sealed against the screaming wind and never stop for the night. The berth is a serviced stop on their route; the beacon logs the crawlers through and asks nothing of ships.`
 
 
 
@@ -12195,7 +12195,7 @@ planet "Xelaya II"
 	attributes "uninhabited"
 	landscape land/badlands2
 	description `Xelaya II is a dry basin world. Its impact rings show clearly from orbit, but nothing has disturbed the floors in living memory, and the landing beacon has no service schedule.`
-	spaceport `The landing beacon on Xelaya II is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `The impact rings show clearly from orbit, but the basin floors have not been disturbed in living memory. The beacon has no service schedule — it is visited when a crew comes, and otherwise keeps its own time.`
 
 
 
@@ -12213,7 +12213,7 @@ planet "Xelaya III"
 	attributes "uninhabited"
 	landscape land/badlands5
 	description `The glass plains of Xelaya III draw survey crews the way a gym draws athletes. Gravity here is heavy; even a Xelayan feels the climb across the baked dayside.`
-	spaceport `Union survey protocol requires a landing here once per decade. The beacon logs every ship. The log has three entries.`
+	spaceport `The glass plains draw survey crews the way a gym draws athletes. Gravity here is heavy enough that even a Xelayan feels the climb across the berths; the port keeps low handrails and a cool room for visitors from lighter worlds.`
 
 
 
@@ -12230,7 +12230,7 @@ planet "Xelaya IV"
 	"display name" "Xelaya IV"
 	attributes "uninhabited"
 	description `Xelaya IV's desert is basalt dust that the wind can only scream across. Xelayan surveyors cross it barefoot, a tradition that terrifies every Union pilot who sees it.`
-	spaceport `The landing beacon on Xelaya IV is automated, solar-powered, and utterly indifferent. It has transmitted for forty years without maintenance.`
+	spaceport `Xelayan surveyors cross the basalt dust barefoot, a tradition that terrifies every Union pilot. The berth is a low step to the ground; the beacon logs the weight limit and says nothing about the custom.`
 
 
 
