@@ -138,7 +138,7 @@ outfit "X1700 Ion Thruster"
 		"frame rate" 1.2
 	"flare sound" "ion tiny"
 	description "This is a Union drive component, and the chief engineer will have an opinion about it that you did not ask for."
-	description "\tUnion crews know this equipment the way a driver knows a familiar car: complaints about every part of it, and no intention of trading it in."
+	description "	Union crews know this equipment the way a driver knows a familiar car: complaints about every part of it, and no intention of trading it in."
 
 outfit "X2700 Ion Thruster"
 	category "Engines"
@@ -156,7 +156,7 @@ outfit "X2700 Ion Thruster"
 		"frame rate" 1.1
 	"flare sound" "ion small"
 	description "This is a Union impulse or quantum drive component, mounted in the engineering spaces aft."
-	description "\tThe fitters who install it have a standing bet about how long the warranty will last, and none of them will tell you the odds."
+	description "	The fitters who install it have a standing bet about how long the warranty will last, and none of them will tell you the odds."
 
 outfit "X3700 Ion Thruster"
 	category "Engines"
@@ -174,7 +174,7 @@ outfit "X3700 Ion Thruster"
 		"frame rate" 1.0
 	"flare sound" "ion medium"
 	description "This is a Union thruster or steering assembly, gimbal-mounted and fed from the impulse grid."
-	description "\tUnion yards turn these out by the thousand, and the ones that fail are usually the ones that have been repaired rather than the ones that have been made."
+	description "	Union yards turn these out by the thousand, and the ones that fail are usually the ones that have been repaired rather than the ones that have been made."
 
 outfit "X4700 Ion Thruster"
 	category "Engines"
@@ -192,7 +192,7 @@ outfit "X4700 Ion Thruster"
 		"frame rate" 0.9
 	"flare sound" "ion large"
 	description "This is a Union impulse or quantum drive component, mounted in the engineering spaces aft."
-	description "\tIt is not the most advanced equipment the Union produces, but it is the equipment that is available, which in practice is the same thing."
+	description "	It is not the most advanced equipment the Union produces, but it is the equipment that is available, which in practice is the same thing."
 
 outfit "X5700 Ion Thruster"
 	category "Engines"
@@ -210,7 +210,7 @@ outfit "X5700 Ion Thruster"
 		"frame rate" 0.8
 	"flare sound" "ion huge"
 	description "This is a Union drive fitting, and the difference between a good one and a bad one is measured in the length of the voyage home."
-	description "\tIt draws a steady load off the ship's grid and asks for nothing in return, which makes it unusual among its kind."
+	description "	It draws a steady load off the ship's grid and asks for nothing in return, which makes it unusual among its kind."
 
 
 outfit "X1200 Ion Steering"
@@ -229,7 +229,7 @@ outfit "X1200 Ion Steering"
 		"frame rate" 1.2
 	"steering flare sound" "ion tiny"
 	description "This is a Union drive fitting, and the difference between a good one and a bad one is measured in the length of the voyage home."
-	description "\tUnion crews know this equipment the way a driver knows a familiar car: complaints about every part of it, and no intention of trading it in."
+	description "	Union crews know this equipment the way a driver knows a familiar car: complaints about every part of it, and no intention of trading it in."
 
 outfit "X2200 Ion Steering"
 	category "Engines"
@@ -247,7 +247,7 @@ outfit "X2200 Ion Steering"
 		"frame rate" 1.1
 	"steering flare sound" "ion small"
 	description "This is a Union impulse or quantum drive component, mounted in the engineering spaces aft."
-	description "\tUnion yards turn these out by the thousand, and the ones that fail are usually the ones that have been repaired rather than the ones that have been made."
+	description "	Union yards turn these out by the thousand, and the ones that fail are usually the ones that have been repaired rather than the ones that have been made."
 
 outfit "X3200 Ion Steering"
 	category "Engines"
@@ -265,7 +265,7 @@ outfit "X3200 Ion Steering"
 		"frame rate" 1.0
 	"steering flare sound" "ion medium"
 	description "This is a Union drive component, and the chief engineer will have an opinion about it that you did not ask for."
-	description "\tA ship fitted with this will not win any beauty prizes, but it will be around at the end of the engagement."
+	description "	A ship fitted with this will not win any beauty prizes, but it will be around at the end of the engagement."
 
 outfit "X4200 Ion Steering"
 	category "Engines"
@@ -283,7 +283,7 @@ outfit "X4200 Ion Steering"
 		"frame rate" 0.9
 	"steering flare sound" "ion large"
 	description "This is a Union thruster or steering assembly, gimbal-mounted and fed from the impulse grid."
-	description "\tIt has been known to fail at exactly the wrong moment, which is why the manual has an entire chapter on the subject."
+	description "	It has been known to fail at exactly the wrong moment, which is why the manual has an entire chapter on the subject."
 
 outfit "X5200 Ion Steering"
 	category "Engines"
@@ -301,7 +301,7 @@ outfit "X5200 Ion Steering"
 		"frame rate" 0.8
 	"steering flare sound" "ion huge"
 	description "This is a Union drive component, and the chief engineer will have an opinion about it that you did not ask for."
-	description "\tIt was designed by a bureau that has since been abolished, which has not stopped the production line."
+	description "	It was designed by a bureau that has since been abolished, which has not stopped the production line."
 
 
 outfit "X1100 Ion Reverse Thruster"
@@ -320,7 +320,7 @@ outfit "X1100 Ion Reverse Thruster"
 		"frame rate" 1.2
 	"reverse flare sound" "ion tiny"
 	description "This is a Union drive component, and the chief engineer will have an opinion about it that you did not ask for."
-	description "\tEvery shipyard in Union space stocks these, and most of them will fit one while you wait."
+	description "	Every shipyard in Union space stocks these, and most of them will fit one while you wait."
 
 
 
@@ -340,7 +340,7 @@ outfit "Chipmunk Plasma Thruster"
 		"frame rate" 5
 	"flare sound" "plasma tiny"
 	description "This is a Union thruster or steering assembly, gimbal-mounted and fed from the impulse grid."
-	description "\tThere is nothing clever about it, and that is precisely the point."
+	description "	There is nothing clever about it, and that is precisely the point."
 
 outfit "Greyhound Plasma Thruster"
 	category "Engines"
@@ -358,7 +358,7 @@ outfit "Greyhound Plasma Thruster"
 		"frame rate" 6
 	"flare sound" "plasma small"
 	description "This is a Union drive fitting, and the difference between a good one and a bad one is measured in the length of the voyage home."
-	description "\tThe spares are stocked in every Union dockyard, and the fittings are standard, which is the whole of the design brief."
+	description "	The spares are stocked in every Union dockyard, and the fittings are standard, which is the whole of the design brief."
 
 outfit "Impala Plasma Thruster"
 	category "Engines"
@@ -376,7 +376,7 @@ outfit "Impala Plasma Thruster"
 		"frame rate" 7
 	"flare sound" "plasma medium"
 	description "This is a Union thruster or steering assembly, gimbal-mounted and fed from the impulse grid."
-	description "\tA ship fitted with this will not win any beauty prizes, but it will be around at the end of the engagement."
+	description "	A ship fitted with this will not win any beauty prizes, but it will be around at the end of the engagement."
 
 outfit "Orca Plasma Thruster"
 	category "Engines"
@@ -394,7 +394,7 @@ outfit "Orca Plasma Thruster"
 		"frame rate" 8
 	"flare sound" "plasma large"
 	description "This is a Union thruster or steering assembly, gimbal-mounted and fed from the impulse grid."
-	description "\tEvery shipyard in Union space stocks these, and most of them will fit one while you wait."
+	description "	Every shipyard in Union space stocks these, and most of them will fit one while you wait."
 
 outfit "Tyrant Plasma Thruster"
 	category "Engines"
@@ -412,7 +412,7 @@ outfit "Tyrant Plasma Thruster"
 		"frame rate" 9
 	"flare sound" "plasma huge"
 	description "This is a Union drive fitting, and the difference between a good one and a bad one is measured in the length of the voyage home."
-	description "\tIt draws a steady load off the ship's grid and asks for nothing in return, which makes it unusual among its kind."
+	description "	It draws a steady load off the ship's grid and asks for nothing in return, which makes it unusual among its kind."
 
 
 outfit "Chipmunk Plasma Steering"
@@ -431,7 +431,7 @@ outfit "Chipmunk Plasma Steering"
 		"frame rate" 5
 	"steering flare sound" "plasma tiny"
 	description "This is a Union thruster or steering assembly, gimbal-mounted and fed from the impulse grid."
-	description "\tThe manual that ships with it is older than most of the ships it is fitted to, and better written."
+	description "	The manual that ships with it is older than most of the ships it is fitted to, and better written."
 
 outfit "Greyhound Plasma Steering"
 	category "Engines"
@@ -449,7 +449,7 @@ outfit "Greyhound Plasma Steering"
 		"frame rate" 6
 	"steering flare sound" "plasma small"
 	description "This is a Union thruster or steering assembly, gimbal-mounted and fed from the impulse grid."
-	description "\tThe design is old enough that the patent has lapsed, which is the only reason anyone can afford one."
+	description "	The design is old enough that the patent has lapsed, which is the only reason anyone can afford one."
 
 outfit "Impala Plasma Steering"
 	category "Engines"
@@ -467,7 +467,7 @@ outfit "Impala Plasma Steering"
 		"frame rate" 7
 	"steering flare sound" "plasma medium"
 	description "This is a Union impulse or quantum drive component, mounted in the engineering spaces aft."
-	description "\tThe version the Union Navy carries is slightly better than the civilian model, and the Union Navy denies this with some energy."
+	description "	The version the Union Navy carries is slightly better than the civilian model, and the Union Navy denies this with some energy."
 
 outfit "Orca Plasma Steering"
 	category "Engines"
@@ -485,7 +485,7 @@ outfit "Orca Plasma Steering"
 		"frame rate" 8
 	"steering flare sound" "plasma large"
 	description "This is a Union drive fitting, and the difference between a good one and a bad one is measured in the length of the voyage home."
-	description "\tThe manual that ships with it is older than most of the ships it is fitted to, and better written."
+	description "	The manual that ships with it is older than most of the ships it is fitted to, and better written."
 
 outfit "Tyrant Plasma Steering"
 	category "Engines"
@@ -503,7 +503,7 @@ outfit "Tyrant Plasma Steering"
 		"frame rate" 9
 	"steering flare sound" "plasma huge"
 	description "This is a Union impulse or quantum drive component, mounted in the engineering spaces aft."
-	description "\tEvery shipyard in Union space stocks these, and most of them will fit one while you wait."
+	description "	Every shipyard in Union space stocks these, and most of them will fit one while you wait."
 
 
 outfit "Capybara Reverse Thruster"
@@ -522,7 +522,7 @@ outfit "Capybara Reverse Thruster"
 		"frame rate" 5
 	"reverse flare sound" "plasma tiny"
 	description "This is a Union drive component, and the chief engineer will have an opinion about it that you did not ask for."
-	description "\tEvery shipyard in Union space stocks these, and most of them will fit one while you wait."
+	description "	Every shipyard in Union space stocks these, and most of them will fit one while you wait."
 
 
 
@@ -714,4 +714,4 @@ outfit "AR120 Reverse Thruster"
 		"frame rate" 14
 	"reverse flare sound" "atomic tiny"
 	description "This is a Union drive fitting, and the difference between a good one and a bad one is measured in the length of the voyage home."
-	description "\tEvery shipyard in Union space stocks these, and most of them will fit one while you wait."
+	description "	Every shipyard in Union space stocks these, and most of them will fit one while you wait."

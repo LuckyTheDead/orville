@@ -236,7 +236,7 @@ outfit "Swarm Pod"
 		"missile strength" 8
 		"stream"
 	description "This is Botwin equipment, built with a patience that the Union finds difficult to share."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 		to display
 			has "gamerule: universal ammo restocking"
 

@@ -14,6 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 */
 
 #include "ShipyardPanel.h"
+#include "RequisitionPanel.h"
 
 #include "text/Alignment.h"
 #include "comparators/BySeriesAndIndex.h"
@@ -116,6 +117,14 @@ void ShipyardPanel::DrawItem(const string &name, const Point &point)
 
 
 
+bool ShipyardPanel::IsAllocationEconomy() const
+{
+	const Government *gov = player.GetPlanet() ? player.GetPlanet()->GetGovernment() : nullptr;
+	return gov && !gov->Economy().CanPurchaseShip(player, *gov);
+}
+
+
+
 double ShipyardPanel::ButtonPanelHeight() const
 {
 	// The 50 = (3 x 10 (pad) + 20 x 1 (text)) for the credit information line.
@@ -134,7 +143,8 @@ double ShipyardPanel::DrawDetails(const Point &center)
 
 	if(selectedShip)
 	{
-		shipInfo.Update(*selectedShip, player, hasFleetCapacity, collapsed.contains(DESCRIPTION), true);
+		shipInfo.Update(*selectedShip, player, hasFleetCapacity, collapsed.contains(DESCRIPTION), true,
+			!IsAllocationEconomy());
 		selectedItem = selectedShip->DisplayModelName();
 
 		const Point spriteCenter(center.X(), center.Y() + 20 + TileSize() / 2);
@@ -220,14 +230,27 @@ void ShipyardPanel::DrawButtons()
 	const Font &font = FontSet::Get(14);
 	const Color &bright = *GameData::Colors().Get("bright");
 	const Color &dim = *GameData::Colors().Get("medium");
+	const bool allocation = IsAllocationEconomy();
 
-	// Draw the row for credits display.
+	// Draw the row for credits display. Allocation economies do not sell
+	// ships, so the shipyard reports the requisition office instead.
 	const Point creditsPoint(
 		Screen::Right() - SIDEBAR_WIDTH + 10,
 		Screen::Bottom() - ButtonPanelHeight() + 10);
-	font.Draw("You have:", creditsPoint, dim);
-	const string credits = Format::CreditString(player.Accounts().Credits());
-	font.Draw({credits, {SIDEBAR_WIDTH - 20, Alignment::RIGHT}}, creditsPoint, bright);
+	if(allocation)
+	{
+		font.Draw("Requisition:", creditsPoint, dim);
+		const Government *gov = player.GetPlanet() ? player.GetPlanet()->GetGovernment() : nullptr;
+		string balance = gov && gov->Economy().HasAllocation()
+			? to_string(gov->Economy().Allocation(player)) : string("office");
+		font.Draw({balance, {SIDEBAR_WIDTH - 20, Alignment::RIGHT}}, creditsPoint, bright);
+	}
+	else
+	{
+		font.Draw("You have:", creditsPoint, dim);
+		const string credits = Format::Number(player.PortBalance());
+		font.Draw({credits, {SIDEBAR_WIDTH - 20, Alignment::RIGHT}}, creditsPoint, bright);
+	}
 
 	// Draw the row for your fleet capacity.
 	if(hasFleetCapacity)
@@ -245,15 +268,22 @@ void ShipyardPanel::DrawButtons()
 	buttonZones.clear();
 
 	// Row 1
-	DrawButton("_Buy",
-		Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 0), buttonSize),
-		static_cast<bool>(CanDoBuyButton()), hoverButton == 'b', 'b');
+	if(!allocation)
+		DrawButton("_Buy",
+			Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 0), buttonSize),
+			static_cast<bool>(CanDoBuyButton()), hoverButton == 'b', 'b');
 	DrawButton("_Sell",
-		Rectangle(Point(buttonCenterX + buttonOffsetX * 0, rowBaseY + rowOffsetY * 0), buttonSize),
+		Rectangle(Point(buttonCenterX + buttonOffsetX * (allocation ? -1 : 0), rowBaseY + rowOffsetY * 0), buttonSize),
 		static_cast<bool>(playerShips.size()), hoverButton == 's', 's');
 	DrawButton("Sell H_ull",
-		Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 0), buttonSize),
+		Rectangle(Point(buttonCenterX + buttonOffsetX * (allocation ? 0 : 1), rowBaseY + rowOffsetY * 0), buttonSize),
 		static_cast<bool>(playerShips.size()), hoverButton == 'r', 'r');
+	// Allocation economies expose their catalog here instead of the market.
+	if(const Government *gov = player.GetPlanet() ? player.GetPlanet()->GetGovernment() : nullptr)
+		if(gov->Economy().HasRequisitionCatalog())
+			DrawButton("_Requisition",
+				Rectangle(Point(buttonCenterX + buttonOffsetX * (allocation ? 1 : 2), rowBaseY + rowOffsetY * 0), buttonSize),
+				true, hoverButton == 'q', 'q');
 	// Row 2
 	DrawButton("_Leave",
 		Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 1), buttonSize),
@@ -288,7 +318,9 @@ void ShipyardPanel::DrawButtons()
 		if(creditsTooltip.ShouldDraw())
 		{
 			creditsTooltip.SetZone(creditsBox);
-			string tooltipText = Format::CreditString(player.Accounts().Credits(), false);
+			string tooltipText = allocation
+				? "Ships are issued by Union Council requisition, not sold."
+				: Format::Number(player.PortBalance());
 			if(hasFleetCapacity)
 				tooltipText += '\n' + Format::Number(player.FleetCost()) + " out of "
 					+ Format::Number(player.FleetCapacity()) + " fleet capacity utilized";
@@ -324,6 +356,13 @@ ShopPanel::TransactionResult ShipyardPanel::HandleShortcuts(SDL_Keycode key)
 		if(playerShip)
 			Sell(true);
 	}
+	else if(key == 'q')
+	{
+		// Open the government's requisition screen (allocation economies).
+		if(const Government *gov = player.GetPlanet() ? player.GetPlanet()->GetGovernment() : nullptr)
+			if(gov->Economy().HasRequisitionCatalog())
+				RequisitionPanel::Open(GetUI(), player, *player.GetPlanet());
+	}
 
 	return result;
 }
@@ -335,7 +374,25 @@ ShopPanel::TransactionResult ShipyardPanel::CanDoBuyButton() const
 	if(!selectedShip)
 		return false;
 
+	// The current port's exchange resource and display name, used in the
+	// insufficient-funds messages below.
+	const Government *portGov = player.GetPlanet() ? player.GetPlanet()->GetGovernment() : nullptr;
+	const string exchange = portGov && !portGov->Economy().AllocationName().empty()
+		? portGov->Economy().AllocationName() : string("exchange");
+	const string government = portGov ? portGov->DisplayName() : string("the local government");
+
 	int64_t cost = player.StockDepreciation().Value(*selectedShip, day);
+
+	// Allocation economies (e.g. Kaylon, Union military) do not sell ships
+	// for credits; they are issued through requisition.
+	if(const Government *gov = player.GetPlanet() ? player.GetPlanet()->GetGovernment() : nullptr)
+	{
+		if(!gov->Economy().CanPurchaseShip(player, *gov))
+			return gov->Economy().HasRequisitionCatalog()
+				? "This ship is issued by requisition, not sold. Use the Requisition screen."
+				: "This ship is not sold here.";
+		cost = static_cast<int64_t>(cost * gov->Economy().PriceMultiplier());
+	}
 
 	// Check that the player has any necessary licenses.
 	int64_t licenseCost = LicenseCost(&selectedShip->Attributes());
@@ -345,28 +402,27 @@ ShopPanel::TransactionResult ShipyardPanel::CanDoBuyButton() const
 
 	// Check if the player can't pay.
 	cost += licenseCost;
-	if(player.Accounts().Credits() < cost)
+	if(player.PortBalance() < cost)
 	{
 		// Check if ships could be sold to pay for the new ship.
+		int64_t resale = 0;
 		for(const auto &it : player.Ships())
-			cost -= player.FleetDepreciation().Value(*it, day);
-
-		if(player.Accounts().Credits() >= cost)
+			resale += player.FleetDepreciation().Value(*it, day);
+		if(player.PortBalance() + resale >= cost)
 		{
 			string ship = (player.Ships().size() == 1) ? "your current ship" : "some of your ships";
-			return "You do not have enough credits to buy this ship. "
+			return "You do not have enough " + exchange + " to buy this ship. "
 				"If you want to buy it, you must sell " + ship + " first.";
 		}
 
 		// Check if the license cost is the tipping point.
-		if(player.Accounts().Credits() >= cost - licenseCost)
-			return "You do not have enough credits to buy this ship, "
+		if(player.PortBalance() + resale >= cost - licenseCost)
+			return "You do not have enough " + exchange + " to buy this ship, "
 				"because it will cost you an extra " + Format::AbbreviatedNumber(licenseCost) +
-				" credits to buy the necessary licenses. "
-				"Consider checking if the bank will offer you a loan.";
+				" to buy the necessary licenses.";
 
-		return "You do not have enough credits to buy this ship. "
-				"Consider checking if the bank will offer you a loan.";
+		return "You do not have enough " + exchange + " to buy this ship. "
+			"Serve " + government + " to earn more.";
 	}
 	return true;
 }
@@ -476,7 +532,7 @@ bool ShipyardPanel::BuyShip(const string &name)
 	int64_t licenseCost = LicenseCost(&selectedShip->Attributes());
 	if(licenseCost)
 	{
-		player.Accounts().AddCredits(-licenseCost);
+		player.SpendPort(licenseCost);
 		for(const string &licenseName : selectedShip->Attributes().Licenses())
 			if(!player.HasLicense(licenseName))
 				player.AddLicense(licenseName);

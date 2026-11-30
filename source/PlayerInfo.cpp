@@ -28,11 +28,14 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Fleet.h"
 #include "text/Format.h"
 #include "GameData.h"
+#include "Economy.h"
 #include "Gamerules.h"
+#include "GalaxyPolitics.h"
 #include "Government.h"
 #include "Logger.h"
 #include "Messages.h"
 #include "Outfit.h"
+#include "OrvilleDynamics.h"
 #include "Person.h"
 #include "PilotProfile.h"
 #include "Planet.h"
@@ -55,6 +58,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Weapon.h"
 
 #include <algorithm>
+#include <cctype>
 #include <cassert>
 #include <cmath>
 #include <cstring>
@@ -325,6 +329,9 @@ void PlayerInfo::Load(const filesystem::path &path, const shared_ptr<PilotProfil
 	// The player may have bribed their current planet in the last session. Ensure
 	// we provide the same access to services in this session, too.
 	bool hasFullClearance = false;
+	// Whether this save carries a shipboard roster block at all. Saves written
+	// before the roster existed do not, and are seeded from the chosen start.
+	bool sawCrew = false;
 
 	// Register derived conditions now, so old primary versions can load into them.
 	RegisterDerivedConditions();
@@ -387,6 +394,13 @@ void PlayerInfo::Load(const filesystem::path &path, const shared_ptr<PilotProfil
 					reputationChanges.emplace_back(
 						GameData::Governments().Get(grand.Token(0)), grand.Value(1));
 		}
+		else if(key == "galaxy" && child.HasChildren())
+		{
+			GameData::GetGalaxy().Load(child);
+			// Conquests are recorded as a territorial map, not by rewriting the
+			// system definitions, so they must be applied explicitly on load.
+			GameData::GetGalaxy().ApplyTerritory();
+		}
 		else if(key == "tribute received")
 		{
 			for(const DataNode &grand : child)
@@ -430,6 +444,23 @@ void PlayerInfo::Load(const filesystem::path &path, const shared_ptr<PilotProfil
 		{
 			for(const DataNode &grand : child)
 				AddLicense(grand.Token(0));
+		}
+		else if(key == "save version" && hasValue)
+		{
+			saveVersion = static_cast<int>(child.Value(1));
+			saveVersionChecked = true;
+			if(saveVersion > SAVE_VERSION)
+				Logger::Log("This save was written by a newer version of the game ("
+					+ to_string(saveVersion) + " > " + to_string(SAVE_VERSION)
+					+ "). Its newer fields may not load correctly.", Logger::Level::ERROR);
+			else if(saveVersion < SAVE_VERSION)
+				Logger::Log("This save predates save version " + to_string(SAVE_VERSION)
+					+ "; the shipboard roster starts empty.", Logger::Level::WARNING);
+		}
+		else if(key == "crew")
+		{
+			LoadCrew(child);
+			sawCrew = true;
 		}
 		else if(key == "account")
 			accounts.Load(child, true);
@@ -553,6 +584,26 @@ void PlayerInfo::Load(const filesystem::path &path, const shared_ptr<PilotProfil
 
 	// Based on the ships that were loaded, calculate the player's capacity for
 	// cargo and passengers.
+	// A save written before the shipboard roster existed has no `crew` block.
+	// Seed it once from the chosen start, with fresh ids, so a returning captain
+	// is not left without a crew. New saves always carry the block.
+	if(!sawCrew)
+	{
+		// Prefer the start this captain actually chose; if it defines no roster,
+		// seed the Orville's own department heads.
+		const list<CrewMember> source = startData.StartingCrew().empty()
+			? OrvilleCrew() : startData.StartingCrew();
+		crew.clear();
+		for(const CrewMember &member : source)
+		{
+			CrewMember copy = member;
+			copy.id = "crew-" + to_string(nextCrewId++);
+			copy.assignment = "flagship";
+			crew.emplace_back(copy);
+		}
+	}
+	// Cache the roster's payoff silently; a load is not the moment to narrate it.
+	effects = ComputeCrewPerformance(crew);
 	UpdateCargoCapacities();
 
 	auto DistributeMissionCargo = [](const map<string, map<string, int>> &toDistribute, const list<Mission> &missions,
@@ -602,6 +653,8 @@ void PlayerInfo::Load(const filesystem::path &path, const shared_ptr<PilotProfil
 		maxEscortCrew = pilot->GetGamerules().GetDefaultMaxEscortCrew();
 	if(!adminCap.has_value())
 		adminCap = pilot->GetGamerules().GetDefaultAdminCap();
+
+
 }
 
 
@@ -946,6 +999,15 @@ void PlayerInfo::AdvanceDate(int amount)
 				mission.Do(Mission::DAILY, *this);
 		}
 		DoAccounting();
+
+		// Galaxy simulation: one deterministic step per in-game day. This is the
+		// only place it runs, so nothing recomputes per frame.
+		GalaxyPolitics &galaxy = GameData::GetGalaxy();
+		galaxy.Step(date.DaysSinceEpoch());
+		// Faction economies drift daily toward their home supply baselines, which
+		// is what makes regional prices differ by faction instead of by chance.
+		for(auto &it : GameData::MutableSystems())
+			OrvilleDynamics::UpdateEconomy(it.second);
 	}
 	// Reset the reload counters for all your ships.
 	for(const shared_ptr<Ship> &ship : ships)
@@ -1093,10 +1155,482 @@ Account &PlayerInfo::Accounts()
 }
 
 
+const Government *PlayerInfo::PortGovernment() const
+{
+	const Planet *planet = GetPlanet();
+	return planet ? planet->GetGovernment() : nullptr;
+}
+
+
+int64_t PlayerInfo::PortBalance() const
+{
+	const Government *gov = PortGovernment();
+	return gov ? gov->Economy().Exchange(*this) : 0;
+}
+
+
+bool PlayerInfo::SpendPort(int64_t amount)
+{
+	const Government *gov = PortGovernment();
+	if(!gov)
+		return amount <= 0;
+	return gov->Economy().Spend(*this, amount);
+}
+
+
+void PlayerInfo::EarnPort(int64_t amount)
+{
+	const Government *gov = PortGovernment();
+	if(gov)
+		gov->Economy().Earn(*this, amount);
+}
+
+
+
+CrewMember *PlayerInfo::FindCrew(const string &id)
+{
+	for(CrewMember &member : crew)
+		if(member.id == id)
+			return &member;
+	return nullptr;
+}
+
+
+
+bool PlayerInfo::HireCrew(CrewRole role)
+{
+	// A Union vessel carries a small, named crew. The cap is deliberately low
+	// so the roster stays readable rather than becoming a spreadsheet.
+	static constexpr int MAX_CREW = 12;
+	if(static_cast<int>(crew.size()) >= MAX_CREW)
+		return false;
+
+	CrewMember member = CreateCrewMember(nextCrewId++, role);
+	// Names need only be readable, but avoid exact duplicates where we can.
+	for(int tries = 0; tries < 24; ++tries)
+	{
+		bool clash = false;
+		for(const CrewMember &other : crew)
+			if(other.name == member.name)
+			{
+				clash = true;
+				break;
+			}
+		if(!clash)
+			break;
+		member.name = CreateCrewMember(nextCrewId, role).name;
+	}
+	crew.emplace_back(member);
+	RefreshCrewEffects();
+	return true;
+}
+
+
+
+bool PlayerInfo::DismissCrew(const string &id)
+{
+	for(auto it = crew.begin(); it != crew.end(); ++it)
+		if(it->id == id)
+		{
+			crew.erase(it);
+			RefreshCrewEffects();
+			return true;
+		}
+	return false;
+}
+
+
+
+void PlayerInfo::AssignCrew(const string &id, const string &assignment)
+{
+	if(CrewMember *member = FindCrew(id))
+	{
+		member->assignment = assignment;
+		RefreshCrewEffects();
+	}
+}
+
+
+
+int PlayerInfo::CrewInRole(CrewRole role) const
+{
+	return CrewCount(crew, role);
+}
+
+
+
+void PlayerInfo::RefreshCrewEffects()
+{
+	const CrewPerformance next = ComputeCrewPerformance(crew);
+	// A silent percentage is indistinguishable from ordinary variance, so say
+	// so out loud when a department's payoff actually moves.
+	for(const CrewRole role : CrewRoles())
+	{
+		const int before = effects.Get(role);
+		const int after = next.Get(role);
+		const int delta = after - before;
+		if(delta < 5 && delta > -5)
+			continue;
+		const char *system = "";
+		switch(role)
+		{
+			case CrewRole::Command: system = "turn handling"; break;
+			case CrewRole::Operations: system = "thrust"; break;
+			case CrewRole::Science: system = "scanning"; break;
+			case CrewRole::Engineering: system = "repair work"; break;
+			case CrewRole::Medical: system = "recovery"; break;
+			case CrewRole::Security: system = "boarding"; break;
+		}
+		string message = string(CrewRoleName(role)) + " staff";
+		if(after)
+			message += " now add " + to_string(after) + "% to " + system + ".";
+		else
+			message += ": no fit officer, so the " + string(system) + " bonus is gone.";
+		Messages::Add({message, GameData::MessageCategories().Get("normal")});
+	}
+	effects = next;
+}
+
+
+
+void PlayerInfo::ApplyCrewModifiers()
+{
+	const CrewModifiers modifiers = ComputeCrewModifiers(effects);
+	for(const shared_ptr<Ship> &ship : ships)
+		if(ship)
+			ship->SetCrewModifiers(modifiers);
+}
+
+
+
+void PlayerInfo::IncurShipboardIncidents()
+{
+	if(crew.empty())
+		return;
+	const Message::Category *category = GameData::MessageCategories().Get("normal");
+	const int medical = CrewHeadcount(crew, CrewRole::Medical);
+
+	// Exhaustion: a crew member pushed past their limit collapses. A close
+	// friend serving the same posting talks them back from the edge instead,
+	// which is what makes relationships worth having.
+	for(CrewMember &member : crew)
+	{
+		if(!member.alive || member.injured || member.fatigue < 90)
+			continue;
+		if(Random::Int(100) >= 20)
+			continue;
+		const CrewMember *steadier = FindSteadyingFriend(member);
+		if(steadier)
+		{
+			member.fatigue = 70;
+			AdjustAffinity(member.id, steadier->id, 5);
+			Messages::Add({steadier->DisplayName() + " talks " + member.DisplayName()
+				+ " back from the edge before they collapse.", category});
+			continue;
+		}
+		member.fatigue = 30;
+		member.injured = true;
+		member.injuryDays = 2;
+		Messages::Add({member.DisplayName()
+			+ " collapsed from exhaustion and is off duty for two days.", category});
+	}
+
+	// Discord: one crew member at breaking point picks a fight with whoever
+	// they serve beside. The argument leaves a lasting mark on that pair.
+	for(CrewMember &member : crew)
+	{
+		if(!member.alive || member.morale >= 30 || Random::Int(100) >= 25)
+			continue;
+		CrewMember *rival = FindServingCompanion(member);
+		if(rival && rival->alive)
+			AdjustAffinity(member.id, rival->id, -15);
+		for(CrewMember &other : crew)
+			if(other.alive && other.id != member.id)
+				other.morale = max(0, other.morale - 5);
+		member.morale += 10;
+		Messages::Add({member.DisplayName() + "'s morale has broken. "
+			+ (rival && rival->alive ? "The argument is with " + rival->DisplayName() + ", "
+				: "The mess goes quiet, ")
+			+ "and the whole crew feels it.", category});
+		break;
+	}
+
+	// Neglect: an injury nobody is left to treat can turn fatal. Posting a
+	// medical officer is how the player prevents this.
+	for(CrewMember &member : crew)
+	{
+		if(!member.alive || !member.injured || medical > 0)
+			continue;
+		if(member.injuryDays > 8 && member.morale <= 20 && Random::Int(100) < 10)
+		{
+			member.alive = false;
+			member.injuryDays = 0;
+			Messages::Add({member.DisplayName()
+				+ " died of untreated injuries. The Union does not forget its own.", category});
+			IncurGrief(member);
+			break;
+		}
+	}
+}
+
+
+
+void PlayerInfo::AdjustAffinity(const string &a, const string &b, int delta)
+{
+	if(a.empty() || b.empty() || a == b)
+		return;
+	CrewMember *first = FindCrew(a);
+	CrewMember *second = FindCrew(b);
+	if(!first || !second)
+		return;
+	const int value = clamp(first->AffinityToward(b) + delta, -100, 100);
+	first->SetAffinity(b, value);
+	second->SetAffinity(a, value);
+}
+
+
+
+void PlayerInfo::NormalizeCrewRelationships()
+{
+	set<string> ids;
+	for(const CrewMember &member : crew)
+		ids.insert(member.id);
+
+	// Drop references to officers who are no longer on the roster.
+	for(CrewMember &member : crew)
+		for(auto it = member.affinity.begin(); it != member.affinity.end(); )
+			if(!ids.count(it->first))
+				it = member.affinity.erase(it);
+			else
+				++it;
+
+	// Both sides of a pair must agree; a hand-edited or older save may not.
+	// A bond counts only if both officers feel it, so disagreements are
+	// averaged rather than trusted to whichever side is stronger.
+	vector<CrewMember *> roster;
+	for(CrewMember &member : crew)
+		roster.push_back(&member);
+	for(size_t i = 0; i < roster.size(); ++i)
+		for(size_t j = i + 1; j < roster.size(); ++j)
+		{
+			const int toward = roster[i]->AffinityToward(roster[j]->id);
+			const int back = roster[j]->AffinityToward(roster[i]->id);
+			if(toward == back)
+				continue;
+			const int agreed = (toward + back) / 2;
+			roster[i]->SetAffinity(roster[j]->id, agreed);
+			roster[j]->SetAffinity(roster[i]->id, agreed);
+		}
+}
+
+
+
+const CrewMember *PlayerInfo::FindSteadyingFriend(const CrewMember &member) const
+{
+	if(member.assignment.empty())
+		return nullptr;
+	const CrewMember *best = nullptr;
+	int bestValue = 0;
+	for(const CrewMember &other : crew)
+	{
+		if(!other.alive || other.id == member.id || other.assignment != member.assignment)
+			continue;
+		const int value = other.AffinityToward(member.id);
+		if(value >= 60 && (!best || value > bestValue))
+		{
+			best = &other;
+			bestValue = value;
+		}
+	}
+	return best;
+}
+
+
+
+CrewMember *PlayerInfo::FindServingCompanion(const CrewMember &member)
+{
+	if(member.assignment.empty())
+		return nullptr;
+	CrewMember *fallback = nullptr;
+	for(CrewMember &other : crew)
+	{
+		if(!other.alive || other.id == member.id || other.assignment != member.assignment)
+			continue;
+		if(other.AffinityToward(member.id) <= -40)
+			return &other;
+		if(!fallback)
+			fallback = &other;
+	}
+	return fallback;
+}
+
+
+
+void PlayerInfo::IncurGrief(const CrewMember &deceased)
+{
+	const Message::Category *category = GameData::MessageCategories().Get("normal");
+	for(CrewMember &mourner : crew)
+	{
+		if(!mourner.alive || mourner.id == deceased.id)
+			continue;
+		if(mourner.AffinityToward(deceased.id) < 40)
+			continue;
+		mourner.morale = max(0, mourner.morale - 25);
+		Messages::Add({mourner.DisplayName() + " has lost " + deceased.DisplayName()
+			+ ", and it shows.", category});
+	}
+}
+
+
+
+void PlayerInfo::DevelopCrewRelationships()
+{
+	const Message::Category *category = GameData::MessageCategories().Get("normal");
+	vector<CrewMember *> roster;
+	for(CrewMember &member : crew)
+		roster.push_back(&member);
+
+	// Officers posted together slowly come to trust one another. Rivalry does
+	// not grow on its own; it has to be earned by an argument (see discord).
+	for(size_t i = 0; i < roster.size(); ++i)
+		for(size_t j = i + 1; j < roster.size(); ++j)
+		{
+			CrewMember &a = *roster[i];
+			CrewMember &b = *roster[j];
+			if(!a.alive || !b.alive || a.assignment.empty() || a.assignment != b.assignment)
+				continue;
+			const int before = a.AffinityToward(b.id);
+			if(before >= 100)
+				continue;
+			a.SetAffinity(b.id, before + 1);
+			b.SetAffinity(a.id, before + 1);
+			const int after = a.AffinityToward(b.id);
+			if(before < 60 && after >= 60)
+				Messages::Add({a.DisplayName() + " and " + b.DisplayName()
+					+ " have become close. The crew notices.", category});
+			else if(before > -40 && after <= -40)
+				Messages::Add({a.DisplayName() + " and " + b.DisplayName()
+					+ " can barely work together anymore.", category});
+		}
+}
+
+
+
+void PlayerInfo::StepCrew()
+{
+	for(CrewMember &member : crew)
+	{
+		if(!member.alive)
+			continue;
+
+		// Posted crew work; unassigned crew rest.
+		member.fatigue = clamp(member.fatigue + (member.assignment.empty() ? -8 : 5), 0, 100);
+
+		// Morale drifts toward a baseline pulled down by fatigue and injury.
+		const int target = 70 - member.fatigue / 4 - (member.injured ? 12 : 0);
+		if(member.morale < target)
+			++member.morale;
+		else if(member.morale > target)
+			--member.morale;
+
+		// A medical department speeds recovery, on top of the roster bonus.
+		if(member.injuryDays > 0)
+		{
+			const int bonus = min(CrewCount(crew, CrewRole::Medical), member.injuryDays / 2)
+				+ effects.medical / 10;
+			member.injuryDays = max(0, member.injuryDays - 1 - max(0, bonus));
+			if(member.injuryDays == 0)
+			{
+				member.injured = false;
+				Messages::Add({member.DisplayName() + " has recovered and returned to duty.",
+					GameData::MessageCategories().Get("normal")});
+			}
+		}
+		// Experience accrues only while the member is assigned somewhere.
+		if(!member.assignment.empty() && member.skill < 5)
+			member.experience += 1;
+	}
+
+	DevelopCrewRelationships();
+	IncurShipboardIncidents();
+	RefreshCrewEffects();
+	ApplyCrewModifiers();
+}
+
+
+
+void PlayerInfo::LoadCrew(const DataNode &node)
+{
+	for(const DataNode &child : node)
+	{
+		const string &key = child.Token(0);
+		if(key == "next id" && child.Size() >= 2)
+			nextCrewId = static_cast<int>(child.Value(1));
+		else if(key == "member")
+			crew.emplace_back().Load(child);
+		else
+			child.PrintTrace("Skipping unrecognized crew block:");
+	}
+	if(nextCrewId < 1)
+		nextCrewId = 1;
+	// Guarantee unique ids even if a save was hand-edited.
+	for(const CrewMember &member : crew)
+	{
+		const string &id = member.id;
+		if(id.empty())
+			continue;
+		int n = 0;
+		try {
+			n = stoi(id.rfind("crew-", 0) == 0 ? id.substr(5) : id);
+		}
+		catch(const exception &)
+		{
+			continue;
+		}
+		if(n >= nextCrewId)
+			nextCrewId = n + 1;
+	}
+	// Saves written before relations existed have no affinity entries at all,
+	// which is fine; this only repairs rosters that do.
+	NormalizeCrewRelationships();
+}
+
+
+
+void PlayerInfo::SaveCrew(DataWriter &out) const
+{
+	out.Write("crew");
+	out.BeginChild();
+	{
+		out.Write("next id", nextCrewId);
+		for(const CrewMember &member : crew)
+		{
+			out.Write("member", member.id);
+			out.BeginChild();
+			{
+				member.Save(out);
+			}
+			out.EndChild();
+		}
+	}
+	out.EndChild();
+}
+
+
 
 // Calculate how much the player pays in daily salaries.
 int64_t PlayerInfo::Salaries() const
 {
+	// A Union commission (the Pilot's license) is a post-scarcity posting:
+	// the Council issues the ship and the crew serve by choice, so no daily
+	// salary is deducted. The same exemption applies wherever a government's
+	// economy explicitly frees crew salaries (see EconomyPolicy).
+	if(conditions.Get("license: Pilot's") > 0)
+		return 0;
+	const Planet *planet = GetPlanet();
+	if(planet && planet->GetGovernment() && planet->GetGovernment()->Economy().AreCrewSalariesFree())
+		return 0;
+
 	// Don't count extra crew on anything but the flagship.
 	int64_t crew = 0;
 	const Ship *flagship = Flagship();
@@ -1335,12 +1869,14 @@ bool PlayerInfo::BuyShip(const Ship *model, const string &name)
 
 	int day = date.DaysSinceEpoch();
 	int64_t cost = stockDepreciation.Value(*model, day);
-	if(accounts.Credits() < cost)
+	// State-controlled markets may scale ship prices by government policy.
+	if(const Government *gov = GetPlanet() ? GetPlanet()->GetGovernment() : nullptr)
+		cost = static_cast<int64_t>(cost * gov->Economy().PriceMultiplier());
+	if(!SpendPort(cost))
 		return false;
 
 	AddStockShip(model, name);
 
-	accounts.AddCredits(-cost);
 	flagship.reset();
 
 	depreciation.Buy(*model, day, &stockDepreciation);
@@ -1403,7 +1939,7 @@ void PlayerInfo::SellShip(const Ship *selected, bool storeOutfits)
 					stock[it.first] += it.second;
 			}
 
-			accounts.AddCredits(cost);
+			EarnPort(cost);
 			ForgetGiftedShip(*it->get());
 			ships.erase(it);
 			flagship.reset();
@@ -2072,7 +2608,7 @@ bool PlayerInfo::TakeOff(UI &ui, const bool distributeCargo)
 				cargo.Transfer(outfit.first, outfit.second, Storage());
 			}
 	}
-	accounts.AddCredits(income);
+	EarnPort(income);
 	cargo.Clear();
 	stockDepreciation = Depreciation();
 	sold -= ceil(stored);
@@ -4015,6 +4551,119 @@ void PlayerInfo::RegisterDerivedConditions()
 	// Bound financial conditions to +/- 4.6 x 10^18 credits, within the range of a 64-bit int.
 	static constexpr int64_t limit = static_cast<int64_t>(1) << 62;
 
+	// Shipboard roster: available headcount per department, plus the number of
+	// members currently injured. Missions, requisitions and news can gate on
+	// these with ordinary conditions (e.g. `"crew science" >= 1`).
+	for(const CrewRole role : CrewRoles())
+	{
+		string name = CrewRoleName(role);
+		for(char &c : name)
+			c = static_cast<char>(tolower(static_cast<unsigned char>(c)));
+		conditions["crew " + name].ProvideNamed(
+			[this, role](const ConditionEntry &) -> int64_t
+		{
+			return CrewInRole(role);
+		});
+	}
+	conditions["crew injured"].ProvideNamed(
+		[this](const ConditionEntry &) -> int64_t
+	{
+		int64_t count = 0;
+		for(const CrewMember &member : crew)
+			if(member.injured)
+				++count;
+		return count;
+	});
+	conditions["crew total"].ProvideNamed(
+		[this](const ConditionEntry &) -> int64_t
+	{
+		return static_cast<int64_t>(crew.size());
+	});
+	// Each department also exposes the mechanical bonus it currently grants, so
+	// missions and news can react to a depleted roster (e.g. no medical cover).
+	for(const CrewRole role : CrewRoles())
+	{
+		string name = CrewRoleName(role);
+		for(char &c : name)
+			c = static_cast<char>(tolower(static_cast<unsigned char>(c)));
+		const CrewRole captured = role;
+		conditions["crew " + name + " effect"].ProvideNamed(
+			[this, captured](const ConditionEntry &) -> int64_t
+			{
+				return effects.Get(captured);
+			});
+	}
+	conditions["crew lost"].ProvideNamed(
+		[this](const ConditionEntry &) -> int64_t
+		{
+			int64_t count = 0;
+			for(const CrewMember &member : crew)
+				if(!member.alive)
+					++count;
+			return count;
+		});
+	// Bonds steady the roster through exhaustion; rivalries are where the next
+	// argument starts. Exposed so missions and news can read the social state.
+	conditions["crew bonds"].ProvideNamed(
+		[this](const ConditionEntry &) -> int64_t
+		{
+			return CrewFriendCount(crew);
+		});
+	conditions["crew rivalries"].ProvideNamed(
+		[this](const ConditionEntry &) -> int64_t
+		{
+			return CrewRivalCount(crew);
+		});
+	// Galaxy simulation: missions, news and requisitions can read the political
+	// state without touching the class directly.
+	conditions["galaxy war count"].ProvideNamed(
+		[this](const ConditionEntry &) -> int64_t
+		{
+			const GalaxyPolitics &galaxy = GameData::GetGalaxy();
+			return static_cast<int64_t>(galaxy.Conflicts().size());
+		});
+	conditions["galaxy relation: "].ProvidePrefixed(
+		[this](const ConditionEntry &ce) -> int64_t
+		{
+			const string &pair = ce.NameWithoutPrefix();
+			const size_t split = pair.find(':');
+			if(split == string::npos)
+				return 0;
+			const Government *a = GameData::Governments().Find(pair.substr(0, split));
+			const Government *b = GameData::Governments().Find(pair.substr(split + 1));
+			return static_cast<int64_t>(GameData::GetGalaxy().Relation(a, b) * 100.);
+		});
+	conditions["galaxy stability: "].ProvidePrefixed(
+		[this](const ConditionEntry &ce) -> int64_t
+		{
+			const Government *gov = GameData::Governments().Find(ce.NameWithoutPrefix());
+			return GameData::GetGalaxy().Stability(gov);
+		});	// Territory: who holds which system, so missions and news can react to a
+	// conquest rather than only to the relationship that caused it.
+	conditions["galaxy controls: "].ProvidePrefixed(
+		[this](const ConditionEntry &ce) -> int64_t
+		{
+			const string &pair = ce.NameWithoutPrefix();
+			const size_t split = pair.find(':');
+			if(split == string::npos)
+				return 0;
+			const Government *gov = GameData::Governments().Find(pair.substr(0, split));
+			const System *system = GameData::Systems().Find(pair.substr(split + 1));
+			return (gov && system && system->GetGovernment() == gov) ? 1 : 0;
+		});
+	conditions["galaxy blockade: "].ProvidePrefixed(
+		[this](const ConditionEntry &ce) -> int64_t
+		{
+			const Planet *planet = GameData::Planets().Find(ce.NameWithoutPrefix());
+			return GameData::GetGalaxy().Blockaded(planet) ? 1 : 0;
+		});
+	conditions["galaxy unrest: "].ProvidePrefixed(
+		[this](const ConditionEntry &ce) -> int64_t
+		{
+			const System *system = GameData::Systems().Find(ce.NameWithoutPrefix());
+			return GameData::GetGalaxy().SystemUnrest(system);
+		});
+
 	conditions["net worth"].ProvideNamed([this](const ConditionEntry &ce) {
 		return min(limit, max(-limit, accounts.NetWorth())); });
 	conditions["unpaid mortgages"].ProvideNamed([this](const ConditionEntry &ce) {
@@ -4868,6 +5517,8 @@ void PlayerInfo::CreateMissions()
 	}
 
 	SortMissions(availableMissions, hasPriorityMissions, nonBlockingMissions);
+
+
 }
 
 
@@ -5030,6 +5681,9 @@ void PlayerInfo::Save(DataWriter &out) const
 	// Pilot information:
 	out.Write("pilot", firstName, lastName);
 	out.Write("original name", originalFirstName, originalLastName);
+	// Version marker. A save written by a newer build is refused on load rather
+	// than being read into a shape it does not match.
+	out.Write("save version", SAVE_VERSION);
 	out.Write("date", date.Day(), date.Month(), date.Year());
 	if(markedChangesToday)
 		out.Write("marked event changes today");
@@ -5107,6 +5761,9 @@ void PlayerInfo::Save(DataWriter &out) const
 	}
 	out.EndChild();
 
+	// The galaxy simulation: faction relationships, conflicts and stability.
+	GameData::GetGalaxy().Save(out);
+
 	if(maxEscortCount.has_value())
 		out.Write("max escort count", *maxEscortCount);
 	if(maxEscortCrew.has_value())
@@ -5157,6 +5814,7 @@ void PlayerInfo::Save(DataWriter &out) const
 
 	// Save accounting information, cargo, and cargo cost bases.
 	accounts.Save(out);
+	SaveCrew(out);
 	cargo.Save(out);
 	if(!costBasis.empty())
 	{
@@ -5570,6 +6228,10 @@ void PlayerInfo::CalculateScanners(const shared_ptr<Ship> &ship)
 	double strategic = attributes.Get("strategic scan power") * 10000.;
 
 	double crew = tactical + attributes.Get("crew scan power") * 10000.;
+	// Science staff amplify the vessel's own sensor operators, so a posted
+	// science department measurably speeds up cargo, outfit and tactical scans.
+	if(effects.science)
+		crew += attributes.Get("crew scan power") * 10000. * (effects.science / 100.);
 	double fuel = tactical + attributes.Get("fuel scan power") * 10000.;
 	double energy = tactical + attributes.Get("energy scan power") * 10000.;
 	double thermal = tactical + attributes.Get("thermal scan power") * 10000.;
@@ -5619,66 +6281,65 @@ bool PlayerInfo::CanBeSaved() const
 
 
 
-// Handle the daily salaries and payments.
+// Handle daily shipboard and planetary upkeep.
+//
+// The Union is post-scarcity: crew serve by choice and draw no salary, and a
+// commissioned hull is maintained by the service that issued it. There is no
+// daily credit income and no daily credit charge. The only recurring effect
+// is the reputation penalty for planets being extorted for tribute.
 void PlayerInfo::DoAccounting()
 {
-	// Check what salaries and tribute the player receives.
-	map<string, int64_t> income;
-	int64_t salariesIncome = accounts.SalariesIncomeTotal();
-	if(salariesIncome)
-		income["salary"] = salariesIncome;
-	int64_t tributeIncome = GetTributeTotal();
-	if(tributeIncome)
-		income["in tribute"] = tributeIncome;
-	FleetBalance balance = MaintenanceAndReturns();
-	if(balance.assetsReturns)
-		income["based on outfits and ships"] = balance.assetsReturns;
-	if(!income.empty())
+	if(!tributeReceived.empty())
 	{
-		string message = "You receive " + Format::List<map, string, int64_t>(income,
-			[](const pair<string, int64_t> &it)
-			{
-				return Format::CreditString(it.second) + ' ' + it.first;
-			}) + '.';
-		Messages::Add({message, GameData::MessageCategories().Get("force log")});
-		accounts.AddCredits(salariesIncome + tributeIncome + balance.assetsReturns);
-
-		if(tributeIncome)
+		set<const Government *> governments;
+		for(const auto &it : tributeReceived)
 		{
-			// Apply reputation penalties for dominated planets.
-			set<const Government *> governments;
-			for(const auto &it : tributeReceived)
+			double penalty = it.first->DailyTributePenalty();
+			if(penalty)
 			{
-				double penalty = it.first->DailyTributePenalty();
-				if(penalty)
-				{
-					const Government *gov = it.first->GetGovernment();
-					gov->AddReputation(-penalty);
-					if(penalty > 0.)
-						governments.insert(gov);
-				}
+				const Government *gov = it.first->GetGovernment();
+				gov->AddReputation(-penalty);
+				if(penalty > 0.)
+					governments.insert(gov);
 			}
-			if(!governments.empty())
-			{
-				message = "You have lost reputation with "
-					+ Format::List(governments, [](const Government *gov){ return "the " + gov->DisplayName(); })
-					+ " due to active tributes.";
-				Messages::Add({message, GameData::MessageCategories().Get("normal")});
-			}
+		}
+		if(!governments.empty())
+		{
+			string message = "You have lost reputation with "
+				+ Format::List(governments, [](const Government *gov){ return "the " + gov->DisplayName(); })
+				+ " due to active tributes.";
+			Messages::Add({message, GameData::MessageCategories().Get("normal")});
 		}
 	}
 
-	// For accounting, keep track of the player's net worth. This is for
-	// calculation of yearly income to determine maximum mortgage amounts.
-	int64_t assets = depreciation.Value(ships, date.DaysSinceEpoch());
-	for(const shared_ptr<Ship> &ship : ships)
-		assets += ship->Cargo().Value(system);
+	DeliverRequisitions();
 
-	// Have the player pay salaries, mortgages, etc. and print a message that
-	// summarizes the payments that were made.
-	string message = accounts.Step(assets, Salaries(), balance.maintenanceCosts);
-	if(!message.empty())
-		Messages::Add({message, GameData::MessageCategories().Get("force log")});
+	// Advance the shipboard roster: injuries recover, experience accrues.
+	StepCrew();
+}
+
+
+
+void PlayerInfo::DeliverRequisitions()
+{
+	// Deliver requisitions whose production delay has elapsed. Pending
+	// deliveries are recorded in conditions ("requisition arrival: <name>"
+	// = arrival day); issuing uses the shared economy helper.
+	const int64_t today = date.DaysSinceEpoch();
+	for(const auto &it : GameData::Governments()) {
+		const Government &gov = it.second;
+		for(const RequisitionEntry &entry : gov.Economy().Catalog()) {
+			const string key = "requisition arrival: " + entry.name;
+			const int64_t arrival = Conditions().Get(key);
+			if(arrival > 0 && arrival <= today) {
+				string message;
+				if(IssueRequisition(entry, *this, message)) {
+					Conditions().Set(key, 0);
+					Messages::Add({message, GameData::MessageCategories().Get("normal")});
+				}
+			}
+		}
+	}
 }
 
 

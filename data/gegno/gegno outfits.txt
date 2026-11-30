@@ -806,7 +806,7 @@ outfit "Acumen Bolt Cannon"
 		"hull damage" 60
 		"hit force" 129
 	description "This is Meridian equipment, produced under the supervision of one of the Collective's ruling lineages."
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
 
 effect "neutron explosion"
 	sprite "effect/explosion/neutron"
@@ -851,7 +851,7 @@ outfit "Guile Pulse Laser"
 		"hull damage" 20.2
 		"cluster"
 	description "This is Meridian equipment, produced under the supervision of one of the Collective's ruling lineages."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 
 outfit "Excavator"
@@ -930,7 +930,7 @@ outfit "Burrower"
 		"prospecting" 10.5
 		"hit force" 6
 	description "This is Meridian equipment, produced under the supervision of one of the Collective's ruling lineages."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 effect "burrow"
 	sprite "effect/smoke"
@@ -984,7 +984,7 @@ outfit "Ion Torch"
 		"heat damage" 90
 		"minable damage" 6
 	description "This is Meridian equipment, produced under the supervision of one of the Collective's ruling lineages."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 
 outfit "Savagery Bludgeon"

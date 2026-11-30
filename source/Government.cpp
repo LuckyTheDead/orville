@@ -157,7 +157,7 @@ void Government::Load(const DataNode &node, const set<const System *> *visitedSy
 
 	// For the following keys, if this data node defines a new value for that
 	// key, the old values should be cleared (unless using the "add" keyword).
-	set<string> shouldOverwrite = {"raid"};
+	set<string> shouldOverwrite = {"raid", "economy"};
 
 	for(const DataNode &child : node)
 	{
@@ -200,6 +200,8 @@ void Government::Load(const DataNode &node, const set<const System *> *visitedSy
 			}
 			else if(key == "raid")
 				raidFleets.clear();
+			else if(key == "economy")
+				economy = EconomyPolicy();
 			else if(key == "display name")
 				displayName = trueName;
 			else if(key == "death sentence")
@@ -336,6 +338,8 @@ void Government::Load(const DataNode &node, const set<const System *> *visitedSy
 		}
 		else if(key == "penalty for")
 			PenaltyHelper(child, penaltyFor);
+		else if(key == "economy")
+			economy.Load(child);
 		else if(key == "custom penalties for")
 			for(const DataNode &grand : child)
 			{
@@ -599,6 +603,26 @@ double Government::AttitudeToward(const Government *other) const
 
 	double attitude = attitudeToward[other->id];
 	return std::isnan(attitude) ? defaultAttitude : attitude;
+}
+
+
+
+void Government::AddAttitudeToward(const Government *other, double delta)
+{
+	if(!other || other == this)
+		return;
+	SetAttitudeToward(other, AttitudeToward(other) + delta);
+}
+
+
+
+void Government::SetAttitudeToward(const Government *other, double value)
+{
+	if(!other || other == this)
+		return;
+	if(attitudeToward.size() <= other->id)
+		attitudeToward.resize(other->id + 1, numeric_limits<double>::quiet_NaN());
+	attitudeToward[other->id] = clamp(value, -1., 1.);
 }
 
 

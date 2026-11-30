@@ -52,7 +52,7 @@ outfit "Small Reactor Module"
 	"energy generation" 9.8
 	"heat generation" 19
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
 
 outfit "Large Reactor Module"
 	category "Power"
@@ -67,7 +67,7 @@ outfit "Large Reactor Module"
 	"energy generation" 24.2
 	"heat generation" 45
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 
 outfit "Small Cogeneration Module"
 	category "Power"
@@ -82,7 +82,7 @@ outfit "Small Cogeneration Module"
 	"energy generation" 1.15
 	"heat generation" .85
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 outfit "Large Cogeneration Module"
 	category "Power"
@@ -244,7 +244,7 @@ outfit "Fuel Module"
 	"fuel capacity" 400
 	"fuel protection" .25
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 outfit "Decoy Plating"
 	category "Systems"
@@ -257,7 +257,7 @@ outfit "Decoy Plating"
 	"scan interference" 2
 	"radar jamming" 5
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 outfit "Refueling Module"
 	category "Systems"
@@ -271,7 +271,7 @@ outfit "Refueling Module"
 	"fuel generation" .05
 	"energy consumption" .11
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 outfit "Shield Refactor Module"
 	category "Systems"
@@ -287,7 +287,7 @@ outfit "Shield Refactor Module"
 	"shield generation multiplier" .2
 	"hull repair multiplier" -.2
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 
 outfit "Small Recovery Module"
 	category "Systems"
@@ -334,7 +334,7 @@ outfit "Outskirts Gauger"
 	"tactical scan power" 169
 	"energy consumption" .2
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
 
 outfit "Small Thrust Module"
 	category "Engines"
@@ -392,7 +392,7 @@ outfit "Small Reverse Module"
 		"frame rate" 10
 	"reverse flare sound" "atomic tiny"
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 outfit "Large Reverse Module"
 	category "Engines"
@@ -412,7 +412,7 @@ outfit "Large Reverse Module"
 		"frame rate" 7
 	"reverse flare sound" "atomic small"
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 outfit "Small Steering Module"
 	category "Engines"
@@ -493,8 +493,8 @@ outfit "Guardian Turret"
 	"capture defense" 19
 	"unplunderable" 1
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 outfit "Anti-Materiel Gun"
 	category "Hand to Hand"
@@ -514,7 +514,7 @@ outfit "Coalition License"
 	index 08010
 	thumbnail "outfit/coalition license"
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 outfit "Heliarch License"
 	category "Licenses"
@@ -530,4 +530,4 @@ outfit "Beyond the Hyperdrive"
 	thumbnail "outfit/beyond the hyperdrive"
 	"unique" 1
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."

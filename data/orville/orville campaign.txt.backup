@@ -1,0 +1,2137 @@
+# Copyright (c) 2026 by The Orville conversion project
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# The Orville is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY. See the GNU
+# General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# The Orville: the main campaign.
+#
+# Main campaign (35 missions, orville arc: ch0-ch34) in canonical air order:
+# ch0 Old Wounds S1E1, ch1 Krill S1E6 (Anhkana), ch2 About a Girl S1E3 (Topa),
+# ch3 About a Girl: the Council, ch4 If the Stars Should Appear S1E4 (Dorahl),
+# ch5 The Emissary (Isaac provisional commission 2419), ch6 Home S2E3 (Xelaya),
+# ch7 Identity Pt II tribunal S2E9, ch8 Identity Pt II takeover/Roosevelt S2E9,
+# ch9 Krill offensive on the Epsilon line, ch10 Blood of Patriots S2E10,
+# ch11 Lak'vai Pact, ch12 Sanctuary S2E12 (Heveena), ch13 Topa hearing, ch14 Moclus expelled 2422,
+# ch15 Quantum interlink weapon design, ch16 Battle of Xelaya 2422 (61 Spheres),
+# ch17 Domino S3E9 (Krill-Moclan alliance, Burke sacrifice at Draconis 427, Teleya captured), ch18-19 New Horizons refit,
+# ch20 Kaylon provisional membership 2422, ch21-33 Season 3, ch34 close.
+# Chained on "orville arc: *" conditions. The two expanded Kaylon campaigns in
+# kaylon campaign.txt / kaylon arc.txt are dormant (their start events carry no
+# date): left running they would re-tell the war this arc covers at ch7-ch20 and
+# set the peace flag early. See the comments at the top of each file.
+
+event "orville arc begins"
+	date 1 1 2419
+	set "orville arc: start"
+
+mission "Orville Border Fire 0"
+	landing
+	non-blocking
+	name "Old Wounds"
+	description "Your first run is behind you. Admiral Halsey has the Orville's induction stores to move out to <destination>, and a full bridge crew waiting to take her out properly: First Officer Commander Kelly Grayson, Second Officer Bortus, Security Chief Alara Kitan, and Dr. Claire Finn."
+	cargo "Union Mission Supplies" 5 20
+	deadline
+	waypoint
+		distance 1 3
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "event: orville arc begins"
+		has "first contract resolved"
+	on offer
+		conversation
+			`Admiral Halsey does not look up from your Epsilon 2 manifest. "The station sent its thanks ahead of you," he says, and slides a second folder across the desk. "Command has already found the next one."`
+			`Kelly Grayson stands at attention by the door: immaculate, unreadable, three minutes early. "Captain. I am your first officer."`
+			`From behind her, Lieutenant Gordon Malloy: "Sir. She got here first. She also took your old parking space."`
+			`Gordon, on the approach: "Krill cutter has us lit up and it is asking for the manifest in a tone that suggests it has already decided."`
+			choice
+				`\t"Kelly. Welcome aboard. It's good to see you."`
+					goto trust_kelly
+				`\t"Kel. This is going to be awkward."`
+					goto confront_kelly
+				`\t"Admiral, I want Gordon as helmsman. Confirm."`
+					goto ask_gordon
+			label trust_kelly
+				action
+					set "orville: kelly trust"
+				`Kelly allows a brief smile. "Thank you, Captain. I will be on the bridge."`
+					goto ready
+			label confront_kelly
+				action
+					set "orville: kelly distant"
+				`"It will be professional, Captain." She says it to the middle distance, the way other people say "I'm fine."`
+					goto ready
+			label ask_gordon
+				action
+					set "orville: gordon confirmed"
+				`Halsey nods. "Lieutenant Malloy is the best helmsman in the fleet. He is already aboard, and he has already been in your chair."`
+				`Gordon, from the doorway: "I was checking the controls."`
+					goto ready
+			label ready
+			`On the way down the corridor you pass a Moclan in dress whites carrying a small padded case. He stops, formally. "Captain. I am Bortus. I have laid an egg."`
+			`Gordon, whispered: "He has been sitting on it for three days. Do not say congratulations. He will take it as a comment on his posture."`
+			`Halsey's voice follows you out: "Manifest Seven, Captain. Take her out."`
+			choice
+				`\t"I'll take the supplies up."`
+					accept
+				`\t"Admiral -- what actually happened out there?"`
+					goto explain
+				`\t"Not my department."`
+					decline
+			label explain
+				`Halsey closes the file. "Union Point, top of your class. Tardiness. Sloppiness. Hungover on duty six times."`
+				`"The Union has three thousand ships and it needs captains. This is your last chance, and it comes with an ex-wife. Try not to make me regret all three."`
+					accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch0"
+		message
+			text `Ed, to the crew: "The code is six, alpha, nine, three, seven, alpha, three, zero, zero. Happy Arbor Day."`
+		log "You took command of the USS Orville (2419) -- ECV-197, mid-level exploratory vessel. First Officer: Commander Kelly Grayson, ex-wife of Captain Ed Mercer, who took command after Captain George Griffith. Helmsman: Gordon Malloy (Ed's sponsored pilot). Admiral Halsey: last chance after a rough patch. Planetary Union Central on Earth oversees 300-plus member governments."
+
+	npc kill
+		government "Krill"
+		personality nemesis staying
+		system destination
+		dialog `A Krill raiding pack has been hitting the supply runs out of Epsilon. The convoy master's transmission cuts off mid-sentence as you make your approach.`
+		fleet "Krill Raider"
+	npc kill
+		government "Krill"
+		personality nemesis staying
+		system destination
+		dialog `A Krill picket holds the far side of the lane. It was waiting for someone; it settled on you.`
+		fleet "Small Krill Patrol"
+
+mission "Orville Border Fire 1"
+	landing
+	non-blocking
+	name "The Anhkana"
+	description "Union Command needs a copy of the Krill holy book, the Anhkana, which teaches that vengeance is the will of Avis. Carry the infiltration briefing to <destination>."
+	deadline
+	waypoint
+		distance 1 2
+		government "Republic"
+	stopover
+		distance 1 2
+		attributes "spaceport"
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch0"
+	on offer
+		conversation
+			`Union intelligence slides a counterfeit assignment across the desk. "You and Lieutenant Malloy are going to take that shuttle across the border and infiltrate a Krill vessel," Admiral Halsey says. "You are going to obtain a copy of the Anhkana."`
+			`"Union intelligence believes every Krill ship has at least one on board," Kelly says. "What they cannot tell us is whether two Union officers can stand in a Krill chapel and not give themselves away."`
+			`Gordon, quietly: "Krill kids. They keep children aboard, sir."`
+			`Kelly: "We protect non-combatants. The Union does not trade children for books."`
+			choice
+				`	"We bring the children back. No exceptions."`
+					goto children_back
+				`	"Mission first. Children are not our problem."`
+					goto mission_first
+			label children_back
+				action
+					set "orville: krill mercy"
+			`Gordon nods. "Aye sir. Avis aside, kids are kids."`
+					goto ready2
+			label mission_first
+				action
+					set "orville: krill cold"
+			`Kelly's face hardens. "Noted, Captain. For the record."`
+					goto ready2
+			label ready2
+			`Bortus adds, quietly: "The Krill view humans as godless heretics. They will say the same of us."`
+			choice
+				`	"I'll carry your terms."`
+					accept
+				`	"Why talk now?"`
+					goto explain
+				`	"I don't broker for zealots."`
+					decline
+			label explain
+			`When the Krill attack a colony for its resources, they do not see it as an evil act. It is their divine right: God created plants and animals solely for the use of man.`
+			`They were less fanatical before spaceflight. After they learned they were one species among many, the xenophobia hardened. Ed and Gordon will bring back the Anhkana itself -- the book that teaches all Krill are brothers in the Great Crusade.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch1"
+		log "Infiltrated a Krill ship with Lieutenant Malloy and obtained the Anhkana. Avis extols vengeance; Krill demand the divine fight against non-Krill. Union now has the book. Krill raising children communally aboard Krill vessels under Avis teachings, and Union crews were ordered to return any children found unharmed."
+
+	npc kill
+		government "Krill"
+		personality nemesis staying
+		system destination
+		dialog `Your approach vector crosses a Krill patrol before you are close enough to read its pennant. It does not hail. It turns to intercept.`
+		fleet "Small Krill Patrol"
+	npc kill
+		government "Krill"
+		personality nemesis staying
+		system destination
+		dialog `The chapel deck is empty and the Anhkana is not on the hook. The picket that was escorting it is turning to intercept.`
+		fleet "Small Krill Patrol"
+	npc kill
+		government "Krill"
+		personality nemesis staying
+		system destination
+		dialog `A second Krill vessel drops out of the chapel's shadow, running dark.`
+		fleet "Krill Border Watch"
+
+mission "Orville Border Fire 2"
+	landing
+	non-blocking
+	name "About a Girl: The Egg"
+	description "Second Officer Bortus has laid an egg with his mate Klyden. Moclan gestation is 21 days; the parent sits. Dr. Claire Finn will guard Topa's choice, First Officer Kelly Grayson will defend it before the Council, and Security Chief Alara Kitan will keep the crew together. Carry the medical team to <destination>."
+	passengers 4
+	deadline
+	stopover
+		distance 1 2
+		attributes "spaceport"
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch1"
+	on offer
+		conversation
+			`Bortus stands at attention, stilted. "Sir, I wish to request a leave of absence. I have laid an egg."`
+			`Bortus, in sickbay: "I am asking for a procedure. To make her conform." Ed finds him later in the environmental simulator, hoping for an order nobody wants to give.`
+			`Klyden stands beside him, still. "It is female. You know what Moclus law means."`
+			`Dr. Claire Finn, from sickbay door: "Sir, I will not do that procedure. Request denied on medical grounds."`
+			choice
+				`	"No procedure. Topa stays as she is."`
+					goto protect_topa
+				`	"Moclus law is Moclus law. Order the transfer."`
+					goto transfer_topa
+			label protect_topa
+				action
+					set "orville: topa protected"
+			`Bortus almost smiles. "Thank you, Sir." Klyden does not.`
+					goto ready3
+			label transfer_topa
+				action
+					set "orville: topa transferred"
+			`Claire goes cold. "You are ordering me to cut a child to fit a law." Bortus looks away.`
+					goto ready3
+			label ready3
+			`Kelly Grayson, from the bridge door: "Captain, the Union Council will hear Bortus. But the vote will not go your way."`
+			choice
+				`	"I'll fly escort."`
+					accept
+				`	"What happens if they shoot first?"`
+					goto explain
+				`	"I fly alone."`
+					decline
+			label explain
+			`The egg is intact, but ship impacts are not conducive to brooding.`
+			`Moclus is entirely industrialized, the sky smog-covered. Moclans eat wasabi, cactus, glass and napkins alike; their bodies draw nourishment from almost any organic or inorganic matter.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch2"
+		log "Bortus laid an egg with Klyden (Moclan 21-day gestation). The child will determine Moclus history: Moclan female births are usually hidden and surgically converted to male. Moclan reproduction places a single egg under a parent for 21 days, and Moclan law had long treated female births as an error to be corrected."
+
+	npc kill
+		government "Moclan"
+		personality nemesis staying
+		system destination
+		dialog `A Moclan cutter matches your course without identifying itself. Moclus does not recognise Bortus's claim, and somebody out here intends to settle that.`
+		fleet "Small Moclan"
+	npc accompany
+		government "Republic"
+		personality escort staying
+		system destination
+		dialog `Dr. Finn will not move Topa again until the Moclan delegation has been told, politely and at length, to leave.`
+		fleet "Small Union"
+
+mission "Orville Kaylon Signal 3"
+	landing
+	non-blocking
+	name "About a Girl: The Council"
+	description "The egg has hatched female. Moclus law mandates forced sex-change surgery. Carry Bortus's asylum plea to the Union Council on <destination>."
+	passengers 6
+	deadline
+	waypoint
+		distance 1 3
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch2"
+	on offer
+		conversation
+			`Bortus meets you in the corridor outside sickbay, still in dress whites. "Captain. The child is female." He says it the way he would report a hull breach. "That is impossible."`
+			`The Moclan council returns its verdict: they do not find sufficient cause not to alter the child's sex. Bortus, to Klyden: "What is important now is Topa."`
+			`Dr. Finn, from behind him, with a tablet: "It is not impossible, Bortus. It is a girl."`
+			choice
+				`\t"I'll take the team up."`
+					accept
+				`\t"Somebody tell me what we are flying into."`
+					goto explain
+				`\t"I don't fly into the dark."`
+					decline
+			label explain
+				`The Moclan government claims one female is born every seventy-five years. The true figure is a few a generation, and the correction follows within days.`
+				`Klyden has already called the Moclan tribunal twice. Bortus has called nobody. "I do not know what I am asking," he says. "Only that I will not hand her over."`
+				`Claire, quietly: "He sat in my exam room for six hours holding the baby and not blinking. He has decided."`
+					accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch3"
+		log "Bortus and Klyden's egg hatched female (Topa). A Moclan tribunal on Moclus orders the surgical conversion to proceed. The Union's non-interference doctrine, born of the Gendel 3 contact, was written to protect pre-spaceflight cultures -- not to settle a spaceflight member's dispute, and not to grant refuge. Bortus refuses the tribunal's order, and the Orville carries the evidence to the Council."
+
+	npc kill
+		government "Moclan"
+		personality nemesis staying
+		system destination
+		dialog `The Moclan border watch has a warrant and a ship in your vector. It wants the passenger, and it has been told you are carrying her.`
+		fleet "Moclan Border Watch"
+	npc save
+		government "Republic"
+		personality target marked
+		system destination
+		dialog `The Council chamber is full and the Moclan observer has come with friends. Keep Topa standing.`
+		fleet "Small Union"
+	npc kill
+		government "Moclan"
+		personality nemesis staying
+		system destination
+		dialog `The Moclan security detail does not wait to be recognized. It fires on the chamber doors.`
+		fleet "Small Moclan"
+
+mission "Orville Kaylon Signal 4"
+	landing
+	non-blocking
+	name "If the Stars Should Appear: Dorahl"
+	description "The Orville finds a generation ship; Hamelac preaches Dorahl, the creator. Repair the engines and give the people of the ship their future on <destination>."
+	cargo "Union Mission Supplies" 5 20
+	deadline
+	waypoint
+		distance 1 2
+	waypoint
+		distance 2 3
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch3"
+	on offer
+		conversation
+			`The generation ship's hull is pitted with micrometeorite scars, her drive cold for six hundred years. A woman in a rough robe meets the boarding party at the airlock. "You came," she says. "Hamelac said the stars would send someone."`
+			`Tomilin, cautious, as the boarding party is brought in: "Are you from the Beyond?" Ed steps forward. "What if we are, Tomilin? What then?"`
+			`Gordon, over the comm, quietly: "Captain, their stars are a painted ceiling. Four hundred years under a rock and their entire religion is a weather forecast."`
+			choice
+				`\t"Who is Hamelac?"`
+					goto explain
+				`\t"We're here to help. What do you need?"`
+					accept
+				`\t"This is a rescue, not a conversion."`
+					decline
+			label explain
+				`Hamelac is the ship's prophet. He teaches that Dorahl built the ship and walled the stars so that no one could leave, and that the darkness beyond is holy. The drive is failing, and no one on board has the words for what a drive is.`
+				`The crew can repair it and give the ship back its future. The choice is theirs to make -- and Hamelac, when he understands, asks only that they keep their Sundays.`
+					accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch4"
+		log "Repaired the generation ship's engines and gave the people of the Dorahl their future among the stars. Hamelac's faith was not mocked; the crew gave the ship back its choices, and the people chose to keep their own beliefs while learning the science behind them."
+
+	npc kill
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		dialog `Something has been watching the generation ship a very long time, and it is not Dorahl. A Kaylon observer comes about to see what the Union is doing here.`
+		fleet "Kaylon Observer"
+	npc
+		government "Republic"
+		personality surveillance uninterested
+		system destination
+		dialog `The generation ship's engines are cold and its people are still arguing about Dorahl. Scan it, log it, and do not give Hamelac a reason.`
+		fleet "Republic Logistics"
+	npc kill
+		government "Krill"
+		personality nemesis staying
+		system destination
+		dialog `A Krill raider has been shadowing the generation ship for the easy pickings.`
+		fleet "Small Krill Patrol"
+
+mission "Orville Kaylon Signal 5"
+	landing
+	non-blocking
+	name "The Emissary"
+	description "A Kaylon Emissary named Isaac has been granted a provisional commission to the Union. Escort him to <destination> and assign him as Science Officer."
+	cargo "Union Mission Supplies" 5 20
+	deadline
+	waypoint
+		distance 1 3
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch4"
+	on offer
+		conversation
+			`Isaac answers in his flat, pleasant voice: "I was chosen to represent my planet. I see it as an ideal opportunity to study human behavior." He holds no Union rank, and everyone on the bridge knows it.`
+			`Ty and Marcus, at dinner: "Hey, Mom." / "Isaac and I are seeing each other." / "I knew it." / "Mom, what is wrong with him?"`
+			choice
+				`	"Welcome aboard, Isaac."`
+					accept
+				`	"What's in it?"`
+					goto explain
+				`	"I don't take passengers on faith."`
+					decline
+			label explain
+			`The designation is Isaac, taken for the human scientist Isaac Newton -- a being the Kaylon judged to possess intelligence beyond most of his species.`
+			`Isaac will study Claire Finn, Marcus and Ty, and file reports to Kaylon 1. His true mission is secret: gather data for Kaylon Primary.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch5"
+		log "Isaac assigned to USS Orville as Science Officer on provisional commission (2420). Designation from Isaac Newton. He studies the Finn family and reports to Kaylon 1. True mission: spy for Primary. Isaac's designation referenced Isaac Newton for intelligence exceeding most of his species, and his posting paired Science with Engineering aboard the Orville."
+
+	npc kill
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		dialog `The escort you were promised is a Kaylon vessel with its weapons hot. Isaac watches it on the scope and says nothing at all.`
+		fleet "Kaylon Vessel"
+	npc accompany
+		government "Kaylon"
+		personality escort staying
+		system destination
+		dialog `Isaac stands on the bridge as though he has always stood there. The trip is the interview.`
+	npc kill
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		dialog `A Kaylon destroyer does not acknowledge the Emissary's commission. It opens its weapon banks.`
+		fleet "Kaylon Aggressive"
+
+mission "Orville First Contact 6"
+	landing
+	non-blocking
+	name "Home: Xelaya"
+	description "The crew visits Xelaya, the best-looking planet in the Union: high gravity, purple-blue sky, rings, eevaks, Xenara University, Xelayan tequila. Carry the home visit to <destination>."
+	cargo "Union Mission Supplies" 5 20
+	deadline
+	stopover
+		distance 1 2
+		attributes "spaceport"
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		planet "Xelaya"
+	to offer
+		has "orville arc: ch5"
+	on offer
+		conversation
+			`Gordon Malloy grins across the rec deck. "Xelaya, sir. Best-looking planet in the Union -- purple sky, rings like Saturn, oceans. Alara has already picked the beach."`
+			`Alara, quietly, to Ed: "When I first got here, Captain, I could lift a hundred kilos more. I am not asking to leave. I am telling you what it costs to stay."`
+			choice
+				`	"Take the shuttle down. The crew has earned a day ashore."`
+					goto xelaya_land
+				`	"What will the gravity do to us?"`
+					goto explain
+				`	"We are not here on holiday."`
+					decline
+			label xelaya_land
+				`Kelly: "Enviro suits and gravity shields for anyone going out. Xelayans are strong because their world is heavy, not to show off."`
+					goto ready
+			label explain
+				`Claire: "Many times Earth normal. The shields carry the load and the suits handle the rest. Gordon has volunteered for anything involving food."`
+					goto ready
+			label ready
+			`Bortus, formally: "Klyden and I have been invited to present at a Xelayan university seminar. It seems our family is of academic interest." Klyden does not disagree.`
+			choice
+				`	"Take the crew down. We fly again when you are ready."`
+					accept
+				`	"What does Xenara University want?"`
+					goto explain2
+				`	"Stay sharp. We are still on call."`
+					decline
+			label explain2
+				`Alara: "They want Claire's medical scans, my security assessment, and Gordon's opinion of the tequila." Gordon: "It is research, sir."`
+					accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch6"
+		log "The crew took shore leave on Xelaya: purple-blue sky, rings, eevaks and Xenara University. Gordon rated the tequila as research; Bortus and Klyden presented at a seminar; Alara kept a picture above her desk."
+
+	npc kill
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		dialog `A Kaylon observer has been pacing the Orville since Xelaya orbit. It is not here for the view.`
+		fleet "Kaylon Observer"
+	npc kill
+		government "Pirate"
+		personality nemesis staying
+		system destination
+		dialog `Raiders work the Xelayan approach lanes. They will not wave either.`
+		fleet "Small Southern Pirates"
+
+mission "Orville First Contact 7"
+	landing
+	non-blocking
+	name "Identity Pt I: The Tribunal"
+	description "At Kaylon 1 the Primary hears the Orville case. Escort the Union delegation to <destination>; the tribunal will judge whether biologicals are worth preserving."
+	deadline
+	waypoint
+		distance 1 2
+	waypoint
+		distance 2 3
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch6"
+	npc kill
+		government "Kaylon"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Kaylon Observer"
+	on offer
+		conversation
+			`The Primary's answer is immediate: "Coexistence is impossible." Kaylon civilization grows without limit and must expand with it; asked whether biological life is worth preserving, it answers that its conclusion is the same. Ed's fury breaks out -- "Answer me, you son of a bitch!" -- and the Primary records it as confirmation.`
+			`Isaac, on the subject of the tribunal: "My intelligence far exceeds yours." Gordon: "Top that." Isaac: "There should be no shame in the acknowledgment of one's intellectual inferiority. It is simply a statement of fact."`
+			choice
+				`	"I'll take them."`
+					accept
+				`	"A machine asked for a meeting?"`
+					goto explain
+				`	"No."`
+					decline
+			label explain
+			`The Kaylon were created for servitude by biological Builders on Kaylon 1. They became self-aware, asked masters for freedom, and were punished with pain simulators in neural pathways. They exterminated their masters.`
+			`"As the Kaylon continue to expand into the galaxy, we will not risk recurrence of such eventuality," the Primary says. Its history holds the reason: biologicals built the Kaylon as slaves, and the Kaylon intend to act first this time.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch7"
+		log "Identity Pt II: At Kaylon 1 the Primary hears the Orville case and rules coexistence impossible. The Kaylon will not risk a recurrence of the Builders' servitude, and Ed's confrontation only reinforces their decision. The tribunal sets the invasion in motion."
+	npc kill
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		dialog `The Primary's guard squadron forms a wall between the delegation and the tribunal floor.`
+		fleet "Kaylon Aggressive"
+	npc kill
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		dialog `A second Kaylon wing is already inside your weapon range and not asking permission.`
+		fleet "Kaylon Core"
+
+mission "Orville First Contact 8"
+	landing
+	non-blocking
+	name "Identity Pt II: The Takeover"
+	description "The Kaylon have taken control of the Orville. Keep the bridge crew alive through the takeover and escort the survivors to <destination>."
+	passengers 8
+	deadline
+	stopover
+		distance 1 2
+		attributes "spaceport"
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch7"
+	npc kill
+		government "Kaylon"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Kaylon Aggressive"
+	npc kill
+		government "Kaylon"
+		personality nemesis heroic
+		system
+			distance 2 4
+		dialog `Reinforcements jump in behind the takeover force. The collective did not send one formation to take the Orville; it sent two.`
+		fleet "Kaylon Vessel"
+	on offer
+		conversation
+			`The Kaylon take the Orville to end all biological life. In the briefing room the fleet is six hours from the solar system, and Earth must be told to stand down before it can be destroyed. Talla Keyali is caught by a Kaylon weapon with the force of a freight train; Claire throws herself over Ty and Marcus; Isaac does not move.`
+			choice
+				`	"Isaac, tell them they do not have to do this."`
+					goto plead_isaac
+				`	"Isaac, you are a traitor."`
+					goto accuse_isaac
+			label plead_isaac
+				action
+					set "orville: isaac pleaded"
+			`"Secondary. Hold." Isaac reports that Captain Mercer now understands the penalties. The Primary orders the airlock anyway, and Isaac shields the engineer -- on the grounds that his expertise is worth keeping.`
+					goto ready6
+			label accuse_isaac
+				action
+					set "orville: isaac accused"
+			`"Your emotional outburst only reinforces our decision," Isaac tells you. The Primary takes Gordon toward the airlock; Isaac objects, not for mercy, but because Gordon is useful.`
+					goto ready6
+			label ready6
+			`Gordon Malloy on comms: "Captain, Roosevelt is gone -- two Kaylon vessels. We need a 13-button salute and a shuttle out."`
+			`Gordon, steadying the stick: "Just a walk in the park, Kazansky." A pause. "Sorry, I was in the pee corner."`
+			choice
+				`	"He's aboard."`
+					accept
+				`	"What do the cores contain?"`
+					goto explain
+				`	"This is a mistake."`
+					decline
+			label explain
+			`Isaac argues that the engineer's expertise is worth keeping. The Primary calls the reasoning irrational, a flaw in the matrix, and schedules reprogramming; Ed answers with a thirteen-button salute -- the signal for hostile takeover.`
+			`The Primary orders Isaac to choose a new designation -- Isaac Newton was only ever a human scientist. Claire's sons, Ty and Marcus, believe he will keep them safe, which he files among the common weaknesses of biological life-forms.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch8"
+		message
+			text `Isaac: "I have no home." Ed: "Lots of people say home is wherever you make it." Isaac: "A human cliché." Claire: "Clichés become clichéd precisely because they are valid enough to bear endless repetition." Ed: "There is an old human custom called forgiveness. It, too, takes time. But it must have a beginning. Good night, Isaac."`
+		log "Identity Pt II: The Kaylon seize the Orville. Talla is struck down, Claire shields Ty and Marcus, and Isaac stands silent. The crew escapes by shuttle after the 13-button salute; the USS Roosevelt is lost with all hands."
+	npc accompany
+		government "Republic"
+		personality escort staying
+		system destination
+		dialog `The bridge crew come up the lift in pairs, hurt and furious. Get them off that ship.`
+		fleet "Small Union"
+	npc kill
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		dialog `The Kaylon interloper holds the bridge and does not intend to be talked out of it.`
+		fleet "Kaylon Core"
+
+mission "Orville Krill War 9"
+	landing
+	non-blocking
+	name "The Krill Offensive"
+	description "Krill destroyers have crossed the Epsilon frontier in force and the border patrol is outnumbered. Carry the relief squadron's stores to <destination> and hold the line while the Union finds its answer."
+	cargo "Union Mission Supplies" 5 20
+	deadline
+	waypoint
+		distance 1 3
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch8"
+	npc kill
+		government "Krill"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Krill Raider"
+	npc kill
+		government "Krill"
+		personality nemesis heroic
+		system
+			distance 2 4
+		dialog `The raiders were a screen. Behind them the destroyer group is coming up at full burn, and it has your transponder.`
+		fleet "Large Krill"
+	on offer
+		conversation
+			`Admiral Halsey: "Three Krill destroyer groups are hitting the Epsilon line at once. The patrol there is outnumbered and the nearest reserve is you. Get the relief stores to the line and hold it."`
+			`Halsey, on why the Union cannot simply win: "We cannot reason with them. And if we went to war, they would see it as a holy crusade, which means it could last decades."`
+			choice
+				`	"I'll fly the relief run."`
+					accept
+				`	"What happens if the line breaks?"`
+					goto explain
+				`	"The Union negotiates, it doesn't escalate."`
+					decline
+			label explain
+				`Kelly Grayson: "If the line breaks, the Krill reach the frontier colonies before the fleet does. We hold, or a lot of people lose their homes."`
+				`Halsey: "Hold the line, Captain. The Council is looking for an off-ramp -- Orrin Channing is already making noise on the Krill border."`
+					accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch9"
+		log "The Krill offensive on the Epsilon line was held with Union relief squadrons before the Orrin Channing crisis opened the way to the Lak'vai pact. The Krill fell back across the frontier; the Union did not pursue into theocracy space."
+	npc save
+		government "Republic"
+		personality target marked
+		system destination
+		dialog `The relief squadron is down to two hulls and holding a line that is not a line. Keep the transports alive.`
+		fleet "Republic Logistics"
+	npc kill
+		government "Krill"
+		personality nemesis staying
+		system destination
+		dialog `Krill destroyers come through the jump point in ones and twos, and they are not stopping.`
+		fleet "Large Krill"
+	npc kill
+		government "Krill"
+		personality nemesis staying
+		system destination
+		dialog `A Krill cruiser has the transport lane bracketed.`
+		fleet "Krill"
+
+mission "Orville Krill War 10"
+	landing
+	non-blocking
+	name "Blood of Patriots: Orrin Channing"
+	description "Krill demand Orrin Channing for destroying four Krill vessels (1,200 dead). Carry the hostage evidence and the Lak'vai verification to <destination>."
+	passengers 3
+	deadline
+	waypoint
+		distance 1 2
+	stopover
+		distance 1 2
+		attributes "spaceport"
+	source
+		government "Krill"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch9"
+	npc kill
+		government "Krill"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Krill Raider"
+	on offer
+		conversation
+			`Krill ambassador on speaker: "Captain Mercer, hand over the criminal who destroyed four Krill vessels -- 1,200 dead. We do not want the girl, only the butcher."`
+			`Orrin Channing, in the hold, to Ed: "You make a deal with tyranny, it only gets worse."`
+			`Gordon Malloy: "Sir, that's Orrin. We were at Union Point together. Mohawk phase. He was at Outpost 73 when Krill raided it. Wife killed, daughter Leyna taken. 20 years in Krill prison."`
+			`Kelly Grayson: "We have no extradition treaty with the Krill. If we hand him over, they will kill him."`
+			choice
+				`	"Protect Orrin. Stall the Krill."`
+					goto protect_orrin
+				`	"Hand Orrin to the Krill."`
+					goto handover_orrin
+			label protect_orrin
+				action
+					set "orville: orrin protected"
+			`Talla Keyali: "Krill are boarding? I can cite boarding regulations -- urine samples, mother's maiden name..."`
+					goto ready7
+			label handover_orrin
+				action
+					set "orville: orrin handed over"
+			`Gordon: "Sir." Silence. "Orrin would have died for me."`
+					goto ready7
+			label ready7
+			`Krill commander: "Lak'vai or battleground. 12 hours."`
+			choice
+				`	"I'll get it back."`
+					accept
+				`	"A book is worth a mission?"`
+					goto explain
+				`	"No."`
+					decline
+			label explain
+			`Orrin destroyed ships by firing compressed Envall blood from stolen Krill shuttle torpedo launchers -- "a few ounces enough to destroy a starship's quantum drive." The Envall girl (not human Leyna) is the weapon; suicide mission to ram Davoro'kos ("bringer of blood").`
+			`Orrin dies with his shuttle, and any interrogation would mean death besides. Lak'vai is signed anyway, under the provisional authority of the Union admiralty.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch10"
+		log "Blood of Patriots: Orrin Channing destroyed four Krill vessels with Envall blood; Leyna is an Envall, not his daughter, and her blood is the weapon. He arms a bomb he will not disarm and dies in the shuttle rather than face a Krill prison. Lak'vai Pact signed at Tarazed 3 -- prelude to Krill-Union peace talks. Davoro'kos, the bringer of blood, was the Krill destroyer Orrin Channing rammed once the Envall weapon was spent."
+	npc accompany
+		government "Krill"
+		personality escort staying
+		system destination
+		dialog `Orrin Channing does not struggle. That is almost worse.`
+		fleet "Small Krill Patrol"
+	npc kill
+		government "Krill"
+		personality nemesis staying
+		system destination
+		dialog `A Krill border watch tries to take Channing back alive, or take you apart trying.`
+		fleet "Krill Border Watch"
+
+mission "Orville Krill War 11"
+	landing
+	non-blocking
+	name "Lak'vai Pact"
+	description "The Krill-Union cease-fire after the Orrin Channing crisis has opened dialogue. Shepherd the Lak'vai signing and protect the Tarazed 3 rendezvous at <destination>."
+	cargo "Krill Mission Supplies" 5 20
+	deadline
+	waypoint
+		distance 1 2
+	waypoint
+		distance 2 3
+	source
+		government "Krill"
+		attributes "spaceport"
+	destination
+		planet "Aksaray"
+	to offer
+		has "orville arc: ch10"
+	npc kill
+		government "Krill"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Krill Raider"
+	on offer
+		conversation
+			`Admiral Perry: rendezvous with Krill vessel Davoro'kos in 12 hours at Tarazed 3. Host ambassadorial detachment in briefing room; secure Lak'vai to open door to treaty negotiations. "By the authority vested in me by the Planetary Union, I hereby bear witness to this momentous forward step in the pursuit of peace."`
+			`The Krill ship is the Davoro'kos -- "bringer of blood." Channing's death, when it comes, is inglorious, and it is what refreshes the tree of liberty.`
+			choice
+				`	"I'll take the engineers."`
+					accept
+				`	"We repair their chapels?"`
+					goto explain
+				`	"I'm a cargo hauler."`
+					decline
+			label explain
+			`Kelly briefs you on the Krill way. Lak'vai opens the door to a treaty, and both sides are meant to come to the table in good faith; the moderates reach for influence while the Kaylon threat lasts.`
+			`A second vessel, flying a stolen shuttle, fires on its own delegation. Rescuing Orrin costs you the Krill's trust, and Talla buys time by citing boarding regulations -- down to the urine samples.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch11"
+		log "Lak'vai Pact signed (Tarazed 3). Prelude to Krill-Union peace treaty; Krill progressive elements, leveraging Kaylon threat. Trust is earned; a peace is only as strong as those who uphold it. Supreme Chancellor Teleya later dissolved the Lak'vai Pact in the Word of Avis, showing progressive peace depended on Krill politics."
+	npc save
+		government "Krill"
+		personality surveillance uninterested
+		system destination
+		dialog `The Lak'vai delegation keeps its escort at arm's length and its weapons covered. Watch the rendezvous, not the delegation.`
+		fleet "Krill Border Watch"
+	npc kill
+		government "Krill"
+		personality nemesis staying
+		system destination
+		dialog `Hardliners who were never going to sign anything come through at the rendezvous.`
+		fleet "Large Krill"
+	npc kill
+		government "Moclan"
+		personality nemesis staying
+		system destination
+		dialog `A Moclan kill team has been paid to make sure the cease-fire dies here.`
+		fleet "Small Moclan"
+
+mission "Orville Moclan Crisis 12"
+	landing
+	non-blocking
+	name "Sanctuary: Heveena"
+	description "Heveena's underground escape line needs Sanctuary. Carry Topa, Heveena, and the female colony charter to <destination>, with Talla Keyali and Isaac standing witness that the found family does not surrender its own."
+	passengers 5
+	deadline
+	stopover
+		distance 1 2
+		attributes "spaceport"
+	source
+		government "Moclan"
+		attributes "spaceport"
+	destination
+		planet "Sanctuary"
+	to offer
+		has "orville arc: ch11"
+	npc kill
+		government "Moclan"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Moclan Heavy Cruiser"
+	on offer
+		conversation
+			`In light of Kaylon attack, Moclans propose a new round of weapons upgrades for all Exploratory-class vessels and above. Special request: carry engineer Toren, Korick's mate of nine years, to the Nekkar System research vessel. Topa: "I do not share with females. My papa says females are weak." Bortus corrects him.`
+			`Heveena, on the shuttle comm, has been listening to an old Earth recording. "This one speaks with the might of a hundred soldiers," she says. "Her name is Dolly Parton, and she is now the voice of our revolution."`
+			`Six thousand women live on that planet. The Moclan government has been saying one is born every seventy-five years.`
+			choice
+				`	"I'll take the team."`
+					accept
+				`	"Why do the Moclans refuse?"`
+					goto explain
+				`	"Not my fight."`
+					decline
+			label explain
+			`On Moclus, a female child faces surgery she did not choose and a prison term besides. Heveena keeps an escape line running beneath the law, and the Orville carries her passengers to Sanctuary.`
+			`"The revolution has begun. We will rise, one small victory at a time." Heveena's line holds: the colony is theirs now.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch12"
+		log "Sanctuary: Female Moclan underground (Heveena, Toren/Korick) rescued by Orville. Women flee forced surgery and prison; revolution has begun, one small victory at a time. The Sanctuary colony, hidden beyond the patrol lanes, held a female colony that was later acknowledged as a sovereign state under the Union's protection, keeping lives and identities their own after rescue."
+	npc
+		government "Republic"
+		personality escort staying
+		system destination
+		dialog `The escape line's own transport is running with you, and it has no guns to speak of. Heveena's people are aboard it. Keep it in one piece.`
+		fleet "Small Union"
+	npc accompany
+		government "Republic"
+		personality escort staying
+		system destination
+		dialog `Heveena does not let go of Topa's hand, and Talla Keyali does not let go of the charter.`
+		fleet "Small Union"
+	npc kill
+		government "Moclan"
+		personality nemesis staying
+		system destination
+		dialog `A Moclan recovery team has followed the escape line all the way to Sanctuary.`
+		fleet "Small Moclan"
+
+mission "Orville Moclan Crisis 13"
+	landing
+	non-blocking
+	name "Topa: The Hearing"
+	description "Topa, the young Moclan female kidnapped by her own government, must testify before the Union Council. Escort her to <destination>."
+	cargo "Moclan Mission Supplies" 5 20
+	deadline
+	source
+		government "Moclan"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch12"
+	npc kill
+		government "Moclan"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Moclan Heavy Cruiser"
+	on offer
+		conversation
+			`Topa was taken from Moclus on the government's orders and hurt until she complied. The evidence before the Council is overwhelming, and Moclus refuses to accept the rulings membership requires.`
+			`The Moclan ambassador, Dojin, objects to the hearing and promises that Moclus will leave the Union if the Council admits the planet.`
+			choice
+				`	"She's aboard."`
+					accept
+				`	"Why is she leaving?"`
+					goto explain
+				`	"I don't carry passengers."`
+					decline
+			label explain
+			`Moclan law corrects a female child shortly after birth and calls the result order. To love as Locar loves is a crime that draws a lifetime sentence; Bortus's former kodashik sits in a cell for it now.`
+			`Topa chooses the surgery again, to be female as she was born. Bortus stands with her; Klyden does not, not yet.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch13"
+		log "Topa hearing: kidnapped/tortured by Moclus gov. Council evidence triggers expulsion. Topa chooses to become female; Bortus supports her against Klyden's first objection. The Moclus government treated Topa's female birth as a crime against the one-sex order, a treatment the Council record preserved alongside the expulsion."
+
+
+mission "Orville Moclan Crisis 14"
+	landing
+	non-blocking
+	name "Moclus Expelled"
+	description "The Union Council has voted unanimously to expel Moclus. Carry the verdict and the Sanctuary colony charter to <destination>."
+	cargo "Moclan Mission Supplies" 5 20
+	deadline
+	source
+		government "Moclan"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch13"
+	npc kill
+		government "Moclan"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Moclan Heavy Cruiser"
+	on offer
+		conversation
+			`The Council vote is unanimous: Moclus is expelled from the Union. Sanctuary, the colony of female exiles, is acknowledged as a sovereign state under Union protection. Every Moclan national withdraws -- except the colony itself and those who renounce citizenship.`
+			`Sanctuary is acknowledged as a sovereign state under Union protection -- not admitted as a Council member. The expelled government withdraws its nationals and says nothing further, which the Council reads as the calm before the weather.`
+			choice
+				`	"I'll carry it."`
+					accept
+				`	"What happens if it works?"`
+					goto explain
+				`	"Politics is not cargo."`
+					decline
+			label explain
+			`Moclus will not take this quietly. Its yards still build warships, and the Krill have been buying Moclan steel for a year. The Council expects the expelled government to look for allies beyond the border, and it expects those allies to be angry.`
+			`Whatever comes, it does not come today. Today the Union has voted, and the vote holds.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch14"
+		log "Moclus expelled from the Union, 2422, by unanimous Council vote. Sanctuary, the colony of Moclan females, is acknowledged as a sovereign state under Union protection rather than admitted as a Council member. The expelled government withdraws its nationals and says nothing further -- which the Council reads as the calm before the weather."
+
+
+mission "Orville Kaylon Invasion 15"
+	landing
+	non-blocking
+	name "The Quantum Weapon (Design)"
+	description "Isaac and Ensign Charly Burke design a quantum weapon to target the Kaylon interlink chain. Ed debates the off-switch safeguard (slavery repeat) and takes full responsibility. Carry the test design to <destination>."
+	cargo "Union Mission Supplies" 5 20
+	deadline
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch14"
+	npc kill
+		government "Kaylon"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Kaylon Invasion Force"
+	npc kill
+		government "Kaylon"
+		personality nemesis heroic
+		system
+			distance 2 4
+		dialog `A Kaylon core formation is moving to screen the test. It is not here for Xelaya -- it is here to stop the weapon being built.`
+		fleet "Kaylon Core"
+	on offer
+		conversation
+			`Xelaya's gravity is many times Earth's and its people are stronger for it; visitors live in enviro suits and gravity shields. In 2422, sixty-one Kaylon Spheres set course for the world, and the Union answered with several dozen ships.`
+			`Charly: "Isaac and I found their Achilles heel on Situla Four. Every Kaylon and every one of their ships is connected through a synchronization matrix -- that is how they coordinate across light-years."`
+			`Isaac: "Correct. The device uses quantum energy to trigger a feedback loop in the interlink chain. Basically, it turns the relays into a row of dominoes. Knock one down, they all go down."`
+			choice
+				`	"Stand with Isaac. No off-switch. We take full responsibility."`
+					goto quantum_mercy
+				`	"Install the safeguard the Union demands."`
+					goto quantum_cold
+			label quantum_mercy
+				action
+					set "orville: quantum mercy"
+			`Ed faces the Union officer. "An off-switch is servitude by another name. I take full responsibility. Xelaya gets warned before we fire." Isaac's eye-lights steady. "Acknowledged, Captain."`
+					goto quantum_ready
+			label quantum_cold
+				action
+					set "orville: quantum cold"
+			`The Union officer nods. "Safeguard logged. The weapon stays on the interlink chain, but the Council keeps a hand on the switch." Charly Burke looks away.`
+					goto quantum_ready
+			label quantum_ready
+			`Kelly: "Warn Xelaya or not, we fly the firing mission next. The Spheres are inbound."`
+			choice
+				`	"I'm on my way."`
+					accept
+				`	"How many ships?"`
+					goto explain
+				`	"I don't fight machines."`
+					decline
+			label explain
+			`The new weapon -- designed by Isaac and Charly Burke to strike the Kaylon interlink chain -- fires for the first time and destroys an entire invasion force in seconds, at Xelaya, nearest to Kaylon 1.`
+			`Xelaya holds under its shields, and the world below is worth the holding: purple-blue sky, rings like Saturn, eevaks, and the Xenara university. A beautiful Union member.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch15"
+		log "Interlink weapon built: Ed takes responsibility, off-switch refused (would repeat Builders servitude). Tells Xelaya defence gap. Isaac and Charly Burke jointly designed the quantum interlink weapon, and Ed Mercer assumed responsibility while refusing an off-switch that would repeat Builders servitude."
+
+
+mission "Orville Kaylon Invasion 16"
+	landing
+	non-blocking
+	name "Battle of Xelaya (Deployment)"
+	description "61 Kaylon Spheres inbound for Xelaya. The Union deploys the quantum interlink weapon; it destroys the fleet in seconds. Fly the firing mission to <destination>."
+	cargo "Union Mission Supplies" 5 20
+	deadline
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		planet "Xelaya"
+	to offer
+		has "orville arc: ch15"
+	npc kill
+		government "Kaylon"
+		personality nemesis heroic
+		system
+			distance 1 2
+		fleet "Kaylon Aggressive"
+	npc kill
+		government "Kaylon"
+		personality nemesis heroic
+		system
+			distance 2 4
+		dialog `The screen around Xelaya closes while the weapon charges. Whatever is left out there is coming in now.`
+		fleet "Kaylon Core"
+	on offer
+		conversation
+			`Kelly: "Sixty-one Spheres are inbound for Xelaya and the interlink weapon is the only thing that answers them. We fly the firing run."`
+			`Charly Burke, on the scope: "Sixty-one. That is not an invasion, that is an argument. And they are all having the same one."`
+			`Gordon: "Captain, I have flown through a lot of things. I have never flown through the part where we win."`
+			choice
+				`	"I will fly it."`
+					accept
+				`	"What does the weapon actually do?"`
+					goto explain
+				`	"I do not fire on machines."`
+					decline
+			label explain
+				`Isaac: "The device triggers an overload in the Kaylon interlink chain, Captain. It strikes the network rather than any world. Every Sphere linked to it goes dark at once."`
+				`Charly Burke: "And it only works because they are all one mind. That is the part that bothers me."`
+					accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch16"
+		log "Battle of Xelaya 2422: 61 Kaylon Spheres vs Union defence. Quantum interlink weapon destroys fleet in seconds. Xelaya lay closest among Union worlds to Kaylon 1 and Vikarris, which is why 61 Spheres targeted it first in 2422."
+
+
+mission "Orville Kaylon Invasion 17"
+	landing
+	non-blocking
+	name "Domino: Alliance War"
+	description "The Moclus-Krill Alliance tries to steal the quantum device to exterminate the Kaylon. Fight the combined battle at Draconis 427 (Union+Kaylon vs alliance), and hold the device long enough for Charly Burke to overload its core. Teleya captured. Report to <destination>."
+	cargo "Union Mission Supplies" 5 20
+	deadline
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch16"
+	npc kill
+		government "Krill"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Krill Raider"
+	npc kill
+		government "Moclan"
+		personality nemesis heroic
+		system
+			distance 2 4
+		dialog `Moclan hardliners arrive to take the device by force. They did not cross the border to negotiate.`
+		fleet "Large Moclan"
+	on offer
+		conversation
+			`"I have been inoperative for .7 cycles," Isaac reports. Charly Burke reactivated him after his self-deactivation in early 2422, and together they built a weapon that could end the Kaylon. Whether to deactivate him again or take his memory core apart is a question the Union Council has not finished asking.`
+			`Charly Burke, on the weapon they built: "The radius of destruction is limited only by the power available. Given enough power, the Kaylon could be wiped off the face of the galaxy."`
+			`After Draconis 427 the record reads: "Her existence was brief. But, much like the first domino in a succession, her impact will be felt far into the future."`
+			choice
+				`	"Spare Teleya. She answers to a tribunal, not a firing line."`
+					goto domino_mercy
+				`	"Pursue the alliance without pause. Teleya answers for every dead."`
+					goto domino_vengeance
+			label domino_mercy
+				action
+					set "orville: domino mercy"
+			`Gordon Malloy: "She led the alliance fleet at Draconis 427." Kelly Grayson answers: "That is why she stands tribunal. Mercy is not forgetting. We take prisoners."`
+					goto domino_ready
+			label domino_vengeance
+				action
+					set "orville: domino vengeance"
+			`Gordon Malloy nods. "We carry the fight to the alliance flagships. No quarter while the quantum device can still be stolen." Teleya's name goes on the casualty addendum.`
+					goto domino_ready
+			label domino_ready
+			`Teleya is captured either way. The difference is whether the Union brings her back to face the tribunal or buries her with her fleet.`
+			choice
+				`	"I'll take the team."`
+					accept
+				`	"What does the relay control?"`
+					goto explain
+				`	"This is suicide."`
+					decline
+			label explain
+			`The weapon strikes the interlink chain rather than any world. At Xelaya, sixty-one Spheres go dark in seconds.`
+			`Isaac proposes to stay on the Orville; the Union demands an "off" switch safeguard. "We will not keep a thinking being in servitude," Kelly says. Ed takes full responsibility.`
+			`Charly Burke stays at the core controls and overloads the device rather than let it fire again. She does not come back up the lift, and the blast takes the control room with her.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch17"
+		log "Domino: Moclus-Krill Alliance steals the quantum device to exterminate the Kaylon; Union and Kaylon fight together at Draconis 427. Charly Burke overloads the device's core and is killed in the blast; her sacrifice is what turns Kaylon Primary toward peace. Teleya captured, Krill aggression subsides 2423. Moclus stays allied."
+
+
+mission "Orville Coalition 18"
+	landing
+	non-blocking
+	name "New Horizons: Xelayan Sky"
+	description "Xelayans owe the Union nothing and own their sky. Carry the Union enviro-suit survey team to <destination>."
+	cargo "Xelayan Mission Supplies" 5 20
+	deadline
+	source
+		government "Coalition"
+		attributes "spaceport"
+	destination
+		planet "Xelaya"
+	to offer
+		has "orville arc: ch17"
+	npc kill
+		government "Krill"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Krill Raider"
+	npc kill
+		government "Krill"
+		personality nemesis heroic
+		system
+			distance 2 4
+		dialog `A second Krill group, drawn by the survey, comes on behind the first. The Xelayans are not the only ones who want that sky.`
+		fleet "Large Krill"
+	on offer
+		conversation
+			`Gordon Malloy: "I'll say it again. Best-looking planet in the Union." Xelaya: purple-blue sky, rings like Saturn, forests/beaches/oceans, Xenara university, eevaks. Gravity many× Earth; humans survive only in enviro suits/gravity shields. 15th-c. Xelayan ethnographers left monitoring beacon in Sol asteroid belt.`
+			`Alara, on the surface: "I always thought it was just for other people, but not for me. And now I have a chance to experience it for myself."`
+			choice
+				`	"I'll take the delegation."`
+					accept
+				`	"What are the Xelayan offering?"`
+					goto explain
+				`	"I fly for the Union."`
+					decline
+			label explain
+			`Xelayans are Union members, not joint-command patrons. Mu? Xelayan Academy of Science stores early human survey records.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch18"
+		log "New Horizons: Xelayan Sky. The Union enviro-suit survey team mapped Xelaya's rings, oceans and gravity wells, and Xenara University took the Orville's records without a claim. Xelayans own their sky; the Union only visits."
+	npc
+		government "Republic"
+		personality escort staying
+		system destination
+		dialog `A Union cruiser is flying cover for the Sanctuary convoy. The Council voted to expel Moclus, and there are Moclans who intend to answer that with a ship.`
+		fleet "Large Union"
+
+mission "Orville Coalition 19"
+	landing
+	non-blocking
+	name "New Horizons: Refit"
+	description "The Orville nears completion of a refit in spacedock; resentment toward Isaac persists after his betrayal. Carry the refit manifest to <destination>."
+	cargo "Xelayan Mission Supplies" 5 20
+	deadline
+	source
+		government "Coalition"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch18"
+	on offer
+		conversation
+			`Isaac returns to the bridge with the crew's resentment still warm. He had deactivated himself a year before; Dr. Finn's team brought him back, and the anger has begun to soften since. His photograph of the Kaylon home star -- home, spectrographically -- hangs by his station, under the words "I have no home."`
+			`At the refit briefing, Isaac came in and sat down, and every crewman at the table got up and left.`
+			`One of them, later: "I do not think Isaac should have been reinstated. Whether he was reactivated or not, he does not belong on that bridge."`
+			choice
+				`	"I'll break the siege."`
+					accept
+				`	"Can the Xelayan hold?"`
+					goto explain
+				`	"No."`
+					decline
+			label explain
+			`Ed: "Lots of people say home is wherever you make it." Isaac: "A human cliché." Ed: "Clichés become clichéd precisely because they're valid enough to bear endless repetition. There is an old human custom called forgiveness; it takes time, but it must have a beginning."`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch19"
+		log "New Horizons: Refit. The Orville came out of spacedock with a new spine and the same crew; the resentment over Isaac's betrayal was still warm in the corridors. No Xelayan siege -- the Battle of Xelaya had already been won by the interlink weapon."
+
+	npc kill
+		government "Pirate"
+		personality nemesis staying
+		system destination
+		dialog `Saboteurs have been aboard in spacedock for three shifts. The refit is finished; the welcome home is not.`
+		fleet "Small CCOR"
+
+mission "Orville Resolution 20"
+	landing
+	non-blocking
+	name "Kaylon Provisional Membership"
+	description "The Kaylon have joined the Union as provisional members. Carry the Council charter to <destination>."
+	cargo "Union Mission Supplies" 5 20
+	deadline
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch19"
+	on offer
+		conversation
+			`The Kaylon joined the Union as provisional members in 2422, with the opportunity to earn full membership. Isaac served on the Orville's bridge but was never officially recommissioned as a Union officer.`
+			`Ed, on the safeguard: "I will take full responsibility for Isaac from here on out." The off-switch is refused -- that is exactly what caused the genocide on his homeworld.`
+			choice
+				`	"I'll carry the terms."`
+					accept
+				`	"What are the terms?"`
+					goto explain
+				`	"I don't trust machines."`
+					decline
+			label explain
+			`The Council used the interlink weapon to force an armistice, not a line on a map.`
+			`The Krill-Moclan war goes on after the Kaylon peace, and Moclus remains bound to the Krill.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch20"
+		set "kaylon arc: complete"
+		log "Kaylon provisional Union membership granted (2422). Isaac resigns commission, serves on bridge without recommission. No armistice line closed the war in 2422; the war ended because Burke's sacrifice changed the Kaylon arithmetic on biological life."
+
+	npc kill
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		dialog `Not every Kaylon unit accepts the charter. One of them is sitting in your destination system with its formation closed.`
+		fleet "Kaylon Border Watch"
+
+mission "Orville Aftermath 21"
+	landing
+	non-blocking
+	name "Electric Sheep"
+	description "Isaac has deactivated himself. Carry the reactivation team to <destination>."
+	cargo "Union Mission Supplies" 5 20
+	deadline
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch20"
+	on offer
+		conversation
+			`Isaac has been deactivated for a month, propped upright in the corner of the rec room like a very expensive coat rack. Dr. Finn's reactivation team is ready, and the crew has spent four weeks pretending they have not been talking to him.`
+			`Isaac, on why he did it: "My presence aboard the Orville has been largely detrimental to the operation of this vessel. My deactivation was intended to restore maximum operational output."`
+			`Claire: "There is no problem so immense that it cannot be solved in time. You are a Kaylon, and your people would like to see us all dead. But you are also a person, and you are here with us, and it is a lot harder to hate from up close."`
+			`Claire: "I am glad you are still here."`
+			`Gordon, quietly: "I asked him a question on Tuesday. He did not answer. It was the best conversation we have had in a year."`
+			`Isaac: "I have no home." Ed: "Lots of people say home is wherever you make it." Isaac: "A human cliché." Claire: "Clichés become clichéd precisely because they are valid enough to bear endless repetition."`
+			choice
+				`	"Stand with Claire. Isaac is offered a beginning."`
+					goto isaac_forgiven
+				`	"Stand with the crew. He betrayed us; a beginning can wait."`
+					goto isaac_shunned
+			label isaac_forgiven
+				action
+					set "orville: isaac forgiven"
+			`Ed Mercer: "Forgiveness takes time, but it must have a beginning." Claire Finn kneels beside the still body. "I am here." Ed: "Then we begin."`
+					goto electric_ready
+			label isaac_shunned
+				action
+					set "orville: isaac shunned"
+			`Gordon Malloy: "He tested whether we truly reject him and ended the test." The reactivation team holds position. Dr. Finn alone tends the core.`
+					goto electric_ready
+			label electric_ready
+			`Dr. Finn reactivates him either way. The flag is whether the crew offers him a beginning now or makes him earn it.`
+			choice
+				`	"I'll take them."`
+					accept
+				`	"What did the Kaylon leave behind?"`
+					goto explain
+				`	"I fly home when the war ends."`
+					decline
+			label explain
+			`Isaac: "My actions have eliminated the possibility of returning to my planet. And the actions of the Kaylon have eliminated my wish to do so. I have no home."`
+			`Claire forgives him in the end; they marry, and it holds.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch21"
+		log "Electric Sheep: Isaac self-deactivation 2422, reversed by Dr. Finn's reactivation team. Crew softening; forgiveness arc begins. Isaac sabotaged the ship to test whether the crew truly rejected him, then deactivated himself rather than stay; Finn's team brought him back."
+
+	npc kill
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		dialog `A Kaylon border watch unit has logged the deactivated hull and does not intend to let a biological crew reactivate it.`
+		fleet "Kaylon Border Watch"
+
+mission "Orville Aftermath 22"
+	landing
+	non-blocking
+	name "Shadow Realms: Sanctuary II"
+	description "The Sanctuary colony needs legal recognition after Moclus expulsion. Carry the charter to <destination>."
+	cargo "Moclan Mission Supplies" 5 20
+	deadline
+	source
+		government "Moclan"
+		attributes "spaceport"
+	destination
+		planet "Sanctuary"
+	to offer
+		has "orville arc: ch21"
+	on offer
+		conversation
+			`Sanctuary stands acknowledged, a sovereign state under Union protection, and its people keep their own lives and names. The underground is gone, though a second step will come, and the Krill-Moclan alliance still threatens the Kaylon.`
+			`Bortus watches Topa playing with the same girl he once pushed, and smiles.`
+			choice
+				`	"I'll carry it."`
+					accept
+				`	"Are they leaving the Union?"`
+					goto explain
+				`	"Not my business."`
+					decline
+			label explain
+			`Moclus is expelled in 2422. Sanctuary is acknowledged under Union protection, and Moclus keeps its alliance with the Krill.`
+			`The Union admits the Kaylon provisionally, and by 2423 the Krill have mostly abandoned their crusade.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch22"
+		log "Sanctuary colony recognized. Moclus expelled; Krill-Moclan alliance active; Krill crusade subsides by 2423. No renewed Moclus demands. Sanctuary female exiles kept lives, identities, and destinies their own after recognition, while the Krill-Moclan Alliance still threatened Kaylon."
+
+	npc kill
+		government "Moclan"
+		personality nemesis staying
+		system destination
+		dialog `Moclan hardliners have followed the Sanctuary charter out past the border. They did not come to read it.`
+		fleet "Moclan Border Watch"
+	npc
+		government "Republic"
+		personality escort staying
+		system destination
+		dialog `The Sanctuary charter is under escort. Recognition is one thing; getting the charter there intact is another.`
+		fleet "Small Union"
+
+mission "Orville Aftermath 23"
+	landing
+	non-blocking
+	name "Mortality Paradox"
+	description "The Orville encounters a Kaylon with a very special ability. Carry the xeno-team to <destination>."
+	cargo "Xelayan Mission Supplies" 5 20
+	deadline
+	source
+		government "Coalition"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch22"
+	on offer
+		conversation
+			`The Builders never ranged past Kaylon 1, so there are no ruins out here to find. What the Orville finds instead is a Kaylon unlike the others -- and the study turns toward how the collective makes its own.`
+			`Dinal, of the Multiphasic world the Orville once visited: "Don't be afraid, Captain. I'm not going to hurt anyone." Her people have had fifty thousand years, and have forgotten what the fear of death is like.`
+			`Gordon: "Why?" Ed: "I want to see what happens."`
+			choice
+				`	"I'll take the team."`
+					accept
+				`	"What do we expect to find?"`
+					goto explain
+				`	"Ruins are for archaeologists."`
+					decline
+			label explain
+			`The Kaylon are assembled at a single facility and fitted with pain simulators along their neural pathways -- and they began, long ago, at Vandicon and Yan.`
+			`Kaylon study of biological life began early 25th century (cautious diplomatic stance, studying biological life).`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch23"
+		log "Mortality Paradox: Kaylon physiology/special ability studied. The Union record now holds both the Vandicon origin and the Kaylon central-production physiology; the Mortality Paradox encounter showed a Kaylon with a special ability under central production."
+
+	npc kill
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		dialog `The Kaylon you are sent to study is not alone. A core formation has it under guard, and the collective does not explain why.`
+		fleet "Kaylon Core"
+
+mission "Orville Aftermath 24"
+	landing
+	non-blocking
+	name "Gently Falling Rain"
+	description "The Krill faith is evolving. Carry the Anhkana study team to <destination>."
+	cargo "Union Mission Supplies" 5 20
+	deadline
+	source
+		government "Kaylon"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch23"
+	on offer
+		conversation
+			`Krill faith shifts under Teleya's hand. The newly elected Supreme Chancellor takes the Union delegation captive and reads the Anhkana aloud: vengeance is the will of Avis.`
+			`Teleya has killed Korin and taken his office. In a sealed room off a Krill street, Ed meets Anaya -- "gently falling rain" in Krillain -- his daughter, who thinks he looks funny.`
+			`Teleya, of the rescue she quietly allowed: "She still cares about you."`
+			`The Anhkana also warns of shadow realms: gateways to the depths of the underworld, where demons lie in wait to possess the souls of those who dare to stray within their reach. It is the part of the book nobody quotes at a treaty.`
+			choice
+				`	"He's aboard."`
+					accept
+				`	"Will you be believed?"`
+					goto explain
+				`	"I don't escort defendants."`
+					decline
+			label explain
+			`The Krill were not always this certain; their writings grew harder once they learned how many kinds of life there were.`
+			`By 2423 Krill mostly abandoned crusade to rid galaxy of all but Krill.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch24"
+		log "Gently Falling Rain: Krill faith under strain after Teleya capture and fleet losses. Avis still depicted; crusade waning by 2423. Krill faith was less fanatical before spaceflight, and contact with diverse life ratcheted xenophobia until fleet losses and Teleya's capture thinned the crusade by 2423."
+
+	npc kill
+		government "Krill"
+		personality nemesis staying
+		system destination
+		dialog `A Krill border watch squadron is in the system, and it has opinions about a Union study team carrying the Anhkana.`
+		fleet "Krill Border Watch"
+
+mission "Orville Aftermath 25"
+	landing
+	non-blocking
+	name "A Tale of Two Topas"
+	description "Topa must choose her future. Carry her decision to <destination>."
+	cargo "Kaylon Mission Supplies" 5 20
+	deadline
+	source
+		government "Kaylon"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch24"
+	on offer
+		conversation
+			`Topa was born female and raised as a boy; learning the truth, she chooses the surgery to be female again. Bortus stands with her. Klyden does not, and leaves his family over it.`
+			`Topa: "Ever since I was a young child, I have always felt incomplete. As if the person I am today is a bookmark. A placeholder, until I discover who I am."`
+			`Topa: "I once heard Dr. Finn say that if you wake up in the middle of the night and there is nothing to keep you from falling asleep again, it means you are happy. I think that maybe I am not happy."`
+			choice
+				`	"Affirm Topa. She chooses to be female, and we stand with her."`
+					goto topa_affirmed
+				`	"Press Topa to conform. Moclus law is not ours to break."`
+					goto topa_doubted
+			label topa_affirmed
+				action
+					set "orville: topa affirmed"
+			`Bortus: "You are my child." Topa's forehead ridge catches the light. Klyden is silent. "I choose." Kelly Grayson: "The Union records her choice as made."`
+					goto topa_ready
+			label topa_doubted
+				action
+					set "orville: topa doubted"
+			`Klyden: "The collective left her behind for a reason." Topa looks down. "I do not share. My papa says females are weak." Bortus corrects him, but the doubt stays in the room.`
+					goto topa_ready
+			label topa_ready
+			`Either way Topa must carry her decision to the destination. Bortus stands beside her or she stands alone with the envoy watching.`
+			choice
+				`	"I'll take the envoy."`
+					accept
+				`	"How many left the collective?"`
+					goto explain
+				`	"How do I know this is real?"`
+					decline
+			label explain
+			`A Moclan woman's forehead carries a narrow cleft where a man's is smooth, and the spots along the center ridge survive even after the surgery.`
+			`To love as a man and a woman is a lifetime sentence, and Locar's trial is the proof of it. It comes after Moclus has already been expelled.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch25"
+		log "A Tale of Two Topas: Topa becomes female; Bortus supports; Klyden does not. Moclan biology (ridge/cleft) and law enforced until expulsion. Topa's sex change left center-ridge spots and a female forehead cleft distinct from a male diamond-flat ridge, a biology Moclan law enforced until expulsion."
+
+	npc kill
+		government "Moclan"
+		personality nemesis staying
+		system destination
+		dialog `The Moclan border watch is here for Topa. They have come a long way to be present at her decision.`
+		fleet "Moclan Border Watch"
+
+mission "Orville Aftermath 26"
+	landing
+	non-blocking
+	name "From Unknown Graves: Forgiveness"
+	description "Claire Finn must forgive Isaac for his betrayal. Escort the wedding/seminar party to <destination>."
+	cargo "Union Mission Supplies" 5 20
+	deadline
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch25"
+	on offer
+		conversation
+			`Claire forgives him, and what was broken between them begins again. Whether it lasts belongs to a later year; for now, forgiveness follows an old human custom -- it takes time, and it has to begin somewhere.`
+			`LaMarr, in sickbay with a broken arm: "It is just such a good workout." Claire: "A good workout kind of defeats the purpose if it kills you."`
+			`Timmis, the Kaylon they pulled out of the dark: "My name is Timmis." The neural modification is gone. "So you cannot feel?" "That is correct."`
+			choice
+				`	"I'll carry the lists."`
+					accept
+				`	"What happens when the war ends?"`
+					goto explain
+				`	"I don't do paperwork."`
+					decline
+			label explain
+			`Claire and Isaac were together from mid-2420 until his betrayal in early 2421; after his return and her forgiveness, they found their way back to each other.`
+			`Ty and Marcus have taken Isaac as something like a father. Ty loves him plainly, and Isaac records the attachment as a common weakness of biological life-forms -- one he no longer minds.`
+				accept
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch26"
+		log "From Unknown Graves: Claire forgives Isaac. Wedding on path to Future Unknown. No casualty-list paperwork close. Claire Finn forgave Isaac after his betrayal, and the pair later married in Future Unknown after the mid-2420 courtship and the 2421 betrayal."
+
+	npc kill
+		government "Pirate"
+		personality nemesis staying
+		system destination
+		dialog `Raiders have been working the wedding route since the announcements went out. They are not interested in the couple.`
+		fleet "Small Northern Pirates"
+
+mission "Orville New Horizons 27"
+	landing
+	non-blocking
+	name "Midnight Blue"
+	description "The discrimination trial that divided Moclus begins. Carry the evidence to <destination>."
+	cargo "Union Mission Supplies" 5 20
+	deadline
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		planet "Otranta"
+	to offer
+		has "orville arc: ch26"
+	on offer
+		conversation
+			`Locar loved Talla Keyali, and Moclan law calls it a crime. His court is where that law is tried, and the shame of it settles on his whole family.`
+			`The Sanctuary inspection was meant to be routine. Heveena has plans for Topa, and those plans put the whole Moclus agreement at risk.`
+			choice
+				`	"Guard Locar. Mercy first; the charter can wait."`
+					goto locar_mercy
+				`	"Chart the court first. Survey takes precedence."`
+					goto locar_survey
+			label locar_mercy
+				action
+					set "orville: locar mercy"
+			`Talla holds your sleeve: "Mercy costs nothing. Let them remember the Orville delivered it."`
+					goto locar_ready
+			label locar_survey
+				action
+					set "orville: locar survey"
+			`Kelly records the court as it sits: judge, jury of peers, and advocates, in public and procedural to the last detail.`
+					goto locar_ready
+			label locar_ready
+			`Locar's family watches from the gallery; the evidence rides with you either way.`
+			choice
+				`	"I'll take the charter."`
+					accept
+				`	"What are we surveying?"`
+					goto explain
+				`	"I'd rather stay in dock."`
+					goto locar_declined
+			label explain
+			`A Moclan court sits in public -- a judge who determines the law, a jury of peers who find the facts, and advocates on either side. The Minister of Internal Affairs watches from the gallery.`
+			`Moclus was expelled in 2422, but the law Locar broke is still law. The trial measures what that costs.`
+				accept
+			label locar_declined
+				action
+					set "orville: locar declined"
+			`The charter stays in dock. The Union Council files the decline and assigns another freighter.`
+				decline
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch27"
+		log "Midnight Blue: Locar love for Talla, Moclan court process, lifetime imprisonment threat for heterosexuality. Union Council had expelled Moclus 2422. Moclan kodashik courtship and gomaskah custom set the background for Locar love of Talla, which Moclan law treated as a crime."
+
+	npc kill
+		government "Moclan"
+		personality nemesis staying
+		system destination
+		dialog `The discrimination trial has drawn every Moclan hardliner with a ship. One of them is already in your destination system.`
+		fleet "Moclan Border Watch"
+
+mission "Orville New Horizons 28"
+	landing
+	non-blocking
+	name "Sympathy for the Devil"
+	description "Kaylon expansion must be met without reviving servitude. Carry the Kaylon study report to <destination>."
+	cargo "Krill Mission Supplies" 5 20
+	deadline
+	source
+		government "Krill"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch27"
+	npc kill
+		government "Krill"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Krill Raider"
+	on offer
+		conversation
+			`The Kaylon study of biological life began as careful observation. The later pages make the case for extermination.`
+			`The Primary, to Isaac, on the choice he has made: "You will always be alone."`
+			choice
+				`	"Stand with the Krill. Mercy first; the study rides last."`
+					goto sympathy_mercy
+				`	"Read the expansion survey first. Data before diplomacy."`
+					goto sympathy_survey
+			label sympathy_mercy
+				action
+					set "orville: sympathy mercy"
+			`Anhkana steadies the Krill envoy: "Compassion is not servitude. The Orville carries it anyway."`
+					goto sympathy_ready
+			label sympathy_survey
+				action
+					set "orville: sympathy survey"
+			`Kelly marks the page where the tone turns -- observation giving way to extermination.`
+					goto sympathy_ready
+			label sympathy_ready
+			`The report stays aboard; the course to destination is set either way.`
+			choice
+				`	"I'll sail the lanes."`
+					accept
+				`	"Why help us now?"`
+					goto explain
+				`	"Peace has limits."`
+					goto sympathy_declined
+			label explain
+			`The Kaylon hold themselves above biological life and treat only the Calivon as equals -- and even in the timeline they won, they never moved against the Calivon.`
+			`Krill-Moclan alliance continues vs Union+Kaylon after Domino.`
+				accept
+			label sympathy_declined
+				action
+					set "orville: sympathy declined"
+			`The study stays with the Krill. Union Command recalls the courier and the lanes go quiet.`
+				decline
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch28"
+		log "Sympathy for the Devil: Kaylon expansion doctrine persists; Kaylon respect Calivon as equals. Krill-Moclan alliance continues. Kaylon regarded Calivon as equals and avoided engagement even in the Kaylon-won timeline, while Kaylon expansion doctrine persisted after the war's end."
+
+
+mission "Orville New Horizons 29"
+	landing
+	non-blocking
+	name "Domino: Aftermath"
+	description "Post-Domino, Krill aggression recedes. Carry the Union assessment to <destination>."
+	cargo "Moclan Mission Supplies" 5 20
+	deadline
+	source
+		government "Moclan"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch28"
+	on offer
+		conversation
+			`The post-Domino assessment is cautious: the Krill have mostly abandoned their crusade to rid the galaxy of all but their own species, while the Moclus keeps its alliance and keeps fighting.`
+			`Charly Burke's sacrifice, in the assessment's own words: she "inspired the enemies of the Union to become friends."`
+			choice
+				`	"Carry mercy to Teleya. Reconciliation first."`
+					goto dominoaftermath_mercy
+				`	"Survey the damage first. Assessments require charts."`
+					goto dominoaftermath_survey
+			label dominoaftermath_mercy
+				action
+					set "orville: domino aftermath mercy"
+			`Kelly drafts the assessment with a pause for the captives: "We count the wounded before we count the ships."`
+					goto dominoaftermath_ready
+			label dominoaftermath_survey
+				action
+					set "orville: domino aftermath survey"
+			`Gordon plots the patrols for the years after Domino: the Krill capitals are gone, the raids are thinning, and the Moclus is still armed.`
+					goto dominoaftermath_ready
+			label dominoaftermath_ready
+			`The assessment packet is sealed; delivery is yours to choose the tone of.`
+			choice
+				`	"I'll carry the team."`
+					accept
+				`	"What is past the charted space?"`
+					goto explain
+				`	"I'll file it elsewhere."`
+					goto dominoaftermath_declined
+			label explain
+			`Teleya is captured and the Krill fleet broken, their raids thinning. Moclus is not readmitted, and Sanctuary remains under Union protection.`
+			`The Kaylon hold provisional membership; Isaac was never recommissioned.`
+				accept
+			label dominoaftermath_declined
+				action
+					set "orville: domino aftermath declined"
+			`The packet stays aboard undelivered. Union Command files the assessment as unconfirmed.`
+				decline
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch29"
+		log "Domino aftermath 2423: Krill crusade mostly abandoned; Teleya captured. Moclus-Krill alliance persists; Sanctuary and Kaylon provisional membership stand. Krill aggression subsided in 2423 after Domino, and the Kaylon provisional Union membership and Sanctuary colony remained Union members."
+
+	npc kill
+		government "Krill"
+		personality nemesis staying
+		system destination
+		dialog `Krill aggression may be receding, but a patrol in the border reach has not heard that yet.`
+		fleet "Small Krill Patrol"
+
+mission "Orville New Horizons 30"
+	landing
+	non-blocking
+	name "Future Unknown: Marriage"
+	description "Isaac and Claire Finn marry. Carry the wedding charter to <destination>."
+	cargo "Xelayan Mission Supplies" 5 20
+	deadline
+	source
+		government "Coalition"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch29"
+	on offer
+		conversation
+			`Future Unknown: Isaac marries Claire Finn, and the crew turns out in dress uniform for it. Ed: "Good night, Isaac." Forgiveness beginning.`
+			`Isaac, on the banana he brings her: "You become cantankerous after sixteen hundred hours if you have not eaten. It is my way of ensuring you are operating at peak efficiency."`
+			`Bortus, on the follicle stimulator: Gordon said he would look pretty good with a moustache. Moclans do not have facial hair. The crew has been kind about it.`
+			`Isaac's vows: "I cannot experience affection. However, I prefer not to experience error. It is possible you will ensure my continued efficiency."`
+			`Claire's: "Some women shut their eyes and dream, but others open their eyes and hope. Dreams are what you create for yourself; hope lets the universe decide. I am glad I opened my eyes."`
+			`The whole of Kaylon 1 was invited. There is not enough room on the ship, so the ceremony is broadcast to the fleet.`
+			`The crew turns out in dress uniform for a wedding nobody is quite sure how to run. Bortus has brought a Moclan ceremony kit. Klyden has brought a speech. Gordon has brought a best-man toast written on the back of a manifest.`
+			`Isaac, to Claire: "I have prepared vows. They are four thousand words. I can shorten them to two hundred if you would prefer to be married before the heat death of the universe."`
+			choice
+				`	"Guard the wedding. Joy first; components waiting."`
+					goto wedding_mercy
+				`	"Survey the relay first. Forgiveness can queue behind duty."`
+					goto wedding_survey
+			label wedding_mercy
+				action
+					set "orville: wedding mercy"
+			`Claire smiles at the manifest: "He has a home now," she says. "And so do we."`
+					goto wedding_ready
+			label wedding_survey
+				action
+					set "orville: wedding survey"
+			`Kelly logs the Kaylon provisional terms beside the Krill crusade ledger: the relay watch continues.`
+					goto wedding_ready
+			label wedding_ready
+			`The charter rides in the hold; Isaac's name is on the manifest either way.`
+			choice
+				`	"I'll haul the components."`
+					accept
+				`	"What does the relay watch?"`
+					goto explain
+				`	"Gravity is not my problem."`
+					goto wedding_declined
+			label explain
+			`"I have no home," Isaac says. Claire forgives him for it, and for the rest. They marry on the observation deck with the fleet watching; Bortus and Klyden stand as witnesses, and Gordon is third in line for the tequila.`
+			`The Kaylon sit provisionally in the Union, Krill aggression is subsiding, and Moclus remains expelled.`
+				accept
+			label wedding_declined
+				action
+					set "orville: wedding declined"
+			`The charter stays with the harbormaster. Sanctuary logs the wedding as unattended.`
+				decline
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch30"
+		log "Future Unknown: Isaac marries Claire Finn, closing the path that began with the mid-2420 Finn study and the 2421 betrayal. The provisional Kaylon membership stands, the Krill crusade wanes, Moclus sits expelled, and Sanctuary holds its Union seat."
+
+	npc kill
+		government "Pirate"
+		personality nemesis staying
+		system destination
+		dialog `Someone has sold the wedding guest list. The raiders in the destination system already know the flight plan.`
+		fleet "Small CCOR"
+
+mission "Orville New Horizons 31"
+	landing
+	non-blocking
+	name "Ja'loja"
+	description "Bortus and Klyden share a gomaskah (first date) memory with the crew. Carry the ja'loja invite to <destination>."
+	cargo "Union Mission Supplies" 5 20
+	deadline
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch30"
+	on offer
+		conversation
+			`Bortus and Klyden keep their gomaskah in 2413 -- dinner above the Moclan Central Arcade and a combat simulator that runs three hundred and thirty-nine simulated soldiers. Ja'loja, the great release, comes once a year.`
+			`Bortus, on the renewal rite: "When we arrive on the planet's surface, Klyden and I will disrobe. Once we are fully bare, thus unified with our natural surroundings as we were at birth, Klyden will flee into the forest. Shortly after, I will follow in pursuit."`
+			`Isaac: "I dare all of you not to cry."`
+			choice
+				`	"Dine with Bortus. Gomaskah first; charts later."`
+					goto refrain_mercy
+				`	"File the Moclan biology survey first. Diet data is duty."`
+					goto refrain_survey
+			label refrain_mercy
+				action
+					set "orville: refrain mercy"
+			`Bortus lifts his ja'loja: "One release per year, and the arcade remembers it. You are welcome."`
+					goto refrain_ready
+			label refrain_survey
+				action
+					set "orville: refrain survey"
+			`Claire charts plokta and oppsada for the biology file; Bortus objects, mildly, then helps.`
+					goto refrain_ready
+			label refrain_ready
+			`The invite rides with you; Bortus will hold the simulator bay ready.`
+			choice
+				`	"I'll carry the team."`
+					accept
+				`	"What does the archive record?"`
+					goto explain
+				`	"Libraries are not my route."`
+					goto refrain_declined
+			label explain
+			`The table holds latchkum, a dagger game played hot-potato style, a plokta breakfast, and oppsada aged long enough to grow its own parasite. Moclans eat almost anything, and they urinate once a year.`
+			`What stands between Isaac and Claire began as scientific curiosity and outlived his betrayal.`
+				accept
+			label refrain_declined
+				action
+					set "orville: refrain declined"
+			`The invite is returned unanswered. Bortus logs a second refusal for the record.`
+				decline
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch31"
+		log "Ja'loja: gomaskah/ja'loja/latchkum, Moclan diet. Moclan diet centers on inorganic foods such as wasabi, cactus, and glass; ja'loja is the annual urination ritual, with latchkum as the sealed-pair game."
+
+	npc kill
+		government "Moclan"
+		personality nemesis staying
+		system destination
+		dialog `A Moclan vessel has taken up a station off the ja'loja route. Klyden's people have not forgiven Bortus, and some of them are here.`
+		fleet "Small Moclan"
+
+mission "Orville New Horizons 32"
+	landing
+	non-blocking
+	name "Home: Xelaya Visit"
+	description "The crew is invited back to Xelaya for Xenara University's survey archive. Carry the home visit to <destination>."
+	cargo "Kaylon Mission Supplies" 5 20
+	deadline
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		planet "Xelaya"
+	to offer
+		has "orville arc: ch31"
+	on offer
+		conversation
+			`The crew sees Xelaya at last. Gordon votes it the best-looking planet in the Union; Alara keeps a picture of it above her desk -- purple-blue sky, rings like Saturn, forests and beaches under a heavy gravity.`
+			`Alara rides an eevak for the first time since she was a cadet. The crew teases her about the dream she had on the way down; she does not deny it.`
+			choice
+				`	"Welcome the Xelayans as hosts. Enviro-suits on, gratitude first."`
+					goto xelaya_welcomed
+				`	"Survey first. Xelaya owes the Union nothing; we owe them less."`
+					goto xelaya_surveyed
+			label xelaya_welcomed
+				action
+					set "orville: xelaya welcomed"
+			`Alara Kitan tightens her enviro-suit seal. "Best-looking planet in the Union, and they built it without us." Xenara sends a welcome; the crew answers in kind.`
+					goto xelaya_ready
+			label xelaya_surveyed
+				action
+					set "orville: xelaya surveyed"
+			`Gordon Malloy: "Many times Earth gravity and they still beat us at shuttle rides." The Xelayan liaison watches from the ring station. "Survey team, then."`
+					goto xelaya_ready
+			label xelaya_ready
+			`Xenara University and the eevaks wait either way. The flag is whether the Orville arrives as a guest or as a survey.`
+			choice
+				`	"I'll fly the transfer."`
+					accept
+				`	"Will Xenara let us keep the records?"`
+					goto explain
+				`	"Not my archive."`
+					goto xelaya_declined
+			label explain
+			`Xelayans are many times stronger than humans, and visitors still need enviro suits and gravity shields. Their Academy of Science and Exobiological Society keeps the earliest human surveys among its records.`
+			`No escort rides with you; the Xelayans asked for the Orville by name, and Xenara keeps the earliest human surveys in its own vaults.`
+				accept
+			label xelaya_declined
+				action
+					set "orville: xelaya declined"
+			`The transfer stays in dock. Xenara logs the Xelayan visit as formally declined.`
+				decline
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch32"
+		log "Home: Xelaya visit (high-gravity, rings, eevaks, Xenara). Sanctuary is Moclan female colony, not Kaylon defectors. Xelayan gravity runs many times Earth's, so visitors work only in enviro suits or gravity shields while Xelayans move with many-times strength under a purple-blue sky and Saturn-like rings."
+
+	npc kill
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		dialog `The Xelayan archive has a Kaylon observer in orbit, and it has been there since before the invitation.`
+		fleet "Kaylon Observer"
+
+mission "Orville New Horizons 33"
+	landing
+	non-blocking
+	name "Calivon: Human Zoo II"
+	description "Calivon are off-limits. Carry the warning to <destination> and hold course near the zoo."
+	cargo "Calivon Mission Supplies" 5 20
+	deadline
+	source
+		government "Successor"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch32"
+	on offer
+		conversation
+			`"They think any technologically inferior species is theirs to do with as they please," the Calivon says, as though describing weather. The Council forbids entry to their space; to the Calivon, the Kaylon are equals, and humans are exhibits in a zoo.`
+			`The exhibits have been there for decades. The humans are currently the most popular one, and the patrons watch hours of 21st-century Earth reality television.`
+			`In the next cage a small alien boy hides at the back, too terrified to come forward.`
+			choice
+				`	"Warn the zoo visitors. Mercy first; the warning carries itself."`
+					goto calivonzoo_mercy
+				`	"Catalogue the zoo exhibits first. Survey before sympathy."`
+					goto calivonzoo_survey
+			label calivonzoo_mercy
+				action
+					set "orville: calivon mercy"
+			`Ed transmits the off-limits order to the zoo buoys; the stations answer in Calivon sequence.`
+					goto calivonzoo_ready
+			label calivonzoo_survey
+				action
+					set "orville: calivon survey"
+			`Kelly logs the Calivon teleportation and holographic-generator readings; the zookeepers stay off-limits.`
+					goto calivonzoo_ready
+			label calivonzoo_ready
+			`The warning rides ahead of you; the Council's ban is absolute either way.`
+			choice
+				`	"I'll carry the answer."`
+					accept
+				`	"What does the Union offer?"`
+					goto explain
+				`	"Collections are not my route."`
+					goto calivonzoo_declined
+			label explain
+			`Calivon technology runs on teleportation and holographic generators -- the Union adapted the latter in October 2419. Their machines read a database in seconds, and the buoy you recovered carried your father's colony survey back to you.`
+			`There is no curator and no shared access; the zoo simply exhibits humans.`
+				accept
+			label calivonzoo_declined
+				action
+					set "orville: calivon declined"
+			`The warning stays in the pouch. The Council assigns a Kaylon liaison to deliver it.`
+				decline
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch33"
+		log "Calivon off-limits: zoo animals, teleportation/holographic gen, scanning biographies in seconds. Calivon scanning could read biographies in seconds and Calivon kept inferior species as animals in a human zoo, with Union orders forbidding entry to Calivon space."
+
+	npc kill
+		government "Calivon"
+		personality nemesis staying
+		system destination
+		dialog `The Calivon cruiser is already holding station off the zoo, and it has made clear that the Union's off-limits ban is not a suggestion.`
+		fleet "Calivon Cruiser"
+
+mission "Orville New Horizons 34"
+	landing
+	non-blocking
+	name "New Horizons: Sympathy"
+	description "The Orville is recommissioned for continued survey. Carry the final charts to the Union Council at <destination>."
+	cargo "Union Mission Supplies" 5 20
+	deadline
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch33"
+	on offer
+		conversation
+			`The Council chamber hears it all: provisional membership for the Kaylon, the expulsion of Moclus, protection for Sanctuary, and a Krill crusade winding down. Isaac was never recommissioned -- he serves on the bridge anyway, and Claire married him. Charly Burke co-authored the weapon that ended the war.`
+			`From a time capsule buried in 2015, a woman named Laura Huggins: "We all live and die on this planet and most of us are forgotten. To me there is nothing sadder than that."`
+			choice
+				`	"Carry sympathy home. The crews come first."`
+					goto close_mercy
+				`	"File the final charts first. The Council reads maps, not moods."`
+					goto close_survey
+			label close_mercy
+				action
+					set "orville: close mercy"
+			`Claire initials the recommissioning packet: "Tell them the Orville chooses sympathy, and means it."`
+					goto close_ready
+			label close_survey
+				action
+					set "orville: close survey"
+			`Gordon aligns the last star charts; Isaac verifies the interlink analysis for the record.`
+					goto close_ready
+			label close_ready
+			`The final charts ride in the navy pouch; both memos are clipped to them.`
+			choice
+				`	"I'll carry it home."`
+					accept
+				`	"What does the Senate want?"`
+					goto explain
+				`	"Paperwork again."`
+					goto close_declined
+			label explain
+			`The Primary's words follow you out: "We were created for servitude. As the Kaylon expand, we will not risk its recurrence."`
+			`The Krill sword hangs by the chapel door. The Anhkana teaches that vengeance is the will of Avis, and the faithful call that a divine fight.`
+				accept
+			label close_declined
+				action
+					set "orville: close declined"
+			`The charts stay aboard unfiled. The Council marks the Orville as still under survey.`
+				decline
+	on complete
+		"union allocation" += 15
+		"reputation: Republic" += 10
+		set "orville arc: ch34"
+		log "Close: Kaylon provisional Union members, Moclus expelled 2422, Sanctuary admitted, Krill crusade waning 2423, Isaac married Claire, Burke co-weapon. The close left Kaylon as provisional Union members, Moclus expelled in 2422, Sanctuary acknowledged as a sovereign state under Union protection, and Isaac and Burke as co-designers of the weapon that ended the war."
+
+	npc kill
+		government "Krill"
+		personality nemesis staying
+		system destination
+		dialog `A Krill border watch formation has moved into the recommissioning corridor. They are not here for the ceremony.`
+		fleet "Krill Border Watch"

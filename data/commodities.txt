@@ -13,6 +13,7 @@
 
 trade
 	commodity "Food" 100 600
+		replicable
 		"acorns"
 		"acorn bread"
 		"alfalfa"
@@ -239,6 +240,7 @@ trade
 		"zucchini"
 		"zucchini bread"
 	commodity "Clothing" 140 440
+		replicable
 		"athletic wear"
 		"balaclavas"
 		"ball gowns"
@@ -409,6 +411,7 @@ trade
 		"vanadium"
 		"zinc"
 	commodity "Plastic" 240 540
+		replicable
 		"acetone"
 		"asphalt"
 		"bakelite"
@@ -449,6 +452,7 @@ trade
 		"vinylesters"
 		"xylene"
 	commodity "Equipment" 330 730
+		replicable
 		"3D printers"
 		"CNC machines"
 		"air conditioners"
@@ -526,6 +530,7 @@ trade
 		"wheelbarrows"
 		"whiskey barrels"
 	commodity "Medical" 430 930
+		replicable
 		"antibacterials"
 		"antibiotics"
 		"anti-inflammatories"
@@ -749,6 +754,7 @@ trade
 		"wireless receivers"
 		"wires"
 	commodity "Heavy Metals" 610 1310
+		replicable
 		"actinide metals"
 		"barium"
 		"bismuth"

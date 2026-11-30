@@ -24,7 +24,7 @@ phrase "entering republic space from free worlds (hostile)"
 		"Message buoy to Moclan Hegemony ships: You have entered Union-controlled space"
 	word
 		". All ships flying unauthorized markings are to comply with Union Navy personnel or be deemed valid targets."
-		". Under the Planetary Moclans (Restructuring) Act 3014, green markings may only be flown by authorized Moclan Militia ships. All ships unlawfully flying Moclan Militia green are to comply with Union Navy personnel or be deemed valid targets."
+		". Under the Planetary Moclans (Restructuring) Act 2422, green markings may only be flown by authorized Moclan Militia ships. All ships unlawfully flying Moclan Militia green are to comply with Union Navy personnel or be deemed valid targets."
 		`. All ships affiliated with the so-called "Moclan Hegemony" are to heave to and comply with Union Navy personnel or be deemed valid targets.`
 
 phrase "entering republic space from free worlds"

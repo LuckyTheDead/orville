@@ -19,7 +19,6 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 
 #include "text/Alignment.h"
 #include "audio/Audio.h"
-#include "BankPanel.h"
 #include "Command.h"
 #include "Conversation.h"
 #include "ConversationPanel.h"
@@ -27,8 +26,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/FontSet.h"
 #include "text/Format.h"
 #include "GameData.h"
+#include "Government.h"
 #include "Gamerules.h"
 #include "HiringPanel.h"
+#include "CrewPanel.h"
 #include "Interface.h"
 #include "MapDetailPanel.h"
 #include "MessageLogPanel.h"
@@ -36,6 +37,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "OutfitterPanel.h"
 #include "Planet.h"
 #include "PlayerInfo.h"
+#include "RequisitionPanel.h"
 #include "PlayerInfoPanel.h"
 #include "Port.h"
 #include "Preferences.h"
@@ -64,8 +66,8 @@ PlanetPanel::PlanetPanel(PlayerInfo &player, function<void()> callback)
 	planet(*player.GetPlanet()), system(*player.GetSystem())
 {
 	trading = make_shared<TradingPanel>(player);
-	bank = make_shared<BankPanel>(player);
 	spaceport = make_shared<SpaceportPanel>(player);
+	crew = make_shared<CrewPanel>(player);
 	hiring = make_shared<HiringPanel>(player);
 
 	description = make_shared<TextArea>();
@@ -213,8 +215,6 @@ void PlanetPanel::Draw()
 	{
 		const Port &port = planet.GetPort();
 
-		if(port.HasService(Port::ServicesType::Bank))
-			info.SetCondition("has bank");
 		if(port.HasService(Port::ServicesType::JobBoard))
 			info.SetCondition("has job board");
 		if(port.HasService(Port::ServicesType::HireCrew))
@@ -232,6 +232,9 @@ void PlanetPanel::Draw()
 
 		if(hasOutfitter)
 			info.SetCondition("has outfitter");
+
+		if(planet.GetGovernment() && planet.GetGovernment()->Economy().HasRequisitionCatalog())
+			info.SetCondition("has requisition");
 	}
 
 	const Interface *ui = GameData::Interfaces().Get(Screen::Width() < 1280 ? "planet (small screen)" : "planet");
@@ -294,8 +297,6 @@ bool PlanetPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, b
 	else if(key == 't' && hasAccess
 			&& planet.GetPort().HasService(Port::ServicesType::Trading) && system.HasTrade())
 		selectedPanel = trading;
-	else if(key == 'b' && hasAccess && planet.GetPort().HasService(Port::ServicesType::Bank))
-		selectedPanel = bank;
 	else if(key == 'p' && hasAccess && planet.HasNamedPort())
 	{
 		selectedPanel = spaceport;
@@ -314,6 +315,13 @@ bool PlanetPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, b
 		GetUI().Push(new OutfitterPanel(player, outfitterStock));
 		return true;
 	}
+	else if(key == 'r' && hasAccess && planet.GetGovernment()
+			&& planet.GetGovernment()->Economy().HasRequisitionCatalog())
+	{
+		UI::PlaySound(UI::UISound::NORMAL);
+		RequisitionPanel::Open(GetUI(), player, planet);
+		return true;
+	}
 	else if(key == 'j' && hasAccess && planet.GetPort().HasService(Port::ServicesType::JobBoard))
 	{
 		GetUI().Push(new MissionPanel(player));
@@ -321,6 +329,8 @@ bool PlanetPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, b
 	}
 	else if(key == 'h' && hasAccess && planet.GetPort().HasService(Port::ServicesType::HireCrew))
 		selectedPanel = hiring;
+	else if(key == 'c' && hasAccess)
+		selectedPanel = crew;
 	else
 		return false;
 
@@ -358,8 +368,9 @@ void PlanetPanel::Resize()
 void PlanetPanel::TakeOffIfReady()
 {
 	// If we're currently showing a conversation or dialog, wait for it to close.
-	if(!GetUI().IsTop(this) && !GetUI().IsTop(trading.get()) && !GetUI().IsTop(bank.get())
-			&& !GetUI().IsTop(spaceport.get()) && !GetUI().IsTop(hiring.get()))
+	if(!GetUI().IsTop(this) && !GetUI().IsTop(trading.get())
+			&& !GetUI().IsTop(spaceport.get()) && !GetUI().IsTop(hiring.get())
+			&& !GetUI().IsTop(crew.get()))
 		return;
 
 	// If something happens here that cancels the order to take off, don't try

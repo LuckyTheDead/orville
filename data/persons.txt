@@ -57,28 +57,28 @@ ship "Kestrel" "Kestrel (MZ)"
 		"Ionic Afterburner"
 		"Scram Drive"
 	
-	engine -14 177
-	engine 14 177
-	gun -75 57 "Ion Cannon"
-	gun 75 57 "Ion Cannon"
-	gun -75 57 "Ion Cannon"
-	gun 75 57 "Ion Cannon"
-	gun -53 61 "Ion Cannon"
-	gun 53 61 "Ion Cannon"
-	gun -53 61 "Ion Cannon"
-	gun 53 61 "Ion Cannon"
-	gun -31 66 "Ion Cannon"
-	gun 31 66 "Ion Cannon"
-	gun -31 66 "Ion Cannon"
-	gun 31 66 "Ion Cannon"
+	engine -5 80
+	engine 4 80
+	gun -37.5 28.5 "Ion Cannon"
+	gun 37.5 28.5 "Ion Cannon"
+	gun -37.5 28.5 "Ion Cannon"
+	gun 37.5 28.5 "Ion Cannon"
+	gun -26.5 30.5 "Ion Cannon"
+	gun 26.5 30.5 "Ion Cannon"
+	gun -26.5 30.5 "Ion Cannon"
+	gun 26.5 30.5 "Ion Cannon"
+	gun -15.5 33 "Ion Cannon"
+	gun 15.5 33 "Ion Cannon"
+	gun -15.5 33 "Ion Cannon"
+	gun 15.5 33 "Ion Cannon"
 	turret -7 -4 "Electron Turret"
 	turret 7 -4 "Electron Turret"
 	turret -7 -4 "Heavy Anti-Missile Turret"
 	turret 7 -4 "Heavy Anti-Missile Turret"
-	turret -23 14 "Electron Turret"
-	turret 23 14 "Electron Turret"
-	turret -23 14 "Heavy Anti-Missile Turret"
-	turret 23 14 "Heavy Anti-Missile Turret"
+	turret -11.5 7 "Electron Turret"
+	turret 11.5 7 "Electron Turret"
+	turret -11.5 7 "Heavy Anti-Missile Turret"
+	turret 11.5 7 "Heavy Anti-Missile Turret"
 	bay "Fighter" -46 106 under
 		"launch effect" "human internal"
 	bay "Fighter" 46 106 under
@@ -171,8 +171,8 @@ ship "Wardragon"
 		"Medium Graviton Steering"
 		"Scram Drive"
 		
-	engine -14 47
-	engine 14 47
+	engine -7 26
+	engine 7 27
 	turret -9 -14 "Quarg Anti-Missile"
 	turret 9 -14 "Quarg Anti-Missile"
 	turret -28 7 "Quarg Skylance"
@@ -311,13 +311,13 @@ ship "Marauder Fury"
 		`"Benga" Atomic Steering`
 		"Hyperdrive"
 		
-	engine -23 44.5 0.6
-	engine 23 44.5 0.6
-	engine -17 43 0.45
-	engine 17 43 0.45
-	engine -12.5 41 0.35
-	engine 12.5 41 0.35
-	engine 0 46
+	engine -24 180 0.6
+	engine 22 172 0.6
+	engine -18 158 0.45
+	engine 16 160 0.45
+	engine -12 166 0.35
+	engine 12 166 0.35
+	engine 0 168
 	gun -13.5 -36 "Meteor Missile Launcher"
 	gun 13.5 -36 "Meteor Missile Launcher"
 	gun -20 -25 "Meteor Missile Launcher"
@@ -432,38 +432,38 @@ ship "Vanguard" "Vanguard (Pointedstick)"
 		"Ionic Afterburner"
 		"Hyperdrive"
 	
-	engine -31.5 130.5 0.7
-	engine 31.5 130.5 0.7
-	engine 0 130.5 0.7
-	gun 0 -130.5 "Proton Gun"
+	engine -6 61 0.7
+	engine 6 63 0.7
+	engine 0 74 0.7
+	gun 5 -66 "Proton Gun"
 		parallel
-	gun 0 -130.5 "Proton Gun"
+	gun 6 -67 "Proton Gun"
 		parallel
-	gun 0 -130.5 "Proton Gun"
+	gun 6 -66 "Proton Gun"
 		parallel
-	gun -24 -122 "Heavy Rocket Launcher"
+	gun -12 -61 "Heavy Rocket Launcher"
 		parallel
-	gun -24 -122 "Heavy Rocket Launcher"
+	gun -12 -61 "Heavy Rocket Launcher"
 		parallel
-	gun 24 -122 "Heavy Rocket Launcher"
+	gun 12 -61 "Heavy Rocket Launcher"
 		parallel
-	gun 24 -122 "Heavy Rocket Launcher"
+	gun 12 -61 "Heavy Rocket Launcher"
 		parallel
-	gun -40 -46 "Proton Gun"
+	gun -20 -23 "Proton Gun"
 		parallel
-	gun -40 -46 "Proton Gun"
+	gun -20 -23 "Proton Gun"
 		parallel
-	gun 40 -46 "Proton Gun"
+	gun 20 -23 "Proton Gun"
 		parallel
-	gun 40 -46 "Proton Gun"
+	gun 20 -23 "Proton Gun"
 		parallel
-	gun -34.5 -43 "Proton Gun"
+	gun -17.25 -21.5 "Proton Gun"
 		parallel
-	gun -34.5 -43 "Proton Gun"
+	gun -17.25 -21.5 "Proton Gun"
 		parallel
-	gun 34.5 -43 "Proton Gun"
+	gun 17.25 -21.5 "Proton Gun"
 		parallel
-	gun 34.5 -43 "Proton Gun"
+	gun 17.25 -21.5 "Proton Gun"
 		parallel
 	turret 0 42 "Anti-Missile Turret"
 	explode "tiny explosion" 18
@@ -538,10 +538,10 @@ ship "Lampyrid-Class Transport"
 		"Impala Plasma Steering"
 		"Hyperdrive"
 
-	engine -64 28 0.7
+	engine -58 28 0.7
 	engine 0 80 1.8
-	engine 0 100 1.2
-	engine 64 28 0.7
+	engine 0 80 1.2
+	engine 58 32 0.7
 	"reverse engine" -64.5 -31.5 0.7
 	"reverse engine" 64.5 -31.5 0.7
 	"steering engine" -64.5 -31.5 0.7
@@ -712,28 +712,28 @@ ship "Modified Osprey"
 		"Hyperdrive"
 		"Jump Drive"
 		
-	engine -45.5 64 .8
-	engine 45.5 64 .8
-	engine -16.5 105 .6
-	engine 16.5 105 .6
-	gun 0 -114 "Nuclear Missile"
-	gun -6.5 -100 "Husk-Slice"
-	gun 6.5 -100 "Husk-Slice"
-	gun -14 -91 "Husk-Slice"
-	gun 14 -91 "Husk-Slice"
-	gun -19 -59 "Korath Detainer"
-	gun 19 -59 "Korath Detainer"
-	gun -26.5 -53 "Korath Detainer"
-	gun 26.5 -53 "Korath Detainer"
-	gun -67 -1.5 "Finisher Pod"
-	gun 67 -1.5 "Finisher Pod"
-	turret 0 -91.5 "Point Defense Turret"
+	engine -16 22 .8
+	engine 16 22 .8
+	engine -1 39 .6
+	engine 0 39 .6
+	gun 0 -39 "Nuclear Missile"
+	gun -1 -39 "Husk-Slice"
+	gun 1 -39 "Husk-Slice"
+	gun -2 -38 "Husk-Slice"
+	gun 0 -38 "Husk-Slice"
+	gun -9.5 -29.5 "Korath Detainer"
+	gun 4.75 -14.75 "Korath Detainer"
+	gun -13.25 -26.5 "Korath Detainer"
+	gun 13.25 -26.5 "Korath Detainer"
+	gun -33.5 -0.75 "Finisher Pod"
+	gun 33.5 -0.75 "Finisher Pod"
+	turret -1 -38 "Point Defense Turret"
 	turret -13.5 -15.5 "Shield Disruptor Turret"
 	turret 13.5 -15.5 "Shield Disruptor Turret"
-	turret -49.5 20 "Heliarch Repulsor"
-	turret 49.5 20 "Heliarch Repulsor"
+	turret -24.75 10 "Heliarch Repulsor"
+	turret 24.75 10 "Heliarch Repulsor"
 	turret 0 29 "Point Defense Turret"
-	turret 0 89.5 "Point Defense Turret"
+	turret 0 39 "Point Defense Turret"
 	explode "medium explosion" 24
 	explode "large explosion" 16
 	explode "small explosion" 40
@@ -874,26 +874,26 @@ ship "Ursa Polaris"
 		"Thruster (Stellar Class)"
 		"Smelter-Class Thruster"
 		`"Basrem" Atomic Thruster`
-	engine 26 219 0.9
-	engine 59.5 205.5 0.6
-	engine -7 205.5 0.6
-	engine -82 80.5 0.4
-	engine -106.5 80.5 0.4
-	turret 27 -162 "Quarg Anti-Missile"
-	turret 27 -162 "Quarg Skylance"
-	turret 27 -162 "Shield Disruptor Turret"
-	turret 94.5 -52.5 "Quarg Anti-Missile"
-	turret 94.5 -52.5 "LG Gridfire Turret"
-	turret 94.5 -52.5 "Shield Disruptor Turret"
-	turret 80.5 53 "Quarg Anti-Missile"
-	turret 80.5 53 "LG Gridfire Turret"
-	turret 80.5 53 "Shield Disruptor Turret"
+	engine 7 67 0.9
+	engine 13 47 0.6
+	engine -2 73 0.6
+	engine -24 30 0.4
+	engine -28 23 0.4
+	turret 17 -75 "Quarg Anti-Missile"
+	turret 17 -74 "Quarg Skylance"
+	turret 18 -74 "Shield Disruptor Turret"
+	turret 43 -26 "Quarg Anti-Missile"
+	turret 42 -27 "LG Gridfire Turret"
+	turret 42 -26 "Shield Disruptor Turret"
+	turret 30 22 "Quarg Anti-Missile"
+	turret 29 21 "LG Gridfire Turret"
+	turret 30 21 "Shield Disruptor Turret"
 	turret 21 25.5 "Quarg Anti-Missile"
 	turret 21 25.5 "LG Gridfire Turret"
 	turret 21 25.5 "Shield Disruptor Turret"
-	turret -69.5 -43 "Quarg Anti-Missile"
-	turret -69.5 -43 "Plasma Turret"
-	turret -69.5 -43 "Shield Disruptor Turret"
+	turret -34.75 -21.5 "Quarg Anti-Missile"
+	turret -34.75 -21.5 "Plasma Turret"
+	turret -34.75 -21.5 "Shield Disruptor Turret"
 	explode "tiny explosion" 30
 	explode "small explosion" 45
 	explode "medium explosion" 50
@@ -1514,21 +1514,21 @@ ship "Modified Boxwing"
 	gun -15 -39 "Electron Beam"
 	gun 15 -39 "Electron Beam"
 	turret 0 7.5 "Quarg Anti-Missile"
-	engine -5 42
+	engine -6 78
 		zoom 1
-	engine 5 42
+	engine 4 78
 		zoom 1
-	engine -12 44
+	engine -12 72
 		zoom 1
-	engine 12 44
+	engine 12 76
 		zoom 1
-	engine -21.5 35
+	engine -22 64
 		zoom 0.75
-	engine 21.5 35
+	engine 22 64
 		zoom 0.75
-	engine -26 2
+	engine -26 58
 		zoom 0.5
-	engine 26 2
+	engine 26 58
 		zoom 0.5
 	"steering engine" -26.5 2
 		zoom 0.5
@@ -1620,11 +1620,11 @@ ship "Modified Battleship"
 		"A375 Atomic Steering"
 		"Hyperdrive"
 		
-	engine 45 212
-	engine 21 220
+	engine 36 54
+	engine 20 62
 		zoom 0.8
-	engine -45 212
-	engine -21 220
+	engine -36 54
+	engine -22 62
 		zoom 0.8
 	gun 0 -223 "Prototype Fusion Cannon"
 	gun -59 14 "Typhoon Pod"
@@ -1881,18 +1881,18 @@ ship "Modified Ladybug"
 	"reverse engine" -4.5 -64 0.7
 	"reverse engine" 1.5 -64 0.7
 	"reverse engine" -1.5 -64 0.7
-	engine 10.5 56.5
-	engine -10.5 56.5
-	engine 40.5 57
-	engine -40.5 57
-	engine 16 57.5
-	engine -16 57.5
-	engine 35 58
-	engine -35 58
-	engine 22.5 58.5
-	engine -22.5 58.5
-	engine 29.5 59
-	engine -29.5 59
+	engine 4 54
+	engine -6 50
+	engine 34 30
+	engine -34 30
+	engine 8 48
+	engine -6 50
+	engine 34 30
+	engine -34 30
+	engine 8 48
+	engine -6 50
+	engine 8 48
+	engine -8 46
 	explode "tiny explosion" 20
 	explode "small explosion" 45
 	explode "medium explosion" 50
@@ -2068,9 +2068,9 @@ ship "Waverider"
 		"Scram Drive"
 
 		"Emotional Baggage"
-	engine 0 56
-	engine -23 64
-	engine 23 64
+	engine 0 60
+	engine -24 56
+	engine 22 56
 	gun -22.5 -56.5 "Particle Cannon"
 	gun 22.5 -56.5 "Particle Cannon"
 	gun -31.5 -7 "Particle Cannon"
@@ -2241,9 +2241,9 @@ ship "Modified Hauler VI"
 		"Capybara Reverse Thruster"
 		"Hyperdrive"
 
-	engine -83.5 196.5
-	engine 83.5 196.5
-	engine 0 196.5
+	engine -102 182
+	engine 96 184
+	engine 0 280
 	gun -14.5 -168
 	gun 14.5 -168
 	gun -35 -128

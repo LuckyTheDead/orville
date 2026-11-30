@@ -6,14 +6,16 @@
 
 system "Calivon Reach"
 	government "Calivon"
-	pos 620 -520
+	trade "Calivon Holographic Beacons" 300
+	trade "Calivon Specimens" 350
+	pos 123.125 -76.696
+	link Fasitopfar
+	link "Orville Space"
+	link Ekos
+	link "Xelaya"
+	link Them
 	attributes "race world"
-	link "Ekos"
 	asteroids "small rock" 20 2.0
-	trade Food 231
-	trade Clothing 251
-	trade Electronics 831
-	trade Medical 777
 	minables iron 8 3.8
 	minables titanium 4 4.2
 	object
@@ -28,27 +30,49 @@ system "Calivon Reach"
 		distance 900
 		period 365
 
+	object "Calivon Reach II"
+		sprite planet/rock12
+		distance 297
+		period 169
+	object "Calivon Reach III"
+		sprite planet/rock10
+		distance 1440
+		period 626
+	object "Calivon Reach IV"
+		sprite planet/jupiter
+		distance 2340
+		period 996
+		object "Calivon Reach IV a"
+			sprite planet/rhea
+			distance 421
+			period 60
+		object "Calivon Reach IV b"
+			sprite planet/oberon
+			distance 702
+			period 90
 planet "Calivon Reach"
 	attributes "calivon swamp urban"
 	landscape land/city5
-	description `Calivon Prime is a swamp world of shallow seas and floating reed-cities, older than any Union colony and governed by a species that measures time in centuries. The Calivon do not hurry, and they do not forget.`
-	spaceport `The spaceport is a platform of living reed and fitted alloy, tethered to a floating city that has not moved in two hundred years.`
+	description `Calivon system is off-limits (Union Council ban). Calivon use teleportation and holographic generators; they keep inferior species as animals in the Calivon Zoo. Treated as equals by Kaylon; they avoid engagement even in Kaylon-won alternate timeline.`
+	spaceport `The spaceport is a flat platform above the surface; Calivon teleportation arrays keep the Calivon Zoo exhibits in view and holographic generators project them.`
 	shipyard "Basic Ships"
-	outfitter "Common Outfits"
-	bribe 0.05
+	outfitter "Planetary Union Fabricator"
+	bribe 0
 	security 0.7
 
-system "Xelayan Union"
+system "Xelaya"
 	government "Coalition"
-	pos 300 -640
+	trade "Union Crystals" 200
+	trade "Moclan Alloys" 250
+	"display name" "Xelaya"
+	pos 43.125 -106.696
+	link Kasikfar
+	link "Orville Space"
+	link Retepsia
+	link "Calivon Reach"
+	link Ekos
 	attributes "race world"
-	link "Calivon"
-	link "Ekos"
 	asteroids "small rock" 20 2.0
-	trade Food 231
-	trade Clothing 251
-	trade Electronics 831
-	trade Medical 777
 	minables iron 8 3.8
 	minables titanium 4 4.2
 	object
@@ -63,27 +87,49 @@ system "Xelayan Union"
 		distance 900
 		period 365
 
+	object "Xelaya II"
+		sprite planet/rock5
+		distance 297
+		period 169
+	object "Xelaya III"
+		sprite planet/venus
+		distance 1440
+		period 626
+	object "Xelaya IV"
+		sprite planet/jupiter
+		distance 2340
+		period 996
+		object "Xelaya IV a"
+			sprite planet/rhea
+			distance 421
+			period 60
+		object "Xelaya IV b"
+			sprite planet/callisto
+			distance 702
+			period 90
 planet "Xelaya"
-	attributes "coalition urban wealthy"
+	attributes "coalition urban"
 	landscape land/city1
-	description `Xelaya is a high-gravity world of mountain cities and deep forges, home to three spacefaring species that share one government and one shipyard.`
+	description `Xelaya / Xelayah is a post-scarcity Union member world, home to the Xelayan people (high gravity many times Earth; visitors need enviro suits/gravity shields). Purple-blue sky, Saturn-like rings, forests/beaches/oceans, Xenara university, eevak mounts. Defended 2422 by Isaac/Burke interlink weapon vs 61 Kaylon Spheres.`
 	spaceport `The spaceport is built into the wall of a canyon, its docking arms reinforced for ships that land twice as heavy as they were built to be.`
 	shipyard "Basic Ships"
-	outfitter "Common Outfits"
-	bribe 0.05
+	outfitter "Planetary Union Fabricator"
+	bribe 0
 	security 0.7
 
 system "Meridian Collective"
+	"display name" "Thetan Reach"
 	government "Gegno"
-	pos -420 -560
-	attributes "race world"
-	link "Otranta"
-	link "Calivon"
-	asteroids "small rock" 20 2.0
 	trade Food 231
-	trade Clothing 251
-	trade Electronics 831
-	trade Medical 777
+	trade "Retepsian Relics" 300
+	trade "Medical Supplies" 250
+	pos -136.875 -86.696
+	link Oblate
+	link Dakeel
+	link Calivon
+	link "Orfan Tribes"
+	attributes "race world"
+	asteroids "small rock" 20 2.0
 	minables iron 8 3.8
 	minables titanium 4 4.2
 	object
@@ -98,27 +144,52 @@ system "Meridian Collective"
 		distance 900
 		period 365
 
+	object "Meridian Collective II"
+		sprite planet/rock5
+		distance 297
+		period 169
+	object "Meridian Collective III"
+		sprite planet/rock10
+		distance 1440
+		period 626
+	object "Meridian Collective IV"
+		sprite planet/jupiter
+		distance 2340
+		period 996
+		object "Meridian Collective IV a"
+			sprite planet/io
+			distance 421
+			period 60
+		object "Meridian Collective IV b"
+			sprite planet/europa
+			distance 702
+			period 90
 planet "Meridian"
+	"display name" "Thetan"
 	attributes "gegno urban research"
 	landscape land/city2
-	description `Meridian is a world of amphitheatres and genealogical archives, where the Collective's ruling lineages record every decision back eleven generations.`
-	spaceport `The spaceport is decorated with the genealogies of the ruling lineages, and the officials will ask about yours.`
+	description `Thetan is a world of amphitheatres and genealogical archives, where the local councils record every decision back eleven generations.`
+	spaceport `The spaceport is decorated with the genealogies of the local councils, and the officials will ask about yours.`
 	shipyard "Basic Ships"
-	outfitter "Common Outfits"
-	bribe 0.05
+	outfitter "Planetary Union Fabricator"
+	bribe 0
 	security 0.7
 
 system "Orfan Tribes"
+	"display name" "Navidian Drift"
 	government "Avgi"
-	pos -620 -420
-	attributes "race world"
-	link "Velos"
-	link "Midgard System"
-	asteroids "small rock" 20 2.0
-	trade Food 231
 	trade Clothing 251
 	trade Electronics 831
-	trade Medical 777
+	trade "Bioluminescent Algae" 250
+	trade "Retepsian Spices" 200
+	pos -212.744 -50.537
+	link Menkar
+	link Dakeel
+	link "Meridian Collective"
+	link Alibar
+	link Silurians
+	attributes "race world"
+	asteroids "small rock" 20 2.0
 	minables iron 8 3.8
 	minables titanium 4 4.2
 	object
@@ -133,27 +204,49 @@ system "Orfan Tribes"
 		distance 900
 		period 365
 
+	object "Orfan Tribes II"
+		sprite planet/mercury
+		distance 297
+		period 169
+	object "Orfan Tribes III"
+		sprite planet/desert4
+		distance 1440
+		period 626
+	object "Orfan Tribes IV"
+		sprite planet/gas5
+		distance 2340
+		period 996
+		object "Orfan Tribes IV a"
+			sprite planet/rhea
+			distance 421
+			period 60
+		object "Orfan Tribes IV b"
+			sprite planet/callisto
+			distance 702
+			period 90
 planet "Orfan Drift"
+	"display name" "Navidian Drift"
 	attributes "avgi farming frontier"
 	landscape land/city3
-	description `Orfan Drift is a river-delta world the Orfan tribes cross and recross with the seasons. Nothing the Orfan build is meant to last, and nothing they carry is meant to be left behind.`
-	spaceport `The spaceport is a temporary structure of fabric and tensioned cable, and the Orfan will take it down and move it within the season.`
+	description `Navidian Drift is a river-delta world the Navidian tribes cross and recross with the seasons. Nothing the Navidian build is meant to last, and nothing they carry is meant to be left behind.`
+	spaceport `The spaceport is a temporary structure of fabric and tensioned cable, and the Navidian will take it down and move it within the season.`
 	shipyard "Basic Ships"
-	outfitter "Common Outfits"
-	bribe 0.05
+	outfitter "Planetary Union Fabricator"
+	bribe 0
 	security 0.7
 
 system "Botwin League"
+	"display name" "Hemblicite League"
 	government "Bunrodea"
-	pos 560 420
-	attributes "race world"
-	link "Ekos"
-	link "Orville Space"
-	asteroids "small rock" 20 2.0
-	trade Food 231
-	trade Clothing 251
-	trade Electronics 831
 	trade Medical 777
+	pos 106.994 156.042
+	link Kaylon
+	link Parca
+	link Kael
+	link "Deep Space"
+	link Bender
+	attributes "race world"
+	asteroids "small rock" 20 2.0
 	minables iron 8 3.8
 	minables titanium 4 4.2
 	object
@@ -168,27 +261,51 @@ system "Botwin League"
 		distance 900
 		period 365
 
+	object "Botwin League II"
+		sprite planet/mars
+		distance 297
+		period 169
+	object "Botwin League III"
+		sprite planet/venus
+		distance 1440
+		period 626
+	object "Botwin League IV"
+		sprite planet/jupiter
+		distance 2340
+		period 996
+		object "Botwin League IV a"
+			sprite planet/io
+			distance 421
+			period 60
+		object "Botwin League IV b"
+			sprite planet/titan
+			distance 702
+			period 90
 planet "Botwin"
+	"display name" "Hemblicite"
 	attributes "bunrodea urban factory"
 	landscape land/city4
-	description `Botwin is a world of precise cities and deliberate architecture, built by a species that measures twice and cuts once. The Botwin are patient, and their neighbours find it unnerving.`
+	description `Hemblicite is a world of precise cities and deliberate architecture, built by a species that measures twice and cuts once. The Hemblicite are patient, and their neighbours find it unnerving.`
 	spaceport `The spaceport is clean, quiet and heavily monitored, and nothing about it has been left to chance.`
 	shipyard "Basic Ships"
-	outfitter "Common Outfits"
-	bribe 0.05
+	outfitter "Planetary Union Fabricator"
+	bribe 0
 	security 0.7
 
 system "Tandoga"
+	"display name" "Regorian"
 	government "Incipias"
-	pos -300 620
+	trade "Moclan Alloys" 250
+	trade "Drive Components" 300
+	pos -109.678 204.124
+	link Schedar
+	link Kamalid
+	link Tzenketh
+	link Otranta
+	link Sanctuary
+	link "Deep Region"
 	attributes "race world"
-	link "Velos"
-	link "Frontier Zone"
 	asteroids "small rock" 20 2.0
-	trade Food 231
-	trade Clothing 251
-	trade Electronics 831
-	trade Medical 777
 	minables iron 8 3.8
 	minables titanium 4 4.2
 	object
@@ -203,27 +320,49 @@ system "Tandoga"
 		distance 900
 		period 365
 
+	object "Tandoga II"
+		sprite planet/mars
+		distance 297
+		period 169
+	object "Tandoga III"
+		sprite planet/dust3
+		distance 1440
+		period 626
+	object "Tandoga IV"
+		sprite planet/jupiter
+		distance 2340
+		period 996
+		object "Tandoga IV a"
+			sprite planet/io
+			distance 421
+			period 60
+		object "Tandoga IV b"
+			sprite planet/europa
+			distance 702
+			period 90
 planet "Tandoga Prime"
+	"display name" "Regorian Prime"
 	attributes "incipias jungle urban"
 	landscape land/desert1
-	description `Tandoga Prime is a world of deep jungles and buried machines, settled by a species that no longer explains how its own equipment works. The Tandoga trade in things the Union does not have names for.`
-	spaceport `The spaceport is a cleared circle in the jungle, lit at night by bioluminescence the Tandoga did not install.`
+	description `Regorian Prime is a world of deep jungles and buried machines, settled by a species that no longer explains how its own equipment works. The Regorian trade in things the Union does not have names for.`
+	spaceport `The spaceport is a cleared circle in the jungle, lit at night by bioluminescence the Regorian did not install.`
 	shipyard "Basic Ships"
-	outfitter "Common Outfits"
-	bribe 0.05
+	outfitter "Planetary Union Fabricator"
+	bribe 0
 	security 0.7
 
 system "Kael"
+	"display name" "Dorahlian"
 	government "Pug"
-	pos 720 300
+	trade "Kaylon Processors" 350
+	trade "Retepsian Relics" 300
+	pos 147.436 121.614
+	link Parca
+	link "Botwin League"
+	link Kaylon
+	link "Deep Space"
 	attributes "race world"
-	link "Orville Space"
-	link "Ekos"
 	asteroids "small rock" 20 2.0
-	trade Food 231
-	trade Clothing 251
-	trade Electronics 831
-	trade Medical 777
 	minables iron 8 3.8
 	minables titanium 4 4.2
 	object
@@ -238,27 +377,51 @@ system "Kael"
 		distance 900
 		period 365
 
+	object "Kael II"
+		sprite planet/rock5
+		distance 297
+		period 169
+	object "Kael III"
+		sprite planet/dust3
+		distance 1440
+		period 626
+	object "Kael IV"
+		sprite planet/neptune
+		distance 2340
+		period 996
+		object "Kael IV a"
+			sprite planet/io
+			distance 421
+			period 60
+		object "Kael IV b"
+			sprite planet/callisto
+			distance 702
+			period 90
 planet "Kael"
-	attributes "pug urban wealthy"
+	"display name" "Dorahlian"
+	attributes "pug urban"
 	landscape land/dune1
-	description `Kael is a world of towers and loud arguments, governed by houses that settle their disputes by lot and their trade by volume. The Kael have opinions about everything and will share them at length.`
+	description `Dorahlian is a world of towers and loud arguments, governed by houses that settle their disputes by lot and their trade by volume. The Dorahlian have opinions about everything and will share them at length.`
 	spaceport `The spaceport is a place of constant negotiation, and the officials here will talk you into a deal you did not come for.`
 	shipyard "Basic Ships"
-	outfitter "Common Outfits"
-	bribe 0.05
+	outfitter "Planetary Union Fabricator"
+	bribe 0
 	security 0.7
 
 system "Goth"
+	"display name" "Nyxian"
 	government "Sheragi"
-	pos -700 200
-	attributes "race world"
-	link "Midgard System"
+	trade "Kamalid Cipher Plaques" 250
+	trade "Retepsian Spices" 200
+	pos -200.367 104.234
+	link Ankaa
 	link "Frontier Zone"
+	link "Deep Region"
+	link Otranta
+	link Silurians
+	link Alibar
+	attributes "race world"
 	asteroids "small rock" 20 2.0
-	trade Food 231
-	trade Clothing 251
-	trade Electronics 831
-	trade Medical 777
 	minables iron 8 3.8
 	minables titanium 4 4.2
 	object
@@ -273,27 +436,47 @@ system "Goth"
 		distance 900
 		period 365
 
+	object "Goth II"
+		sprite planet/rock12
+		distance 297
+		period 169
+	object "Goth III"
+		sprite planet/venus
+		distance 1440
+		period 626
+	object "Goth IV"
+		sprite planet/saturn
+		distance 2340
+		period 996
+		object "Goth IV a"
+			sprite planet/miranda
+			distance 421
+			period 60
+		object "Goth IV b"
+			sprite planet/oberon
+			distance 702
+			period 90
 planet "Gothar"
+	"display name" "Nyxia"
 	attributes "sheragi ruins urban"
 	landscape land/forest1
-	description `Gothar is a world of ruins and patient archaeologists, where the Goth dig up their own history and do not share what they find. Every city on Gothar was built on the ruins of a previous one.`
+	description `Nyxia is a world of ruins and patient archaeologists, where the Nyxians dig up their own history and do not share what they find. Every city on Nyxia was built on the ruins of a previous one.`
 	spaceport `The spaceport is a cleared landing field at the edge of an excavation, and the archaeologists will ask you not to park on anything.`
 	shipyard "Basic Ships"
-	outfitter "Common Outfits"
-	bribe 0.05
+	outfitter "Planetary Union Fabricator"
+	bribe 0
 	security 0.7
 
 system "Them"
+	"display name" "Eldorian"
 	government "Drak"
-	pos 820 -200
+	trade "Retepsian Relics" 300
+	trade "Kaylon Memories" 300
+	pos 173.125 3.304
+	link "Eneva Katta"
+	link "Calivon Reach"
 	attributes "race world"
-	link "Kaylon"
-	link "Deep Space"
 	asteroids "small rock" 20 2.0
-	trade Food 231
-	trade Clothing 251
-	trade Electronics 831
-	trade Medical 777
 	minables iron 8 3.8
 	minables titanium 4 4.2
 	object
@@ -308,27 +491,50 @@ system "Them"
 		distance 900
 		period 365
 
+	object "Them II"
+		sprite planet/rock12
+		distance 297
+		period 169
+	object "Them III"
+		sprite planet/venus
+		distance 1440
+		period 626
+	object "Them IV"
+		sprite planet/saturn
+		distance 2340
+		period 996
+		object "Them IV a"
+			sprite planet/tethys
+			distance 421
+			period 60
+		object "Them IV b"
+			sprite planet/ganymede
+			distance 702
+			period 90
 planet "Them Hold"
+	"display name" "Eldorian Hold"
 	attributes "drak urban frontier"
 	landscape land/beach1
-	description `Them Hold is a world the Them do not discuss. They do not build anything for the reason the Union would assume, and they do not explain what they build instead.`
-	spaceport `The spaceport is functional and unmarked, and the Them will tell you nothing about it.`
+	description `Eldorian Hold is a world the Eldorian do not discuss. They do not build anything for the reason the Union would assume, and they do not explain what they build instead.`
+	spaceport `The spaceport is functional and unmarked, and the Eldorian will tell you nothing about it.`
 	shipyard "Basic Ships"
-	outfitter "Common Outfits"
-	bribe 0.05
+	outfitter "Planetary Union Fabricator"
+	bribe 0
 	security 0.7
 
 system "Silurians"
+	"display name" "Frizzian"
 	government "Rulei"
-	pos -820 -100
+	trade "Kaylon Memories" 300
+	trade "Kaylon Processors" 350
+	pos -237.646 28.628
+	link Algol
+	link "Frontier Zone"
+	link Alibar
+	link Goth
+	link "Orfan Tribes"
 	attributes "race world"
-	link "Deep Region"
-	link "Midgard System"
 	asteroids "small rock" 20 2.0
-	trade Food 231
-	trade Clothing 251
-	trade Electronics 831
-	trade Medical 777
 	minables iron 8 3.8
 	minables titanium 4 4.2
 	object
@@ -343,27 +549,50 @@ system "Silurians"
 		distance 900
 		period 365
 
+	object "Silurians II"
+		sprite planet/mars
+		distance 297
+		period 169
+	object "Silurians III"
+		sprite planet/desert4
+		distance 1440
+		period 626
+	object "Silurians IV"
+		sprite planet/gas5
+		distance 2340
+		period 996
+		object "Silurians IV a"
+			sprite planet/rhea
+			distance 421
+			period 60
+		object "Silurians IV b"
+			sprite planet/titan
+			distance 702
+			period 90
 planet "Siluria"
+	"display name" "Frizzia"
 	attributes "rulei underground urban"
 	landscape land/fields1
-	description `Siluria is a world whose people live beneath the surface, in caverns the Silurians have occupied since before the Union had a navy. They rarely ask for help, which makes it notable when they do.`
+	description `Frizzia is a world whose people live beneath the surface, in caverns the Frizzians have occupied since before the Union had a navy. They rarely ask for help, which makes it notable when they do.`
 	spaceport `The spaceport is a lit cavern mouth, and the air inside is warmer than the world above it.`
 	shipyard "Basic Ships"
-	outfitter "Common Outfits"
-	bribe 0.05
+	outfitter "Planetary Union Fabricator"
+	bribe 0
 	security 0.7
 
 system "Bender"
+	"display name" "Sargun"
 	government "Vyrmeid"
-	pos 420 720
+	trade "Medical Supplies" 250
+	trade "Bioluminescent Algae" 200
+	pos 73.125 233.304
+	link "Successor Houses"
+	link Velos
+	link Kaylon
+	link Segesta
+	link "Botwin League"
 	attributes "race world"
-	link "Orville Space"
-	link "Velos"
 	asteroids "small rock" 20 2.0
-	trade Food 231
-	trade Clothing 251
-	trade Electronics 831
-	trade Medical 777
 	minables iron 8 3.8
 	minables titanium 4 4.2
 	object
@@ -378,27 +607,49 @@ system "Bender"
 		distance 900
 		period 365
 
+	object "Bender II"
+		sprite planet/mercury
+		distance 297
+		period 169
+	object "Bender III"
+		sprite planet/rock10
+		distance 1440
+		period 626
+	object "Bender IV"
+		sprite planet/saturn
+		distance 2340
+		period 996
+		object "Bender IV a"
+			sprite planet/rhea
+			distance 421
+			period 60
+		object "Bender IV b"
+			sprite planet/oberon
+			distance 702
+			period 90
 planet "Bender"
+	"display name" "Sargun"
 	attributes "vyrmeid factory urban"
 	landscape land/badlands1
-	description `Bender is a world of foundries and pride, where the Bender build the best machines in the sector and know it. Trade negotiations here are awkward in a way the Bender enjoy.`
-	spaceport `The spaceport is a foundry yard, and the Bender will inspect your ship before they let you dock.`
+	description `Sargun is a world of foundries and pride, where the Sargun build the best machines in the sector and know it. Trade negotiations here are awkward in a way the Sargun enjoy.`
+	spaceport `The spaceport is a foundry yard, and the Sargun will inspect your ship before they let you dock.`
 	shipyard "Basic Ships"
-	outfitter "Common Outfits"
-	bribe 0.05
+	outfitter "Planetary Union Fabricator"
+	bribe 0
 	security 0.7
 
 system "Tzenketh"
+	"display name" "Janisi"
 	government "Korath"
-	pos -520 700
+	trade "Moclan Alloys" 250
+	trade "Drive Components" 300
+	pos -152.052 223.543
+	link Mirach
+	link Tandoga
+	link Kamalid
+	link Otranta
 	attributes "race world"
-	link "Deep Region"
-	link "Frontier Zone"
 	asteroids "small rock" 20 2.0
-	trade Food 231
-	trade Clothing 251
-	trade Electronics 831
-	trade Medical 777
 	minables iron 8 3.8
 	minables titanium 4 4.2
 	object
@@ -413,27 +664,48 @@ system "Tzenketh"
 		distance 900
 		period 365
 
+	object "Tzenketh II"
+		sprite planet/rock12
+		distance 297
+		period 169
+	object "Tzenketh III"
+		sprite planet/dust3
+		distance 1440
+		period 626
+	object "Tzenketh IV"
+		sprite planet/neptune
+		distance 2340
+		period 996
+		object "Tzenketh IV a"
+			sprite planet/miranda
+			distance 421
+			period 60
+		object "Tzenketh IV b"
+			sprite planet/ganymede
+			distance 702
+			period 90
 planet "Tzenketh Prime"
+	"display name" "Janisi Prime"
 	attributes "korath factory volcanic"
 	landscape land/fog1
-	description `Tzenketh Prime is a forge world of ash and slag, where the Tzenketh have smelted metal since before the Union existed. The sky is permanently hazed by the exhaust of the industrial complexes that cover the equator.`
+	description `Janisi Prime is a forge world of ash and slag, where the Janisi have smelted metal since before the Union existed. The sky is permanently hazed by the exhaust of the industrial complexes that cover the equator.`
 	spaceport `The spaceport is built into the wall of a slag canyon, its docking arms hanging over a furnace that has been burning for a century.`
 	shipyard "Basic Ships"
-	outfitter "Common Outfits"
-	bribe 0.05
+	outfitter "Planetary Union Fabricator"
+	bribe 0
 	security 0.7
 
 system "Successor Houses"
 	government "Successor"
-	pos 200 820
+	trade "Drive Components" 300
+	trade "Kaylon Processors" 350
+	"display name" "Calivon"
+	pos 18.125 258.304
+	link Almach
+	link Velos
+	link Bender
 	attributes "race world"
-	link "Deep Space"
-	link "Orville Space"
 	asteroids "small rock" 20 2.0
-	trade Food 231
-	trade Clothing 251
-	trade Electronics 831
-	trade Medical 777
 	minables iron 8 3.8
 	minables titanium 4 4.2
 	object
@@ -448,13 +720,33 @@ system "Successor Houses"
 		distance 900
 		period 365
 
+	object "Successor Houses II"
+		sprite planet/rock5
+		distance 297
+		period 169
+	object "Successor Houses III"
+		sprite planet/rock10
+		distance 1440
+		period 626
+	object "Successor Houses IV"
+		sprite planet/gas10
+		distance 2340
+		period 996
+		object "Successor Houses IV a"
+			sprite planet/io
+			distance 421
+			period 60
+		object "Successor Houses IV b"
+			sprite planet/europa
+			distance 702
+			period 90
 planet "Successor Seat"
-	attributes "successor urban wealthy"
+	attributes "calivon urban"
 	landscape land/city5
-	description `Successor Seat is the collective capital of the Successor Houses, a world of inherited privilege and older claims. The houses that hold this region of space have held it since before the Union existed.`
-	spaceport `The spaceport flies the colours of every house with a claim on it, which means it flies a great many colours.`
+	description `Calivon Seat is a Calivon zoo world, off-limits to the Union Council (Admiral Tucker). Small red-skinned yellow-eyed Calivon use teleportation and holographic generators and regard inferior species as animals in the Calivon Zoo. Kaylon regard Calivon as equals.`
+	spaceport `The spaceport is a flat terrace above the zoo; Calivon teleportation arrays keep the habitats in view. Union entry is forbidden by Council order (Admiral Tucker).`
 	shipyard "Basic Ships"
-	outfitter "Common Outfits"
-	bribe 0.05
+	outfitter "Planetary Union Fabricator"
+	bribe 0
 	security 0.7
 

@@ -93,6 +93,10 @@ public:
 	const Point &Position() const;
 	// Get this system's government.
 	const Government *GetGovernment() const;
+	// Change which government controls this system. Used only by the galaxy
+	// simulation when a frontline system is taken over; planets without their own
+	// government follow automatically (see Planet::GetGovernment).
+	void SetGovernment(const Government *government);
 	// Get this system's map icons.
 	const std::vector<const Sprite *> &GetMapIcons() const;
 	// Get the name of the ambient audio to play in this system.
@@ -103,6 +107,9 @@ public:
 
 	// Get a list of systems you can travel to through hyperspace from here.
 	const std::set<const System *> &Links() const;
+	// The raw link graph, before jump-drive accessibility is applied. This is
+	// the right notion of "shares a border" for strategic questions.
+	const std::set<const System *> &AllLinks() const;
 	// Get a list of systems that can be jumped to from here with the given
 	// jump distance, whether or not there is a direct hyperspace link to them.
 	// If this system has its own jump range, then it will always return the

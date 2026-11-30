@@ -29,6 +29,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Galaxy.h"
 #include "GameEvent.h"
 #include "Gamerules.h"
+#include "GalaxyPolitics.h"
 #include "Government.h"
 #include "Hazard.h"
 #include "Interface.h"
@@ -141,6 +142,7 @@ private:
 	Set<Shop<Outfit>> outfitSales;
 	Set<Wormhole> wormholes;
 	Set<Gamerules> gamerulesPresets;
+	Set<GalaxyPolitics> galaxyPresets;
 
 	// This is used for speeding up the route calculations.
 	std::set<std::string> universeWormholeRequirements;

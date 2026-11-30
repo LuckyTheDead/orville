@@ -262,8 +262,8 @@ ship "Racing Flivver"
 		"AR120 Reverse Thruster"
 		"Volcano Afterburner"
 		
-	engine -16.5 26
-	engine 16.5 26
+	engine -14 26
+	engine 16 26
 	"reverse engine" -16.5 -11 0.8
 	"reverse engine" 16.5 -11 0.8
 	"steering engine" -16.5 26 0.8
@@ -345,7 +345,7 @@ ship "Emergency Shuttle"
 
 		"Hyperdrive"
 		
-	engine 0 26
+	engine 0 162
 		zoom 1.4
 	leak "leak" 40 50
 	explode "tiny explosion" 5

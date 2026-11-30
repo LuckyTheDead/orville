@@ -14,6 +14,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 */
 
 #include "OutfitterPanel.h"
+#include "RequisitionPanel.h"
 
 #include "text/Alignment.h"
 #include "comparators/BySeriesAndIndex.h"
@@ -25,6 +26,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/FontSet.h"
 #include "text/Format.h"
 #include "GameData.h"
+#include "Government.h"
 #include "Hardpoint.h"
 #include "Mission.h"
 #include "Outfit.h"
@@ -54,6 +56,17 @@ namespace {
 	// Label for the description field of the detail pane.
 	const string DESCRIPTION = "description";
 	const string LICENSE = " License";
+
+	// The name of the exchange resource used at the player's current port.
+	// There is no universal credit balance; each trading government uses its
+	// own resource, so user-facing messages name it.
+	string ExchangeLabel(const PlayerInfo &player)
+	{
+		const Government *gov = player.GetPlanet() ? player.GetPlanet()->GetGovernment() : nullptr;
+		if(gov && !gov->Economy().AllocationName().empty())
+			return gov->Economy().AllocationName();
+		return "exchange";
+	}
 
 	// Numeric parameters for the visibility checkboxes. Note the checkboxes already have some padding of their own.
 	const Point checkboxSize{20, 20};
@@ -366,6 +379,16 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 	if(!planet || !selectedOutfit)
 		return "No outfit selected.";
 
+	// Allocation economies (Union, Kaylon) issue outfits by requisition, not
+	// sale. Check this before the map and license special cases below, which
+	// would otherwise let a captain buy those outright.
+	if(fromLocation == OutfitLocation::Shop)
+	{
+		const Government *gov = planet->GetGovernment();
+		if(gov && !gov->Economy().CanPurchaseOutfit(player, *gov))
+			return "This outfit is issued by requisition, not sold. Use the Requisition screen.";
+	}
+
 	// Prevent coding up bad combinations.
 	if(fromLocation == toLocation)
 		throw runtime_error("unreachable; to and from are the same");
@@ -379,7 +402,7 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 		if(toLocation == OutfitLocation::Cargo || toLocation == OutfitLocation::Storage)
 			return "You cannot place maps into " + LocationName(toLocation) + ".";
 		bool mapMinables = selectedOutfit->Get("map minables");
-		if(mapSize > 0 && player.HasMapped(mapSize, mapMinables))
+		if(mapSize != 0 && player.HasMapped(mapSize, mapMinables))
 			return "You have already mapped all the systems shown by this map, so there is no reason to buy another.";
 		return true;
 	}
@@ -499,7 +522,7 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 			if(toLocation != OutfitLocation::Ship)
 			{
 				bool mapMinables = selectedOutfit->Get("map minables");
-				if(mapSize > 0 && player.HasMapped(mapSize, mapMinables))
+				if(mapSize != 0 && player.HasMapped(mapSize, mapMinables))
 					return {canSource, canPlace,
 						"You have already mapped all the systems shown by this map, "
 						"so there is no reason to buy another."};
@@ -511,19 +534,29 @@ ShopPanel::TransactionResult OutfitterPanel::CanMoveOutfit(OutfitLocation fromLo
 
 			// Determine what you will have to pay to buy this outfit.
 			int64_t cost = player.StockDepreciation().Value(selectedOutfit, day);
-			int64_t credits = player.Accounts().Credits();
-			if(cost > credits)
+			// Allocation economies (e.g. Kaylon, Union military) do not sell
+			// outfits for credits; they are issued through requisition.
+			if(const Government *gov = player.GetPlanet() ? player.GetPlanet()->GetGovernment() : nullptr)
+			{
+				if(!gov->Economy().CanPurchaseOutfit(player, *gov))
+					return {canSource, canPlace, gov->Economy().HasRequisitionCatalog()
+						? "This outfit is issued by requisition, not sold. Use the Requisition screen."
+						: "This outfit is not sold here."};
+				cost = static_cast<int64_t>(cost * gov->Economy().PriceMultiplier());
+			}
+			int64_t balance = player.PortBalance();
+			if(cost > balance)
 				return {canSource, canPlace,
-					"You don't have enough money to buy this outfit. You need a further " +
-					Format::CreditString(cost - credits)};
+					"You don't have enough " + ExchangeLabel(player) + " to buy this outfit. You need a further " +
+					Format::Number(cost - balance)};
 
 			// Add the cost to buy the required license.
 			int64_t licenseCost = LicenseCost(selectedOutfit, false);
-			if(cost + licenseCost > credits)
+			if(cost + licenseCost > balance)
 				return {canSource, canPlace,
-					"You don't have enough money to buy this outfit because you also need to buy a "
+					"You don't have enough " + ExchangeLabel(player) + " to buy this outfit because you also need to buy a " +
 					"license for it. You need a further " +
-					Format::CreditString(cost + licenseCost - credits)};
+					Format::Number(cost + licenseCost - balance)};
 
 			// Check that the player has any necessary licenses.
 			if(licenseCost < 0)
@@ -730,6 +763,11 @@ ShopPanel::TransactionResult OutfitterPanel::MoveOutfit(OutfitLocation fromLocat
 	const string &quantity = selectedQuantity->Text();
 	int howManyPer = quantity.empty() ? 1 : stoi(quantity);
 
+	// Government economic policy price multiplier (state-controlled markets).
+	double priceMult = 1.;
+	if(const Government *gov = player.GetPlanet() ? player.GetPlanet()->GetGovernment() : nullptr)
+		priceMult = gov->Economy().PriceMultiplier();
+
 	// Purchases are handled here.
 	if(fromLocation == OutfitLocation::Shop)
 	{
@@ -737,7 +775,7 @@ ShopPanel::TransactionResult OutfitterPanel::MoveOutfit(OutfitLocation fromLocat
 		int64_t licenseCost = LicenseCost(selectedOutfit, false);
 		if(licenseCost)
 		{
-			player.Accounts().AddCredits(-licenseCost);
+			player.SpendPort(licenseCost);
 			for(const string &licenseName : selectedOutfit->Licenses())
 				if(!player.HasLicense(licenseName))
 					player.AddLicense(licenseName);
@@ -749,7 +787,7 @@ ShopPanel::TransactionResult OutfitterPanel::MoveOutfit(OutfitLocation fromLocat
 		{
 			bool mapMinables = selectedOutfit->Get("map minables");
 			player.Map(mapSize, mapMinables);
-			player.Accounts().AddCredits(-selectedOutfit->Cost());
+			player.SpendPort(selectedOutfit->Cost());
 			return true;
 		}
 
@@ -757,18 +795,18 @@ ShopPanel::TransactionResult OutfitterPanel::MoveOutfit(OutfitLocation fromLocat
 		if(IsLicense(selectedOutfit->TrueName()))
 		{
 			player.AddLicense(LicenseRoot(selectedOutfit->TrueName()));
-			player.Accounts().AddCredits(-selectedOutfit->Cost());
+			player.SpendPort(selectedOutfit->Cost());
 			return true;
 		}
 
 		// Buy up to <multiplier> outfits in total from the shop.
-		int64_t cost = player.StockDepreciation().Value(selectedOutfit, day);
+		int64_t cost = static_cast<int64_t>(player.StockDepreciation().Value(selectedOutfit, day) * priceMult);
 
 		if(toLocation == OutfitLocation::Ship)
 		{
 			// Buy and install on the selected ships.
 			for(int i = howManyPer; i && (outfitter.Has(selectedOutfit) || player.Stock(selectedOutfit) > 0) &&
-				cost <= player.Accounts().Credits(); --i)
+				cost <= player.PortBalance(); --i)
 			{
 				// Find the ships with the fewest number of these outfits.
 				const vector<Ship *> shipsToOutfit = GetShipsToOutfit(true);
@@ -777,14 +815,14 @@ ShopPanel::TransactionResult OutfitterPanel::MoveOutfit(OutfitLocation fromLocat
 				for(Ship *ship : shipsToOutfit)
 				{
 					if(!(outfitter.Has(selectedOutfit) || player.Stock(selectedOutfit) > 0)
-							|| cost > player.Accounts().Credits())
+							|| cost > player.PortBalance())
 						// Out of stock or money.
 						break;
 
 					// Pay for it and remove it from available stock.
-					player.Accounts().AddCredits(-cost);
+					player.SpendPort(cost);
 					player.AddStock(selectedOutfit, -1);
-					cost = player.StockDepreciation().Value(selectedOutfit, day);
+					cost = static_cast<int64_t>(player.StockDepreciation().Value(selectedOutfit, day) * priceMult);
 
 					// Install it on this ship.
 					ship->AddOutfit(selectedOutfit, 1);
@@ -810,22 +848,22 @@ ShopPanel::TransactionResult OutfitterPanel::MoveOutfit(OutfitLocation fromLocat
 			}
 
 			// How much will it cost to buy all that we can fit?
-			int64_t price = player.StockDepreciation().Value(selectedOutfit, day, howManyPer);
+			int64_t price = static_cast<int64_t>(player.StockDepreciation().Value(selectedOutfit, day, howManyPer) * priceMult);
 
-			// Adjust the number to buy to stay within the player's available credits.
-			while(price > player.Accounts().Credits() && howManyPer)
+			// Adjust the number to buy to stay within the player's available exchange.
+			while(price > player.PortBalance() && howManyPer)
 			{
 				// The current cost is more than the amount of money the player has, so try a smaller amount.
 				if(!--howManyPer)
 					// If the smaller amount becomes zero, we're not able to do anything with cargo.
 					return "Cannot afford to buy this item and load into cargo.";
-				price = player.StockDepreciation().Value(selectedOutfit, day, howManyPer);
+				price = static_cast<int64_t>(player.StockDepreciation().Value(selectedOutfit, day, howManyPer) * priceMult);
 			}
 
 			if(howManyPer)
 			{
 				// Buy as many as can be paid for and will fit.
-				player.Accounts().AddCredits(-price);
+				player.SpendPort(price);
 				player.AddStock(selectedOutfit, -howManyPer);
 
 				// Put them into fleet cargo or planetary storage.
@@ -857,7 +895,7 @@ ShopPanel::TransactionResult OutfitterPanel::MoveOutfit(OutfitLocation fromLocat
 				{
 					// Do the sale.
 					int64_t price = player.FleetDepreciation().Value(selectedOutfit, day);
-					player.Accounts().AddCredits(price);
+					player.EarnPort(price);
 					player.AddStock(selectedOutfit, 1);
 				}
 				// If the context is uninstalling, move the outfit into Cargo or Storage.
@@ -916,7 +954,7 @@ ShopPanel::TransactionResult OutfitterPanel::MoveOutfit(OutfitLocation fromLocat
 						{
 							// Do the sale of the outfit's linked outfit.
 							int64_t price = player.FleetDepreciation().Value(linked, day, mustUninstall);
-							player.Accounts().AddCredits(price);
+							player.EarnPort(price);
 							player.AddStock(linked, mustUninstall);
 						}
 						// If the context is uninstalling, move the outfit's linked outfit into Cargo or Storage.
@@ -953,7 +991,7 @@ ShopPanel::TransactionResult OutfitterPanel::MoveOutfit(OutfitLocation fromLocat
 			// Do the sale.
 			howManyPer = hold.Remove(selectedOutfit, howManyPer);
 			int64_t price = player.FleetDepreciation().Value(selectedOutfit, day, howManyPer);
-			player.Accounts().AddCredits(price);
+			player.EarnPort(price);
 			player.AddStock(selectedOutfit, howManyPer);
 		}
 		else if(toLocation == OutfitLocation::Ship)
@@ -1223,7 +1261,7 @@ void OutfitterPanel::CheckRefill()
 			it.second = min(it.second, max(0, player.Stock(it.first)));
 		cost += player.StockDepreciation().Value(it.first, day, it.second);
 	}
-	if(!needed.empty() && cost < player.Accounts().Credits())
+	if(!needed.empty() && cost < player.PortBalance())
 	{
 		if(refillPref == Preferences::AmmoRefill::ASK || (cost && refillPref == Preferences::AmmoRefill::WHEN_FREE))
 		{
@@ -1265,7 +1303,7 @@ void OutfitterPanel::Refill()
 				if(neededAmmo && available > 0)
 				{
 					int64_t price = player.StockDepreciation().Value(outfit, day, available);
-					player.Accounts().AddCredits(-price);
+					player.SpendPort(price);
 					player.AddStock(outfit, -available);
 				}
 				ship->AddOutfit(outfit, available + fromStorage + fromCargo);
@@ -1359,13 +1397,22 @@ void OutfitterPanel::DrawButtons()
 	const Color &bright = *GameData::Colors().Get("bright");
 	const Color &dim = *GameData::Colors().Get("medium");
 
+	// Post-scarcity economies (Union, Kaylon) do not sell outfits; their
+	// catalog lives behind the requisition screen instead.
+	const Government *gov = player.GetPlanet() ? player.GetPlanet()->GetGovernment() : nullptr;
+	const bool canBuy = !gov || gov->Economy().CanPurchaseOutfit(player, *gov);
+	const bool canSell = !gov || (gov->Economy().salesEnabled && gov->Economy().TradesWithPlayer());
+	const bool hasCatalog = gov && gov->Economy().HasRequisitionCatalog();
+
 	// Draw the row for credits display.
 	const Point creditsPoint(
 		Screen::Right() - SIDEBAR_WIDTH + 10,
 		Screen::Bottom() - ButtonPanelHeight() + 10);
-	font.Draw("You have:", creditsPoint, dim);
-	const string credits = Format::CreditString(player.Accounts().Credits());
-	font.Draw({credits, {SIDEBAR_WIDTH - 20, Alignment::RIGHT}}, creditsPoint, bright);
+	font.Draw(hasCatalog && !canBuy ? "Allocation:" : "You have:", creditsPoint, dim);
+	string ledger = hasCatalog && !canBuy
+		? Format::Number(gov->Economy().Allocation(player))
+		: Format::Number(player.PortBalance());
+	font.Draw({ledger, {SIDEBAR_WIDTH - 20, Alignment::RIGHT}}, creditsPoint, bright);
 
 	// Draw the row for Fleet Cargo Space free.
 	const Point cargoPoint(
@@ -1379,15 +1426,24 @@ void OutfitterPanel::DrawButtons()
 	buttonZones.clear();
 
 	// Row 1.
-	DrawButton("_Buy", Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 0), buttonSize),
-		ButtonActive('b'), hoverButton == 'b', 'b');
+	if(canBuy)
+		DrawButton("_Buy", Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 0), buttonSize),
+			ButtonActive('b'), hoverButton == 'b', 'b');
+	else if(hasCatalog)
+		DrawButton("_Requisition", Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 0), buttonSize),
+			true, hoverButton == 'q', 'q');
 	DrawButton("_Install", Rectangle(Point(buttonCenterX + buttonOffsetX * 0, rowBaseY + rowOffsetY * 0), buttonSize),
 		ButtonActive('i'), hoverButton == 'i', 'i');
 	DrawButton("_Cargo", Rectangle(Point(buttonCenterX + buttonOffsetX * 1, rowBaseY + rowOffsetY * 0), buttonSize),
 		ButtonActive('c'), hoverButton == 'c', 'c');
+	// Allocation economies that still sell (unusual) get the extra catalog button.
+	if(canBuy && hasCatalog)
+		DrawButton("_Requisition", Rectangle(Point(buttonCenterX + buttonOffsetX * 2, rowBaseY + rowOffsetY * 0), buttonSize),
+			true, hoverButton == 'q', 'q');
 	// Row 2.
-	DrawButton("_Sell", Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 1), buttonSize),
-		ButtonActive('s'), hoverButton == 's', 's');
+	if(canSell)
+		DrawButton("_Sell", Rectangle(Point(buttonCenterX + buttonOffsetX * -1, rowBaseY + rowOffsetY * 1), buttonSize),
+			ButtonActive('s'), hoverButton == 's', 's');
 	DrawButton(!CanMoveOutfit(OutfitLocation::Ship, OutfitLocation::Storage) &&
 		CanMoveOutfit(OutfitLocation::Cargo, OutfitLocation::Storage) ? "_Unload" : "_Uninstall",
 		Rectangle(Point(buttonCenterX + buttonOffsetX * 0, rowBaseY + rowOffsetY * 1), buttonSize),
@@ -1426,7 +1482,7 @@ void OutfitterPanel::DrawButtons()
 		if(creditsTooltip.ShouldDraw())
 		{
 			creditsTooltip.SetZone(creditsBox);
-			creditsTooltip.SetText(Format::CreditString(player.Accounts().Credits(), false) + '\n' +
+			creditsTooltip.SetText(Format::Number(player.PortBalance()) + '\n' +
 				Format::MassString(player.Cargo().Free()) + " free out of " +
 				Format::MassString(player.Cargo().Size()) + " total capacity");
 			creditsTooltip.Draw();
@@ -1460,6 +1516,13 @@ ShopPanel::TransactionResult OutfitterPanel::HandleShortcuts(SDL_Keycode key)
 		if(!MoveOutfit(OutfitLocation::Cargo, OutfitLocation::Storage)
 				&& !MoveOutfit(OutfitLocation::Ship, OutfitLocation::Storage))
 			result = MoveOutfit(OutfitLocation::Shop, OutfitLocation::Storage, "store");
+	}
+	else if(key == 'q')
+	{
+		// Open the government's requisition screen (allocation economies).
+		if(const Government *gov = player.GetPlanet() ? player.GetPlanet()->GetGovernment() : nullptr)
+			if(gov->Economy().HasRequisitionCatalog())
+				RequisitionPanel::Open(GetUI(), player, *player.GetPlanet());
 	}
 	else if(key == 'c')
 	{

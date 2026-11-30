@@ -51,7 +51,7 @@ outfit "Small Shield Relay"
 	linked "Shield Relay Booster"
 	linked "Shield Relay Limiter"
 	description "This is Botwin equipment, built with a patience that the Union finds difficult to share."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 outfit "Large Shield Relay"
 	category "Systems"
@@ -67,7 +67,7 @@ outfit "Large Shield Relay"
 	linked "Shield Relay Booster"
 	linked "Shield Relay Limiter"
 	description "This is Botwin equipment, built with a patience that the Union finds difficult to share."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 
 
@@ -111,7 +111,7 @@ outfit "Small Nanite Fabricator"
 	linked "Nanite Enhancer"
 	linked "Nanite Limiter"
 	description "This is Botwin equipment, built with a patience that the Union finds difficult to share."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 outfit "Large Nanite Fabricator"
 	category "Systems"
@@ -127,7 +127,7 @@ outfit "Large Nanite Fabricator"
 	linked "Nanite Enhancer"
 	linked "Nanite Limiter"
 	description "This is Botwin equipment, built with a patience that the Union finds difficult to share."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 
 
@@ -157,7 +157,7 @@ outfit "Solar Cell"
 	"solar heat" 0.07
 	"solar cell" -1
 	description "This is Botwin equipment, built with a patience that the Union finds difficult to share."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 
@@ -201,7 +201,7 @@ outfit "Quark Reactor"
 	linked "Reactor Overclocker"
 	linked "Reactor Limiter"
 	description "This is Botwin equipment, built with a patience that the Union finds difficult to share."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 outfit "Electroweak Reactor"
 	category "Power"
@@ -217,7 +217,7 @@ outfit "Electroweak Reactor"
 	linked "Reactor Overclocker"
 	linked "Reactor Limiter"
 	description "This is Botwin equipment, built with a patience that the Union finds difficult to share."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 outfit "Dark Reactor"
 	category "Power"
@@ -233,7 +233,7 @@ outfit "Dark Reactor"
 	linked "Reactor Overclocker"
 	linked "Reactor Limiter"
 	description "This is Botwin equipment, built with a patience that the Union finds difficult to share."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 
 

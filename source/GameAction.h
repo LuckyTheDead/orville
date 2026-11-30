@@ -31,8 +31,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 class DataNode;
 class DataWriter;
 class GameEvent;
+class Government;
 class Mission;
 class Outfit;
+class Planet;
 class PlayerInfo;
 class Ship;
 class System;
@@ -103,6 +105,17 @@ private:
 	std::vector<Debt> debt;
 
 	std::optional<std::string> music;
+
+	// Diplomatic effects, applied through the galaxy simulation so they persist
+	// and change how factions behave (patrols, escorts, combat, exchange).
+	struct Diplomacy {
+		const Government *a = nullptr;
+		const Government *b = nullptr;
+		const Planet *planet = nullptr;
+		double value = 0.;
+		enum class Kind : int { RELATION, SET_RELATION, WAR, PEACE, STABILITY, UNREST, BLOCKADE } kind;
+	};
+	std::vector<Diplomacy> diplomacy;
 
 	std::set<const System *> mark;
 	std::map<std::string, std::set<const System *>> markOther;

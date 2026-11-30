@@ -12,12 +12,12 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 event "remembrance day"
-	date 19 2 3014
+	date 19 2 2421
 
 
 
 event "war begins"
-	date 4 7 3014
+	date 4 7 2421
 	system "Gamma Corvi"
 		government "Free Worlds"
 		fleet "Small Southern Merchants" 600
@@ -114,12 +114,12 @@ event "war begins"
 		spaceport `The Union Navy officers who are in charge here have no time for anyone who is not enlisted in the Union Navy and participating in the ongoing investigation.`
 		shipyard clear
 		outfitter clear
-		"required reputation" 100
+		"required reputation" 0
 	planet "Martini"
 		description `Martini is a world of exotic beaches and perfect weather. The Union's central bank and the Galactic Stock Exchange were previously headquartered here, before a terrorist attack destroyed them and a large portion of the capital city as well.`
 		description `	Currently, a massive rescue and evacuation operation is underway in and around the capital to find and treat survivors and contain the radiation. As to be expected, the planet's supplies are running dangerously low, and what remains of Martini's government has called for civilian ships to help deliver goods and provisions for the operation.`
 		spaceport `Instead of the immaculate spaceport that Martini once sported, this temporary spaceport consists of randomly-scattered makeshift landing areas, in order to support the large number of Union Navy and civilian ships assisting with the rescue and evacuation operation.`
-		"required reputation" 100
+		"required reputation" 0
 		security .9
 	planet "Bourne"
 		description `Bourne is a well-developed industrial world that was first settled four centuries ago. Its cities are home to some of the richest individuals in this section of the galaxy, but also home to tens of thousands of homeless people, and many others whose factory jobs are barely providing enough to make ends meet.`
@@ -127,7 +127,7 @@ event "war begins"
 		description `	Bourne is also the seat of government for the newly-formed Moclan Hegemony.`
 
 event "initial deployment 1"
-	date 24 7 3014
+	date 24 7 2421
 	system "Spica"
 		fleet "Small Southern Merchants" 1200
 		fleet "Large Southern Merchants" 1700
@@ -241,9 +241,9 @@ event "initial deployment 1"
 		description `	The Union Navy has recently requisitioned one of the abandoned mining towns and begun refurbishing it for a secure military base, with the mining tunnels used as deep underground bunkers.`
 
 event "initial deployment 2"
-	date 14 8 3014
+	date 14 8 2421
 	planet "Martini"
-		"required reputation" 10
+		"required reputation" 0
 	system "Izar"
 		fleet "Small Southern Merchants" 500
 		fleet "Large Southern Merchants" 1500
@@ -419,7 +419,7 @@ event "remove pirates from Ildaria"
 		remove fleet "Large Southern Pirates"
 
 event "initial deployment 3"
-	date 29 8 3014
+	date 29 8 2421
 	system "Zubenelgenubi"
 		fleet "Small Southern Merchants" 500
 		fleet "Large Southern Merchants" 900
@@ -671,9 +671,9 @@ event "southern carriers 4"
 			"Barb (Miner)" 2
 
 event "initial deployment 4"
-	date 17 9 3014
+	date 17 9 2421
 	planet "Geminus"
-		"required reputation" 10
+		"required reputation" 0
 	system "Sargas"
 		fleet "Small Southern Merchants" 600
 		fleet "Large Southern Merchants" 2500
@@ -1883,33 +1883,33 @@ event "fw armistice"
 	system "Graffias"
 		government "Republic"
 	planet "Martini"
-		"required reputation" 80
+		"required reputation" 0
 	planet "Thrall"
-		"required reputation" 30
+		"required reputation" 0
 	planet "Geminus"
-		"required reputation" 80
+		"required reputation" 0
 	planet "Hestia"
-		"required reputation" 40
+		"required reputation" 0
 	planet "Vinci"
-		"required reputation" 50
+		"required reputation" 0
 	planet "Vail"
-		"required reputation" 40
+		"required reputation" 0
 	planet "Calda"
-		"required reputation" 40
+		"required reputation" 0
 	planet "Pearl"
-		"required reputation" 50
+		"required reputation" 0
 	planet "Glory"
-		"required reputation" 60
+		"required reputation" 0
 	planet "Farseer"
-		"required reputation" 50
+		"required reputation" 0
 	planet "Pilot"
-		"required reputation" 100
+		"required reputation" 0
 	planet "Ada"
-		"required reputation" 60
+		"required reputation" 0
 	planet "Hermes"
-		"required reputation" 70
+		"required reputation" 0
 	planet "Mainsail"
-		"required reputation" 40
+		"required reputation" 0
 	system "Rutilicus"
 		fleet "Small Southern Merchants" 600
 		fleet "Large Southern Merchants" 2000
@@ -2286,7 +2286,7 @@ event "fw syndicate welcoming"
 			"Navy (Oathkeeper)" 0
 			"Pirate" -.4
 			"Korath" -.5
-		bribe .08
+		bribe 0
 	system "Algenib"
 		government "Syndicate (Extremist)"
 		fleet "Small Core Pirates" 1500
@@ -2976,33 +2976,33 @@ event "fwc peace with the navy"
 			fleet "Small Pug" 15
 			fleet "Large Pug" 3
 	planet "Martini"
-		"required reputation" 80
+		"required reputation" 0
 	planet "Thrall"
-		"required reputation" 30
+		"required reputation" 0
 	planet "Geminus"
-		"required reputation" 80
+		"required reputation" 0
 	planet "Hestia"
-		"required reputation" 40
+		"required reputation" 0
 	planet "Vinci"
-		"required reputation" 50
+		"required reputation" 0
 	planet "Vail"
-		"required reputation" 40
+		"required reputation" 0
 	planet "Calda"
-		"required reputation" 40
+		"required reputation" 0
 	planet "Pearl"
-		"required reputation" 50
+		"required reputation" 0
 	planet "Glory"
-		"required reputation" 60
+		"required reputation" 0
 	planet "Farseer"
-		"required reputation" 50
+		"required reputation" 0
 	planet "Pilot"
-		"required reputation" 100
+		"required reputation" 0
 	planet "Ada"
-		"required reputation" 60
+		"required reputation" 0
 	planet "Hermes"
-		"required reputation" 70
+		"required reputation" 0
 	planet "Mainsail"
-		"required reputation" 40
+		"required reputation" 0
 	system "Vega"
 		government "Pug"
 		fleet "Small Northern Merchants" 800

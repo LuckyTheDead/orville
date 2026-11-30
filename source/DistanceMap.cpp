@@ -28,8 +28,11 @@ using namespace std;
 
 
 // Find paths from the given system. If the given maximum count is above zero,
-// it is a limit on how many systems should be returned. If it is below zero
-// it specifies the maximum distance away that paths should be found.
+// it is a limit on how many systems should be returned. If it is below -1 it
+// specifies the maximum distance away, in system-position units, that paths
+// should be found. -1 means "no limit", which is what the mission and
+// location-filter code passes; treating that as a distance of 1 unit would
+// make every mission with a `distance` filter fail to find a destination.
 DistanceMap::DistanceMap(const System *center, int maxSystems, int maxDays)
 	: DistanceMap(center, WormholeStrategy::NONE, false, maxSystems, maxDays)
 {
@@ -42,8 +45,16 @@ DistanceMap::DistanceMap(const System *center, int maxSystems, int maxDays)
 DistanceMap::DistanceMap(const System *center, WormholeStrategy wormholeStrategy,
 		bool useJumpDrive, int maxSystems, int maxDays)
 	: center(center), maxSystems(maxSystems), maxDays(maxDays), wormholeStrategy(wormholeStrategy),
-			jumpRangeMax(useJumpDrive ? System::DEFAULT_NEIGHBOR_DISTANCE : 0.)
+		jumpRangeMax(useJumpDrive ? System::DEFAULT_NEIGHBOR_DISTANCE : 0.)
 {
+	// A system count below -1 means the value is a maximum distance instead.
+	// -1 is the "no limit" sentinel used throughout the mission code, so it
+	// must not be read as a distance.
+	if(maxSystems < -1)
+	{
+		maxDistance = -maxSystems;
+		this->maxSystems = -1;
+	}
 	Init();
 }
 
@@ -295,9 +306,18 @@ bool DistanceMap::Propagate(const RouteEdge &curEdge)
 			continue;
 
 		nextEdge.fuel += fuelCost;
+		// Track the total distance from the center, so a distance-limited map
+		// (a negative system count) can stop at the given radius.
+		if(maxDistance > 0.)
+			nextEdge.distance = curEdge.distance
+				+ (currentSystem->Position() - link->Position()).Length();
 
 		// Find out whether we already have a better path to this system
 		if(HasBetter(*link, nextEdge))
+			continue;
+
+		// If a distance limit is set, don't travel beyond it.
+		if(maxDistance > 0. && nextEdge.distance > maxDistance)
 			continue;
 
 		Add(*link, nextEdge);

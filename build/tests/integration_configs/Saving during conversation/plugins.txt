@@ -1,0 +1,2 @@
+state
+	integration-tests 1

@@ -29,6 +29,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Phrase.h"
 #include "Planet.h"
 #include "PlayerInfo.h"
+#include "Politics.h"
 #include "Random.h"
 #include "Ship.h"
 #include "ShipEvent.h"
@@ -42,6 +43,12 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 using namespace std;
 
 namespace {
+	// Exchange earned for completing a commission issued by a trading
+	// government. Deliberately small: exchange is also earned through the
+	// mission payment (see GameAction::Do), and both are spent at that
+	// government's own markets.
+	constexpr int64_t EXCHANGE_PER_MISSION = 5;
+
 	// Pick a random commodity that would make sense to be exported from the
 	// first system to the second.
 	const Trade::Commodity *PickCommodity(const System &from, const System &to)
@@ -789,6 +796,16 @@ const Ship *Mission::SourceShip() const
 
 
 
+const Government *Mission::SourceGovernment() const
+{
+	if(source)
+		if(const Government *gov = source->GetGovernment())
+			return gov;
+	return GameData::PlayerGovernment();
+}
+
+
+
 const Planet *Mission::Destination() const
 {
 	return destination;
@@ -1300,6 +1317,23 @@ bool Mission::Do(Trigger trigger, PlayerInfo &player, UI *ui, const shared_ptr<S
 	{
 		--player.Conditions()[trueName + ": active"];
 		++player.Conditions()[trueName + ": failed"];
+
+		// A failed commission costs the captain standing: reputation with
+		// the issuing government drops, and a Union captain who fails a
+		// Union commission is demoted one rank.
+		const Government *gov = source ? source->GetGovernment() : nullptr;
+		if(!gov)
+			gov = GameData::PlayerGovernment();
+		if(gov)
+		{
+			GameData::GetPolitics().AddReputation(gov, -0.05);
+			if(gov == GameData::PlayerGovernment())
+			{
+				const int rank = static_cast<int>(player.Conditions().Get("union rank"));
+				if(rank > 0)
+					player.Conditions().Set("union rank", rank - 1);
+			}
+		}
 	}
 	else if(trigger == ABORT)
 	{
@@ -1333,6 +1367,13 @@ bool Mission::Do(Trigger trigger, PlayerInfo &player, UI *ui, const shared_ptr<S
 	{
 		--player.Conditions()[trueName + ": active"];
 		++player.Conditions()[trueName + ": done"];
+
+		// Service to a trading government earns exchange in that government's
+		// own resource. The Union is excluded: it is post-scarcity and pays
+		// in allocation through its commissions rather than per mission.
+		if(const Government *gov = SourceGovernment())
+			if(gov != GameData::PlayerGovernment() && gov->Economy().HasAllocation())
+				gov->Economy().Earn(player, EXCHANGE_PER_MISSION);
 	}
 
 	// "Jobs" should never show dialogs when offered, nor should they call the
@@ -1479,6 +1520,24 @@ void Mission::Do(const ShipEvent &event, PlayerInfo &player, UI &ui)
 	for(NPC &npc : npcs)
 	{
 		bool isTarget = npc.Do(event, player, ui, this, isVisible);
+		// Interacting with one of this mission's targets gathers evidence:
+		// scanning it, boarding it, assisting it or disabling it. The count is
+		// stored as an ordinary player condition, so it persists in the save and
+		// can gate the completion conditions and any follow-up content.
+		if(isTarget && (event.Type() & (ShipEvent::SCAN_CARGO | ShipEvent::SCAN_OUTFITS
+				| ShipEvent::BOARD | ShipEvent::ASSIST | ShipEvent::DISABLE)))
+		{
+			const string key = trueName + ": evidence";
+			// The shipboard science department decides how much a single action
+			// teaches you, so a good team shortens an investigation instead of
+			// being a requirement for finishing one.
+			const int yield = EvidenceYield(player);
+			const int64_t count = player.Conditions().Get(key) + yield;
+			player.Conditions().Set(key, count);
+			Messages::Add({"Evidence logged for " + displayName + ": " + to_string(count)
+				+ (yield > 1 ? " (+" + to_string(yield - 1) + " from your science staff)." : "."),
+				GameData::MessageCategories().Get("normal")});
+		}
 		// If this event is a DESTROY or JUMP event for one of the NPCs in this mission, then
 		// recalculate all tracked NPC locations.
 		if((event.Type() & (ShipEvent::JUMP | ShipEvent::DESTROY)) && isTarget)

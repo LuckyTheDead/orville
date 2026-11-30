@@ -1,0 +1,13 @@
+# System display-name overrides.
+#
+# Loads after every other data directory (zz- sorts last), so these merge into
+# the stock systems without touching their keys, links, fleets or planets.
+#
+# Aldebaran is where the Union science station the first contract names --
+# "Epsilon 2" -- actually orbits. The map showed the star's stock name
+# ("Aldebaran") while the quest text and the planet card both say Epsilon 2,
+# which read as the quest sending you to the wrong place. The system is the
+# star the planet belongs to, so it takes the system-side name.
+
+system "Aldebaran"
+	"display name" "Epsilon"

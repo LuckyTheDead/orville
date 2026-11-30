@@ -40,10 +40,10 @@ using namespace std;
 // Call this every time the ship changes.
 // Panels that have scrolling abilities are not limited by space, allowing more detailed attributes.
 void ShipInfoDisplay::Update(const Ship &ship, const PlayerInfo &player, bool hasFleetCapacity,
-	bool descriptionCollapsed, bool scrollingPanel)
+	bool descriptionCollapsed, bool scrollingPanel, bool showCost)
 {
 	UpdateDescription(ship.Description(), ship.Attributes().Licenses(), true);
-	UpdateAttributes(ship, player, hasFleetCapacity, descriptionCollapsed, scrollingPanel);
+	UpdateAttributes(ship, player, hasFleetCapacity, descriptionCollapsed, scrollingPanel, showCost);
 	const Depreciation &depreciation = ship.IsYours() ? player.FleetDepreciation() : player.StockDepreciation();
 	UpdateOutfits(ship, player, depreciation);
 
@@ -128,7 +128,7 @@ void ShipInfoDisplay::DrawOutfits(const Point &topLeft) const
 
 
 void ShipInfoDisplay::UpdateAttributes(const Ship &ship, const PlayerInfo &player, bool hasFleetCapacity,
-	bool descriptionCollapsed, bool scrollingPanel)
+	bool descriptionCollapsed, bool scrollingPanel, bool showCost)
 {
 	bool isGeneric = ship.GivenName().empty() || ship.GetPlanet();
 
@@ -170,19 +170,22 @@ void ShipInfoDisplay::UpdateAttributes(const Ship &ship, const PlayerInfo &playe
 			}
 		}
 
-	int64_t fullCost = ship.Cost();
-	const Depreciation &depreciation = ship.IsYours() ? player.FleetDepreciation() : player.StockDepreciation();
-	int64_t depreciated = depreciation.Value(ship, player.GetDate().DaysSinceEpoch());
-	if(depreciated == fullCost)
-		attributeLabels.push_back("cost:");
-	else
+	if(showCost)
 	{
-		ostringstream out;
-		out << "cost (" << (100 * depreciated) / fullCost << "%):";
-		attributeLabels.push_back(out.str());
+		int64_t fullCost = ship.Cost();
+		const Depreciation &depreciation = ship.IsYours() ? player.FleetDepreciation() : player.StockDepreciation();
+		int64_t depreciated = depreciation.Value(ship, player.GetDate().DaysSinceEpoch());
+		if(depreciated == fullCost)
+			attributeLabels.push_back("cost:");
+		else
+		{
+			ostringstream out;
+			out << "cost (" << (100 * depreciated) / fullCost << "%):";
+			attributeLabels.push_back(out.str());
+		}
+		attributeValues.push_back(Format::AbbreviatedNumber(depreciated));
+		attributesHeight += 20;
 	}
-	attributeValues.push_back(Format::AbbreviatedNumber(depreciated));
-	attributesHeight += 20;
 
 	if(hasFleetCapacity)
 	{

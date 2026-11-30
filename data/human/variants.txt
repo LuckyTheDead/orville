@@ -127,6 +127,8 @@ ship "Arrow" "Arrow (Hai)"
 
 
 ship "Auxiliary" "Auxiliary (Mark II)"
+	engine -8 90
+	engine 7 89
 	outfits
 		"Sidewinder Missile Launcher" 2
 		"Sidewinder Missile" 90
@@ -150,6 +152,8 @@ ship "Auxiliary" "Auxiliary (Mark II)"
 ship "Auxiliary" "Auxiliary (Cargo Mark II)"
 	plural "Auxiliaries"
 	sprite "ship/auxiliaryc"
+	engine -7 37
+	engine 6 39
 	thumbnail "thumbnail/auxiliaryc"
 	add attributes
 		"bunks" -112
@@ -177,6 +181,8 @@ ship "Auxiliary" "Auxiliary (Cargo Mark II)"
 ship "Auxiliary" "Auxiliary (Transport Mark II)"
 	plural "Auxiliaries"
 	sprite "ship/auxiliaryt"
+	engine -6 28
+	engine 7 28
 	thumbnail "thumbnail/auxiliaryt"
 	add attributes
 		"bunks" 112
@@ -204,6 +210,8 @@ ship "Auxiliary" "Auxiliary (Transport Mark II)"
 ship "Auxiliary" "Auxiliary (Jump Transport)"
 	plural "Auxiliaries"
 	sprite "ship/auxiliaryt"
+	engine -6 28
+	engine 7 28
 	thumbnail "thumbnail/auxiliaryt"
 	"crew" 362
 	add attributes
@@ -226,12 +234,12 @@ ship "Auxiliary" "Auxiliary (Jump Transport)"
 		"A525 Atomic Steering"
 		"Laser Rifle" 362
 		"Fragmentation Grenades" 500
-	gun -12 -186
-	gun 12.5 -186
-	turret 0 -74 "Heavy Anti-Missile Turret"
-	turret 0 -17
+	gun -6 -9
+	gun 6 -9
+	turret 0 -9 "Heavy Anti-Missile Turret"
+	turret 0 -8.5
 	turret 0 20
-	turret 0 78 "Heavy Anti-Missile Turret"
+	turret 0 30 "Heavy Anti-Missile Turret"
 	bay "Fighter" 0 -74
 	bay "Fighter" 0 -17
 	bay "Fighter" 0 20
@@ -1103,6 +1111,10 @@ ship "Corvette" "Corvette (Speedy)"
 
 
 ship "Cruiser" "Cruiser (Heavy)"
+	engine -13 83
+	engine 14 85
+	engine -27 117
+	engine 29 117
 	outfits
 		"Heavy Rocket Launcher" 2
 		"Heavy Rocket" 40
@@ -1138,6 +1150,10 @@ ship "Cruiser" "Cruiser (Heavy)"
 
 
 ship "Cruiser" "Cruiser (Jump)"
+	engine -13 83
+	engine 14 85
+	engine -27 117
+	engine 29 117
 	outfits
 		"Particle Cannon" 4
 		"Electron Turret" 3
@@ -1169,6 +1185,10 @@ ship "Cruiser" "Cruiser (Jump)"
 
 
 ship "Cruiser" "Cruiser (Mark II)"
+	engine -13 83
+	engine 14 85
+	engine -27 117
+	engine 29 117
 	outfits
 		"Typhoon Launcher" 2
 		"Typhoon Torpedo" 60
@@ -1203,6 +1223,10 @@ ship "Cruiser" "Cruiser (Mark II)"
 
 
 ship "Cruiser" "Cruiser (Republic Intelligence)"
+	engine -13 83
+	engine 14 85
+	engine -27 117
+	engine 29 117
 	outfits
 		"Typhoon Launcher" 2
 		"Typhoon Torpedo" 60
@@ -1668,6 +1692,8 @@ ship "Flivver" "Flivver (Racing)"
 
 
 ship "Freighter" "Freighter (Miner A)"
+	engine -4 60
+	engine 4 64
 	outfits
 		"Mining Laser Turret"
 		"Tractor Beam" 2
@@ -1687,6 +1713,8 @@ ship "Freighter" "Freighter (Miner A)"
 
 
 ship "Freighter" "Freighter (Miner B)"
+	engine -4 60
+	engine 4 64
 	outfits
 		"Mining Laser Turret" 2
 		"Tractor Beam"
@@ -1706,6 +1734,8 @@ ship "Freighter" "Freighter (Miner B)"
 
 
 ship "Freighter" "Freighter (Fancy)"
+	engine -4 60
+	engine 4 64
 	outfits
 		"Laser Turret" 2
 		"Heavy Anti-Missile Turret"
@@ -1723,6 +1753,8 @@ ship "Freighter" "Freighter (Fancy)"
 
 
 ship "Freighter" "Freighter (Hai)"
+	engine -4 60
+	engine 4 64
 	outfits
 		"Pulse Turret"
 		"Laser Turret"
@@ -1741,6 +1773,8 @@ ship "Freighter" "Freighter (Hai)"
 
 
 ship "Freighter" "Freighter (Proton)"
+	engine -4 60
+	engine 4 64
 	outfits
 		"Proton Turret"
 		"Heavy Anti-Missile Turret"
@@ -1758,6 +1792,8 @@ ship "Freighter" "Freighter (Proton)"
 
 
 ship "Freighter" "Freighter (Secret Cargo)"
+	engine -4 60
+	engine 4 64
 	outfits
 		"Blaster Turret" 2
 		"Heavy Anti-Missile Turret"
@@ -1775,6 +1811,8 @@ ship "Freighter" "Freighter (Secret Cargo)"
 
 
 ship "Frigate" "Frigate (Republic Intelligence)"
+	engine -13 86
+	engine 13 86
 	outfits
 		"A370 Atomic Thruster"
 		"Blaster Turret" 2
@@ -1801,6 +1839,8 @@ ship "Frigate" "Frigate (Republic Intelligence)"
 
 
 ship "Frigate" "Frigate (Mark II)"
+	engine -13 86
+	engine 13 86
 	outfits
 		"Particle Cannon" 4
 		"Anti-Missile Turret"

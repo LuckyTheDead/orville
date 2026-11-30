@@ -86,7 +86,7 @@ ship "Asteroid Large 1"
 		"Asteroid Weapon Large" 2
 		"Asteroid Jump Drive"
 		
-	engine 0 0
+	engine 0 67
 		over
 	gun 0 0 "Asteroid Weapon Large"
 	gun 0 0 "Asteroid Weapon Large"
@@ -141,7 +141,7 @@ ship "Asteroid Large 2"
 		"Asteroid Weapon Large 4"
 		"Asteroid Jump Drive"
 		
-	engine 0 0
+	engine 0 67
 		over
 	gun 0 0 "Asteroid Weapon Large"
 	gun 0 0 "Asteroid Weapon Large 4"
@@ -194,7 +194,7 @@ ship "Asteroid Large 3"
 		"Asteroid Weapon Large 4" 2
 		"Asteroid Jump Drive"
 		
-	engine 0 0
+	engine 0 67
 		over
 	gun 0 0 "Asteroid Weapon Large 4"
 	gun 0 0 "Asteroid Weapon Large 4"
@@ -247,7 +247,7 @@ ship "Asteroid Large 4"
 		"Asteroid Weapon Large 3" 2
 		"Asteroid Jump Drive"
 		
-	engine 0 0
+	engine 0 67
 		over
 	gun 0 0 "Asteroid Weapon Large 3"
 	gun 0 0 "Asteroid Weapon Large 3"
@@ -300,7 +300,7 @@ ship "Asteroid Large 5"
 		"Asteroid Weapon Large 2" 2
 		"Asteroid Jump Drive"
 		
-	engine 0 0
+	engine 0 67
 		over
 	gun 0 0 "Asteroid Weapon Large 2"
 	gun 0 0 "Asteroid Weapon Large 2"
@@ -353,7 +353,7 @@ ship "Asteroid Medium"
 		"Asteroid Weapon Large 2"
 		"Asteroid Jump Drive"
 		
-	engine 0 0
+	engine 0 67
 		over
 	gun 0 0 "Asteroid Weapon Large 2"
 	turret 0 0 "Asteroid Anti-Missile 2"
@@ -404,7 +404,7 @@ ship "Asteroid Young 1"
 		"Asteroid Weapon Small"
 		"Asteroid Jump Drive"
 		
-	engine 0 0
+	engine 0 67
 		over
 	gun 0 0 "Asteroid Weapon Small"
 	turret 0 0 "Asteroid Anti-Missile 2"
@@ -455,7 +455,7 @@ ship "Asteroid Young 2"
 		"Asteroid Weapon Small"
 		"Asteroid Jump Drive"
 		
-	engine 0 0
+	engine 0 67
 		over
 	gun 0 0 "Asteroid Weapon Small"
 	turret 0 0 "Asteroid Anti-Missile 2"
@@ -506,7 +506,7 @@ ship "Asteroid Young 3"
 		"Asteroid Weapon Small"
 		"Asteroid Jump Drive"
 		
-	engine 0 0
+	engine 0 67
 		over
 	gun 0 0 "Asteroid Weapon Small"
 	turret 0 0 "Asteroid Anti-Missile 2"
@@ -557,7 +557,7 @@ ship "Asteroid Young 4"
 		"Asteroid Weapon Small"
 		"Asteroid Jump Drive"
 		
-	engine 0 0
+	engine 0 67
 		over
 	gun 0 0 "Asteroid Weapon Small"
 	turret 0 0 "Asteroid Anti-Missile 2"

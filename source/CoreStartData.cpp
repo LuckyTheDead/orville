@@ -114,6 +114,12 @@ bool CoreStartData::LoadChild(const DataNode &child, bool isAdd)
 		planet = GameData::Planets().Get(value);
 	else if(key == "account")
 		accounts.Load(child, !isAdd);
+	else if(key == "crew")
+	{
+		for(const DataNode &grand : child)
+			if(grand.Token(0) == "member")
+				crew.emplace_back().Load(grand);
+	}
 	else
 		return false;
 

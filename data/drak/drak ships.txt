@@ -69,10 +69,10 @@ ship "Archon"
 		"Hyperdrive"
 		"Jump Drive"
 	
-	engine -17 92
-	engine 17 92
-	gun 0 -74 "Drak Antimatter Cannon"
-	gun 0 -74 "Drak Antimatter Cannon (Augmented)"
+	engine -7 45
+	engine 8 45
+	gun 0 -37 "Drak Antimatter Cannon"
+	gun 0 -37 "Drak Antimatter Cannon (Augmented)"
 	turret 0 -10 "Drak Anti-Missile Field"
 	turret 0 -10 "Drak Anti-Missile Field"
 	turret 0 -10 "Drak Anti-Missile Field (Augmented)"
@@ -82,34 +82,40 @@ ship "Archon"
 	turret 0 -10 "Drak Draining Field"
 	turret 0 -10 "Drak Draining Field (Augmented)"
 		under
-	turret -40 -13 "Drak Turret"
-	turret -40 -13 "Drak Turret (Augmented)"
+	turret -20 -6.5 "Drak Turret"
+	turret -20 -6.5 "Drak Turret (Augmented)"
 		under
-	turret 40 -13 "Drak Turret"
-	turret 40 -13 "Drak Turret (Augmented)"
+	turret 20 -6.5 "Drak Turret"
+	turret 20 -6.5 "Drak Turret (Augmented)"
 		under
-	turret 0 81 "Drak Turret"
-	turret 0 81 "Drak Turret (Augmented)"
+	turret 0 40.5 "Drak Turret"
+	turret 0 40.5 "Drak Turret (Augmented)"
 		under
-	turret -55 16 "Drak Distancer"
-	turret 55 16 "Drak Distancer"
+	turret -20 8 "Drak Distancer"
+	turret 20 7 "Drak Distancer"
 	"final explode" "archon a teleport"
 	description "Archon is a Unclassified of the Them, and the Them have been flying it for longer than the Union has been keeping records."
 
 ship "Archon" "Archon B"
 	"never disabled"
 	sprite "ship/archon b"
+	engine -7 74
+	engine 8 71
 		"frame rate" 0.87
 	"final explode" "archon b teleport"
 
 ship "Archon" "Archon C"
 	"never disabled"
 	sprite "ship/archon c"
+	engine -5 39
+	engine 5 41
 		"frame rate" 0.87
 	"final explode" "archon c teleport"
 
 ship "Archon" "Archon (Cloaked)"
 	sprite "ship/archon c"
+	engine -5 39
+	engine 5 41
 		"frame rate" 0.87
 	"never disabled"
 	add attributes
@@ -121,6 +127,8 @@ ship "Archon" "Archon (Cloaked)"
 
 ship "Archon" "Archon (Hyperdrive Cloaked)"
 	sprite "ship/archon b"
+	engine -7 74
+	engine 8 71
 		"frame rate" 0.87
 	"never disabled"
 	add attributes

@@ -16,6 +16,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #pragma once
 
 #include "Panel.h"
+#include "Trade.h"
+
+#include <vector>
 
 class Planet;
 class PlayerInfo;
@@ -40,6 +43,7 @@ protected:
 	// Only override the ones you need; the default action is to return false.
 	virtual bool KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool isNewPress) override;
 	virtual bool Click(int x, int y, MouseButton button, int clicks) override;
+	virtual bool Scroll(double dx, double dy) override;
 
 
 private:
@@ -49,11 +53,15 @@ private:
 	void StoreOutfitsFromCargo() const;
 
 
-private:
+	private:
 	PlayerInfo &player;
 	const Planet &planet;
 	const System &system;
+	// Tradeable commodities only; replicable goods (food, clothing) are
+	// produced on demand and never appear on the trade panel.
+	std::vector<const Trade::Commodity *> commodities;
 	const int COMMODITY_COUNT;
+	int scrollOffset = 0;
 	// There are multiple requirements to selling or storing outfits. This caches the calculation in Step().
 	bool canSellOutfits = false;
 	bool canStoreOutfits = false;

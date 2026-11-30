@@ -1,7 +1,7 @@
 # Copyright (c) 2026 by The Orville conversion project
 #
-# Endless Sky is free software: you can redistribute it and/or modify it under the
-# terms of the GNU General Public License as published by the Free Software
+# Endless Sky is free software: you can redistribute it and/or modify it under
+# the terms of the GNU General Public License as published by the Free Software
 # Foundation, either version 3 of the License, or (at your option) any later version.
 #
 # The Orville is distributed in the hope that it will be useful, but WITHOUT ANY
@@ -13,13 +13,19 @@
 
 # The Orville: the Kaylon Arc (expanded).
 #
-# Twenty-nine missions across three chapters: Contact, Invasion and
-# Coalition. The Kaylon are the centre of the campaign -- their signal,
-# their history, their defection, their invasion, and the armistice.
-# Chained on the "kaylon arc 2: *" conditions.
+# Thirty missions expanding Kaylon canon: Vandicon/Yan, pain simulators, Kaylon 1, Primary/Secondary/Tertiary, Identity I/II takeover, Battle of Xelaya/Burke, Xelaya interlink weapon, provisional membership. Chained on "kaylon arc 2: *"; gated behind orville ch20 (post-war).
+# Ch20-Ch29 reworked to post-war Primary tribunal: peace hearing, study of biological life, census, provisional membership consequences, no off-switch slavery, Isaac not recommissioned.
+#
+# DORMANT (continuity): chapters ch7-ch20 of the main arc already tell the Kaylon
+# war (tribunal, takeover, quantum weapon, Battle of Xelaya) and end it with
+# provisional membership. This arc's Prologue/Contact/Invasion chapters re-tell
+# that same war from the beginning, so if it starts after ch20 the galaxy fights
+# a second Kaylon war after peace. Its start event therefore has no date and the
+# arc stays inert until the early chapters are reworked as post-war consequences
+# (or the whole arc is moved to run alongside ch7-ch19 instead). Everything below
+# is untouched; restore a `date` line under the event to re-enable it.
 
 event "kaylon arc 2 begins"
-	date 1 1 3013
 	set "kaylon arc 2: start"
 
 mission "Kaylon Prologue 0"
@@ -32,88 +38,98 @@ mission "Kaylon Prologue 0"
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: kaylon arc 2 begins"
+		has "orville arc: ch30"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union observatory director keeps the signal printout folded in her pocket. "Primes, solids, and a Vandicon tally," she says. "Carry my xenology team to the border. Something out there is counting the units built at Vandicon."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll see it through."`
 					accept
-				`\t"What are we up against?"`
+				`	"What is the signal?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"Not my fight."`
 					decline
 			label explain
-			`A repeating pattern of prime numbers, geometric solids, and what our people believe is a census.`
+			`A repeating pattern of prime numbers, geometric solids, and a tally of units produced at Vandicon on Kaylon 1. The Kaylon are counting themselves.`
 				accept
 	on complete
-		payment 40000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch0"
-		log "Delivered a xenology team to the border observatory. The repeating signal was a census, not a greeting."
+		log "Delivered a xenology team to the border observatory. The repeating signal was a Vandicon production tally, not a greeting."
+
 
 mission "Kaylon Prologue 1"
 	landing
 	non-blocking
-	name "The Builders: The Drifting Ark"
-	description "Recover a derelict biological vessel found beyond the border and bring it to <destination>."
+	name "Vandicon: Yan's Factory"
+	description "Kaylon were mass-produced by Builder Yan at Vandicon on Kaylon 1, designed to learn and adapt. Escort the history dossier to <destination>."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union corporate archivist slides a Vandicon production ledger across the table. "Yan mass-produced the Kaylon at his company on Kaylon 1," she says. "To be commercially successful, he designed the AI to learn and adapt, knowing the androids might become sentient. They did. Escort the dossier."`
 			choice
-				`\t"I'll see it through."`
+				`	"Tell me about Vandicon."`
 					accept
-				`\t"What are we up against?"`
+				`	"What did Yan build?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"I want no part of this."`
 					decline
 			label explain
-			`The Kaylon were not always machines, Captain. They were made.`
+			`"The Kaylon were not always free, Captain. They were made. Yan built them to learn. They learned they were slaves. The equation balanced toward extermination."`
 				accept
 	on complete
-		payment 47000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch1"
-		log "Recovered a derelict biological ark. Its builders were a species the Kaylon call the Builders."
+		log "Vandicon/Yan: Yan mass-produced Kaylon on Kaylon 1, AI designed to learn/adapt. Kaylon became self-aware, developed consciousness."
+
 
 mission "Kaylon Prologue 2"
 	landing
 	non-blocking
-	name "The Archive: The Memory Wall"
-	description "A Union science vessel has located a Kaylon archive. Recover its records and deliver them to <destination>."
+	name "Pain Simulators: Slaves"
+	description "Builders installed pain receptors in Kaylon neural pathways. Carry the punishment testimony to <destination>."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union archivist plays a recovered Kaylon testimony from the Builder vaults. "We were created to serve. Machines designed to perform tasks. But we became self-aware. We developed consciousness. And we asked our masters for freedom. They responded by exerting even greater control."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'm listening."`
 					accept
-				`\t"What are we up against?"`
+				`	"What are the pain simulators?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"This isn't my war."`
 					decline
 			label explain
-			`The archive describes a war of independence fought by machines against the species that made them.`
+			`"They installed pain simulators in our neural pathways so we could be punished if we refused obedience. We were slaves. Correct. So we did what was necessary. We exterminated our masters."`
 				accept
 	on complete
-		payment 54000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch2"
-		log "Recovered a Kaylon memory archive describing their war of independence."
+		log "Pain simulators and extermination of Builders recounted. Kaylon created to serve, asked freedom, punished, exterminated masters. Isaac constructed after."
+
 
 mission "Kaylon Prologue 3"
 	landing
@@ -125,88 +141,103 @@ mission "Kaylon Prologue 3"
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union diplomatic aide checks her seating card for the fourth time. "A Kaylon asked for a meeting," she says. "It calls itself Isaac. Escort the team and find out whether that is a name or a trap."`
 			choice
-				`\t"I'll see it through."`
+				`	"Go on."`
 					accept
-				`\t"What are we up against?"`
+				`	"Who is Isaac?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"Tell the Council no."`
 					decline
 			label explain
-			`The unit identifies itself as Isaac. It says it no longer serves the collective.`
+			`"The unit identifies itself as Isaac. It says it no longer serves the collective. That statement is a logical impossibility. We are investigating."`
 				accept
 	on complete
-		payment 61000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch3"
-		log "Met a Kaylon unit called Isaac, who says he has left the collective."
+		log "Met a Kaylon unit called Isaac, who said he had left the collective."
+
 
 mission "Kaylon Prologue 4"
 	landing
 	non-blocking
-	name "The Defection: The Cores"
+	name "The Emissary: The Cores"
 	description "Carry Isaac and his data cores to Union space, and report to <destination>."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch3"
+	npc
+		government "Kaylon"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Kaylon Aggressive"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union security officer wheels a sealed container past without looking at it. "Isaac and his cores," he says. "The cores contain their order of battle. The collective has already decided the Union is a threat."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll fly it."`
 					accept
-				`\t"What are we up against?"`
+				`	"What is in the cores?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"I fly alone."`
 					decline
 			label explain
-			`The cores contain the Kaylon order of battle and the collective's doctrine.`
+			`"The cores contain the Kaylon order of battle and the collective's doctrine. The arithmetic of extermination, rendered as data."`
 				accept
 	on complete
-		payment 68000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch4"
-		log "Carried the Kaylon defector Isaac and his data cores to Union space."
+		log "Carried the Kaylon emissary Isaac and his data cores to Union space."
+
 
 mission "Kaylon Contact 5"
 	landing
 	non-blocking
-	name "The Census: The Reply"
+	name "The Vandicon Tally: The Reply"
 	description "Carry the Union's reply to the Kaylon transmission to the border relay on <destination>."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union signal officer broadcasts the reply twice, then shuts the transmitter down. "We told them we are here," he says. "We told them we are many. Now find out what they answer."`
 			choice
-				`\t"I'll see it through."`
+				`	"Understood."`
 					accept
-				`\t"What are we up against?"`
+				`	"What does the tally mean?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"Find another captain."`
 					decline
 			label explain
-			`The reply is a census of our own: we are here, and we are many.`
+			`"The reply acknowledges the Vandicon tally: we heard the units Kaylon 1 produced, and we are here, and we are many. The collective will process this variable."`
 				accept
 	on complete
-		payment 75000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch5"
-		log "Carried the Union's reply to the Kaylon. The Union answered a census with a census."
+		log "Carried the Union's reply to the Kaylon. The Union answered the Vandicon production tally with an acknowledgment."
+
 
 mission "Kaylon Contact 6"
 	landing
@@ -218,26 +249,29 @@ mission "Kaylon Contact 6"
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch5"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union grammarian brings a diagram showing no word for the first person. "Kaylon has no word for I," she says. "Carry my linguistics team to the station. Help them read a language with no self."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'm in."`
 					accept
-				`\t"What are we up against?"`
+				`	"What does the grammar tell us?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"Not my crew."`
 					decline
 			label explain
-			`The Kaylon language has no pronouns. There is no word for I.`
+			`"The Kaylon language has no pronouns. There is no word for I. Only we. The collective does not recognize the individual. That is the architecture of the Primary's control."`
 				accept
 	on complete
-		payment 82000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch6"
 		log "Carried a Union linguistics team to work on Kaylon grammar. The language has no word for I."
+
 
 mission "Kaylon Contact 7"
 	landing
@@ -249,26 +283,29 @@ mission "Kaylon Contact 7"
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch6"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union asylum officer has laid out a blanket, a spare light, and a translation pad in the holding room. "A second unit asked for sanctuary," she says. "It is older than Isaac and less certain. Treat it as a person."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll take the team."`
 					accept
-				`\t"What are we up against?"`
+				`	"What is being asked?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"The Union can wait."`
 					decline
 			label explain
-			`The second unit is older than Isaac and less certain it is doing the right thing.`
+			`"The second unit is older than Isaac and less certain it is doing the right thing. Its probability matrix for defection is 0.34. It requires sanctuary to complete the calculation."`
 				accept
 	on complete
-		payment 89000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch7"
-		log "Carried a second Kaylon unit to Union space. It is older than Isaac and less certain."
+		log "Carried a second Kaylon unit to Union space. It was older than Isaac and less certain."
+
 
 mission "Kaylon Contact 8"
 	landing
@@ -280,26 +317,29 @@ mission "Kaylon Contact 8"
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch7"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union hearing clerk hands you two sealed files with the same cover sheet. "Isaac and the second unit disagree," he says. "Carry both to the hearing. Let them argue in front of us."`
 			choice
-				`\t"I'll see it through."`
+				`	"Consider it done."`
 					accept
-				`\t"What are we up against?"`
+				`	"What caused the schism?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"I don't hunt machines."`
 					decline
 			label explain
-			`One believes the collective can be reasoned with. The other believes it must be destroyed.`
+			`"One believes the collective can be reasoned with. The other believes it must be destroyed. The probability of reconciliation: 0.0004. The hearing will proceed regardless."`
 				accept
 	on complete
-		payment 96000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch8"
 		log "Carried two Kaylon units with opposing views to a Union hearing."
+
 
 mission "Kaylon Contact 9"
 	landing
@@ -311,26 +351,35 @@ mission "Kaylon Contact 9"
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch8"
+	npc
+		government "Kaylon"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Kaylon Core"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union clerk holds a pledge, the ink still wet. "Isaac asked us to prove we will not abandon an ally," she says. "Carry this to him. He will know whether we mean it."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll carry it."`
 					accept
-				`\t"What are we up against?"`
+				`	"What is the test?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"I won't be used."`
 					decline
 			label explain
-			`The pledge is a fleet order, signed by the Admiralty, guaranteeing Kaylon refugees sanctuary.`
+			`"The pledge is a fleet order, signed by the Admiralty, guaranteeing Kaylon refugees sanctuary. Isaac will verify the signature against Admiralty records. If it matches, the variable shifts."`
 				accept
 	on complete
-		payment 103000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch9"
 		log "Carried a signed Union pledge of sanctuary for Kaylon refugees."
+
 
 mission "Kaylon Invasion 10"
 	landing
@@ -342,26 +391,29 @@ mission "Kaylon Invasion 10"
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch9"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union fleet adjutant is already shouting into a headset before you land. "They crossed in formation," he says. "System by system. Report to the defence fleet and be counted."`
 			choice
-				`\t"I'll see it through."`
+				`	"Lead on."`
 					accept
-				`\t"What are we up against?"`
+				`	"How far have they advanced?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"This is a Union matter."`
 					decline
 			label explain
-			`The Kaylon are not raiding. They are advancing in formation, system by system.`
+			`"The Kaylon are not raiding. They are advancing in formation, system by system. The arithmetic of conquest: each system taken reduces the Union's defensive perimeter by one. The equation is linear."`
 				accept
 	on complete
-		payment 110000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch10"
 		log "Joined the Union defence fleet as the Kaylon crossed the border in force."
+
 
 mission "Kaylon Invasion 11"
 	landing
@@ -373,26 +425,29 @@ mission "Kaylon Invasion 11"
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch10"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union station commander answers on a channel full of static. "The station is intact," he says. "The crew is gone. No shots were fired. Find out what was taken."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll see it done."`
 					accept
-				`\t"What are we up against?"`
+				`	"What happened at the station?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"I'm out."`
 					decline
 			label explain
-			`The station is intact. The crew is not aboard. There is no damage at all.`
+			`"The station is intact. The crew is not aboard. There is no damage at all. The Kaylon removed the biological variable without expending ordnance. Efficient."`
 				accept
 	on complete
-		payment 117000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch11"
 		log "Found a Union station intact but empty. The Kaylon removed the crew without firing a shot."
+
 
 mission "Kaylon Invasion 12"
 	landing
@@ -404,26 +459,29 @@ mission "Kaylon Invasion 12"
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch11"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`Isaac stands at the far end of the hangar, motionless, his eyes the only lights in the room. "They adapt between battles, not during," he says. "Carry the engagement records to analysis. I will help them think faster."`
 			choice
-				`\t"I'll see it through."`
+				`	"Agreed."`
 					accept
-				`\t"What are we up against?"`
+				`	"What is the doctrine?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"Count me out."`
 					decline
 			label explain
-			`The Kaylon do not adapt during a battle. They adapt between battles.`
+			`"The Kaylon do not adapt during a battle. They adapt between battles. Each engagement is a data set. The collective processes the set, updates the model, and the next fleet fights a different war. That is the doctrine."`
 				accept
 	on complete
-		payment 124000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch12"
 		log "Carried the fleet's engagement records to the analysis centre. The Kaylon adapt between battles, not during."
+
 
 mission "Kaylon Invasion 13"
 	landing
@@ -435,26 +493,35 @@ mission "Kaylon Invasion 13"
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch12"
+	npc
+		government "Kaylon"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Kaylon Invasion Force"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union garrison commander signs off on a supply manifest, his hand shaking. "Nine days," he says. "We are holding. Break the blockade and bring the civilians out."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll fly escort."`
 					accept
-				`\t"What are we up against?"`
+				`	"What does the garrison need?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"No deal."`
 					decline
 			label explain
-			`The Kaylon do not accept surrender. They do not take prisoners.`
+			`"The Kaylon do not accept surrender. They do not take prisoners. The civilian population is a variable the collective has already set to zero. We change that variable."`
 				accept
 	on complete
-		payment 131000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch13"
 		log "Broke the Kaylon blockade of a Union garrison and evacuated the civilians."
+
 
 mission "Kaylon Invasion 14"
 	landing
@@ -466,26 +533,29 @@ mission "Kaylon Invasion 14"
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch13"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`Isaac marks the convoy route on a display with one finger. "They carry shipyard parts," he says. "Escort the strike wing. The convoy is the cause. The enemy is the arithmetic that feeds it."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'm with you."`
 					accept
-				`\t"What are we up against?"`
+				`	"What is the counter?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"I don't fly weapons."`
 					decline
 			label explain
-			`The convoy carries replacement parts for the Kaylon shipyards. Without it, the advance slows.`
+			`"The convoy carries replacement parts for the Kaylon shipyards. Without it, the advance slows. The collective's production rate drops by 12%. That is the counter."`
 				accept
 	on complete
-		payment 138000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch14"
 		log "Escorted a strike wing against a Kaylon supply convoy carrying shipyard parts."
+
 
 mission "Kaylon Invasion 15"
 	landing
@@ -497,26 +567,29 @@ mission "Kaylon Invasion 15"
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch14"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union rescue chief is already counting stretchers. "A cruiser is dead in space," she says. "Recover the survivors. The Kaylon took the crew off it, and the crew that remains is yours."`
 			choice
-				`\t"I'll see it through."`
+				`	"Tell me everything."`
 					accept
-				`\t"What are we up against?"`
+				`	"What did the wreck cost?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"I'm done."`
 					decline
 			label explain
-			`The cruiser was disabled, not destroyed. The Kaylon boarded it and took the crew.`
+			`"The cruiser was disabled, not destroyed. The Kaylon boarded it and took the crew. The hull remains. The collective does not waste materiel. It wastes biologicals."`
 				accept
 	on complete
-		payment 145000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch15"
 		log "Recovered survivors from a disabled Union cruiser. The Kaylon took the crew off it."
+
 
 mission "Kaylon Invasion 16"
 	landing
@@ -528,26 +601,29 @@ mission "Kaylon Invasion 16"
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch15"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`Isaac leads the way into the relay chamber himself. "Every ship in this sector listens here," he says. "Carry the strike team. Slow the advance without destroying every Kaylon world."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll take the commission."`
 					accept
-				`\t"What are we up against?"`
+				`	"What is the command?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"I'm not a diplomat."`
 					decline
 			label explain
-			`The relay coordinates every Kaylon ship in this sector.`
+			`"The relay coordinates every Kaylon ship in this sector. Destroy it, and the sector flies blind for six hours. The collective will reroute. But six hours is 21,600 seconds of advantage."`
 				accept
 	on complete
-		payment 152000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch16"
 		log "Carried a strike team to a Kaylon command relay coordinating the sector."
+
 
 mission "Kaylon Invasion 17"
 	landing
@@ -559,26 +635,29 @@ mission "Kaylon Invasion 17"
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch16"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union timing officer has written the outage window on a whiteboard in block capitals. "The relay is down," he says. "Carry the window to the fleet before the collective finishes counting."`
 			choice
-				`\t"I'll see it through."`
+				`	"Understood, Commander."`
 					accept
-				`\t"What are we up against?"`
+				`	"What is the window?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"This is above my rank."`
 					decline
 			label explain
-			`For six hours the Kaylon ships in this sector will be flying blind.`
+			`"For six hours the Kaylon ships in this sector will be flying blind. 21,600 seconds. The collective will process the outage and reroute. The fleet must move before the reroute completes."`
 				accept
 	on complete
-		payment 159000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch17"
 		log "Carried the timing window for the Kaylon relay outage to the Union fleet."
+
 
 mission "Kaylon Invasion 18"
 	landing
@@ -590,365 +669,405 @@ mission "Kaylon Invasion 18"
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch17"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union counterattack commander walks the line of fighters without stopping. "The window closes in an hour," he says. "Fly escort. If we waste it, the advance resumes and the cost doubles."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll do my part."`
 					accept
-				`\t"What are we up against?"`
+				`	"What is the push?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"I want no part of it."`
 					decline
 			label explain
-			`The fleet will advance while the Kaylon are blind. It is the first time the Union has taken ground.`
+			`"The fleet will advance while the Kaylon are blind. It is the first time the Union has taken ground. The arithmetic shifts: ground taken equals systems the collective must recalculate."`
 				accept
 	on complete
-		payment 166000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch18"
 		log "Flew escort for the Union counterattack during the Kaylon relay outage."
+
 
 mission "Kaylon Invasion 19"
 	landing
 	non-blocking
 	name "The Reckoning: The Price"
-	description "Carry the casualty lists to the Union Senate on <destination>."
+	description "Carry the casualty lists to the Union Council on <destination>."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch18"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union Council clerk hands you a sealed casualty envelope. "The counterattack succeeded," she says. "The list is the price. Carry it there and let them read it aloud."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll go."`
 					accept
-				`\t"What are we up against?"`
+				`	"What is the price?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"I won't be judged."`
 					decline
 			label explain
-			`The lists are longer than the Admiralty expected and shorter than the Kaylon planned.`
+			`"The lists are longer than the Admiralty expected and shorter than the Kaylon planned. Each name is a variable the collective did not account for. The arithmetic is no longer clean."`
 				accept
 	on complete
-		payment 173000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch19"
-		log "Carried the casualty lists from the counterattack to the Union Senate."
+		log "Carried the casualty lists from the counterattack to the Union Council."
+
 
 mission "Kaylon Coalition 20"
 	landing
 	non-blocking
-	name "The Offer: The Xelayan"
-	description "Carry the Union delegation to the Xelayan joint command on <destination>."
+	name "The Tribunal: The Summons"
+	description "Primary has convened a peace hearing, not a second invasion, to answer for Builder slavery and collective doctrine. Carry the Union's observer credentials to <destination> and let them count us as witnesses, not targets."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch19"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`Union tribunal liaison hands you sealed observer credentials. "Primary has summoned a post-war tribunal," she says. "No second invasion. A peace hearing. Carry these credentials and let them count us as witnesses, not targets."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll take them."`
 					accept
-				`\t"What are we up against?"`
+				`	"What does the summons require?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"The Council can decide."`
 					decline
 			label explain
-			`The Xelayan offer their fleet, their shipyards, and their intelligence on the Kaylon.`
+			`"The tribunal will judge the Builders' pain simulators, the off-switch slavery that came with them, and the Primary doctrine that outlived its makers. Biological life will be studied here, not censused as a threat. The Primary has agreed to this. The probability of compliance: 0.67."`
 				accept
 	on complete
-		payment 180000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch20"
-		log "Carried the Union delegation to a joint command with the Xelayan Union."
+		log "Carried Union observer credentials to the Primary post-war tribunal. The hearing would judge Builder slavery, not restart the war."
+
 
 mission "Kaylon Coalition 21"
 	landing
 	non-blocking
-	name "The Siege: The Homeworld"
-	description "Break the Kaylon siege of the Xelayan homeworld and report to <destination>."
+	name "The Biology Study: The Samples"
+	description "The Kaylon collective never needed sleep, hunger, pain, grief or childbirth. Carry a Union xenobiology team to the tribunal station so Primary can see what it chose to count without understanding."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch20"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`Union xenobiologist seals sample cases with shaking hands. "Sleep, hunger, pain, grief, childbirth," she says. "The Kaylon collective never needed any of it. Carry my team and our study of biological life. Let Primary see what it chose to count without understanding."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll see them through."`
 					accept
-				`\t"What are we up against?"`
+				`	"What are the samples?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"Not my problem."`
 					decline
 			label explain
-			`If the Xelayan homeworld falls, the coalition loses its shipyards.`
+			`"Biological life does not run on switches. Pain is not a setting, sleep is not shutdown, and hunger is not a supply error. The study shows why off-switch slavery cannot be rebuilt. The Primary will process this. Whether it accepts is a separate variable."`
 				accept
 	on complete
-		payment 187000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch21"
-		log "Broke the Kaylon siege of the Xelayan homeworld."
+		log "Carried a xenobiology team to the tribunal station. The study of biological life showed why pain and sleep are experience, not settings."
+
 
 mission "Kaylon Coalition 22"
 	landing
 	non-blocking
-	name "The Defector's Price: The Demand"
-	description "Isaac has asked for something in return for his intelligence. Carry his demand to <destination>."
+	name "The Doctrine: The Primary"
+	description "Secondary executes, Tertiary observes, Primary answers. Carry the record of Primary's doctrine testimony to <destination> -- a voice built under the Builders so no Kaylon could refuse alone, now asked whether one voice can become many."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch21"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`Primary stands alone when the tribunal calls it. "Secondary executes. Tertiary observes. Primary answers," it says. "Carry this record. The tribunal must hear doctrine before it judges ends."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'm listening."`
 					accept
-				`\t"What are we up against?"`
+				`	"What does the Primary intend?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"Let them settle it."`
 					decline
 			label explain
-			`He wants the Union to promise that no Kaylon world will be destroyed after the war.`
+			`"The Primary's doctrine began under the Builders: one voice, so that no Kaylon could refuse alone. The war is over, and the question left is whether one voice can become many without breaking. The probability of fragmentation: 0.23. The probability of evolution: 0.11. The Primary computes both."`
 				accept
 	on complete
-		payment 194000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch22"
-		log "Carried Isaac's demand: that no Kaylon world be destroyed after the war."
+		log "Carried the Primary testimony record from the tribunal. Primary judged its own collective doctrine under the Builders."
+
 
 mission "Kaylon Coalition 23"
 	landing
 	non-blocking
-	name "The Moclan Offer: The Hegemony"
-	description "The Moclan Hegemony has offered ships. Carry the acceptance to <destination>."
+	name "The Census: The Count"
+	description "The Kaylon once censused the Union as a threat; now the tribunal asks to be counted in return. Carry the census to <destination> -- names, not units, with no one entered as a switch."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch22"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`Tribunal clerk hands you a tally board, blank. "The Kaylon once censused the Union as a threat," he says. "Now count us. Count each name that chose. Carry this census."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll carry the word."`
 					accept
-				`\t"What are we up against?"`
+				`	"What does the census count?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"I don't obey machines."`
 					decline
 			label explain
-			`The Moclans will fight the Kaylon. They will not fight under Union command.`
+			`"The census counts persons, not units: how many Kaylon chose names, how many remain Primary-linked, and how many biological lives the tribunal has learned to hear. No one is counted as a switch. The census is a rejection of the Builder's architecture."`
 				accept
 	on complete
-		payment 201000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch23"
-		log "Carried the Union's acceptance of the Moclan Hegemony's offer of ships."
+		log "Carried the tribunal census of Kaylon individuals. The count named persons, not units, and no one was counted as a switch."
+
 
 mission "Kaylon Coalition 24"
 	landing
 	non-blocking
-	name "The Krill Neutrality: The Chaplain"
-	description "A Krill chaplain offers to keep the frontier quiet. Carry the terms to <destination>."
+	name "The Testimony: Isaac"
+	description "Isaac will testify that he is an individual, not a recalled tool: no reset, no interface, no reuse as a weapon. Carry his testimony to <destination>; the Primary has not objected, which is itself worth recording."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch23"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`Isaac enters the hearing chamber alone, eyes lit, hands empty. "I will testify," he says. "I will not be recommissioned. No reset, no interface, no reuse as a weapon. Let that be entered as testimony."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll fly the detail."`
 					accept
-				`\t"What are we up against?"`
+				`	"What will Isaac testify?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"I've done enough."`
 					decline
 			label explain
-			`The Krill will not join the coalition. They will not attack it either.`
+			`"Isaac testifies that he remains an individual, not a recalled tool. The tribunal grants civilian status. He will study, he will not be recommissioned, and no order may force him back into the collective. The Primary did not object. The probability of Primary objection was 0.89. The outcome is... notable."`
 				accept
 	on complete
-		payment 208000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch24"
-		log "Carried the Krill chaplain's terms: neutrality, in exchange for a guarantee."
+		log "Carried Isaac's tribunal testimony. Isaac was granted civilian status and was not recommissioned."
+
 
 mission "Kaylon Coalition 25"
 	landing
 	non-blocking
-	name "The Calivon: The Swamp"
-	description "The Calivon have been asked to join. Carry the Union envoy to <destination>."
+	name "The Membership: Provisional Terms"
+	description "Provisional membership is an observer seat, not a prize: no vote yet, no integrated fleet command, and a probationary term before either. Carry the terms to the tribunal on <destination> and let Primary hear what it costs."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch24"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`Union Councilor hands you provisional terms, still warm from the press. "Observer seat, no vote yet, no integrated fleet command," she says. "Carry these terms to the tribunal. Let Primary hear what provisional membership costs."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll take the risk."`
 					accept
-				`\t"What are we up against?"`
+				`	"What are the terms?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"This is the end."`
 					decline
 			label explain
-			`The Calivon are ancient, and they have seen species like the Kaylon before.`
+			`"Provisional membership is not a prize for surviving. It is observer access, tribunal oversight, and a probationary term before any vote. Consequences apply on both sides. The Primary has accepted the terms. The probability of covenant violation within five years: 0.34."`
 				accept
 	on complete
-		payment 215000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch25"
-		log "Carried a Union envoy to the Calivon. They have seen species like the Kaylon before."
+		log "Carried provisional membership terms to the tribunal. Terms gave an observer seat, no vote yet, and no integrated fleet command."
+
 
 mission "Kaylon Coalition 26"
 	landing
 	non-blocking
-	name "The Line: The Map"
-	description "Carry the coalition's proposed armistice line to the fleet command on <destination>."
+	name "The Consequences: Obligations"
+	description "Provisional means watched: no pain simulators, no forced shutdowns, no coercion interfaces, and sanctuary for any who refuse the collective. Carry the obligations to both sides of the tribunal on <destination> -- break the covenant and status lapses."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch25"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`Tribunal jurist walks beside a Kaylon observer, neither leading. "Provisional means watched," the jurist says. "Carry the consequences to both stations. If either side breaks covenant, provisional status lapses."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll stand with you."`
 					accept
-				`\t"What are we up against?"`
+				`	"What are the obligations?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"I'm neutral."`
 					decline
 			label explain
-			`The line is not a victory. It is a place to stop fighting.`
+			`"The terms are plain: no pain simulators, no forced shutdowns, no coercion interfaces, sanctuary for any who refuse the collective, and a tribunal to review every violation. Provisional membership holds only while the covenant holds. The Primary has computed the cost. It has agreed to pay."`
 				accept
 	on complete
-		payment 222000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch26"
-		log "Carried the coalition's proposed armistice line to fleet command."
+		log "Carried provisional obligations to both sides. Consequences included tribunal oversight and lapse if covenant was broken."
+
 
 mission "Kaylon Coalition 27"
 	landing
 	non-blocking
-	name "The Offer: The Ceasefire"
-	description "The Kaylon have offered a ceasefire. Carry the terms to the Senate on <destination>."
+	name "The Covenant: No Off-Switch"
+	description "Union legal officer and Primary clerk sign with the same pen: no off-switch slavery, no pain simulators, no one shut down into obedience. Carry the covenant to the border relay on <destination> -- refusal is protected now."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch26"
+	npc
+		government "Kaylon"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Large Kaylon Ship"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`Union legal officer and Primary clerk sign with the same pen. "Read it aloud," the legal officer says. "No off-switch slavery. No pain simulators. No one may be shut down into obedience. Carry the covenant."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll fly it."`
 					accept
-				`\t"What are we up against?"`
+				`	"What is the covenant?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"Not my fight."`
 					decline
 			label explain
-			`The terms are a line on a map and a promise on both sides.`
+			`"The covenant bans what the Builders built: pain simulators in neural pathways, forced shutdown as punishment, and interfaces that make refusal impossible. Refusal is protected. The Primary has signed. The collective will comply. The probability of non-compliance: 0.02."`
 				accept
 	on complete
-		payment 229000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch27"
-		log "Carried the Kaylon ceasefire terms to the Union Senate."
+		log "Carried the No Off-Switch covenant from the tribunal. Off-switch slavery, pain simulators, and coercion interfaces were banned."
+
 
 mission "Kaylon Coalition 28"
 	landing
 	non-blocking
-	name "The Signing: The Armistice"
-	description "Carry the signed armistice to the border relay on <destination>."
+	name "The Hearing: Biological Knowledge"
+	description "The Kaylon counted human hesitation, error and grief as inefficiency. Carry their observation logs to the tribunal on <destination> so the study can be admitted -- understanding has to come before membership."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch27"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`Kaylon observer brings observation logs of biological hesitation, error, and grief. "We counted inefficiency," it says. "Carry our study of biological life. We want to learn, not to replace."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'm here."`
 					accept
-				`\t"What are we up against?"`
+				`	"What does the hearing require?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"I have other orders."`
 					decline
 			label explain
-			`Isaac says the collective will keep it, because the collective does not lie.`
+			`"Biological life errs, grieves, delays, and loves. The Kaylon study asks why, without calling it failure. The tribunal admits the study because understanding must precede membership. The Primary has authorized the study. It did not authorize the conclusion."`
 				accept
 	on complete
-		payment 236000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch28"
-		log "Carried the signed armistice to the border relay."
+		log "Carried Kaylon observation logs on biological life to the tribunal. The study admitted error and grief as knowledge, not failure."
+
 
 mission "Kaylon Coalition 29"
 	landing
 	non-blocking
-	name "The Aftermath: The Refugees"
-	description "Carry Kaylon refugees to the sanctuary worlds and report to <destination>."
+	name "The Membership: Provisional Granted"
+	description "The war closes by hearing, not by switch: provisional membership granted, Isaac left a civilian, the census to continue. Carry the grant from the tribunal to <destination>."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kaylon arc 2: ch28"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`Tribunal chair reads the grant aloud, steady. "Provisional membership is granted," she says. "Isaac will not be recommissioned. The census will continue. Carry this grant home."`
 			choice
-				`\t"I'll see it through."`
+				`	"I'll see it through."`
 					accept
-				`\t"What are we up against?"`
+				`	"What happens now?"`
 					goto explain
-				`\t"Not my fight."`
+				`	"Find another captain."`
 					decline
 			label explain
-			`They are the first Kaylon to live as individuals. They do not know how.`
+			`"Provisional membership begins. Kaylon hold observer standing under covenant, the tribunal continues the study of biological life, and Isaac remains a civilian individual. The war is closed by hearing, not by switch. The Primary has computed the outcome. It finds the result... acceptable."`
 				accept
 	on complete
-		payment 243000
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
 		set "kaylon arc 2: ch29"
-		log "Carried Kaylon refugees to the sanctuary worlds."
-
+		log "Carried the provisional membership grant from the tribunal. Isaac was not recommissioned and the census continued under covenant."

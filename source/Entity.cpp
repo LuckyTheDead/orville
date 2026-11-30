@@ -112,6 +112,15 @@ double Entity::EnergyLevel() const
 
 
 
+double Entity::SpendEnergy(double amount)
+{
+	double spent = min(amount, levels.energy);
+	levels.energy -= spent;
+	return spent;
+}
+
+
+
 double Entity::HeatLevel() const
 {
 	return levels.heat;

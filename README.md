@@ -1,16 +1,16 @@
 # The Orville
 
-Explore other star systems. Earn money by trading, carrying passengers, or completing missions. Use your earnings to buy a better ship or to upgrade the weapons and engines on your current one. Blow up pirates. Take sides in a civil war. Or leave human space behind and hope to find some friendly aliens whose culture is more civilized than your own...
+Accept your commission aboard the Orville and explore the systems of the Planetary Union. Chart unknown regions, survey worlds and anomalies, and carry out the missions the Union assigns. Equip your crew through requisition at Union stations; among other governments, earn their exchange resources by taking their commissions, and trade only the goods their economies still treat as scarce. Your crew are shipmates rather than wages on a ledger, and the stories you follow are the canon arcs of The Orville: first contact and the Kaylon war, the Moclan crisis, the Krill raids, and the Union's expanding surveys.
 
 ------
 
-The Orville is a sandbox-style space exploration game similar to Elite, Escape Velocity, or Star Control. You start out as the captain of a tiny spaceship and can choose what to do from there. The game includes a major plot line and many minor missions, but you can choose whether you want to play through the plot or strike out on your own as a merchant or bounty hunter or explorer.
+The Orville is a sandbox-style space exploration game set in the world of The Orville. You begin as a newly commissioned captain and choose your own course: accept Union commissions, map the frontier, requisition equipment, or work your way into the confidence of other governments to earn their exchange resources. The game includes a major story line drawn from the show's canon arcs and many minor missions; you can follow the plot or strike out on your own as a surveyor, diplomat, or explorer.
 
-See the [player's manual](https://github.com/endless-sky/endless-sky/wiki/PlayersManual) for more information, or the [home page](https://endless-sky.github.io/) for screenshots and the occasional blog post.
+See the design notes under docs/ — especially economy.md, orville-canon-bible.md, and orville-philosophy.md — for background on the requisition and exchange systems and on the campaign structure.
 
 ## Installing the game
 
-Official releases of The Orville are available as direct downloads from [GitHub](https://github.com/endless-sky/endless-sky/releases/latest), on [Steam](https://store.steampowered.com/app/404410/Endless_Sky/), on [GOG](https://gog.com/game/endless_sky), and on [Flathub](https://flathub.org/apps/details/io.github.endless_sky.endless_sky). Other package managers may also include the game, though the specific version provided may not be up-to-date.
+This is a standalone conversion, built from source rather than distributed through a store. Follow the [build instructions](docs/readme-developer.md) to compile and run the game.
 
 ## System Requirements
 
@@ -23,7 +23,7 @@ The Orville has very minimal system requirements, meaning most systems should be
 |Screen Resolution | 1024x768 | 1920x1080 |
 |Storage Free | 400 MB | 1.5 GB |
 
-\* For OpenGL 2 devices, [custom shaders](https://github.com/endless-sky/endless-sky/wiki/CreatingPlugins#shaders) are needed.
+\* For OpenGL 2 devices, custom shaders are needed.
 
 |Operating System | Minimum Version |
 |---|---|
@@ -35,15 +35,13 @@ It may be possible to run The Orville on other operating systems, though it is n
 
 ## Building from source
 
-Development is done using [CMake](https://cmake.org) to compile the project. Most popular IDEs are supported through their respective CMake integration.
+Development is done using CMake to compile the project. Most popular IDEs are supported through their respective CMake integration.
 
 For full installation instructions, consult the [Build Instructions](docs/readme-developer.md) readme.
 
 ## Contributing
 
-As a free and open source game, The Orville is the product of many people's work. Contributions of artwork, storylines, and other writing are most in-demand, though there is a loosely defined [roadmap](https://github.com/endless-sky/endless-sky/wiki/DevelopmentRoadmap). Those who wish to [contribute](docs/CONTRIBUTING.md) are encouraged to review the [wiki](https://github.com/endless-sky/endless-sky/wiki), and to post in the [community-run Discord](https://discord.gg/ZeuASSx) beforehand. Those who prefer to use Steam can use its [discussion rooms](https://steamcommunity.com/app/404410/discussions/) as well, or GitHub's [discussion zone](https://github.com/endless-sky/endless-sky/discussions).
-
-The Orville's main discussion and development area was once [Google Groups](https://groups.google.com/g/endless-sky), but due to factors outside our control, it is now inaccessible to new users, and should not be used anymore.
+As a free and open source game, The Orville is the product of many people's work. Contributions of artwork, storylines, and other writing are most in-demand. Those who wish to [contribute](docs/CONTRIBUTING.md) are encouraged to review the design notes under docs/ before proposing changes.
 
 ## Licensing
 

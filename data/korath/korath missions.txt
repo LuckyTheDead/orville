@@ -60,8 +60,8 @@ ship "Charm-Shallop" "Charm-Shallop (Distressed)"
 		"Thermal Repeater Rifle" 19
 		"Thruster (Lunar Class)"
 		"Warder Anti-Missile"
-	gun 0 -118 "Digger Mining Beam"
-	gun -16.5 -114.5 "Digger Mining Beam"
-	gun 16.5 -114.5
+	gun 0 -59 "Digger Mining Beam"
+	gun -8.25 -57.25 "Digger Mining Beam"
+	gun 8.25 -57.25
 	turret 0 -35 "Warder Anti-Missile"
-	turret 0 97
+	turret 0 48.5

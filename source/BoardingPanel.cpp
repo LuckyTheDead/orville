@@ -94,6 +94,11 @@ BoardingPanel::BoardingPanel(PlayerInfo &player, const shared_ptr<Ship> &victim)
 	AddChild(messageDisplay);
 
 	canCapture = victim->IsCapturable() || player.CaptureOverriden(victim);
+	// A posted security department improves both your attack power and the
+	// defence of your own crew while a boarding action is under way.
+	const CrewModifiers modifiers = ComputeCrewModifiers(player.CrewEffects());
+	attackOdds.attackerPowerMult = modifiers.boarding;
+	defenseOdds.defenderPowerMult = modifiers.boarding;
 	// Some "ships" do not represent something the player could actually pilot.
 	if(!canCapture)
 		AddMessage("This is not a ship that you can capture.");
@@ -107,6 +112,9 @@ BoardingPanel::BoardingPanel(PlayerInfo &player, const shared_ptr<Ship> &victim)
 	{
 		attackOdds.Calculate();
 		defenseOdds.Calculate();
+		if(modifiers.boarding != 1.)
+			AddMessage("Your security staff improve the boarding odds by "
+				+ to_string(static_cast<int>((modifiers.boarding - 1.) * 100. + 0.5)) + "%.");
 	}
 
 	// Sort the plunder by price per ton.

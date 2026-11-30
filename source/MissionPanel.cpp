@@ -1114,7 +1114,7 @@ void MissionPanel::MakeSpaceAndAccept()
 		int64_t basis = player.GetBasis(it.first, toSell);
 		player.AdjustBasis(it.first, -basis);
 		player.Cargo().Remove(it.first, toSell);
-		player.Accounts().AddCredits(toSell * price);
+		player.EarnPort(toSell * price);
 		cargoToSell -= toSell;
 	}
 

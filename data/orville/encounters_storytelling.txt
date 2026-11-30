@@ -1,0 +1,780 @@
+# Orville: encounter / storytelling expansion
+# Added as part of conversion task #3 (data-level, no source rewrite).
+# Uses existing phrase banks (data/orville/hails.txt), event conditions
+# (data/orville/campaign events.txt), and mission syntax (orville campaign.txt).
+
+# --- ENCOUNTER: FIRST CONTACT (negotiation / scientific) ---
+# Triggered by autonomous travel or exploration, not scripted arc.
+# Gated on arrival in Kaylon space; the probe speaks in the collective's patterns.
+
+mission "First Contact: Kaylon Probe"
+	landing
+	non-blocking
+	name "The Silent Probe"
+	description "An artificial vessel of geometric precision has entered your system. It does not hail. It does not fire. Its structure is unlike any organic design in the Union catalog. Approach with caution — and with open channels."
+	cargo "Union Diplomatic Pouch" 1 1
+	source
+		government "Kaylon"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch1"
+		has "flagship system: Kaylon"
+	on offer
+		conversation
+			`The probe extends a transmission. The signal is pure geometry: frequencies arranged in patterns that resemble logic, not language.`
+			`Isaac, from the bridge, so quietly it is almost a thought: "It is not speaking to you, Captain. It is deciding."`
+			`Gordon: "That is the most reassuring thing anyone has said all day."`
+			`A voice — or what passes for one — asks whether you come to observe, to classify, or to disturb.`
+			choice
+				`	"We come to observe and to speak."`
+					accept
+				`	"We come with questions."`
+					goto questions
+				`	"This is a Kaylon system. Withdraw."`
+					goto hostile
+			label questions
+			`The probe responds with a sequence of data packets describing stellar formation, orbital mechanics, and a request for physical samples of organic tissue.`
+			`The interaction is clinical, precise, and uninterrupted by emotion.`
+			`Isaac: "They are not asking. They are... cataloguing. The distinction matters."`
+			accept
+			label hostile
+			`The probe closes transmission without response. Its geometry remains unchanging. No weapons fire. No retreat. Only stillness.`
+			`Gordon: "So... that went well? Or did we just fail a test we didn't know we were taking?"`
+			decline
+	on complete
+		message
+			text `The Kaylon have logged your presence. The galaxy has changed — not with fire, but with recognition.`
+		set "first_contact: kaylon"
+		log "Met the Kaylon probe. First peaceful exchange recorded."
+
+# --- ENCOUNTER: DISTRESS / RESCUE ---
+# Uses existing Krill phrase bank (hails.txt) and Union rescue theme.
+
+mission "Rescue: Krill Captive Transport"
+	landing
+	non-blocking
+	name "The Captive Transport"
+	description "A Krill transport has been caught in a navigational error near a Union system. The crew broadcasts a distress call using the old Avis phrases — respectful, urgent, and final. They do not ask for mercy; they ask for passage."
+	cargo "Union Mission Supplies" 3 10
+	source
+		government "Krill"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		random < 50
+	on offer
+		conversation
+			`A Krill voice comes through: "Avis protects us. We are lost. Our guidance has failed, and the stars do not forgive."`
+			`Kelly, quietly: "They have children aboard, Captain. Whatever their parents have done, the children did not write the book."`
+			`The transport carries no weapons, only passengers and supply caches intended for a remote colony.`
+			`Bortus: "Krill do not surrender. They... endure. This is not surrender. This is something else."`
+			choice
+				`	"I will guide you to the nearest Union port."`
+					accept
+				`	"Your guidance failed because you refused ours."`
+					goto challenge
+				`	"Leave this system before I contact command."`
+					decline
+			label challenge
+			`The Krill captain answers with the old litany: "Avis permits this parley. Respect Avis."`
+			`Negotiation becomes possible. The crew offers stores in exchange for passage — not out of weakness, but because the Anhkana makes an honest exchange a form of respect.`
+			accept
+	on complete
+		payment 28000
+		set "rescue: krill_ekos"
+		log "Rescued Krill transport from navigational failure at Ekos. The passengers were guided to port or the passage was earned by an honest exchange; either way the old phrases were answered."
+
+# --- ENCOUNTER: SCIENTIFIC ANOMALY ---
+# Uses scientific theme consistent with Orville exploration; no faction dependency.
+
+mission "Scientific Anomaly: The Glowing Rift"
+	landing
+	non-blocking
+	name "The Glowing Rift"
+	description "A region of anomalous radiation and geometric light patterns has destabilized a nearby system. The Union science corps has flagged it for observation. The cause is unknown; the risk is confirmed. This is not combat. It is discovery — and discovery is not always safe."
+	cargo "Site Survey Kit" 1 1
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch20"
+	on offer
+		conversation
+			`The scientific officer reports a pattern: the anomaly emits frequencies in the same geometric sequences observed at the Kaylon probe.`
+			`LaMarr: "So either somebody built a second one, or the first one has a cousin. Either way, I do not like it."`
+			`A connection, if confirmed, would rewrite the understanding of artificial intelligence across the sector.`
+			`Isaac: "The pattern is not Kaylon. It is... similar. The distinction is statistically significant. The implications are not."`
+			choice
+				`	"We will observe and report. No interference."`
+					accept
+				`	"Send a sample to the Union lab."`
+					goto sample
+				`	"This is not a Union problem."`
+					goto withdraw
+			label sample
+			`The sample is logged. The pattern is preserved. The anomaly continues — not hostile, not friendly, only present.`
+			`Claire: "Whatever this is, it's alive. Not biological. Alive."`
+			accept
+			label withdraw
+			`You withdraw. The anomaly remains. The data is lost. The pattern is unrecorded.`
+			decline
+	on complete
+		message
+			text `Observation complete. The anomaly is cataloged. Whether it is a signal, a fault, or something else — it is now documented.`
+		set "anomaly: glowing_rift"
+		log "Observed the glowing rift near Kaylon Homeworld. The pattern went into the report; the sample went to the lab only if the captain sent it. The anomaly itself is unchanged."
+
+mission "Tribunal: Moclan Refusal"
+	landing
+	non-blocking
+	name "The Refusal"
+	description "A Moclan officer stands accused of refusing a lawful order, and the tribunal wants a Union witness. Carry the citation to <destination>."
+	cargo "Moclan Mission Supplies" 2 10
+	source
+		government "Moclan"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch10"
+	on offer
+		conversation
+			`A Moclan squad commander reads the charge twice and places it face down on the table. "He refused," the lieutenant says. "The refusal is documented. The reason is not. Witness the reason."`
+			`Bortus stands at attention through the whole of it. Afterwards, in the corridor: "He saved forty people. I would have done the same. I do not know what that makes me."`
+			`Klyden, from the gallery: "The Moclus calls it dereliction. I have called it that myself. I am no longer certain."`
+			choice
+				`	"I'll witness the refusal."`
+					accept
+				`	"What did the order cost?"`
+					goto explain
+				`	"I won't carry a citation against him."`
+					decline
+			label explain
+			`The order would have grounded a civilian transport in a storm lane. He chose the transport. The Moclus chooses the order. The tribunal will choose what that means.`
+			`Bortus: "The Moclus does not forgive. But sometimes... it remembers."`
+			accept
+	on complete
+		payment 45000
+		set "tribunal: moclan_refusal"
+		log "Witnessed the Moclan tribunal. The refusal was the transport, and the tribunal knew it."
+
+mission "Shield Test: Xelayan Trial"
+	landing
+	non-blocking
+	name "The Trial"
+	description "A Xelayan liaison invites your ship to a shield trial under high gravity. Carry the trial instruments to <destination>."
+	cargo "Xelayan Mission Supplies" 2 10
+	source
+		government "Coalition"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch21"
+	on offer
+		conversation
+			`A Xelayan liaison raises one finger and the whole test range goes quiet. "Your shields are Union pattern," she says. "Ours are Xelayan. The trial will decide whose pattern survives."`
+			`Alara, rolling her shoulders: "Under this gravity, Captain, my sidearm weighs more than my pride. Let us see what the shields are worth."`
+			`Gordon: "Remind me why we're letting the people who can crush diamonds with their bare hands shoot at us?"`
+			choice
+				`	"I'll submit to the trial."`
+					accept
+				`	"What are we measuring?"`
+					goto explain
+				`	"I'll keep my ship clear of the range."`
+					decline
+			label explain
+			`Whether Union shields hold under Xelayan gravity and Xelayan patience. The data goes to both navies. The bruises go to your hull.`
+			`Alara: "We don't test to break you. We test to see if you break yourself. There's a difference."`
+			accept
+	on complete
+		payment 52000
+		set "shieldtest: xelayan"
+		log "Submitted the Orville to the Xelayan shield trial. The shields held; the patience did too."
+
+mission "Exchange: Calivon Specimen"
+	landing
+	non-blocking
+	name "The Off-Limits Enclosure"
+	description "The Calivon keep a zoo of inferior species, including humans, behind habitats no Union ship may enter. The Council forbids contact, but not observation. Carry the survey team to <destination> to chart the habitat from a safe distance."
+	cargo "Calivon Mission Supplies" 2 10
+	source
+		government "Successor"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch22"
+	on offer
+		conversation
+			`A Calivon habitat turns below, its exhibits arranged like a keeper's inventory. "No contact," she says. "We chart, we record, and we do not knock. A human family lives in the third enclosure."`
+			`Claire, so quietly the room leans in to hear: "Eleven years. Nobody in this room gets to say the word zoo again today."`
+			`Gordon: "We're just... looking? That's it? We fly all this way to be tourists at a crime scene?"`
+			`Kelly: "We're not tourists, Gordon. Alara broke a Council order for a family like that, and the Union pinned a Sapphire Star on her for it. We are witnesses. There's a difference."`
+			choice
+				`	"I'll chart the enclosure."`
+					accept
+				`	"What does the Council order forbid?"`
+					goto explain
+				`	"I won't fly near the zoo."`
+					decline
+			label explain
+			`The Calivon keep inferior species as animals and exhibit them for their own audiences. The Council forbids entry, but it does not forbid looking. The question is what the Union does with what it sees.`
+			`Isaac: "The Calivon do not view this as imprisonment. They view it as preservation. The distinction is... academically significant. Morally, it is not."`
+			accept
+	on complete
+		payment 58000
+		set "exchange: calivon_specimen"
+		log "Charted the Calivon zoo from orbit. No contact, no exchange; the Union does not trade with the Calivon."
+
+mission "Migration: Retepsian Flock"
+	landing
+	non-blocking
+	name "The Flock"
+	description "A Retepsian flock is migrating through Union space and needs a pilot who can keep pace. Fly the migration leg to <destination>."
+	cargo "Retepsian Mission Supplies" 2 10
+	source
+		government "Wanderer"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch26"
+	on offer
+		conversation
+			`A Retepsian elder taps the star chart with one long finger, twice, at the pace of the flock. "They migrate," she says. "The route is older than the Union. The Union is invited to fly it."`
+			`Gordon: "So we're... chaperones? For space birds? I have a degree, you know."`
+			`The elder does not look up. "The young ones like the engine noise. It keeps them together. Your degree is noted. Your engine is preferred."`
+			choice
+				`	"I'll fly the migration."`
+					accept
+				`	"What does the flock need from us?"`
+					goto explain
+				`	"I'll keep the ship clear of the flock."`
+					decline
+			label explain
+			`Because the flock crosses your space, and your space would like to be crossed politely. Also, the young ones like the engine noise. It keeps them together.`
+			`The elder: "You ask what the flock needs. It needs your engine behind it and a captain who asks before taking. The second is rarer."`
+			accept
+	on complete
+		payment 60000
+		set "migration: retepsian_flock"
+		log "Flew the Retepsian migration leg. The flock crossed in good order, and the young ones hummed the whole way."
+
+mission "Observer: Kaylon Witness"
+	landing
+	non-blocking
+	name "The Witness"
+	description "A Kaylon tribunal has asked for a Union observer. Carry the observer's credentials to <destination>."
+	cargo "Kaylon Mission Supplies" 2 10
+	source
+		government "Kaylon"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch32"
+	on offer
+		conversation
+			`Isaac transmits the credentials himself, which is itself a statement. "They will be judged by the collective's arithmetic," he says. "You will witness the remainder. Witness it accurately."`
+			`Kelly: "You are asking the captain to sit in judgement on you." Isaac: "Yes. That is why it must be him."`
+			`Gordon: "Okay, but if the collective decides to delete him, do we... intervene? Asking for a friend. The friend is him."`
+			choice
+				`	"I'll carry the credentials."`
+					accept
+				`	"What can't they compute?"`
+					goto explain
+				`	"I'll not sign a verdict I cannot weigh."`
+					decline
+			label explain
+			`The part of the decision that cannot be computed: whether leaving was right. The collective will compute everything else. Your witness is the remainder.`
+			`Isaac: "I have calculated the probability of a favorable outcome. It is... non-zero. That is sufficient."`
+			accept
+	on complete
+		payment 75000
+		set "observer: kaylon_witness"
+		log "Witnessed the Kaylon tribunal. The remainder was recorded accurately."
+
+# --- SURVEY / FIRST-CONTACT ENCOUNTERS (moral exploration) -------------------
+# Non-interference orders unchanged since Gendel 3: survey, observe, and
+# leave with charts -- never acquisition, settlement, or interference.
+# Each mission branches into distinct `set` conditions so the choice persists.
+
+mission "Survey: Gendel 3 Non-Interference"
+	landing
+	non-blocking
+	name "Leave Nothing Claimed"
+	description "A survey team has found a pre-contact civilization rimward of Ekos: signal fires, crop geometry, no spaceflight. The order after Gendel 3 is to chart it and leave the choice to them. Carry the survey kit to <destination>."
+	cargo "Site Survey Kit" 1 1
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch34"
+		has "flagship system: Ekos"
+	on offer
+		conversation
+			`The survey team reports a pre-contact civilization: signal fires, crop geometry, no spaceflight. The Council order is unambiguous -- observe, chart, and make no contact that interferes. The team holds at the edge of the system, report open, waiting for the word from the bridge.`
+			`Kelly: "Gendel 3 wasn't about whether we could help. It was about whether we had the right to decide they needed it."`
+			`Bortus: "The Moclus would have claimed the system. The Krill would have converted the population. The Kaylon would have... evaluated them. We are the only ones who leave."`
+			choice
+				`	"Observe only. No contact, no landing, no claims."`
+					goto observe
+				`	"Leave food and medical stores, without contact or claim."`
+					goto aid
+				`	"Claim the system for the Union before the Krill arrive."`
+					goto claim
+			label observe
+			action
+				set "survey: gendel3 observe"
+			`You hold orbit at survey distance. The signal fires burn on, unanswered and unclaimed. The charts are complete and the world is exactly as you found it.`
+			accept
+			label aid
+			action
+				set "survey: gendel3 aid"
+			`Stores are left on an uninhabited moon with a pictorial note: take what you need, no one is owed. The survey records the gift as aid, not acquisition. Nothing is claimed.`
+			`Claire: "Kindness without contact. It's the hardest order we've ever followed. It's also the only one that matters."`
+			accept
+			label claim
+			action
+				set "survey: gendel3 interference"
+			`A claim beacon is planted on an uninhabited rock and the Council is informed. The colony is refusable, the beacon is not: the order after Gendel 3 was written precisely for this moment.`
+			`The Admiralty forwards the beacon's coordinates to the Council for review. The beacon stays where it was planted; the colony keeps its fires and its ignorance.`
+			accept
+	on complete
+		"reputation: Republic" += 10
+		set "survey: gendel3 complete"
+		log "Gendel 3 survey filed: signal fires, crop geometry, no spaceflight. The world kept its own choice; what the crew left behind -- nothing, stores, or a beacon -- is recorded beside Kelly's question about the right to decide."
+
+mission "Survey: First Contact Without Acquisition"
+	landing
+	non-blocking
+	name "No Land Is Ours to Take"
+	description "A newly contacted species has offered land, minerals, and its sky in exchange for protection. The Union does not acquire worlds. Carry the survey kit to <destination>; the offer is still in the air."
+	cargo "Site Survey Kit" 1 1
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch33"
+		has "flagship system: Velos"
+	on offer
+		conversation
+			`The contacted species offers everything: land, minerals, and their sky, in exchange for protection. "Take," they say, through the interpreter, "and we will be safe." The Union does not acquire worlds. The interpreter waits with the offer still in the air.`
+			`Gordon: "They're handing us a planet. A whole planet. With minerals. And a sky. Who says no to a sky?"`
+			`Kelly: "We do. Every time. Because the minute we say yes, we're not the Union anymore. We're just... another empire with better PR."`
+			choice
+				`	"Refuse the offer. Protection is offered freely, nothing is taken."`
+					goto refuse
+				`	"Offer knowledge exchange instead: charts and science, no land."`
+					goto exchange
+				`	"Accept the land and minerals as payment for protection."`
+					goto acquire
+			label refuse
+			action
+				set "survey: acquisition refused"
+			`You decline land, minerals, and sky in plain words the interpreter can carry. The species keeps its world and receives protection as a gift.`
+			`The interpreter translates your refusal. The species' leader weeps. Not from disappointment — from relief.`
+			accept
+			label exchange
+			action
+				set "survey: exchange offered"
+			`You offer charts, science, and a listening post -- never a claim. The species trades knowledge for knowledge. The ledger is even because nothing was acquired.`
+			`Isaac: "An equitable exchange. No party gains territory. Both parties gain understanding. The Union prefers this outcome. The data supports it."`
+			accept
+			label acquire
+			action
+				set "survey: acquisition claimed"
+			`The land is accepted on Union charts. The species is safer and less free. The Council will want to know what was bought, and the answer is: a precedent.`
+			`The Council opens a hearing on the precedent. The species celebrates a safety paid for in land; the Union's own chart now carries a claim it will have to answer for.`
+			accept
+	on complete
+		"reputation: Republic" += 10
+		set "survey: acquisition resolved"
+		log "First contact logged: land, minerals, and a sky offered for protection. The offer was refused, answered with knowledge, or accepted; the record states which, and who kept the world."
+
+mission "Survey: Rimward Charts, Not Claims"
+	landing
+	non-blocking
+	name "Charts, Not Claims"
+	description "A survey of the rimward systems beyond Tarazed 3 has produced charts every fleet in the sector wants: the Krill, the Moclus, and the Calivon are all asking. The Union claims nothing on a map. Carry the survey kit to <destination>; the survey office has made one clean copy."
+	cargo "Site Survey Kit" 1 1
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch23"
+		has "flagship system: Ekos"
+	on offer
+		conversation
+			`The rimward survey is complete: safe lanes, hazards, and colony sites beyond Tarazed 3. Every fleet in the sector wants the charts -- the Krill, the Moclus, and the Calivon are all asking. The Union claims nothing. The survey office has made one clean copy of the map.`
+			`Admiral Ozawa: "The Krill want the charts for conquest. The Moclus wants them for efficiency. The Calivon wants them for... acquisition. We give them because the map belongs to the sector, not to us."`
+			`Gordon: "So we're just... giving away military intelligence? To people who shoot at us?"`
+			`Kelly: "We're giving away knowledge. Intelligence is what they do with it. That's their choice, not ours."`
+			choice
+				`	"Share the charts with every party, including the Krill and the Moclus."`
+					goto shared
+				`	"Hold the charts for the Union Council only."`
+					goto held
+				`	"Sell the charts to the highest bidder."`
+					goto sold
+			label shared
+			action
+				set "survey: rimward shared"
+			`The charts go to everyone, free, with their hazards marked in plain language. No party gains a claim, and no party can say the Union favored them. The map belongs to the sector.`
+			`The Krill use them to plot a pilgrimage route. The Moclus uses them to optimize a patrol. The Calivon files them under "exhibit behaviors." No one says thank you. The Union does not expect it.`
+			accept
+			label held
+			action
+				set "survey: rimward held"
+			`The charts go to the Council alone, sealed as survey data. No claim is made, but no rival is helped either. The Union keeps what it charted and nothing more.`
+			`The Krill lodge a formal protest. The Moclus files a trade dispute. The Calivon sends a request for "cultural exchange." The Council archives the charts and the complaints together.`
+			accept
+			label sold
+			action
+				set "survey: rimward sold"
+			`The charts are sold to the highest bidder. The credits are easy to count. The Council rehabilitation referral that follows is harder: the Union has no prisons, but it has a long memory.`
+			`The buyer asks for a receipt. There isn't one -- Union officers do not keep that kind of ledger. The Council supplies one instead, and files it with the captain's name.`
+			accept
+	on complete
+		"reputation: Republic" += 10
+		set "survey: rimward complete"
+		log "Rimward charts disposed of: shared, sealed, or sold. The maps went out with hazards marked; no system on them became Union territory."
+
+# --- SURVEY ENCOUNTER: NON-INTERFERENCE (Derelict Probe) -------------------
+# The makers are gone; their archive is charted, not claimed. Each branch
+# sets a distinct `survey:` condition so the choice persists.
+
+mission "Survey: Derelict Probe"
+	landing
+	non-blocking
+	name "The Makers' Library"
+	description "A derelict probe of unknown origin drifts beyond Velos, its charts older than the Union. Its makers are long gone; their archive is a library, not a wreck. The Council order after Gendel 3 covers the dead as well as the living: observe, and leave nothing claimed."
+	cargo "Site Survey Kit" 1 1
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch10"
+		has "flagship system: Velos"
+	on offer
+		conversation
+			`The science officer traces the probe's circuit pattern twice. "This is no Union design," she says. "Whoever made it is gone, but their archive is a library, not a wreck. The Council order after Gendel 3 applies to the dead as well as the living: observe, chart, and leave nothing claimed."`
+			`Isaac: "The probe's architecture predates the Kaylon by three thousand years. Its builders solved problems we are still computing. To strip it would be... inefficient."`
+			`Gordon: "So we're not taking the cool ancient tech? Even a little bit? For science?"`
+			`Claire: "For science, we observe. For curiosity, we copy. For greed, we strip. The order says which one we are."`
+			choice
+				`	"Observe only. Chart the probe; touch nothing."`
+					goto observe
+				`	"Copy its charts and leave the probe whole."`
+					goto copy
+				`	"Strip its core for Union study."`
+					goto strip
+			label observe
+			action
+				set "survey: archive observe"
+			`You hold station outside the probe's field. Its charts are recorded from orbit, its hull untouched. The makers' library remains exactly where they left it.`
+			`The probe continues its drift. The charts enter the Union archive. No one claims the makers. The library stands.`
+			accept
+			label copy
+			action
+				set "survey: archive copied"
+			`The charts are copied and the probe is sealed again, its originals unread by any hand but its makers'. The Union keeps the knowledge and leaves the library standing.`
+			`Isaac: "A complete copy. The original persists. The distinction is... satisfactory."`
+			accept
+			label strip
+			action
+				set "survey: archive disturbed"
+			`The core comes away in the cargo bay, still warm from three thousand years of patience. The charts are studied. The library is a hole in the dark, and the makers' absence now has a Union footnote.`
+			`The core sits in the Union lab, its makers unnamed in the catalogue. The hearing asks one question: whether a library can be studied after it has been dismantled.`
+			accept
+	on complete
+		"reputation: Republic" += 10
+		set "survey: archive complete"
+		log "Derelict probe surveyed beyond Velos. Its library was charted, copied, or opened; the makers' absence is noted in the Union archive."
+
+# --- MERCY ENCOUNTER: DISABLED KRILL RAIDER ----------------------------------
+# The crew surrenders under Avis. Union policy is rehabilitation, never
+# a prison: each branch sets a distinct `mercy:` condition.
+
+mission "Mercy: Krill Disabled Raider"
+	landing
+	non-blocking
+	name "The Disabled Raider"
+	description "A Krill raider limps into Ekos space with a dead drive and a crew that surrenders under Avis. They expect fire or a cell. The Union offers neither: no prisons since 2215, only rehabilitation. Their wounded are still aboard."
+	cargo "Krill Mission Supplies" 2 10
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch31"
+		has "flagship system: Ekos"
+	on offer
+		conversation
+			`The raider's captain broadcasts the old words: "Avis protects us. We surrender." Claire reads the casualty list over your shoulder. "They are patients first. The Union does not keep cells, Captain. It keeps promises."`
+			`Bortus: "On Moclus, a surrendered enemy is a resource to be used. I know the argument. I have made it. The Union asks what the enemy becomes after he stops fighting."`
+			`Gordon: "So we tow them home, feed them, and let them go? And next month they're back raiding our convoys?"`
+			`Kelly: "Next month they might not be. And if they are... we'll ask again. That's what we signed up for."`
+			choice
+				`	"Treat their wounded and carry them to rehabilitation."`
+					goto heal
+				`	"Spare them and let them limp home."`
+					goto spare
+				`	"Finish the ship and its crew."`
+					goto cold
+			label heal
+			action
+				set "mercy: krill healed"
+			`Medics cross both hulls and the wounded are carried out under Krill guard and Union hands together. The crew is delivered to a rehabilitation facility, not a cell. The surrender is honored as a surrender.`
+			`The Krill captain's last transmission: "Avis... accepts. We did not expect that."`
+			accept
+			label spare
+			action
+				set "mercy: krill spared"
+			`You give them a tow-line, a frequency, and their lives. The raider limps home under its own power, owing the Union a debt no ledger records. Mercy is not a strategy, but it travels.`
+			`Six months later, a Krill transport hails you in the Epsilon frontier. "Avis protects us. We remember." They do not fire.`
+			accept
+			label cold
+			action
+				set "mercy: krill cold"
+			`The surrendering ship is finished at close range. The Krill phrase dies mid-broadcast. The Union has no prisons, but it will have a rehabilitation referral for the captain who ordered this, and a long memory for the crew that watched.`
+			`The Council's referral is two lines long: the surrender was genuine, the order was not. Rehabilitation is recommended for the ship's captain, and for no one else.`
+			accept
+	on complete
+		"reputation: Republic" += 10
+		set "mercy: krill resolved"
+		log "Disabled Krill raider answered under Avis. The surrender was honored, released, or refused; the crew's words are in the record either way."
+
+# --- SURVEY ENCOUNTER: NON-INTERFERENCE (pre-contact famine) -----------------
+# Kindness is still interference. Each branch sets a distinct `survey:`
+# condition: observe, aid without contact, or intervene openly.
+
+mission "Survey: The Unvisited Moon"
+	landing
+	non-blocking
+	name "The Moon We Did Not Visit"
+	description "A pre-contact civilization on a moon beyond Ekos faces famine, and the survey team can see it coming: two failed seasons in the grain maps, a third on the way. Council orders after Gendel 3 prohibit interference -- even kind interference."
+	cargo "Site Survey Kit" 1 1
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch24"
+		has "flagship system: Ekos"
+	on offer
+		conversation
+			`The survey team shows you the grain maps: two failed seasons, a third coming. "We could end this in a week," the officer says. "One landing. One honest introduction." Kelly answers before you can: "And one precedent. Gendel 3 was not about whether we were kind. It was about whether the choice was theirs."`
+			`Gordon: "People are starving. Kids are starving. We have food. We have medicine. We have the ships. And we're... debating?"`
+			`Bortus: "I was raised to believe that strength decides who eats. I have spent years unlearning it. This order asks me to unlearn it again, in silence."`
+			`Claire: "I took an oath to heal. The Council gave me an order not to land. One of us is going to be disappointed. I've made my peace with which one."`
+			choice
+				`	"Observe only. Chart the famine; make no contact."`
+					goto observe
+				`	"Leave stores anonymously, with no contact and no claim."`
+					goto aid
+				`	"Land openly and intervene."`
+					goto intervene
+			label observe
+			action
+				set "survey: moon observe"
+			`You hold orbit and chart the failing seasons in full. The famine runs its course or it does not; the record is complete and the choice remains theirs. You leave with charts, not a claim.`
+			`The grain maps are filed. The moon turns. The Council reads the report in silence. No one speaks for the dead. The record does.`
+			accept
+			label aid
+			action
+				set "survey: moon aid"
+			`Crates are set down at the edge of the grain fields, with no ship seen and no voice heard. The pictographs show only where to find them. By morning the crates are empty and the surveyors are still in orbit.`
+			`The stores are taken. The pictographs are read. The moon turns. The famine breaks. The Union never lands. The choice was theirs.`
+			accept
+			label intervene
+			action
+				set "survey: moon intervened"
+			`You land, introduce the Union honestly, and end the famine in a week. The people are fed. The precedent is fed too: the next survey team will ask why this world was visited and that one was not.`
+			`The hearing is polite and very public. The grain maps are entered as evidence; so is the precedent. The Council does not say which one it fears more.`
+			accept
+	on complete
+		"reputation: Republic" += 10
+		set "survey: moon complete"
+		log "Unvisited moon surveyed: two failed seasons and a third in the grain maps. The record notes what the crew left and whether the world knew it."
+
+# --- MERCY ENCOUNTER: MOCLAN CLEMENCY ----------------------------------------
+# A deserter from forced surgery seeks asylum. Moclus expulsion and the
+# Sanctuary precedent require a Council vote: each branch sets a distinct
+# `mercy:` condition.
+
+mission "Mercy: Moclan Clemency"
+	landing
+	non-blocking
+	name "The Clemency Hearing"
+	description "A Moclan crew member who fled forced surgery has reached Union space and asked for asylum. The Moclus tribunal wants them returned; the Sanctuary precedent says the Union Council must vote. Bortus has agreed to testify, and the deserter is waiting for the Council."
+	cargo "Moclan Mission Supplies" 2 10
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch26"
+		has "flagship system: Ekos"
+	on offer
+		conversation
+			`Bortus stands at the witness rail, which is itself a statement the Moclus will read carefully. "I raised a child from an egg, as the law requires," he says. "The law that raised me is not the law that must raise everyone. Let the Council hear them before anyone decides what they are."`
+			`Klyden: "You testify for the deserter. The Moclus will call it betrayal. I call it... the first time you were honest about what you are."`
+			`Gordon: "So we're deciding whether a person gets to be a person. Again. How many times do we have to decide this?"`
+			`Kelly: "Every time it comes up. The answer doesn't get easier, but it doesn't change either."`
+			choice
+				`	"Grant asylum and bring the case to the Council."`
+					goto asylum
+				`	"Return them to Moclus under a written guarantee."`
+					goto returned
+				`	"Hand them over without a hearing."`
+					goto handed
+			label asylum
+			action
+				set "mercy: moclan asylum"
+			`Asylum is granted and the case goes to the Council with Bortus's testimony attached. The deserter waits in a guest wing, not a cell. Whatever the vote, the choice to hear them was made first.`
+			`Topa, from Sanctuary: "They will be safe here. Not because the Moclus allows it. Because the Union decided they matter."`
+			accept
+			label returned
+			action
+				set "mercy: moclan returned"
+			`They are returned to Moclus under a written guarantee of no forced surgery, witnessed by the Union. The guarantee is paper; the escort that carries it is not. The tribunal will know the Union is watching.`
+			`The Moclus accepts the guarantee. The deserter is... reassigned. The Union files a protest. The Moclus files a counter-protest. The guarantee holds. For now.`
+			accept
+			label handed
+			action
+				set "mercy: moclan handed over"
+			`The handover is signed and the transport departs without a hearing. The paperwork is perfect. Bortus's testimony is filed unread, and the Sanctuary precedent acquires one more name to answer for.`
+			`Bortus does not speak for three days. When he does, he says only: "The law that raised me is not the law that must raise everyone. I said that. The Council did not listen."`
+			accept
+	on complete
+		"reputation: Republic" += 12
+		set "mercy: moclan resolved"
+		log "Moclan clemency case closed. Bortus testified; the Council has the transcript, and the deserter has whatever the vote left them."
+
+# --- SURVEY ENCOUNTER: BURKE SACRIFICE REMEMBRANCE ---------------------------
+# The core is dead; Burke's sacrifice stopped a genocide. Each branch
+# sets a distinct `survey:` condition so the choice persists.
+
+mission "Survey: Burke Sacrifice Remembrance"
+	landing
+	non-blocking
+	name "The Core Burke Overloaded"
+	description "The dead core of the quantum device from Draconis 427 is still drifting. Ensign Charly Burke overloaded it rather than let the Moclus-Krill Alliance fire it at the Kaylon; the Kaylon reconsidered biological life and joined the Union provisionally in 2422. The survey team found it unclaimed, with no name written beside it yet."
+	cargo "Site Survey Kit" 1 1
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch25"
+		has "flagship system: Ekos"
+	on offer
+		conversation
+			`The survey team traces the core's drift on the chart, twice. "Ensign Charly Burke overloaded the stolen quantum device before the alliance could fire it at the Kaylon, and the fleet went dark with it," the officer says. "The Kaylon reevaluated biological life because of her. Nothing is claimed on this survey. The chart has room for a name beside the drift."`
+			`Isaac: "Charly Burke's action changed the Kaylon collective's evaluation of biological life. The war ended because she chose to die. The arithmetic... does not account for that variable."`
+			`Gordon: "She was my friend. She was terrible at poker. She laughed at my jokes even when they weren't funny. And she saved all of us."`
+			`Kelly: "The Kaylon call it a data point. We call it a person. The core is just metal. The choice was hers."`
+			choice
+				`	"Remember only. Chart the dead core; leave it exactly as it is."`
+					goto remember
+				`	"Leave a remembrance beacon and honor her by name."`
+					goto beacon
+				`	"Strip the mechanism for Union study."`
+					goto strip
+			label remember
+			action
+				set "survey: burke remembered"
+			`The dead core is charted from survey distance, its drift recorded and its seal untouched. Burke's name goes into the log beside the core she stopped; the core itself is left as it was found.`
+			`The Kaylon have not visited. Their sensors have. The log records both.`
+			accept
+			label beacon
+			action
+				set "survey: burke beaconed"
+			`A remembrance beacon is left on a nearby rock with Burke's name and the words the Kaylon answered with: biological life, reconsidered. The beacon is not a claim, but it is a mark, and the survey records both the honor and the trespass.`
+			`Isaac: "The beacon is... appropriate. The Kaylon would not have placed it. They do not remember. We do."`
+			accept
+			label strip
+			action
+				set "survey: burke salvaged"
+			`The core is lifted into the cargo bay without a word from the crew. Its workings are studied before anyone thinks to name them. Burke's sacrifice is footnoted as salvage, and what the Kaylon reconsidered becomes a Union exhibit.`
+			`The mechanism is catalogued without a donor. The hearing's only real question is who speaks for a woman who died to make the Kaylon stop: her crew, or the lab that took her core.`
+			accept
+	on complete
+		"reputation: Republic" += 10
+		set "survey: burke complete"
+		log "Burke memorial surveyed. The core was charted, marked, or opened; the Kaylon's sensors were there before the Union's survey team."
+
+# --- SURVEY ENCOUNTER: ISAAC FORGIVENESS -------------------------------------
+# Isaac is a civilian, never recommissioned. Each branch sets a distinct
+# `survey:` condition so the choice persists.
+
+mission "Survey: Isaac Forgiveness"
+	landing
+	non-blocking
+	name "A Person, Not a Weapon"
+	description "Isaac deactivated himself in 2422 and Charly Burke reactivated him. The tribunal granted him civilian status and barred any order to recommission him as a weapon; Claire Finn testified that forgiveness is letting a person remain a person. The transfer file is sealed, and the Kaylon Collective will read whatever the survey writes beside it."
+	cargo "Site Survey Kit" 1 1
+	source
+		government "Kaylon"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch32"
+		has "flagship system: Kaylon"
+	on offer
+		conversation
+			`The survey officer opens Isaac's transfer file and sets it down like evidence. "He deactivated himself, and Charly Burke woke him," she says. "The tribunal gave him civilian status and barred any order to recommission him as a weapon. Claire Finn called forgiveness the decision to let a person remain a person. The core is sealed. The tribunal's finding is the last page, and nothing after it has been written."`
+			`Isaac: "I did not ask for this survey. The tribunal's bar is... sufficient. I am where I chose to be."`
+			`Claire: "Forgiveness isn't a reset button. It's not an interface. It's the decision to let a person remain a person, even when they've been a weapon. Especially then."`
+			`Gordon: "He's my bridge officer. He's terrible at pop culture. He once calculated the probability of my marriage lasting. He was wrong. He's a person. Not a tool."`
+			`Kelly: "The Kaylon Collective is watching. The Union Council is watching. The tribunal's bar is law. Whatever we write here will be read twice."`
+			choice
+				`	"Witness only. Seal the record; leave the core as it is."`
+					goto witness
+				`	"Transmit the testimony to the tribunal and to Claire Finn."`
+					goto transmit
+				`	"Order the core reactivated and Isaac recommissioned."`
+					goto recommission
+			label witness
+			action
+				set "survey: isaac witnessed"
+			`The seal is witnessed and recorded, the core left closed and his. The transfer file closes with the tribunal's bar intact: a person was left a person, and the survey says so.`
+			`Isaac: "The survey is complete. The seal holds. I am... satisfied. That is the word. Satisfied."`
+			accept
+			label transmit
+			action
+				set "survey: isaac transmitted"
+			`The testimony goes to the tribunal and to Claire Finn, with Burke's reactivation attached as its beginning. Forgiveness is recorded the way the Union means it: not a reset, not an interface, a decision.`
+			`Claire receives the transmission. She reads it twice. She files it in the medical record: "Patient: Isaac. Status: Person. Prognosis: His own."`
+			accept
+			label recommission
+			action
+				set "survey: isaac recommissioned"
+			`The core is opened on your order and Isaac is recommissioned against the tribunal's bar. He wakes as an instrument. The survey log records his competence; the Council's referral records the violation, and neither entry uses his name.`
+			`The Kaylon Collective transmits a single sentence: "The bar was law. The order was not. The distinction is... noted." Isaac does not return to the bridge.`
+			accept
+	on complete
+		"reputation: Republic" += 10
+		set "survey: isaac complete"
+		log "Isaac's transfer surveyed and the tribunal's bar tested. The record states plainly whether he woke as a person or an instrument."
+

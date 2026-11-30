@@ -52,6 +52,11 @@ public:
 	double AttackerPower(int attackingCrew) const;
 	double DefenderPower(int defendingCrew) const;
 
+	// Optional multipliers applied to the generated power tables, e.g. a
+	// shipboard security department. Both default to 1 (no effect).
+	double attackerPowerMult = 1.;
+	double defenderPowerMult = 1.;
+
 
 private:
 	// Map crew numbers into an index in the lookup table.

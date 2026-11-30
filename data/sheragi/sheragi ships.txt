@@ -137,7 +137,7 @@ ship "Emerald Sword"
 	"final explode" "nuke explosion" 2
 	"final explode" "nuke residue fast" 50
 	description "Emerald Sword is a Superheavy of the Goth, and the Goth have been flying it for longer than the Union has been keeping records."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 ship "Emerald Sword" "Emerald Sword (Fixed)"
 	sprite ship/emeraldsword
@@ -198,10 +198,10 @@ ship "Black Diamond"
 		"Small Hybrid Cooling"
 		
 		"Fission Drive"
-	gun 0 -39.5 "Heavy Ion Cyclotron"
+	gun 0 -19.75 "Heavy Ion Cyclotron"
 	gun 22 -7.5 "Shard Fabricator"
 	gun -22 -7.5 "Shard Fabricator"
-	engine 0 38
+	engine 0 29
 		zoom 1.3
 		over
 	"steering engine" 27 22
@@ -228,5 +228,5 @@ ship "Black Diamond"
 	explode "small explosion" 20
 	"final explode" "final explosion small"
 	description "Black Diamond is a Fighter of the Goth, and the Goth have been flying it for longer than the Union has been keeping records."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."

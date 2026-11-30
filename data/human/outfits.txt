@@ -65,7 +65,7 @@ outfit "D14-RN Shield Generator"
 	thumbnail "outfit/tiny shield"
 	"mass" 15
 	"outfit space" -15
-	"shield generation" .2
+	"shield generation" .24
 	"shield energy" .2
 	description "This is a Union installation, bolted into the ship's frame and connected to everything it needs to be connected to."
 
@@ -179,7 +179,7 @@ outfit "Ramscoop"
 	"outfit space" -10
 	"ramscoop" 1
 	description "This is a Union shipboard system, wired into the vessel's main bus and maintained by the crew who understand it least."
-	description "\tIt weighs more than the specification says it does, and everyone knows it, and nobody does anything about it."
+	description "	It weighs more than the specification says it does, and everyone knows it, and nobody does anything about it."
 
 outfit "Catalytic Ramscoop"
 	category "Systems"
@@ -204,7 +204,7 @@ outfit "Hyperdrive"
 	"jump fuel" 100
 	"hyperdrive" 1
 	description "This is a Union system, carried because the ship cannot do its job without it and because the crew have learned to distrust the alternatives."
-	description "\tEvery shipyard in Union space stocks these, and most of them will fit one while you wait."
+	description "	Every shipyard in Union space stocks these, and most of them will fit one while you wait."
 
 outfit "Scram Drive"
 	category "Systems"
@@ -337,7 +337,7 @@ outfit "Outfits Expansion"
 	"heat dissipation" -.0065
 	"unplunderable" 1
 	description "This is a Union system, carried because the ship cannot do its job without it and because the crew have learned to distrust the alternatives."
-	description "\tIt weighs more than the specification says it does, and everyone knows it, and nobody does anything about it."
+	description "	It weighs more than the specification says it does, and everyone knows it, and nobody does anything about it."
 
 outfit "Cargo Expansion"
 	category "Systems"
@@ -498,7 +498,7 @@ outfit "Antigrav Glass"
 	"unplunderable" 1
 	"can jettison" 1
 	description "This is a Union close-quarters weapon, and the training manual that comes with it is mostly about not pointing it at your own side."
-	description "\tA ship fitted with this will not win any beauty prizes, but it will be around at the end of the engagement."
+	description "	A ship fitted with this will not win any beauty prizes, but it will be around at the end of the engagement."
 
 outfit "Old Man's Sword"
 	category "Unique"
@@ -522,7 +522,7 @@ outfit "Puny"
 	"unique" 1
 	"can jettison" 1
 	description "This is a Union outfit of no particular distinction."
-	description "\tUnion yards turn these out by the thousand, and the ones that fail are usually the ones that have been repaired rather than the ones that have been made."
+	description "	Union yards turn these out by the thousand, and the ones that fail are usually the ones that have been repaired rather than the ones that have been made."
 
 outfit "Tear of Skade"
 	category "Unique"

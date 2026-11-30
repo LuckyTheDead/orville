@@ -19,6 +19,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "CargoHold.h"
 #include "ConditionsStore.h"
 #include "CoreStartData.h"
+#include "Crew.h"
 #include "DataNode.h"
 #include "DataWriter.h"
 #include "Date.h"
@@ -161,6 +162,68 @@ public:
 	// Access the player's accounting information.
 	const Account &Accounts() const;
 	Account &Accounts();
+
+	// The shipboard roster. Crew are people, not ships: Person in Person.h is a
+	// named NPC vessel. Every member has a stable id that persists in the save.
+	static constexpr int SAVE_VERSION = 2;
+	const std::list<CrewMember> &Crew() const { return crew; }
+	CrewMember *FindCrew(const std::string &id);
+	// Hire a new member. Returns false if the roster is full.
+	bool HireCrew(CrewRole role);
+	// Dismiss a member by id. Returns false if the id is unknown.
+	bool DismissCrew(const std::string &id);
+	// Assign a member to the flagship, a specific ship, or nowhere.
+	void AssignCrew(const std::string &id, const std::string &assignment);
+	// Available (not injured) headcount in one department.
+	int CrewInRole(CrewRole role) const;
+	// The roster's current mechanical payoff, in whole percent per
+	// department. Recomputed daily and whenever the roster changes.
+	const CrewPerformance &CrewEffects() const { return effects; }
+	// Recompute CrewEffects and report any material change.
+	void RefreshCrewEffects();
+	// Advance injuries, experience, fatigue, morale and incidents; called
+	// once per day.
+	void StepCrew();
+	// Push the current CrewModifiers into every ship the player owns.
+	void ApplyCrewModifiers();
+	// Roll the day's shipboard incidents (exhaustion, discord, neglect).
+	void IncurShipboardIncidents();
+	// Let relationships form between officers who serve together, and announce
+	// bonds and rivalries as they cross their thresholds. Runs daily.
+	void DevelopCrewRelationships();
+	// Apply a symmetric change to how two officers feel about each other.
+	// Either member may be null/unknown; unknown ids are ignored.
+	void AdjustAffinity(const std::string &a, const std::string &b, int delta);
+	// Repair a loaded roster: drop references to deleted officers and make both
+	// sides of every pair agree. Saves written before relations existed simply
+	// have nothing to repair.
+	void NormalizeCrewRelationships();
+	// Morale cost to everyone who was close to a crew member who has died.
+	void IncurGrief(const CrewMember &deceased);
+	// A fit officer close enough to talk `member` down from exhaustion: posted
+	// to the same ship and bonded at 60 or better. Nullptr when there is none.
+	const CrewMember *FindSteadyingFriend(const CrewMember &member) const;
+	// Someone `member` actually serves beside, for an argument. Prefers an
+	// existing rival; falls back to any companion on the same posting.
+	CrewMember *FindServingCompanion(const CrewMember &member);
+	// Total crew salary owed per day. The Union is post-scarcity, so this is
+	// always zero; it exists so the roster UI can explain that.
+	int64_t CrewSalary() const { return 0; }
+
+
+	// The medium of exchange at the planet the player is landed on. There is
+	// no universal credit balance: each government that trades uses its own
+	// exchange resource (see EconomyPolicy), earned by serving that
+	// government. A government without an exchange resource does not trade.
+	const Government *PortGovernment() const;
+	int64_t PortBalance() const;
+	// Spend `amount` at the current port. Returns false, leaving the balance
+	// untouched, when the port does not trade or cannot cover the cost.
+	bool SpendPort(int64_t amount);
+	// Add `amount` to the current port's exchange balance (no-op if it does
+	// not trade).
+	void EarnPort(int64_t amount);
+
 	// Calculate the daily salaries for crew, not counting crew on "parked" ships.
 	int64_t Salaries() const;
 	// Calculate the daily maintenance cost and generated income for all ships and in cargo outfits.
@@ -306,6 +369,9 @@ public:
 	// Access the "condition" flags for this player.
 	ConditionsStore &Conditions();
 	const ConditionsStore &Conditions() const;
+	// Re-register the derived conditions (date, roster headcounts, ...). A
+	// PlayerInfo built without loading a save has none until this is called.
+	void UpdateDerivedConditions() { RegisterDerivedConditions(); }
 	// Maps defined names for gifted ships to UUIDs for the ship instances.
 	const std::map<std::string, EsUuid> &GiftedShips() const;
 	std::map<std::string, std::string> GetSubstitutions() const;
@@ -473,6 +539,8 @@ private:
 	bool CanBeSaved() const;
 	// Handle the daily salaries and payments.
 	void DoAccounting();
+	// Deliver any requisitions whose production delay has elapsed.
+	void DeliverRequisitions();
 
 	bool HasClearance() const;
 
@@ -565,6 +633,17 @@ private:
 
 	ConditionsStore conditions;
 	std::map<std::string, EsUuid> giftedShips;
+
+	// Shipboard roster (see Crew.h). Each member has a stable id.
+	std::list<CrewMember> crew;
+	// Cached mechanical payoff of that roster (see CrewPerformance).
+	CrewPerformance effects;
+	int nextCrewId = 1;
+	void LoadCrew(const DataNode &node);
+	void SaveCrew(DataWriter &out) const;
+	// True once the save's `save version` has been read (or found missing).
+	bool saveVersionChecked = false;
+	mutable int saveVersion = SAVE_VERSION;
 
 	std::set<const System *> seen;
 	std::set<const System *> visitedSystems;

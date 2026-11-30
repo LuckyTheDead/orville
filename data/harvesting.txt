@@ -611,4 +611,4 @@ outfit "Integral Wood"
 	"installable" -1
 	"minable" 1
 	description "This is Union bulk freight, and the profit on it is entirely a matter of how far you are willing to carry it."
-	description "\tUnion yards turn these out by the thousand, and the ones that fail are usually the ones that have been repaired rather than the ones that have been made."
+	description "	Union yards turn these out by the thousand, and the ones that fail are usually the ones that have been repaired rather than the ones that have been made."

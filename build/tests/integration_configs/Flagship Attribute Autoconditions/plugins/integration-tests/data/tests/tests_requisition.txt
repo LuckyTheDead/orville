@@ -1,0 +1,83 @@
+# Copyright (c) 2026 by The Orville conversion project
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# The Orville is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY. See the GNU
+# General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Requisition panel smoke tests: the panel must open at a Union world, respond
+# to navigation, and close cleanly. The injected save has no allocation balance,
+# so a request is expected to be refused rather than to issue a ship.
+
+test "Requisition - Panel Opens at a Union Planet"
+	status active
+	description "Open the requisition panel at a Union world, navigate it, and close it."
+	sequence
+		inject "Three Earthly Barges Save"
+		call "Load First Savegame"
+		call "Land"
+		# Open the requisition office.
+		input
+			key r
+		# Move the selection down through the catalog.
+		input
+			key down
+		input
+			key down
+		# Attempt a request; with no allocation this is refused, which must
+		# leave the panel open and the game running.
+		input
+			key return
+		# Close the panel.
+		input
+			key l
+		# The game must still be responsive afterwards.
+		input
+			key p
+		input
+			key l
+
+test "Requisition - Quartermaster Orientation Opens the Service Record"
+	status active
+	description "Land at a Union world with a commissioned captain and receive the quartermaster's service record."
+	sequence
+		inject "Able Commission Save"
+		call "Load First Savegame"
+		debug "LOADED"
+		assert
+			"testcond" == 40
+			"union allocation" == 40
+			"license: Pilot's" == 1
+		# Depart and land again so the landing regenerates the planet's
+		# missions (a freshly loaded game does not regenerate them).
+		call "Depart"
+		call "Land"
+		debug "LANDED"
+		assert
+			"union allocation" == 40
+			"union: quartermaster offered" == 1
+		# The quartermaster's orientation is offered on landing. Advance the
+		# conversation and accept the commission.
+		input
+			key "Return"
+		input
+			key "Return"
+		input
+			key "Return"
+		input
+			key "Return"
+		input
+			key "Return"
+		input
+			key "Return"
+		debug "ACCEPTED"
+		# The service record is open and the orientation grant is entered.
+		assert
+			"union: quartermaster oriented" == 1
+			"union allocation" >= 50

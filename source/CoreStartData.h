@@ -16,8 +16,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #pragma once
 
 #include "Account.h"
+#include "Crew.h"
 #include "Date.h"
 
+#include <list>
 #include <string>
 
 class DataNode;
@@ -48,6 +50,8 @@ public:
 
 	// Get the internal identifier for this starting scenario.
 	const std::string &Identifier() const noexcept;
+	// The vessel's starting roster, if the scenario defines one.
+	const std::list<CrewMember> &StartingCrew() const noexcept { return crew; }
 
 
 protected:
@@ -66,4 +70,6 @@ protected:
 	Account accounts;
 	// The key, if any, used to identify this start in data files.
 	std::string identifier;
+	// The vessel's starting roster, if the scenario defines one.
+	std::list<CrewMember> crew;
 };

@@ -21,6 +21,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "CategoryType.h"
 #include "Collision.h"
 #include "CollisionType.h"
+#include "ConditionsStore.h"
 #include "CoreStartData.h"
 #include "DamageDealt.h"
 #include "DamageProfile.h"
@@ -30,8 +31,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Fleet.h"
 #include "Flotsam.h"
 #include "text/Font.h"
+#include "text/DisplayText.h"
 #include "text/FontSet.h"
 #include "text/Format.h"
+#include "text/Truncate.h"
 #include "GameData.h"
 #include "Gamerules.h"
 #include "Government.h"
@@ -46,7 +49,9 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "NPC.h"
 #include "shader/OutlineShader.h"
 #include "Person.h"
+#include "Phrase.h"
 #include "Planet.h"
+#include "Politics.h"
 #include "PlanetLabel.h"
 #include "PlayerInfo.h"
 #include "shader/PointerShader.h"
@@ -773,8 +778,23 @@ void Engine::Step(bool isActive)
 		info.SetBar("hull", flagship->HullFraction(), 20.);
 		info.SetBar("disabled hull", min(flagship->HullFraction(), flagship->DisabledHullFraction()), 20.);
 	}
-	info.SetString("credits",
-		Format::CreditString(player.Accounts().Credits()));
+	// The Union does not run on credits: the HUD reports the captain's
+	// standing with the local government instead.
+	{
+		// Standing is measured against the local authority: the planet when
+		// landed, otherwise the government of the system being flown through.
+		// A system with no government of its own has nothing to measure
+		// against, so fall back to the captain's own Union rather than
+		// printing a blank or meaningless label.
+		const Government *gov = player.GetPlanet() ? player.GetPlanet()->GetGovernment()
+			: (currentSystem ? currentSystem->GetGovernment() : nullptr);
+		if(!gov || gov->TrueName().empty())
+			gov = GameData::PlayerGovernment();
+		const int reputation = gov
+			? static_cast<int>(round(GameData::GetPolitics().Reputation(gov))) : 0;
+		info.SetString("reputation",
+			(gov ? gov->DisplayName() + " " : string()) + to_string(reputation));
+	}
 	bool isJumping = flagship && (flagship->Commands().Has(Command::JUMP) || flagship->IsEnteringHyperspace());
 	if(object)
 	{
@@ -1317,6 +1337,7 @@ void Engine::Draw() const
 
 	// Draw the heads-up display.
 	hud->Draw(info);
+	DrawLongRangeScanButton();
 	if(hud->HasPoint("radar"))
 	{
 		radar[currentDrawBuffer].Draw(
@@ -1367,6 +1388,13 @@ void Engine::Click(const Point &from, const Point &to, bool hasShift, bool hasCo
 	this->hasShift = hasShift;
 	this->hasControl = hasControl;
 	mouseButton = MouseButton::LEFT;
+
+	// The long-range scan button is a screen-space control, not a world click.
+	if((from - to).Length() < 5. && ScanButtonRect().Contains(from))
+	{
+		scanRequested = true;
+		return;
+	}
 
 	// Determine if the left-click was within the radar display.
 	const Interface *hud = GameData::Interfaces().Get("hud");
@@ -1730,6 +1758,9 @@ void Engine::CalculateStep()
 // Calculate things that require the engine not to be paused.
 void Engine::CalculateUnpaused(const Ship *flagship, const System *playerSystem)
 {
+	// The long-range scan runs in real time and draws on the flagship's energy.
+	StepLongRangeScan();
+
 	// Now, all the ships must decide what they are doing next.
 	ai.Step(activeCommands);
 
@@ -1843,6 +1874,15 @@ void Engine::CalculateUnpaused(const Ship *flagship, const System *playerSystem)
 	Prune(visuals);
 
 	// Perform various minor actions.
+	// Faction borders react when the player crosses into a government's space,
+	// and any world that has already warned the player escalates if they close
+	// in on it instead of leaving.
+	if(player.GetSystem() != lastSystem)
+	{
+		lastSystem = player.GetSystem();
+		CheckBorder();
+	}
+	StepBorderWatches(flagship, playerSystem);
 	SpawnFleets();
 	SpawnPersons();
 	GenerateWeather();
@@ -2148,6 +2188,224 @@ void Engine::SendHails()
 
 	// Generate a random hail message.
 	SendMessage(source, source->GetHail(player.GetSubstitutions()));
+}
+
+
+
+void Engine::SetUI(UI *ui)
+{
+	borderUI = ui;
+}
+
+
+
+bool Engine::BorderHailPending() const
+{
+	return borderHailPending;
+}
+
+
+
+shared_ptr<Ship> Engine::TakeBorderHail()
+{
+	shared_ptr<Ship> ship = borderHailShip;
+	borderHailShip.reset();
+	borderHailPending = false;
+	return ship;
+}
+
+
+
+// How an opposed government treats a Union ship at the current point in the
+// campaign. Everything here is keyed off the story's own chapter flags so the
+// borders follow the show rather than a hardcoded progress meter.
+Engine::BorderStance Engine::StanceFor(const Government *gov, const ConditionsStore &conditions)
+{
+	const string &name = gov->TrueName();
+	if(name == "Krill")
+	{
+		// The Krill shoot on sight until contact is made; while the Lak'vai
+		// pact holds they warn first; Domino returns them to open war, and
+		// after the Kaylon settlement their aggression recedes again.
+		if(conditions.Get("orville arc: ch17") && !conditions.Get("orville arc: ch20"))
+			return BorderStance::ATTACK;
+		if(conditions.Get("krill arc: start") || conditions.Get("orville arc: ch6"))
+			return BorderStance::WARN;
+		return BorderStance::ATTACK;
+	}
+	if(name == "Kaylon")
+	{
+		// Neutral until the invasion, hostile through it, friendly again once
+		// provisional membership is granted.
+		if(conditions.Get("kaylon arc: complete") || conditions.Get("orville arc: ch20"))
+			return BorderStance::NONE;
+		if(conditions.Get("kaylon arc: advance") || conditions.Get("orville arc: ch15"))
+			return BorderStance::ATTACK;
+		return BorderStance::NONE;
+	}
+	if(name == "Moclan")
+	{
+		// Expulsion turns Moclus against the Union; Domino makes it open war,
+		// and the post-war tribunals bring supervised access back.
+		if(conditions.Get("orville arc: ch17") && !conditions.Get("orville arc: ch20"))
+			return BorderStance::ATTACK;
+		if(conditions.Get("orville arc: ch14"))
+			return BorderStance::WARN;
+		return BorderStance::NONE;
+	}
+	// Any other government simply behaves according to its existing relations.
+	return gov->IsEnemy() ? BorderStance::ATTACK : BorderStance::NONE;
+}
+
+
+
+void Engine::CheckBorder()
+{
+	const System *system = player.GetSystem();
+	Ship *flagship = player.Flagship();
+	if(!system || !flagship)
+		return;
+
+	const Government *gov = system->GetGovernment();
+	if(!gov || gov->IsPlayer() || gov == flagship->GetGovernment())
+		return;
+
+	BorderStance stance = StanceFor(gov, player.Conditions());
+	const string key = "border stance: " + gov->TrueName();
+	const int64_t current = static_cast<int64_t>(stance);
+	const int64_t previous = player.Conditions().Get(key);
+	if(previous == current)
+		return;
+	player.Conditions().Set(key, current);
+
+	if(stance == BorderStance::NONE)
+	{
+		// Stand down: undo any hostility this feature raised for this faction.
+		if(previous != static_cast<int64_t>(BorderStance::NONE) && gov->IsEnemy())
+			GameData::GetPolitics().SetReputation(gov, 0.);
+		return;
+	}
+
+	// A warning government holds fire while it is only watching; an attacking
+	// one opens up immediately.
+	if(stance == BorderStance::WARN)
+	{
+		if(gov->IsEnemy())
+			GameData::GetPolitics().SetReputation(gov, 0.);
+	}
+	else if(!gov->IsEnemy())
+		GameData::GetPolitics().SetReputation(gov, -1.);
+
+	// Find the principal inhabited world of that government in this system.
+	const Planet *planet = nullptr;
+	Point planetPos;
+	for(const StellarObject &object : system->Objects())
+		if(object.HasValidPlanet())
+		{
+			const Planet *candidate = object.GetPlanet();
+			if(candidate->IsWormhole())
+				continue;
+			if(candidate->GetGovernment() == gov && candidate->IsInhabited())
+			{
+				planet = candidate;
+				planetPos = object.Position();
+				break;
+			}
+		}
+
+	// Gather a defense fleet above that world.
+	string fleetName;
+	if(gov->TrueName() == "Krill")
+		fleetName = "Krill Border Watch";
+	else if(gov->TrueName() == "Kaylon")
+		fleetName = "Kaylon Border Watch";
+	else if(gov->TrueName() == "Moclan")
+		fleetName = "Moclan Border Watch";
+
+	shared_ptr<Ship> intercept;
+	if(!fleetName.empty())
+	{
+		const Fleet *fleet = GameData::Fleets().Get(fleetName);
+		if(fleet && planet)
+		{
+			const size_t before = newShips.size();
+			fleet->Enter(*system, newShips, planet);
+			// The intercepting flagship is the strongest hull we just launched.
+			int bestHull = -1;
+			size_t i = 0;
+			for(const shared_ptr<Ship> &ship : newShips)
+			{
+				if(i++ < before)
+					continue;
+				if(ship->GetGovernment() != gov)
+					continue;
+				int hull = ship->Attributes().Get("hull");
+				if(hull > bestHull)
+				{
+					bestHull = hull;
+					intercept = ship;
+				}
+			}
+		}
+	}
+
+	// Warn the player, attributed to that flagship. Attacking governments that
+	// are already shooting (the early Krill) do not waste time hailing.
+	bool warn = (stance == BorderStance::WARN)
+		|| (stance == BorderStance::ATTACK && !(gov->TrueName() == "Krill"
+			&& !player.Conditions().Get("krill arc: start")));
+	if(intercept && warn)
+	{
+		const Phrase *phrase = GameData::Phrases().Get(gov->TrueName() + " border warning");
+		if(phrase)
+			intercept->SetHailPhrase(*phrase);
+		borderHailShip = intercept;
+		borderHailPending = true;
+		// Record the hail in the message log as well, so the warning is not
+		// lost if the panel is dismissed or the game is paused at the time.
+		string hail = intercept->GetHail(player.GetSubstitutions());
+		if(!hail.empty())
+			SendMessage(intercept, hail);
+	}
+
+	// A warning government escalates if the player closes on the world instead
+	// of withdrawing.
+	if(warn && planet && stance == BorderStance::WARN)
+	{
+		BorderWatch watch;
+		watch.gov = gov;
+		watch.system = system;
+		watch.position = planetPos;
+		borderWatches.push_back(watch);
+	}
+}
+
+
+
+// A warned world answers further approach with force, and forgets the warning
+// once the player leaves the system.
+void Engine::StepBorderWatches(const Ship *flagship, const System *playerSystem)
+{
+	if(borderWatches.empty())
+		return;
+
+	for(auto it = borderWatches.begin(); it != borderWatches.end(); )
+	{
+		bool done = (it->system != playerSystem) || !flagship || !it->gov;
+		if(!done)
+		{
+			double distance = (flagship->Position() - it->position).Length();
+			// Give the player time to withdraw before the warning becomes an
+			// attack, and never trigger it while they are landed here.
+			++it->armTime;
+			if(!player.GetPlanet() && it->armTime > 300 && distance < 900.)
+			{
+				GameData::GetPolitics().SetReputation(it->gov, -1.);
+				done = true;
+			}
+		}
+		it = done ? borderWatches.erase(it) : std::next(it);
+	}
 }
 
 
@@ -2797,6 +3055,102 @@ void Engine::DoScanning(const shared_ptr<Ship> &ship)
 		shared_ptr<Ship> target = ship->GetTargetShip();
 		if(target && target->IsTargetable())
 			eventQueue.emplace_back(ship, target, scan);
+	}
+}
+
+
+
+// The long-range scan: a timed ship action that drains energy and charts the
+// surrounding systems, exactly as a Union Stellar Chart does.
+void Engine::StepLongRangeScan()
+{
+	Ship *flagship = player.Flagship();
+	if(!flagship)
+	{
+		scanRequested = false;
+		isScanning = false;
+		scanProgress = 0.;
+		return;
+	}
+
+	if(scanRequested)
+	{
+		scanRequested = false;
+		if(isScanning)
+			Messages::Add({"Long-range scan is already in progress.",
+					GameData::MessageCategories().Get("normal")});
+		else
+		{
+			const double cost = flagship->MaxEnergy() * SCAN_ENERGY_PER_SECOND * SCAN_SECONDS;
+			if(flagship->EnergyLevel() < cost)
+				Messages::Add({"Not enough energy for a long-range scan.",
+						GameData::MessageCategories().Get("high")});
+			else
+			{
+				isScanning = true;
+				scanProgress = 0.;
+				Messages::Add({"Long-range scan initiated.",
+						GameData::MessageCategories().Get("normal")});
+			}
+		}
+	}
+
+	if(!isScanning)
+		return;
+
+	// The scan draws power for its whole duration; running dry aborts it.
+	const double drain = flagship->MaxEnergy() * SCAN_ENERGY_PER_SECOND / 60.;
+	const double spent = flagship->SpendEnergy(drain);
+	if(spent < drain * .5)
+	{
+		isScanning = false;
+		scanProgress = 0.;
+		Messages::Add({"Long-range scan aborted: energy depleted.",
+				GameData::MessageCategories().Get("high")});
+		return;
+	}
+
+	scanProgress += 1. / (60. * SCAN_SECONDS);
+	if(scanProgress >= 1.)
+	{
+		isScanning = false;
+		scanProgress = 0.;
+		player.Map(-SCAN_RADIUS, false);
+		Messages::Add({"Long-range scan complete: the surrounding systems are charted.",
+				GameData::MessageCategories().Get("normal")});
+	}
+}
+
+
+
+Rectangle Engine::ScanButtonRect() const
+{
+	return Rectangle::FromCorner(
+		Point(-80., Screen::Top() + 6.), Point(160., 50.));
+}
+
+
+
+void Engine::DrawLongRangeScanButton() const
+{
+	if(player.IsDead() || !player.GetSystem() || !player.Flagship())
+		return;
+
+	const Rectangle rect = ScanButtonRect();
+	const Font &font = FontSet::Get(14);
+	const Color &bright = *GameData::Colors().Get("bright");
+	const Color &dim = *GameData::Colors().Get("dim");
+	SpriteShader::Draw(SpriteSet::Get("ui/very wide button"), rect.Center(), 1.f, nullptr, 0);
+
+	string label = "Long-Range Scan";
+	if(isScanning)
+		label = "Scanning " + to_string(static_cast<int>(scanProgress * 100. + .5)) + "%";
+	font.Draw({label, {static_cast<int>(rect.Width()) - 12, Alignment::CENTER, Truncate::MIDDLE}},
+			rect.TopLeft() + Point(6., 17.), bright);
+	if(isScanning)
+	{
+		const double barWidth = (rect.Width() - 16.) * min(1., scanProgress);
+		FillShader::Fill(Rectangle::FromCorner(rect.TopLeft() + Point(8., 6.), Point(barWidth, 5.)), dim);
 	}
 }
 

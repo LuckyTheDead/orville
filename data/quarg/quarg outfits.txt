@@ -35,7 +35,7 @@ outfit "Small Graviton Thruster"
 		"frame rate" 5
 		"scale" .75
 	description "This is Calivon equipment, and the Calivon have been using it for longer than anyone else has been keeping records."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 outfit "Small Graviton Steering"
 	category "Engines"
@@ -52,7 +52,7 @@ outfit "Small Graviton Steering"
 	"force protection" 0.1
 	"inertia reduction" 0.1
 	description "This is Calivon equipment, and the Calivon have been using it for longer than anyone else has been keeping records."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 outfit "Medium Graviton Thruster"
@@ -75,7 +75,7 @@ outfit "Medium Graviton Thruster"
 	"flare sprite" "effect/graviton flare/graviton flare"
 		"frame rate" 5
 	description "This is Calivon equipment, and the Calivon have been using it for longer than anyone else has been keeping records."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 
 outfit "Medium Graviton Steering"
@@ -93,7 +93,7 @@ outfit "Medium Graviton Steering"
 	"force protection" 0.15
 	"inertia reduction" 0.15
 	description "This is Calivon equipment, and the Calivon have been using it for longer than anyone else has been keeping records."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 
 
 outfit "Large Graviton Thruster"
@@ -117,7 +117,7 @@ outfit "Large Graviton Thruster"
 		"frame rate" 5
 		"scale" 1.25
 	description "This is Calivon equipment, and the Calivon have been using it for longer than anyone else has been keeping records."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 
 outfit "Large Graviton Steering"
@@ -135,7 +135,7 @@ outfit "Large Graviton Steering"
 	"force protection" 0.2
 	"inertia reduction" 0.2
 	description "This is Calivon equipment, and the Calivon have been using it for longer than anyone else has been keeping records."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 # Power
 
@@ -178,7 +178,7 @@ outfit "Singularity Core"
 	"heat generation" 22.5
 	"inertia reduction" 0.15
 	description "This is Calivon equipment, and the Calivon have been using it for longer than anyone else has been keeping records."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 
 
 outfit "Quasar Core"
@@ -193,7 +193,7 @@ outfit "Quasar Core"
 	"heat generation" 35
 	"inertia reduction" 0.15
 	description "This is Calivon equipment, and the Calivon have been using it for longer than anyone else has been keeping records."
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
 
 
 # Systems

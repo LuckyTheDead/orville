@@ -1053,6 +1053,23 @@ void Ship::FinishLoading(bool isNewInstance)
 	baseAttributes.Set("gun ports", armament.GunCount());
 	baseAttributes.Set("turret mounts", armament.TurretCount());
 
+	// Crew complements are lore-scaled: a mid-level Union cruiser carries
+	// roughly 300 crew in the show, about four times the stock baseline.
+	// Automated hulls (negative "required crew") and drones are left alone,
+	// and the scale is applied exactly once no matter how often this chassis
+	// is re-declared by mod data.
+	if(!crewScaled)
+	{
+		crewScaled = true;
+		const double CREW_SCALE = 4.;
+		double crew = baseAttributes.Get("required crew");
+		if(crew > 0.)
+			baseAttributes.Set("required crew", max(1., crew * CREW_SCALE));
+		double bunks = baseAttributes.Get("bunks");
+		if(bunks > 0.)
+			baseAttributes.Set("bunks", bunks * CREW_SCALE);
+	}
+
 	if(addAttributes)
 	{
 		// Store attributes from an "add attributes" node in the ship's
@@ -3758,7 +3775,7 @@ double Ship::TrueTurnRate() const
 double Ship::CrewTurnRate() const
 {
 	// If RequiredCrew() is 0, the ratio is either inf or nan, which should return 1.
-	return TurnRate() * min(1., static_cast<double>(Crew()) / RequiredCrew());
+	return TurnRate() * min(1., static_cast<double>(Crew()) / RequiredCrew()) * crewModifiers.turn;
 }
 
 
@@ -3781,7 +3798,7 @@ double Ship::TrueAcceleration() const
 double Ship::CrewAcceleration() const
 {
 	// If RequiredCrew() is 0, the ratio is either inf or nan, which should return 1.
-	return Acceleration() * min(1., static_cast<double>(Crew()) / RequiredCrew());
+	return Acceleration() * min(1., static_cast<double>(Crew()) / RequiredCrew()) * crewModifiers.acceleration;
 }
 
 
@@ -4959,7 +4976,7 @@ void Ship::DoGeneration()
 
 		ResourceLevels repairLevels = hullDelay ? cache.hullRepairWithDelayCost : cache.hullRepairCost;
 		double hullRemaining = (hullDelay ? cache.hullRepairRateWithDelay : cache.hullRepairRate)
-			* (1. + cache.cloakedRepairMult * Cloaking());
+			* (1. + cache.cloakedRepairMult * Cloaking()) * crewModifiers.repair;
 		if(hullRemaining)
 		{
 			// Save hull repair costs as per unit of hull repaired.
@@ -4971,7 +4988,7 @@ void Ship::DoGeneration()
 
 		ResourceLevels regenLevels = shieldDelay ? cache.shieldRegenWithDelayCost : cache.shieldRegenCost;
 		double shieldsRemaining = (shieldDelay ? cache.shieldRegenRateWithDelay : cache.shieldRegenRate)
-			* (1. + cache.cloakedRegenMult * Cloaking());
+			* (1. + cache.cloakedRegenMult * Cloaking()) * crewModifiers.repair;
 		if(shieldsRemaining)
 		{
 			// Save shield regen costs as per unit of shield regenerated.

@@ -46,7 +46,7 @@ outfit "Inhibitor Cannon"
 		"hit force" 58.5
 		"slowing damage" .5
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 effect "inhibitor impact"
 	sprite "effect/inhibitor impact"
@@ -94,7 +94,7 @@ outfit "Inhibitor Turret"
 		"hit force" 58.5
 		"slowing damage" .5
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 outfit "Thrasher Cannon"
@@ -245,7 +245,7 @@ outfit "EMP Torpedo Storage Bay"
 	"emp torpedo capacity" 12
 	ammo "EMP Torpedo"
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 outfit "EMP Torpedo Bay"
 	category "Secondary Weapons"
@@ -295,7 +295,7 @@ outfit "EMP Torpedo Bay"
 		"hit force" 135
 		"missile strength" 80
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -350,9 +350,9 @@ outfit "Teciimach Bay"
 		"hit force" 135
 		"missile strength" 80
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -406,8 +406,8 @@ outfit "Teciimach Pod"
 		"hit force" 135
 		"missile strength" 80
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -494,8 +494,8 @@ outfit "Ember Tear"
 		"slowing damage" 10
 		"fuel damage" 2.5
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 effect "ember tear spark"
 	sprite "effect/ember tear/ember tear spark"
@@ -562,7 +562,7 @@ outfit "Crystal Capacitor"
 	"ion resistance" 0.01
 	"scramble resistance" 0.01
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 
 outfit "Millennium Cell"
 	category "Power"
@@ -579,7 +579,7 @@ outfit "Millennium Cell"
 	"ion resistance" 0.025
 	"scramble resistance" 0.025
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 outfit "Epoch Cell"
 	category "Power"
@@ -596,7 +596,7 @@ outfit "Epoch Cell"
 	"ion resistance" 0.085
 	"scramble resistance" 0.085
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 outfit "Aeon Cell"
 	category "Power"
@@ -613,7 +613,7 @@ outfit "Aeon Cell"
 	"ion resistance" 0.14
 	"scramble resistance" 0.14
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 outfit "Thermoelectric Cooler"
 	category "Systems"
@@ -653,7 +653,7 @@ outfit "NDR-114 Android"
 	"unique" 1
 	unplunderable 1
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 outfit "Research Laboratory"
 	category "Systems"
@@ -672,7 +672,7 @@ outfit "Research Laboratory"
 	"required crew" 1
 	"unplunderable" 1
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 
 outfit "Quantum Key Stone"
 	category "Systems"
@@ -701,7 +701,7 @@ outfit "Salvage Scanner"
 	"outfit scan efficiency" 12
 	"tactical scan power" 84
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 
 
 
@@ -723,7 +723,7 @@ outfit "Bellows-Class Afterburner"
 	"afterburner heat" 72
 	"afterburner effect" "remnant afterburner"
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 effect "remnant afterburner"
 	sprite "effect/remnant afterburner/remnant afterburner"
@@ -940,7 +940,7 @@ outfit "Void Rifle"
 	"unplunderable" 1
 	"can jettison" 1
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 
 
@@ -958,7 +958,7 @@ outfit "Void Sprite Parts"
 	"installable" -1
 	"unique" 1
 	description "This is Kaylon equipment, and the machines that made it are still deciding whether to keep it."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 
 

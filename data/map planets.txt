@@ -24,7 +24,7 @@ planet Aava-Aasa-Khora
 	outfitter "High Houses Light"
 	outfitter "Successor Basics"
 	outfitter "Successor Civilian"
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 
 planet "Ablub's Invention"
@@ -34,7 +34,7 @@ planet "Ablub's Invention"
 	spaceport `The day-night cycle here is at least three times as long as any of the Xelayan Union's species are habituated to, so the entire city enters a "false nighttime" in the middle of the day, shuttering all the windows so that the locals can rest and reset their biological clocks. And in the middle of the night, the city is brightly lit for a "false day."`
 	spaceport `	The local work schedule has adapted to this unusual cycle, with the two true daytime periods serving the equivalent of the Union work week, and the false daytime treated as a weekend, a time for socializing or working at home.`
 	outfitter "Coalition Advanced"
-	"required reputation" 25
+	"required reputation" 0
 	bribe 0
 	security 0.15
 
@@ -54,8 +54,8 @@ planet Ada
 	outfitter "Lovelace Advanced"
 	outfitter "Common Outfits"
 	outfitter "Ammo North"
-	"required reputation" 2
-	bribe 0.1
+	"required reputation" 0
+	bribe 0
 	security 0.9
 	tribute 4200
 		threshold 8000
@@ -97,7 +97,7 @@ planet "Aktina Cylinder"
 	landscape land/station48
 	description `The Aktina Cylinder is an incomplete space station of an enormous scale. Two dozen kilometers in diameter and three times that in length, when complete it will be able to house tens of millions of Orfan in urban conditions. Thousands of cylinders like these were built over the years in the Orfan core systems, but limited resources have constrained the Orfan in the Tangled Shroud to only building one over the last decade.`
 	description `	With resources frequently reallocated towards new warships and mining installations, many wonder if the cylinder will ever be completed, which would provide enough space to allow the millions of Orfan in cryogenic storage to be revived. The main habitat body is still open to space, and the only area sealed against vacuum is a relatively small section tucked under what will be the habitat's "floor."`
-	"required reputation" 10
+	"required reputation" 0
 	tribute 600
 		threshold 6000
 		fleet "Avgi Core Defense" 6
@@ -140,8 +140,8 @@ planet Alexandria
 		to display
 			"days since year start" > 35
 			"days since year start" < 55
-	"required reputation" 100
-	bribe 0.1
+	"required reputation" 0
+	bribe 0
 	tribute 1000
 		threshold 8000
 		fleet "Large Republic" 7
@@ -155,7 +155,7 @@ planet Alfheim
 	outfitter "Basic Outfits"
 	outfitter "Deep Sky Basics"
 	outfitter "Ammo North"
-	bribe 0.05
+	bribe 0
 	security 0.7
 	tribute 1200
 		threshold 5000
@@ -198,7 +198,7 @@ planet Alvorada
 	landscape land/station46
 	description `Formerly "Fortaleza da Alvorada," Alvorada was hollowed out centuries ago to make an extensive network of bunker complexes that used to house the Politburo of the CCOR and the extensive computer system they built that administered their centrally-planned economy. Rumor has it that, in the deepest reaches of the complex where no pirates have yet been able to breach, they're still there, having adapted the system to instead direct the guerrillas in the reestablishment of their homeland.`
 	spaceport `Alvorada's spaceport was built into one of the larger craters. Everything about the installation here is as fortified as possible - various hangars for even heavy warships are dug into the walls. From the ground, you can see where artillery pieces were stationed, obscured from above but with clear firing lines at incoming vessels. Now that you've seen them, you can think of hundreds of places across the asteroid where similar emplacements could have been hidden.`
-	bribe 0.1
+	bribe 0
 	security 0
 	tribute 600
 		threshold 2500
@@ -234,7 +234,7 @@ planet Angko
 	description `Angko is a massive industrial world, with most cities on its surface supporting vast manufacturing sectors, factories, and warehouses. The level of industrial progress has not gone without its environmental impacts, however. At some time in the planet's past, the ice caps melted, causing sea levels to rise globally. The Bunrodeans have since moved to less environmentally negative practices, but the damage was already done, and the planet hasn't been the same since.`
 	spaceport `The main spaceport of Angko is in a precarious situation: established ages ago on a coastline, the oceans of the planet have risen significantly enough that the entire region would be submerged in water were it not for the massive sea walls that enclose the city. Even with the flooding of the city being a constant concern should the sea walls fail, the Bunrodeans have determined that it's still easier to keep maintaining the main spaceport rather than move it to high ground.`
 	outfitter "Bunrodea Basic"
-	"required reputation" 10
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -321,8 +321,8 @@ planet "Arachne Station"
 	landscape land/station10
 	music ambient/machinery
 	description `Arachne Station is privately owned by Tarazed Corporation, and there are no services available here for people who are not Tarazed employees.`
-	"required reputation" 20
-	bribe 0.05
+	"required reputation" 0
+	bribe 0
 	security 0.4
 	tribute 900
 		threshold 3000
@@ -354,7 +354,7 @@ planet Arroharg
 	landscape land/canyon12
 	description `Arroharg is a low-gravity moon that the Calivon have converted to some sort of harvesting grounds. Massive machines that dwarf your ship seem to be displacing mountainous formations while smaller ones collect from the zones left behind. Most of the architecture here is Calivon-like and is not designed in a way that welcomes visitors very comfortably. The lower levels of the outpost seem to dig deeper into the surface of the moon, but the farther they go down, the more complex they become. There's no telling how deep into the moon they go, as they are restricted to everyone but the Calivon.`
 	spaceport `A few Calivon greet you with astonished expressions, but kindly assist you in anything you have trouble with due to the spaceport being designed for them. They communicate mostly in gestures and facial expressions, although they are sometimes hard to decipher. It seems they aren't used to outside visitors here and don't speak your language.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0.9
 
@@ -382,7 +382,7 @@ planet Asgard
 	outfitter "Lovelace Basics"
 	outfitter "Common Outfits"
 	outfitter "Ammo North"
-	bribe 0.05
+	bribe 0
 	security 0.7
 	tribute 4000
 		threshold 7000
@@ -400,7 +400,7 @@ planet "Ashy Reach"
 	description `The thin, unbreathable atmosphere and low gravity mean that Ashy Reach will never become popular as a residential world, but it serves a useful role as a hub for shipping and commercial exchange. There is only one settlement here, built around the spaceport, and consisting mostly of pressurized underground caverns. Outside the settlement, the planet's surface is drab and almost lifeless.`
 	spaceport `Only a handful of towers, most of them windowless, protrude above the planet's surface at the center of the spaceport settlement. The hangars and warehouses are all underground. The surface is visible through a few thick acrylic polymer windows on the lower levels of the towers. Lit by the glow of the gas giant that this moon orbits, the towers form a surreal landscape, like a city abandoned and only halfway formed.`
 	outfitter "Coalition Basics"
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.1
 
@@ -485,7 +485,7 @@ planet Bailey
 	description `Bailey is a dead, nearly tidally locked world scarcely larger and more habitable than Mercury. As the planet slowly rotates relative to its host stars, its hot side is blasted into a molten wasteland, while its cool side hardens into a mineral-rich crust, a rarity in this region of space.`
 	description `	Like aphids sucking the sap from a plant, semi-mobile mining stations strip and refine the minerals, a method originally developed by the Confederated Councils. Since their fall, the pirates of the region have maintained the stations - although with considerably less organization than what was upheld by the central government.`
 	spaceport `Given the uninhabitability of the hot side of the planet, the spaceport and other major infrastructure is just as mobile as the mining stations. The spaceport is located close to the planet's terminator, cast in a perpetual twilight. Whenever the stars threaten to rise over the horizon, each building activates repulsor-lifts located under their foundations, causing the entire spaceport to rise above the ground and move in unison several kilometers away from the terminator, ensuring that the spaceport remains relatively habitable.`
-	bribe 0.03
+	bribe 0
 	security 0
 	tribute 300
 		threshold 1500
@@ -591,7 +591,7 @@ planet "Bloptab's Furnace"
 	description `The surface of Bloptab's Furnace is rich in mineral deposits but too hot for any but the hardiest plants and insects to survive. The locals live deep underground in caverns carved out by the same automated mining machines that are used for collecting ore on the surface. When maintenance is needed for the surface robots, crews of engineers will wait until nightfall and then emerge from underground and do their best to complete the repairs before sunrise.`
 	spaceport `This is not a planet that any sane tourist would visit. The artificial underground dwelling places are so alike and so monotonous that it's no different than being on a space station, except without the stunning views that a station affords.`
 	spaceport `	Nearly everyone you see here is an Arach, and they are walking around with an air of purpose that suggests that they are locals hard at work, rather than visitors to this planet.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.3
 
@@ -645,7 +645,7 @@ planet Bosunothro
 	shipyard "Bunrodea Basic"
 	shipyard "Bunrodea Advanced"
 	outfitter "Bunrodea Basic"
-	"required reputation" 50
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -734,7 +734,7 @@ planet Bunthro
 	description `	Permission to land is even more restricted than the capital; the entire world of Bunthro appears to be a religious site of some sort to the Botwin.`
 	spaceport `The spaceport is practically nonexistent, consisting of little more than a few landing pads, a refueling station, and a few buildings for shelter. Beyond the landing pads are paths that branch out into the wilderness, presumably off toward the shrines that can be spotted from above.`
 	spaceport `	The few Bunrodeans who staff the spaceport don't look particularly happy to see you here, but they give you no trouble as they refuel your ship.`
-	"required reputation" 500
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -778,7 +778,7 @@ planet Calda
 	description `	In Calda's early days as a spa planet, a nearly silent eruption of carbon dioxide filled a resort valley and suffocated the whole population. This incident shocked the Paradise Worlds and led to a very large drop in tourism here. Fortunately for Calda's economy, this effect ceased within six months, which was about how long it took for most potential tourists to forget about the incident.`
 	spaceport `This is one of the few planets in this sector whose spaceport does not include private hangars, or at least gangway tunnels connecting to ships that land. The reason, of course, is so that visitors can experience the warm and pleasant air the moment they disembark. There is, however, a network of canvas-covered awnings branching out from the main buildings, offering shade and protection from the weather.`
 	spaceport `	Inside, the counters for hotel shuttles and rental vehicles (including hovercraft and helicopters) are far more prominent than the amenities that would interest a merchant captain.`
-	bribe 0.05
+	bribe 0
 	security 0.5
 	tribute 3300
 		threshold 5500
@@ -816,8 +816,8 @@ planet "Carbuncle Station"
 	landscape land/station3
 	music ambient/machinery
 	description `Carbuncle is a tiny station owned and operated by Lovelace Labs. You assume that like most such stations, it is primarily a deuterium refinery, but aside from the docking bay the rest of the station is closed off to visitors. Given the reputation of Lovelace Labs for exotic research, there could be almost anything beyond those sealed-off bulkheads.`
-	"required reputation" 100
-	bribe 0.05
+	"required reputation" 0
+	bribe 0
 	security 0.9
 	tribute 2700
 		threshold 5500
@@ -846,7 +846,7 @@ planet "Ceaseless Toil"
 	landscape land/canyon01
 	description `The Saryds prefer to build their largest factories on sun-drenched, uninhabitable worlds, in order to allow more hospitable planets to be used for residences and recreation. Where possible, their factories harness solar power: either using mirrors to concentrate sunlight for solar foundries, or collecting energy through large fields of solar panels. The factories are almost entirely maintained by robots, which are capable not only of repairing damage but also of constructing entire new factories according to predefined plans.`
 	description `	The solar collectors are mounted on frames about ten meters above the shifting sand dunes. In addition to turning to face the sun, they can be turned upside-down as necessary to dump off any sand that accumulates on them.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.5
 
@@ -887,8 +887,8 @@ planet "Charybdis Station"
 	landscape land/sivael8
 	music ambient/machinery
 	description `Charybdis Station is privately owned by the Orion Syndicate. It is a massive deuterium refinery, with harvester drones constantly flying in and out to scoop hydrogen gas out of the upper atmosphere of the planet below. If you need to repair or refuel in this system, you will need to visit the neighboring world of Delve, instead of this station.`
-	"required reputation" 20
-	bribe 0.05
+	"required reputation" 0
+	bribe 0
 	security 0.6
 	tribute 300
 		threshold 2500
@@ -909,7 +909,7 @@ planet Chiron
 	outfitter "Ammo North"
 	outfitter "Lovelace Basics"
 	outfitter "Syndicate Basics"
-	bribe 0.02
+	bribe 0
 	security 0.3
 	tribute 4400
 		threshold 7500
@@ -946,7 +946,7 @@ planet Cipi
 	landscape land/mountain5
 	description `Cipi's forests and mountains are a suitable place for the Meridian Scin's less active population, home to more quiet industries. The population of this planet is limited, and architecture is built high in mountain ranges to avoid hurting the natural landscapes of the planet. This provides the Scin with healthy crop and hunting seasons to supply their main population without the interference of polluting industry.`
 	spaceport `The spaceport is built protruding off the side of a mountain, supported underneath by several pylons in a half-oval formation. The valley down below is extremely narrow, which seems to invite Scin fighters to test their skills. You spot a few Halites zipping through the valley while dodging between the supporting pylons before pulling upward and flying past the edge of the port. Despite their speed, they are not particularly loud.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -997,7 +997,7 @@ planet "Cold Horizon"
 	description `In the early mornings on Cold Horizon, the trees are often coated in a thin layer of glittering frost that burns away a few hours after sunrise. In the short summer season, flocks of migratory birds arrive in the forest, bringing a cacophony of music and a riot of color to the otherwise serene woodlands.`
 	description `	Half a billion Saryds live here, drawn not so much by the planet's resources, which are scarce, as by its natural beauty.`
 	spaceport `The spaceport on Cold Horizon is only a tiny village; most of the natives prefer to stay as far as possible from the bustle and confusion of interstellar life. The spaceport is also a railway hub, with trains departing from here to bring tourists to and from the larger population centers in the forest, on the shore, and far up in the mountains.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.3
 
@@ -1027,7 +1027,7 @@ planet "Corral of Meblumem"
 	landscape land/fields13-sfiera
 	description `The Corral of Meblumem is home to two major industries: uranium mining, and longcow ranching. The long lifetime of the longcows means that their bodies can easily accumulate dangerous loads of heavy metals if exposed to them, so the two industries are kept separated by conservation zones dozens of kilometers wide. The dark strips of primal forests separating the red-brown pit mines from the tan and light green of the pastures makes the land look like a stained glass patchwork from above.`
 	spaceport `The spaceport is a small facility, a five-story tower and some warehouses surrounded by landing pads, with tall fences around them to make sure that a herd of longcows does not accidentally wander in. Outside the fences, longcows mill about like hundred-ton centipedes, and visiting spacecraft are strictly required to approach using repulsors only rather than their main thrusters to avoid spooking the cattle.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.4
 
@@ -1043,8 +1043,8 @@ planet Covert
 	outfitter "Pirate Outfits"
 	outfitter "Pirate Basics"
 	outfitter "Pirate Advanced"
-	"required reputation" 10
-	bribe 0.1
+	"required reputation" 0
+	bribe 0
 	security 0
 	tribute 1300
 		threshold 3000
@@ -1163,7 +1163,7 @@ planet "Deadman's Cove"
 	outfitter "Ammo South"
 	outfitter "Pirate Outfits"
 	outfitter "Pirate Basics"
-	bribe 0.03
+	bribe 0
 	security 0
 	tribute 600
 		threshold 2500
@@ -1185,7 +1185,7 @@ planet "Deep Treasure"
 	landscape land/sea10-sfiera
 	description `Thick layers of kelp and plankton sediment have gathered on the floors of Deep Treasure's oceans over the eons, leaving behind rich deposits of oil that the Saryds harvest to make plastics and other hydrocarbon products. In the shallower seas, shoals of fish swim among some of the most varied and extensive coral reefs found anywhere in Xelayan Union space.`
 	spaceport `The spaceport is built in a ring along the lower slopes of an extinct volcano that rises from the ocean near Deep Treasure's equator. Landing pads and hangars have been cut into the rock, and below them are a system of docks and oil refineries. The residences are on the volcano's upper slopes, where they have a clear view of the glittering water stretching out in every direction.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.2
 
@@ -1196,7 +1196,7 @@ planet "Deep Water"
 	description `	To preserve the planet's rich biodiversity, the Saryds do not allow permanent settlements to be built on the islands, but village-sized research stations have been built that can be anchored near an island while scientists work there.`
 	spaceport `The entire spaceport on Deep Water is an artificial island, a mesh of floating platforms the size of city blocks connected to each other by flexible bridges, leaving a system of canals in between them. The platforms are large enough that even the weight of a Bulk Freighter landing only causes them to ride a meter or two lower in the water.`
 	spaceport `	The spaceport is moored in place to keep it from drifting on the ocean currents and colliding with the natural islands that dot the planet's surface.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.35
 
@@ -1212,7 +1212,7 @@ planet "Deli Kasi"
 	landscape land/fields3
 	description `Deli Kasi is a world of vast oceans and mountainous continents. At many locations across the planet, the tall mountain ranges trap moist air from the oceans, causing large amounts of rainfall in concentrated areas. This, combined with snow melt from the mountains, creates large fertile plains across much of the habitable land area, which has led to Deli Kasi becoming a major farming world.`
 	spaceport `In addition to the usual services you would expect, the spaceport of Deli Kasi is also home to a number of genetic engineering labs geared toward the creation of more bountiful plant seeds. It's unsurprising that the Bunrodeans would genetically modify their food, but for as much as the Bunrodeans are capable of, nothing beats the usefulness of fertile farmland like what can be found on this planet.`
-	"required reputation" 10
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -1221,7 +1221,7 @@ planet "Deli Kat"
 	landscape land/fields0
 	description `Deli Kat orbits the dimmest star out of any of the inhabited systems in this region of space, a star not too dissimilar to Sol. Although the planet orbits farther from its host star than Earth does, its slightly thicker atmosphere seems to balance that out, resulting in a mostly Earth-like climate. The planet's many vast plains and river systems additionally help to make Deli Kat a fertile farming world.`
 	spaceport `The spaceport of Deli Kat is in a remote location where the coming and going of spaceships is unlikely to disturb any livestock. Goods are brought into the spaceport via high speed train-like vehicles, except without the need to travel on rails thanks to the use of technology that looks similar to the repulsor engines on Union ships. Deli Kat's flat terrain makes it easy for these amphibious vehicles to bullet across the surface, picking up supplies from farms and bringing them to the spaceport for transportation off-world.`
-	"required reputation" 10
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -1254,7 +1254,7 @@ planet "Delve of Bloptab"
 	landscape land/hills0
 	description `This is a mining world, hotter than even the Arachi would prefer but still much more habitable than its sister world of Bloptab's Furnace. It is home to House Ablomab, the guild of mining and metalworking, and the dry climate makes it possible to store stockpiles of iron, steel, and other metals here without worrying about rust. Supposedly the warehouses here contain enough raw materials to double the size of the Heliarch Interregnum war fleet if needed; the Arachi like to be able to trust that they are prepared for any eventuality.`
 	spaceport `This is one of the few Xelayan Union worlds where the Heliarch Interregnum agents openly carry weapons, due to the fear that the Lunarium might see the storehouses here of base and precious metals as a tempting target. Although there are plenty of civilians of all three species milling about, the spaceport has something of the atmosphere of a military base.`
-	"required reputation" 25
+	"required reputation" 0
 	bribe 0
 	security 0.6
 
@@ -1273,7 +1273,7 @@ planet "Devru Kaska"
 		recharges all
 		services "offers missions"
 		description `As the station's orbit carries it in and out of the gas giant's shadow, the station cools by a considerable amount, and the metal of the hull creaks and groans in protest. When the station is not in shadow, the temperatures here are almost too hot for Union survival.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -1281,7 +1281,7 @@ planet "Diligent Hand"
 	attributes factory saryd uninhabited
 	landscape land/badlands12
 	description `On this factory world, robotic workers operate the factories, repair themselves, and keep the solar power stations free of sand with very little direction or assistance from their Saryd creators. Each factory complex has its own landing pads for the freighters that drop off raw materials and receive the processed goods.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.5
 
@@ -1294,7 +1294,7 @@ planet Disara
 	shipyard "Bunrodea Advanced"
 	outfitter "Bunrodea Basic"
 	outfitter "Bunrodea Advanced"
-	"required reputation" 25
+	"required reputation" 0
 	bribe 0
 
 planet "Dlia Jzaur"
@@ -1317,7 +1317,7 @@ planet "Double Haze"
 	description `	Billions of Kimek live here, working either in the farms or in the mines and factories that operate in the hill country where harvesting crops would be more difficult.`
 	spaceport `This is a bustling commercial spaceport, with trucks carrying cargo crates to and from the landing pads and merchants haggling over prices. Everyone is moving around with purpose; not many people come to this particular planet for sightseeing.`
 	spaceport `	The air here smells sour and salty, and seems to leave a thin, slimy residue on your tongue. Presumably if you lived here you would get used to it after a while, but it is a bit unnerving.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.3
 
@@ -1329,7 +1329,7 @@ planet "Drekag Firask"
 		recharges all
 		services "offers missions"
 		description `This is one of the few city-ships still in operation, probably because it was designed to produce oils and petroleum rather than raw food stuff. But even this ship is in poor repair, drifting low enough in the water that when storms arise, the waves break over the outer walls of the city and flood the streets where the Tzenketh inhabitants once lived.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -1341,7 +1341,7 @@ planet "Dueitch Ae"
 	spaceport `The spaceport you are staying at is one huge circular construction outfitted with strange looking devices and technology, very much in contrast to the surrounding natural environment. In an open section located at the center is a small forest being observed by the nearby Scin. Some of them, however, seem to be more interested in observing you.`
 	shipyard "Scin Cargo"
 	outfitter "Scin Basic"
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -1355,7 +1355,7 @@ planet "Dueyu Eitch"
 	shipyard "Gegno Intermediate"
 	outfitter "Gegno Basic"
 	outfitter "Gegno Intermediate"
-	"required reputation" 5
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -1378,7 +1378,7 @@ planet "Dusk Companion"
 	landscape land/mountain9
 	description `Dusk Companion's moon is so large and orbits so close to the planet that the tidal forces even affect the planet's plate tectonics. The skies here are frequently blanketed in a volcanic haze. This world is rich in oil deposits, a relic of a past when more life flourished here, but drilling for oil is costly because the shifting ground can damage drills or seal up previously productive bore-holes. Since this also makes processing difficult, the oil is exported off-world for processing into plastics, instead of having the manufacturing performed locally.`
 	spaceport `The spaceport is in a particularly dingy corner of Dusk Companion's largest city. The windows are caked with soot and grime, and the few plants that grow here have a thin layer of volcanic ash on their leaves. The thick clouds overhead cloak the city in a perpetual twilight, and the streetlights remain lit even at midday.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.15
 
@@ -1415,8 +1415,8 @@ planet Earth
 	outfitter "Lovelace Basics"
 	outfitter "Syndicate Basics"
 	outfitter "Ammo North"
-	"required reputation" 2
-	bribe 0.03
+	"required reputation" 0
+	bribe 0
 	security 0.3
 	tribute 10000
 		threshold 20000
@@ -1448,7 +1448,7 @@ planet "Ef Aourtdye"
 	description `Ef Aourtdye is primarily a factory world where a large portion of mined materials are refined, processed, and re-distributed across parts of Meridian space. Large factory and refinery structures can be seen engraved into the mountainous surfaces of the planet, with some cities found in less crowded valleys. Once home to a much larger population, a major portion of the cities are now desolate as efforts have been pushed to either more distant planets, or pulled back to the ever-growing homeworld of the Meridian.`
 	description `	A majority of the mining, cargo, and refinery vessel shipyards in Meridian space are also found here, newly constructed out of the freshly processed materials and quickly prepared to be put into service.`
 	spaceport `The Meridian here are much too busy to pay any attention to you, as this spaceport is part of a larger refinery site. The largest Meridian heave around big metallic containers of either processed materials or various structural parts, while the Meridian closer to your own height are working with machinery. At the far end of the spaceport you can see rugged vehicles of varying sizes leaving or entering the site along paths that branch out to several more factories in the distance.`
-	"required reputation" 2
+	"required reputation" 0
 	shipyard "Gegno Intermediate"
 	bribe 0
 	security 0
@@ -1460,7 +1460,7 @@ planet "Ef Osch"
 	spaceport `Each island vessel serves as a makeshift yet functional spaceport with all of the basic facilities. As far as you can see, there are two lines of vessels in your area, and although they are miles apart, they form a runway-like pattern.`
 	spaceport `	The island ports are built in a variety of sizes. The Scin fly their ships down the pattern as if it's a highway, staying neatly in the center until they find a port that can accommodate the ship they are piloting.`
 	outfitter "Scin Basic"
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -1473,7 +1473,7 @@ planet Eldergrasp
 		services "offers missions"
 		description `The spaceport is virtually non-existent, with just a single cafeteria, a fuel pump for the desperate, and a dedicated loading area for loading and unloading the facility's regular deliveries. Despite its small size, everything is in excellent condition.`
 	government Hai
-	bribe 0.1
+	bribe 0
 	security 0.8
 
 planet "Elek Kartanu"
@@ -1572,7 +1572,7 @@ planet Enbye
 	shipyard "Vi Utility"
 	outfitter "Vi Basic"
 	outfitter "Vi Intermediate"
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -1585,7 +1585,7 @@ planet "Enn Bue"
 	shipyard "Scin Warships"
 	outfitter "Scin Basic"
 	outfitter "Scin Intermediate"
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -1612,7 +1612,7 @@ planet Erabuthro
 	outfitter "Bunrodea Basic"
 	outfitter "Bunrodea Advanced"
 	outfitter "Bunrodea Capital"
-	"required reputation" 100
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -1625,7 +1625,7 @@ planet Eragarthro
 	shipyard "Bunrodea Basic"
 	outfitter "Bunrodea Basic"
 	outfitter "Bunrodea Advanced"
-	"required reputation" 50
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -1639,7 +1639,7 @@ planet "Ergastirio Station"
 	outfitter "Avgi Engineering"
 	outfitter "Avgi Militia Surplus"
 	outfitter "Avgi Atomics"
-	"required reputation" 30
+	"required reputation" 0
 	tribute 3000
 		threshold 6000
 		fleet "Avgi Core Defense" 3
@@ -1662,7 +1662,7 @@ planet "Esek Stovar"
 		recharges all
 		services "offers missions"
 		description `Because this station is only in use now by autonomous vehicles, there is no atmosphere, and no need for airlocks or containment fields. The hangar bay doors have all been left wide open, so ships can come and go as they please.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -1692,7 +1692,7 @@ planet Essime
 	description `Starting from an early age, most Vi devote their lives to their endless trials of survival, finding themselves either on the frontlines of conflict or in the backlines of industry. As they grow old, they retire and spend the rest of their lives on green planets such as this one, where they hunt animals for food and till acres of land.`
 	spaceport `The spaceport here is a very large circular shape with tall pillars reaching up into a dome roof. The empty space between each pillar is occasionally interrupted by a freighter or two, and in the center is a main platform where most pilots are gathered. Surrounding the pilots are what appear to be older members of the Vi deep in conversation.`
 	spaceport `	Several Vi are chuckling deeply, likely telling stories of hunts they've had on the planet. Strangely, they pay you no attention - not even offering looks of distrust as they carry on about their day as if you aren't even present.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -1710,7 +1710,7 @@ planet Everhope
 	music ambient/machinery
 	description `This station consistently has a large number of Barylian warships docked at it, and further investigation reveals that it serves as the principal supply of fuel for the Barylian military, as well as the staging point for resupplying ships heading to defend Wah Ki from the Barylian Corsair. A monument beyond the docking area entrance attests to its history performing a similar role during the Tzenketh raids before that.`
 	spaceport `The spaceport is dominated by its function as a military station, though it still has a dual-level promenade like its civilian counterparts of Ochrescoop and Greymoon. Several areas are restricted, but there are also freely accessible pubs and eateries, as well as an impressive cinema and a warehousing section for trading goods. The flooring is textured to prevent slipping and appears to be fairly new, while the rest of the station has a polished but well-worn feel to it.`
-	bribe 0.5
+	bribe 0
 	security 1
 
 planet "Exotic Metal Garden"
@@ -1723,7 +1723,7 @@ planet "Factory of Eblumab"
 	landscape land/mountain22-spfld
 	description `The tiny sun that the Factory of Eblumab orbits is too small to provide much power, so the manufacturing plants here are mostly powered by nuclear reactors running on radioisotopes that are mined and refined locally. It is a hot, dry, and mostly barren world, and most of the workers here are young and single, hoping to build up enough wealth to move somewhere more pleasant.`
 	spaceport `The spaceport village is under an artificial climate-controlled dome, and consists largely of pedestrian thoroughfares winding past fancy shops and restaurants. On torch-lit patios, young Arach couples sit gazing soulfully into each other's multiple eyes. This is where they come on their time off from the factories to dream of the day when they will hop aboard one of the ships parked here and start a more stable life elsewhere.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.2
 
@@ -1780,7 +1780,7 @@ planet "Fara Skaeruti"
 		recharges all
 		services "offers missions"
 		description `A swarm of robotic spacecraft flows around this station. The traffic pattern is chaotic, yet efficient, adapting from moment to moment depending on which ships are coming or going. The robots never crash into each other, even though they sometimes pass each other with less than a meter in between, while traveling at high speeds.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -1793,8 +1793,8 @@ planet Farpoint
 	outfitter "Common Outfits"
 	outfitter "Lovelace Basics"
 	outfitter "Ammo North"
-	"required reputation" 2
-	bribe 0.08
+	"required reputation" 0
+	bribe 0
 	security 0.8
 	tribute 900
 		threshold 5500
@@ -1807,7 +1807,7 @@ planet Farseer
 	description `	Industry here mostly takes the form of executive offices for interplanetary banks, law firms, and software companies. Strict zoning laws limit construction of skyscrapers or factories to the continents that are in the less pleasant polar regions.`
 	spaceport `The spaceport is in one of the industrial regions near the pole; presumably the sight and sound of starships landing and taking off is too distasteful and plebeian for this world's richer inhabitants.`
 	spaceport `	Most of the people here are terraforming technicians or mechanics; they hurry through the streets without giving you a second glance. Next to the tin-roofed marketplace, children are playing in a concrete-paved lot; across the street are a few run-down pubs and a restaurant.`
-	bribe 0.05
+	bribe 0
 	security 0.6
 	tribute 3500
 		threshold 6500
@@ -1848,7 +1848,7 @@ planet "Fenrir Station"
 	description `Fenrir Station is a bustling refinery, and from the way the foremen looked at you when you stepped off your ship, they seem to be eager for new recruits. In addition to harvesting deuterium, this is one of the few refinery stations in Union space which also collects helium-3, an isotope with some exotic uses in medical imaging and in energy research.`
 	description `	The diversity of isotopes found here is partly due to the station being a relatively new construction and benefiting from modern technology. But the gas giant which the station harvests from also has a composition unlike any other known planet. One theory is that it is on the cusp of becoming a brown dwarf star, in which case the isotopes now being stirred into the upper atmosphere by convection will eventually be depleted by fusion.`
 	spaceport `This station is composed of two rings, one containing the refinery and the other, the living quarters and cafeteria for the workers, in addition to a docking bay for visiting freighters. The workers all seem to be very busy, and few of them pay any attention to you.`
-	bribe 0.05
+	bribe 0
 	security 0.8
 	tribute 600
 		threshold 3000
@@ -1867,7 +1867,7 @@ planet "Feo Platform"
 	outfitter "Avgi Nanomaterials"
 	outfitter "Avgi Twilight Guard"
 	outfitter "Avgi Atomics"
-	"required reputation" 10
+	"required reputation" 0
 	security 0.9
 	tribute 1800
 		threshold 9000
@@ -1925,7 +1925,7 @@ planet "Flowing Fields"
 	description `	Most of the Saryd dwellings are in the temperate forests, but they have converted almost a tenth of the grasslands into farms.`
 	spaceport `Nearly everything within a hundred kilometers of the spaceport is farmland, punctuated with occasional small villages where the farm workers live. The villages and the spaceport itself are each surrounded by walls that keep dangerous animals at bay, as well as shielding the inhabitants from the flash floods that come at the very start of the rainy season.`
 	spaceport `	The farms operate by embedding seeds in the dirt during the dry season, when the ground is hard baked clay and heavy machines can drive over it without sinking in. When the rains come, the clay turns to mud and the crops begin to sprout.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.1
 
@@ -1941,7 +1941,7 @@ planet Follower
 	outfitter "Common Outfits"
 	outfitter "Deep Sky Basics"
 	outfitter "Ammo North"
-	bribe 0.03
+	bribe 0
 	security 0.4
 	tribute 2400
 		threshold 4500
@@ -1971,7 +1971,7 @@ planet Foundry
 	outfitter "Common Outfits"
 	outfitter "Syndicate Advanced"
 	outfitter "Ammo North"
-	bribe 0.1
+	bribe 0
 	security 0.5
 	tribute 2900
 		threshold 5500
@@ -2023,7 +2023,7 @@ planet Furnace
 	outfitter "Syndicate Basics"
 	outfitter "Basic Outfits"
 	outfitter "Ammo North"
-	bribe 0.05
+	bribe 0
 	security 0.1
 	tribute 1200
 		threshold 3500
@@ -2040,7 +2040,7 @@ planet Gagarin
 	outfitter "Common Outfits"
 	outfitter "Pirate Outfits"
 	outfitter "Pirate Basics"
-	bribe 0.07
+	bribe 0
 	security 0
 	tribute 800
 		threshold 3000
@@ -2066,7 +2066,7 @@ planet "Garden Empyreal"
 	description `	First devised by the Kimek before the Xelayan Union's war against the Calivon, the structure was completed relatively recently, about two thousand years ago. Populating the gas giant's uppermost atmosphere lay several hardy species of artificially engineered bacteria, periodically being "scooped" by the lower body of each hub and then later mass-produced into a nutritious soup.`
 	spaceport `When not in "harvest season," the hubs are relatively quiet, and serve mostly as a tourist destination. Many come for the unique, close-up view of a sea of clouds, swarming with furious storms and dotted with more of the silver pyramids in the distance.`
 	spaceport `	Each hub shares the same overall design in general, but the decoration pieces, services, and local amenities for each one have grown in their own way over the centuries. The only common thing they have between all of them is the signature restaurant, which serves a variety of dishes, drinks, and even desserts all based on the processed, scooped up produce.`
-	"required reputation" 20
+	"required reputation" 0
 	bribe 0
 	security 0.4
 
@@ -2086,7 +2086,7 @@ planet Geminus
 	outfitter "Ammo North"
 	outfitter "Lovelace Advanced"
 	outfitter "Syndicate Basics"
-	bribe 0.1
+	bribe 0
 	security 0.9
 	tribute 4800
 		threshold 7500
@@ -2151,7 +2151,7 @@ planet "Gi Tiures"
 	description "Because of the closeness of this planet to its parent star, most daytime hours are characterized by intense heat and almost blindingly bright sunlight. However, a significant axial tilt results in much longer nights than days. During these nights, heat levels are acceptable, and it is these periods that are considered the populace's active hours."
 	description "	The Meridian of this planet live in a singular, expansive village cluster. At the core of it are three tall spires that appear as though they were once one, separated into thirds and pushed apart into a triangle formation."
 	spaceport "While the Meridian civilization on this planet is stagnant, similarly to their core worlds, their culture has significant differences. Many wear lengthy robe-like clothing, and often travel in tightly-packed groups. Others keep to themselves in a comparatively eerie silence."
-	"required reputation" 3
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -2161,7 +2161,7 @@ planet "Giaru Gegno"
 	description `The quality of its structure suggests that this Calivon ringworld has to have been completed rather recently, but there are some notable differences that don't seem Calivon-like. Some of the hangars and docks on the ring are oddly larger than others, and the inner quarters are wider and taller than what is normal for a Calivon. The hangar you currently are parked in, however, seems to be devoid of these characteristics, and is similar to ones in the Calivon ringworld in Union space.`
 	description `	Despite seeing numerous non-Calivon ships before landing on the ring, you are only guided around parts of the ring where they are not present.`
 	spaceport `There are probably many hundreds of billions of Calivon on this ring, and yet it still manages to feel spacious and lightly populated. They shift past you at a normal walking pace for a Calivon, and don't give you much attention except from the occasional uninterested glance or two. There seems to be little conversation and effort to accommodate you as the only non-Calivon in sight. It seems areas containing the aliens from nearby are off-limits to you.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 1
 
@@ -2222,7 +2222,7 @@ planet "Glittering Ice"
 	description `The climate on Glittering Ice is so cold for most of the year that the creatures here have evolved thick layers of feathers, fur, or fat to keep themselves warm. As a result nearly all of them, from the smallest rodents to the largest predators, are practically spherical, appearing as shapeless blobs; for many of them it is hard for a casual observer to even figure out which side of them is their head.`
 	description `	Colonies of one particularly clever species of large rodents that live near the equator are capable of using ice and snow to build interconnected, multi-layered warrens.`
 	spaceport `The spaceport here is almost deserted, and most of the Saryds who are walking around in the frigid air seem completely uninterested in talking to strangers. Saryd culture places a high value on experiences of solitude and isolation, and the cold and stark landscape of Glittering Ice provides them with the perfect setting for quiet retreats. Not surprisingly, the other species of the Xelayan Union seldom find reason to visit here.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.3
 
@@ -2234,7 +2234,7 @@ planet Glory
 	description `	Glory is also home to the Academy of Planetary Sciences, the organization at the forefront of terraforming research. The Academy takes on only a handful of apprentices each year, and guards its secrets very closely.`
 	spaceport `The starport is as perfectly sculpted as the rest of the planet, a hive-like structure with hexagonal openings of various sizes for docking bays. Gardens have been planted on the roofs and on terraces on all different levels, and a small artificial river flows from a fountain on the roof down among the terraces and out to the ground below.`
 	spaceport `	It is almost impossible to tell the age of the locals who are walking by: there is a frightening monotony of wrinkle-free, nearly identically proportioned faces. When they speak, only their lips move; their expressions remain mask-like, immobile.`
-	bribe 0.05
+	bribe 0
 	security 0.6
 	tribute 4300
 		threshold 7500
@@ -2250,7 +2250,7 @@ planet Goldcrawl
 		services "offers missions"
 		description `The spaceport is virtually non-existent. A trio of vending machines occupy the entranceway from the dedicated loading area for the facility's regular deliveries. The entire place has a somewhat tacky vibe to it, and its ventilation system doesn't quite cover up the antiseptic hospital smell familiar to anyone who has visited terrestrial aged care facilities.`
 	government Hai
-	bribe 0.1
+	bribe 0
 	security 0.8
 
 planet Graede
@@ -2262,7 +2262,7 @@ planet Graede
 	shipyard "Vi Warships I"
 	outfitter "Vi Basic"
 	outfitter "Vi Intermediate"
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -2319,7 +2319,7 @@ planet Greenrock
 	outfitter "Pirate Basics"
 	outfitter "Pirate Advanced"
 	outfitter "South Pirate Advanced"
-	bribe 0.05
+	bribe 0
 	security 0
 	tribute 1800
 		threshold 3500
@@ -2333,7 +2333,7 @@ planet Greenview
 	description `Although not strictly humid by the standards of a planet, the air here has a rich, moist, and faintly verdant quality atypical of a space station. The station is run by the Hei Low Io species preservation foundation, and each of its four branches features a different internal climate showcasing life from distant worlds. An infographic proclaims it to be the largest collection in the galaxy of rare organisms sourced from private collections, rebuilt from genetic samples, or rescued before being exterminated after being deemed invasive on Barylian worlds. It also mentions that certain exhibits have been improved in some cases with species recently acquired from Union space through secret trade deals.`
 	description `	The central spire is still largely residential, with some nursery and laboratory facilities.`
 	spaceport `The spaceport's wide, two-level promenade is dedicated to a variety of themed eateries and gift stores, as well as some local artist galleries, a handicrafts store selling traditionally made curios from a long-abandoned world, and what appears to be an expansive and very well-equipped hospital which also services the planet below. The docking access opens directly onto the mezzanine, where a pair of information desks detail every possible route to ensure that the sizable number of tourists that visit here daily need not look far for assistance.`
-	bribe 0.1
+	bribe 0
 	security 0.5
 
 planet Greenwater
@@ -2374,7 +2374,7 @@ planet Greymoon
 	description `This station is owned and operated by the Far Loo Bah fuel collection corporation. Their logo is emblazoned on nearly every possible surface and sign, indicating their sponsorship of all manner of services and features on the station. Interestingly, this includes a "History of Spaceflight" museum which takes up an entire wing of the facility. Naturally, the museum focuses very heavily on the Far Loo Bah corporation's role in that history.`
 	spaceport `The spaceport consists of a wide, two-level promenade encircling the interior of the station, with the docking access opening directly onto the mezzanine. The upper level is mostly devoted to amenities, light commercial businesses, a medical center, and a bank. The lower level has all of the real businesses: multiple manufacturers, which are supplied by the heavier elements filtered out from the supply of fuel stock from the planet below, have store frontage here. A virtual outfitter provides sale options for locally-manufactured outfits that can be installed on your ship without you ever leaving the comfort of the promenade.`
 	outfitter "Hai Basics"
-	bribe 0.1
+	bribe 0
 	security 0.5
 
 planet "Guardian Array Sapphire"
@@ -2384,7 +2384,7 @@ planet "Guardian Array Sapphire"
 	description `	Despite the apparent lack of combat activity the station was designed to support, the local Heliarch Interregnum officers run a tight schedule even for civilian visitors as they land, ensuring ships are refueled and tended to as quickly as possible.`
 	spaceport `Built to serve as a purely strategic military repair port, the station has very little in the form of amenities, with a few basic cantinas and large, mostly empty living quarters intended to house troops stationed here. There are no shops, and nearly every civilian you see is moving as if they are trying to finish their business on the station as quickly as possible.`
 	spaceport `	On certain days every month, Heliarch Interregnum ships "damaged" during combat exercises dock to stress test the station's turnover capabilities, breathing new life into the station's population, and causing extreme overcrowding of the facilities...`
-	"required reputation" 25
+	"required reputation" 0
 	bribe 0
 	security 0.6
 
@@ -2395,7 +2395,7 @@ planet "Gue Faur"
 	spaceport `The spaceport seems very busy with all sorts of Meridian Scin walking around in a hurried fashion. Some of them are wearing long, sleek jackets while others wear more feather-like plating. Once in a while, a Scin stops nearby to observe and record you and then carries on as if nothing happened.`
 	shipyard "Scin Utility"
 	outfitter "Scin Advanced"
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -2411,7 +2411,7 @@ planet Hai-home
 	shipyard "Yeer e Ki Basics"
 	outfitter "Hai Advanced"
 	outfitter "Hai-home Only"
-	"required reputation" 100
+	"required reputation" 0
 	bribe 0
 	security 0.4
 
@@ -2423,7 +2423,7 @@ planet "Hammer of Debrugt"
 	shipyard "Coalition Basics"
 	shipyard Arach
 	outfitter "Coalition Advanced"
-	"required reputation" 25
+	"required reputation" 0
 	bribe 0
 	security 0.45
 
@@ -2454,7 +2454,7 @@ planet Haven
 	outfitter "Pirate Basics"
 	outfitter "Pirate Advanced"
 	outfitter "Northern Explorers"
-	bribe 0.03
+	bribe 0
 	security 0
 	tribute 700
 		threshold 3000
@@ -2516,7 +2516,7 @@ planet Helheim
 	description `Helheim is not a pleasant place. Much of the surface is volcanic, pockmarked with craters and steam vents leading deep into the planet's crust. The air is slightly caustic, but breathable.`
 	description `	However, it is also a world rich in easily accessible deposits of nickel, aluminum, and magnesium. The mining industry here has been booming for centuries, and in all of the Deep it is the one world where work is never hard to find - if you are willing to face the health risks and the lack of green and growing things.`
 	spaceport `The spaceport is also the main city in Helheim, and it is built around a series of glass domes of all different sizes. Each dome is a greenhouse housing a different sort of plant life, and in some cases animals as well: hermetically sealed parks, protected from the caustic air outside, where the locals can come when their hunger to be among living things becomes unbearable. The docking bays each have an airlock to protect the atmosphere inside the city.`
-	bribe 0.05
+	bribe 0
 	security 0.6
 	tribute 700
 		threshold 3000
@@ -2537,7 +2537,7 @@ planet Hephaestus
 	outfitter "Lovelace Basics"
 	outfitter "Syndicate Advanced"
 	outfitter "Ammo North"
-	bribe 0.1
+	bribe 0
 	security 0.7
 	tribute 3400
 		threshold 6500
@@ -2551,8 +2551,8 @@ planet Hermes
 	spaceport `The spaceport is far removed from any of this world's cities. It consists of a single, ring-shaped building; the docking bays open onto the central atrium, which visiting ships fly through to reach them. Industrial strength ultraviolet lasers are mounted on turrets throughout the atrium, and fire automatically at entering and departing ships to sterilize them. Once you land, the docking bay is hermetically sealed. Based on the precautions they are taking, you find yourself wanting to spend as little time as possible breathing the air here.`
 	outfitter "Ammo North"
 	outfitter "Lovelace Advanced"
-	"required reputation" 10
-	bribe 0.1
+	"required reputation" 0
+	bribe 0
 	security 0.9
 	tribute 1400
 		threshold 3500
@@ -2574,7 +2574,7 @@ planet Hestia
 	outfitter "Common Outfits"
 	outfitter "Ammo North"
 	outfitter "Lovelace Basics"
-	bribe 0.04
+	bribe 0
 	security 0.5
 	tribute 4900
 		threshold 8500
@@ -2635,8 +2635,8 @@ planet "Huginn Station"
 	music ambient/machinery
 	description `Huginn and Muninn stations, together, are the gateway to the Deep, the region of space north of here. The Deep was the first large region of space to have a democratic government, predating the Union by nearly two centuries.`
 	description `	Huginn Station is a prison station where convicted pirates must work at harvesting and refining deuterium to atone for their crimes against humanity. There are no services available for you here and the security guards, surprised by your visit and wondering at your motives, watch you closely.`
-	"required reputation" 20
-	bribe 0.1
+	"required reputation" 0
+	bribe 0
 	security 0.9
 	tribute 1800
 		threshold 5500
@@ -2650,7 +2650,7 @@ planet Humanika
 	spaceport `The spaceport is a towering steel structure, built by the Calivon, with docks for their pilot-less cargo drones as well as platforms for Union ships. The hallways inside have disconcerting proportions, somewhat narrow but with very tall ceilings.`
 	spaceport `	In addition to the Union inhabitants, there are a few tall, almost fragile-looking robots with digitigrade limbs and narrow torsos patterned after the anatomy of a Calivon. Most of the robots stand still in the corners, like statues, but a few are moving around and interacting with people, apparently as remote control proxies for Calivon in orbit. It is a clear reminder of who owns this planet.`
 	outfitter "Ammo South"
-	bribe 0.05
+	bribe 0
 	security 0.9
 	tribute 1000
 		threshold 8000
@@ -2707,7 +2707,7 @@ planet Iddesato
 	spaceport `The station's spaceport is extremely large compared to the size of the entire station itself, taking up almost half of the interior. A variety of ships enter and exit, but a good chunk of the parked ships seem to be kept here and fitted for combat.`
 	spaceport `	You're able to use some basic services in the spaceport, and there's even a small outfitter you can access, but you're prevented from entering the station beyond the spaceport.`
 	outfitter "Bunrodea Basic"
-	"required reputation" 50
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -2716,7 +2716,7 @@ planet "Iemn Eitch"
 	landscape land/desert2
 	description `Although too cold for a proper civilization, Iemn Eitch has been extensively used in the past as an outpost for the growing Meridian space race. As one of their first few explored worlds, antique-looking architecture is scattered about the surface and looks significantly different to structures found on Dueyu Eitch, perhaps due to the nature of construction in an unfamiliar environment. A few large shipyard-esque platforms continue to service a small number of still active Meridian generation vessels from times past, presumably at a much slower pace than during the earliest days of their space colonization.`
 	spaceport `	Rather than a traditional spaceport, a large and extensive shipyard engulfs a portion of the moon's surface, cluttered with numerous structures from an early colonial period. Several immense hangars, mostly reduced to their bare metal frames, house various archaic spacecraft of times past, with a few of them still servicing the remaining active vessels.`
-	"required reputation" 3
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -2746,7 +2746,7 @@ planet "Illbo Avo"
 	shipyard "Bunrodea Advanced"
 	outfitter "Bunrodea Basic"
 	outfitter "Bunrodea Advanced"
-	"required reputation" 25
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -2757,7 +2757,7 @@ planet "Illbo Elo"
 	spaceport `The main spaceport of Illbo Elo appears to be a major military installation, with most of the landing pad being occupied by Bunrodean warships. Moving away from the more military-focused center, you find that the edges of the spaceport are packed with civilians barely supported by the current infrastructure, which is perhaps why the Botwin are constructing new cities elsewhere.`
 	outfitter "Bunrodea Basic"
 	outfitter "Bunrodea Advanced"
-	"required reputation" 25
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -2799,7 +2799,7 @@ planet "Into White"
 	description `Formerly a fruitful farming world, this planet is now in the grips of an approaching ice age. The Kimek have chosen to wait it out rather than risking destabilizing the planet's ecosystems by trying to correct the temperature change, and the population has dwindled to less than a billion, mostly living near the equator where the climate is still somewhat temperate.`
 	spaceport `The spaceport city was once the largest on the planet, but now more than half of it is uninhabited, buried in snowdrifts. Within the next century, the Kimek will probably need to build a new spaceport closer to the equator, unless they choose to abandon this world altogether.`
 	spaceport `	The Kimek who live here are dressed in puffy winter coats that entirely cover their bodies and heads; only their spindly legs protrude out.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.15
 
@@ -2831,7 +2831,7 @@ planet Iyra-Ijasa-Iret
 		to display
 			has "known to the successors"
 	spaceport `The spaceport resembles a group of enormous bubbles in the ocean near the equator; translucent, hemi-spherical hangars protrude from the water, cracking open like the petals of flowers to allow ships to enter and depart. Once inside, all the hangars are connected by a dense web of corridors and small, spherical rooms. Many are just as water-filled as the port's surroundings, and about half of the Successor House Houses you see throughout the spaceport are partially or entirely submerged.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 
 planet Jakobsen
@@ -2874,7 +2874,7 @@ planet Jentuthro
 	shipyard "Bunrodea Basic"
 	outfitter "Bunrodea Basic"
 	outfitter "Bunrodea Advanced"
-	"required reputation" 50
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -2927,7 +2927,7 @@ planet Kasi-Osolaa-Sossa
 	description `By far the most isolated and remote planet in Successor House space, Kasi-Osolaa-Sossa is populated mainly by those who enjoy the peace and quiet that comes with solitude. For the highly familial Successor House Houses, this is a relatively small proportion, and consequently the planet only supports around twenty thousand inhabitants, though it has the highest population growth of any planet in Successor House space. Most agree that this is a result of disinterest in the sometimes-painful political division of the larger Successor House worlds, but it is commonly joked that it is instead a consequence of supposed especially amorous tendencies among the local population.`
 	spaceport `The mountainside spaceport here is tiny and almost deserted, and the Successor House Houses who guide your ship to its dirt landing pad seem to disappear entirely immediately after you touch down. While there are a few small shops and trading posts scattered around the area, none of them make any effort to get your attention, and a few are even completely automated, with nothing more than a few inoffensively blinking lights indicating that they are functional and open for business.`
 	outfitter "Successor Basics"
-	"required reputation" 3
+	"required reputation" 0
 	bribe 0
 
 planet "Kasichara Fet"
@@ -2947,7 +2947,7 @@ planet Kasii-Cavasaa-Oa
 	outfitter "High Houses Light"
 	outfitter "High Houses Heavy"
 	government "House Aqrabe"
-	"required reputation" 2
+	"required reputation" 0
 	bribe 0
 
 planet Kasii-Tuur-Saqru
@@ -2963,7 +2963,7 @@ planet Kasii-Tuur-Saqru
 	outfitter "Successor Basics"
 	outfitter "Successor Civilian"
 	outfitter "Successor Weapons Heavy"
-	"required reputation" 2
+	"required reputation" 0
 
 planet Katkradol
 	attributes frozen research uninhabited
@@ -2995,7 +2995,7 @@ planet "Keneska Fek"
 		recharges all
 		services "offers missions"
 		description `The Kor Sestor refineries are laid out in a grid pattern. Each square of the grid is a few kilometers on each side, and is laid out in exactly the same way: a central power station, surrounded by smelters and repair bays and factories and storehouses laid out like spokes of a wheel. Each square produces and maintains a fleet of worker robots that occasionally collaborate to construct a new square, extending the city farther outward. Lines of harvester robots snake out from the refineries to the downed asteroids like trails of ants.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -3033,7 +3033,7 @@ planet Khora-Vasa-Reyyaa
 	outfitter "Successor Heavy"
 	outfitter "Successor High Tech"
 	government "House Chydiyi"
-	"required reputation" 3
+	"required reputation" 0
 	bribe 0
 	security 0.8
 
@@ -3065,7 +3065,7 @@ planet Kisarra
 	spaceport `Although most spaceports typically double as a massive population center for the planet, in many cases being the most populous region on the planet, Kisarra's spaceport acts only as a location to ferry minerals brought from the mines off-world, with most of the planet's population living in the small oasis towns.`
 	spaceport `	Just as with the small towns and mines, the spaceport has a large wall constructed around it. From what you can tell, this is to keep out the gigantic spider-like creatures that inhabit Kissara's deserts. These spiders burrow through the sand and consume any unfortunate creature they can find.`
 	outfitter "Bunrodea Basic"
-	"required reputation" 10
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -3077,7 +3077,7 @@ planet "Korati Efreti"
 	spaceport `As the Tzenketh civil war became more and more brutal, the safest home for those who wanted to avoid the fighting was right here in the shadow of the Calivon. This small station is still home to well over a thousand Tzenketh, and they are constantly on the move from one section to another, their boots ringing loudly on the metal floors.`
 	spaceport `	The Tzenketh studiously avoid staring at you or even making eye contact, but you get the sense that many of them are quite curious about who you are and what you are doing here.`
 	government "Kor Efret"
-	bribe 0.1
+	bribe 0
 	security 0.5
 
 planet "Korbatri Eska"
@@ -3091,7 +3091,7 @@ planet "Kort Kehai"
 	description `This planet has a temperate climate, yet its surface is nearly lifeless, perhaps due in part to the high concentration of radioactive isotopes in the soil. The only plant growing on most of the land is a hardy bioengineered moss designed by the Motilali to accumulate heavy metals and other toxins in its root system. These plants are then periodically harvested by flocks of unpiloted robots and buried in deep pits near the planet's poles.`
 	spaceport `This is the only Motilali spaceport on the entire planet, with a population of no more than a few hundred Motilali, most of them engineers and robot technicians. At the center of the port is a glass dome nearly a hundred meters tall, enclosing a garden with cliffs, streams, and towering trees, where the Motilali can stretch their wings and relax in a green and growing environment without being exposed to the outside air.`
 	spaceport `	The hallway that loops around the outside of the garden is decorated with an incredibly detailed mural. At one end the mural depicts a barren and blasted landscape, which gradually transitions along the length of the hallway to a green and growing world. The mural must be a reminder to the workers of what they are striving to accomplish here.`
-	"required reputation" 2
+	"required reputation" 0
 	bribe 0
 	tribute 100
 		threshold 1500
@@ -3102,7 +3102,7 @@ planet "Kort Vek'kri"
 	landscape land/mountain10-sfiera
 	description `This world is nearly unpopulated, with very little animal life and strange, twisted plants with odd coloration. In small patches of land, the native vegetation gives way to green forests and fields, which were probably planted there by the Motilali. In some of the larger forests, birds and insects have begun to flourish.`
 	spaceport `This small spaceport is unmistakably a research station, and the Motilali walking or flying from one building to another have a self-absorbed attitude not unlike what you would expect from Union scientists. Around the outskirts of the port village are pens that hold a staggering variety of animals, mostly ruminants and other herbivores, and the work of the scientists seems to revolve around convincing these animals to eat the local flora.`
-	"required reputation" 2
+	"required reputation" 0
 	bribe 0
 	tribute 500
 		threshold 2000
@@ -3138,7 +3138,7 @@ planet Kua-Oa-Aava
 			has "known to the successors"
 	spaceport `	Several tunnels from this spaceport lead off into the distance, though they are guarded by military personnel and identification equipment. You presume that they lead to some of the facilities established elsewhere on the moon's surface.`
 	government Successor
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 
 planet Kuj-Sol-Nnesa
@@ -3203,8 +3203,8 @@ planet "Leviathan Station"
 	description `Leviathan Station is the Deep's most productive deuterium harvesting station. Built nearly four hundred years ago, the station was one of the first to fuel the massive cargo caravans sent out from the Deep back when this was one of the only regions of the galaxy with a prosperous economy and a democratic government. Today it remains under government control, because the citizens of the Deep are wary of any private corporation controlling the industry that makes interstellar travel possible.`
 	spaceport `This is a refinery, not a tourist destination. You were allowed to dock here, and the massive cafeteria used by the local workers is available to you if you want to eat, but beyond that no one seems particularly interested in entertaining you or interacting with you.`
 	spaceport `	On the other hand, you get some small satisfaction from knowing that you refueled your ship with deuterium that just yesterday was most likely still floating around in the upper cloud banks of the gas giant below.`
-	"required reputation" 10
-	bribe 0.08
+	"required reputation" 0
+	bribe 0
 	security 0.9
 	tribute 1200
 		threshold 3500
@@ -3291,7 +3291,7 @@ planet Luna
 	outfitter "Lovelace Basics"
 	outfitter "Syndicate Basics"
 	outfitter "Ammo North"
-	bribe 0.05
+	bribe 0
 	security 0.2
 	tribute 2500
 		threshold 7500
@@ -3332,7 +3332,7 @@ planet Mahoganybox
 		services "offers missions"
 		description `The spaceport here is scarcely worthy of the name and does not facilitate trading, but is well equipped to handle regular traffic bringing people to and from the station. This place appears to service the fit but retiring demographic, whose minds are as sharp as ever but benefit from fewer demanding pressures on their physical bodies.`
 	government Hai
-	bribe 0.1
+	bribe 0
 	security 1
 
 planet Mainsail
@@ -3353,7 +3353,7 @@ planet Mainsail
 	outfitter "Basic Outfits"
 	outfitter "Lovelace Basics"
 	outfitter "Ammo North"
-	bribe 0.06
+	bribe 0
 	security 0.5
 	tribute 1600
 		threshold 3500
@@ -3429,7 +3429,7 @@ planet Martini
 	landscape land/myrabella4
 	description `Martini is a world of exotic beaches and perfect weather. The Union's central bank and the Galactic Stock Exchange are headquartered here, and so much money flows through this world's economy every day that the cost of utterly controlling its weather and climate is only a drop in the bucket. Not surprisingly, real estate prices here are astronomical; a small condo in one of Martini's main cities costs more than a capital starship.`
 	spaceport `The spaceport is a set of four skyscrapers joined by bridges and platforms at various levels. Hangars are built directly into the towers themselves, with deflector shield generators set up to ensure that ships do not crash, intentionally or otherwise, while approaching the towers to dock. Inside, all the floors and walls are gleaming granite, with teams of workers constantly polishing everything to ensure that not even so much as a fingerprint smudge is visible.`
-	bribe 0.1
+	bribe 0
 	security 0.5
 	tribute 5600
 		threshold 8500
@@ -3457,7 +3457,7 @@ planet Mavra-Sol-Kvel
 		to display
 			has "known to the successors"
 	spaceport `The spaceport is large but efficient, plastered in bright and friendly colors much like the landscape surrounding it. Most of the buildings are organic in shape, arcing and bubbling from place to place like seafoam. Despite the fanciful design, they also appear to be servicing a large volume of travellers, merchants, and military personnel, with color-coded lines leading to different areas.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 
 planet "Mebla's Portion"
@@ -3482,7 +3482,7 @@ planet Melenci
 	spaceport `The spaceport of Melenci has a variety of what you would assume to be advertisements for genetic operations. One displays a graphic of two animated Bunrodeans in a mine. One is injected with a needle and then becomes much bulkier. The mine then collapses in on the two, and the Bunrodean who was genetically modified is shown coming out of the rubble unscathed, while the other is pulled out with bent limbs and placed on a stretcher.`
 	shipyard "Bunrodea Basic"
 	outfitter "Bunrodea Basic"
-	"required reputation" 50
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -3527,7 +3527,7 @@ planet "Merask Fortuno"
 		recharges all
 		services "offers missions"
 		description `Despite their masters being gone, the machines and robots of this station carry out their work just as diligently as before, harvesting fuel that will now be used only by other automata.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -3551,7 +3551,7 @@ planet "Mereti Station"
 		recharges all
 		services "offers missions"
 		description `The central core of this station is entirely sealed off, running on its own power generators serviced by self-maintaining repair robots. Inside the core are the advanced computers that direct the Kor Mereti war effort.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -3566,7 +3566,7 @@ planet "Miblulub's Plenty"
 	landscape land/fields7
 	description `Miblulub's Plenty was the first colony created by the Arachi outside of their home system, founded at a time when their home world could not produce enough food to reliably feed its entire population. This planet has long seasons and plentiful rainfall that make its temperate zones ideal for farming, while the grasslands near the tropics are mostly used for longcow ranching. Longcows are a distinctive and ill-behaved species of multi-legged cattle; their meat is a key part of the Arach diet.`
 	spaceport `Although most of this planet is rural agricultural land, the spaceport is on the outskirts of a large and prosperous city. Ten thousand years ago, in the early days of Arach interstellar travel, this city was the home of the wealthy investors and business people who funded the farming settlements, and who moved here with their families to escape the pollution and conflict on their home world of Ahr.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.25
 
@@ -3594,7 +3594,7 @@ planet Midgard
 	outfitter "Common Outfits"
 	outfitter "Ammo North"
 	outfitter "Deep Sky Advanced"
-	bribe 0.05
+	bribe 0
 	security 0.8
 	tribute 3000
 		threshold 6000
@@ -3679,7 +3679,7 @@ planet Mordente-Bridi
 	outfitter "Pirate Basics"
 	outfitter "Pirate Advanced"
 	outfitter "South Pirate Advanced"
-	bribe 0.08
+	bribe 0
 	security 0
 	tribute 600
 		threshold 2500
@@ -3718,8 +3718,8 @@ planet "Muninn Station"
 	music ambient/machinery
 	description `Muninn Station, along with its brother station Huginn, serves as the gateway to the region of space known as the Deep. They both harvest and refine deuterium for use as rocket fuel, and in addition Muninn Station is used as a military base for the local defense fleets.`
 	spaceport `Most of the station is closed off to you, but you are told that if you want you may visit the large military mess hall, where hundreds of Union Navy members and local militia sit and eat or watch the news videos. You would normally expect a military mess hall to be a noisy, rowdy place, but this one is almost eerily silent, with a few quiet conversations going on in the corners but otherwise no noise except the video screens.`
-	"required reputation" 10
-	bribe 0.05
+	"required reputation" 0
+	bribe 0
 	security 0.8
 	tribute 1100
 		threshold 5500
@@ -3737,7 +3737,7 @@ planet Muspel
 	spaceport `	Inside, people move at a slower and calmer pace, something which appears friendlier to tourists than other parts of the Deep.`
 		to display
 			has "start: deep"
-	bribe 0.03
+	bribe 0
 	security 0.6
 	tribute 600
 		threshold 3000
@@ -3775,7 +3775,7 @@ planet Mystery
 	attributes moon saryd uninhabited
 	landscape land/canyon05
 	description `The Saryd culture's fascination with the movement of the stars and planets can perhaps be attributed to the fact that their homeworld is orbited by two moons, which cause a complex and seemingly unpredictable cycle of tides as well as a variety of subtle effects on the circadian rhythms of the creatures that evolved on Saros. Saryd homes on other worlds often have night lighting cycles designed to mimic the moons of their homeworld.`
-	"required reputation" 15
+	"required reputation" 0
 
 planet Naph-Naap-Kella
 	attributes "bold tourism" successor uninhabited
@@ -3822,7 +3822,7 @@ planet "Navigeo Yards"
 	outfitter "Avgi Twilight Guard"
 	outfitter "Avgi Atomics"
 	government "Avgi (Twilight Guard)"
-	"required reputation" 10
+	"required reputation" 0
 	tribute 4500
 		threshold 9000
 		fleet "Avgi Core Defense" 6
@@ -3964,7 +3964,7 @@ planet "New Finding"
 	description `	Due to the limited habitable land, the local economy focuses on high tech medicine and equipment that can be produced by relatively small laboratories.`
 	spaceport `The New Finding spaceport is in a canyon, with hangars cut into both the canyon walls and delicate covered bridges linking them together. Attempting to land here without crashing into anything is a harrowing experience.`
 	spaceport `	The bottom of the canyon is a bright green ribbon of trees and plants that stands out in sharp contrast against the red and yellow layers of sandstone.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.3
 
@@ -4133,7 +4133,7 @@ planet "New Tortuga"
 	outfitter "Syndicate Basics"
 	outfitter "Syndicate Advanced"
 	"required reputation" -10
-	bribe 0.03
+	bribe 0
 	security 0
 	tribute 1400
 		threshold 5000
@@ -4193,7 +4193,7 @@ planet Nifel
 	outfitter "Basic Outfits"
 	outfitter "Deep Sky Basics"
 	outfitter "Ammo North"
-	bribe 0.05
+	bribe 0
 	security 0.7
 	tribute 1500
 		threshold 4000
@@ -4243,7 +4243,7 @@ planet Norn
 	outfitter "Ammo North"
 	outfitter "Basic Outfits"
 	outfitter "Deep Sky Basics"
-	bribe 0.04
+	bribe 0
 	security 0.6
 	tribute 500
 		threshold 3000
@@ -4260,7 +4260,7 @@ planet O-Vasa-Oa
 	shipyard "Successor Heavy"
 	outfitter "High Houses Light"
 	outfitter "Successor Civilian"
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 
 planet Oasis
@@ -4279,8 +4279,8 @@ planet "Oberon Station"
 	landscape land/sivael9
 	music ambient/machinery
 	description `Oberon Station is a deuterium refinery owned and operated by the Orion Syndicate, and aside from a few docking bays for visiting ships to use in an emergency, the rest of the station is sealed off to non-employees.`
-	"required reputation" 10
-	bribe 0.03
+	"required reputation" 0
+	bribe 0
 	security 0.4
 	tribute 400
 		threshold 2000
@@ -4314,7 +4314,7 @@ planet Ochrescoop
 	description `A massive plaque attached to a bulkhead in the promenade entry proudly indicates that station has been run by Yoot Ki Magnetic Fuel Harvesting for over 75,000 years. It seems that the powerful magnetic field of the gas giant below makes this station an ideal location for harvesting and re-harvesting the massive volume of fuel demanded by the Barylian space industry. Despite its long history of operation, the station seems to be in an excellent state of repair.`
 	spaceport `The spaceport, which consists of a wide promenade running around the interior of the station, seems to be divided into two distinct areas: the lower level, which contains all manner of amenities, services, and food places, and the upper level, which hosts the official Yoot Ki sales center in addition to a suite of different facilities for various research institutes. As it turns out, the powerful magnetic field of the world below also has certain advantages for scientific experiments.`
 	spaceport `	A holographic sign floating next to the stairs proudly states that over 7,000 years have elapsed since the last fatal safety accident.`
-	bribe 0.1
+	bribe 0
 	security 0.5
 
 planet Ogmur
@@ -4332,7 +4332,7 @@ planet "Ogmur's Siphon"
 	description `	"Ogmur" is the name of the gas giant below, named after a giant snake-like creature of Arach mythology. With an abnormally dense core and storms more ruthless than in any other gas giants in the Xelayan Union, it swallowed the first five predecessors of this station before they could be completed, and though this one has remained in a stable orbit for thousands of years after its completion, superstition surrounding the planet makes it so that the Siphon receives very few visitors.`
 	spaceport `While technically part of the system's "Guardian" military complex, there's little to no Heliarch Interregnum control over the free space in this station, so a few shops and branded restaurants have opened up to serve the local workers and occasional visitors. Whether by necessity due to the lack of services in the system, or simply out of boredom within the monotony of the station, the food here is by far the best in the system and even better than on some Xelayan Union planets.`
 	spaceport `	With the exclusive goal of serving as a large-scale refinery, the station has far less living space than the system's main attraction, often leading to semi-crowded areas in spite of the low amount of pedestrian traffic here.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.15
 
@@ -4344,7 +4344,7 @@ planet Okoity
 	spaceport `The spaceport of Okoity is completely packed with Bunrodeans. You have little room to maneuver as you explore the spaceport while trying to not bump into anyone. Many of the Bunrodeans here show signs of being genetically engineered, from Bunrodeans with extra limbs to one that you see up high climbing on walls and jumping from building to building to avoid the crowd below.`
 	shipyard "Bunrodea Basic"
 	outfitter "Bunrodea Basic"
-	"required reputation" 25
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -4388,7 +4388,7 @@ planet "Oup Je"
 	landscape land/canyon4
 	description `The many beveling formations here provide the Meridian Scin with a rich amount of materials for their cities and ships. Below are small woodlands that seem to be stripped down one way or another, with few living areas scattered about. It is apparent that this planet has been worn down over time, due to both natural and unnatural causes.`
 	spaceport `A few Scin in the spaceport are equipped with what looks like heavy mining gear instead of normal pilot attire, and are never seen boarding any spacecraft. Rather than cautious, they appear to be genuinely curious of your presence, staring at you in fascination. Presumably, these Scin spend most of their days deep in this planet's mines, so seeing anything beyond minerals or machinery, let alone foreigners, is quite astonishing to them.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -4405,7 +4405,7 @@ planet "Outpost Alkos"
 	music ambient/machinery
 	description `Predating the Incursion, Outpost Alkos was the first major refueling station built in the Tangled Shroud. While it continues to harvest deuterium and helium-3 from the gas giant below, it has largely been supplanted by smaller, less centralized ice-based deuterium refineries. This has led to a degree of neglect by the Assembly, and a posting here is generally regarded as a minor punishment.`
 	description `	As a result, the station's crew has been thoroughly penetrated by those with sympathies to the Dissonance.`
-	"required reputation" 10
+	"required reputation" 0
 	tribute 600
 		threshold 3000
 		fleet "Avgi Core Defense" 3
@@ -4433,7 +4433,7 @@ planet "Outpost Enka"
 	outfitter "Avgi Propulsion"
 	outfitter "Avgi Militia Surplus"
 	outfitter "Avgi Dissonance Smuggling"
-	"required reputation" 10
+	"required reputation" 0
 	tribute 600
 		threshold 4500
 		fleet "Small Dissonance Pirates" 12
@@ -4446,7 +4446,7 @@ planet "Outpost Leto"
 	description `Outpost Leto is one of the most recent constructions in the Tangled Shroud, built into a Kuiper belt object far from its primary. Large inflated domes, housing those unfortunate enough to be stationed here, dot an icy surface slathered in reddish tholins and chunks of frozen hydrocarbons. It is these very hydrocarbons and organic compounds that Outpost Leto was built to mine, shipping them in bulk to stations in the Outer Limits to support their environmental systems and ecosystems.`
 	spaceport `The spaceport is hosted in one of the many pressurized domes adorning the surface of the planetoid, with a large airlock in the ceiling enabling passage between the station itself and the cold black of space outside.`
 	outfitter "Avgi General"
-	"required reputation" 10
+	"required reputation" 0
 	tribute 600
 		threshold 4500
 		fleet "Small Dissonance Pirates" 6
@@ -4458,7 +4458,7 @@ planet "Outpost Pilos"
 	description `Outpost Pilos is a large early warning station set up soon after the Orfan decided to settle beyond the Tangled Shroud. Fearful of the Aberrant managing to overcome their supposed aversion to the mazelike region of space, it was quickly decided that a tripwire would be needed to warn of an incursion in the event of the fall of the Feo Platform and the infestation of the Tangled Shroud with Aberrations. However, when a large-scale attack never materialized, Outpost Pilos quickly found a second use as an intermediary waystation for the trade of minerals from the Tangled Shroud with the settlements beyond it.`
 	description `	Enormous radar arrays and infrared telescopes make up the bulk of the station, but more recent additions include several large external bays where raw resources and cargo can be transferred between ships.`
 	spaceport `The only amenities in what passes for the "spaceport" are a refueling station and small repair shop. As ships do not generally linger after refueling or transferring their cargo, a skeleton crew is the only permanent inhabitants of the station, and most accommodations are reserved for this crew.`
-	"required reputation" 15
+	"required reputation" 0
 	security 0.5
 	tribute 300
 		threshold 3000
@@ -4488,7 +4488,7 @@ planet "Outpost Tekis"
 	outfitter "Avgi Propulsion"
 	outfitter "Avgi Militia Surplus"
 	outfitter "Avgi Dissonance Smuggling"
-	"required reputation" 10
+	"required reputation" 0
 	tribute 600
 		threshold 4500
 		fleet "Small Dissonance Pirates" 9
@@ -4548,7 +4548,7 @@ planet Pearl
 	description `Pearl is an idyllic, forested world, mostly set aside as a wildlife sanctuary for imported exotic species. Each of the islands and continents houses animals and plants from a different planet's biosphere. Terraforming stations and satellites maintain the atmospheric gas levels in order to keep each island at the proper temperature and rainfall level.`
 	description `	Some of the islands are open for tourists and safari tours, and even for hunting. Others are owned by private companies and used for medical research. People with training in veterinary medicine are always in high demand here.`
 	spaceport `The spaceport is on one of the smaller islands, where the outside contagions brought in by visiting ships - including the rats and insects that inevitably stow away inside cargo crates - can be kept in isolation. The spaceport is located on a mountain slope immediately above a sea port, where visitors can charter a ship to one of the other islands. The warehouses for incoming and outgoing supplies are massive, but have been dug partly into the mountain so that the part of them that extends above ground is less prominent.`
-	bribe 0.03
+	bribe 0
 	security 0.7
 	tribute 2800
 		threshold 6000
@@ -4561,7 +4561,7 @@ planet "Pelubta Station"
 	description `Pelubta Station was built shortly after the Arachi discovered the hyperdrive, initially to take advantage of the massive amounts of solar power generated by the nearby stars. However, now it is mainly used as a hyperspace fuel refinery. Although it has endured some solar flares, constant maintenance means that the station still doesn't show its age.`
 	description `	Pelubta Station is also used to study one of the binary stars in this system, since it has a similar makeup and age to one orbited by a Heliarch Interregnum ringworld. Most of this research is focused on predicting stellar phenomena, especially the most abnormal ones.`
 	spaceport `The intake section has a consistently high traffic, mostly made up of Xelayan Union merchants supplying the station and leaving with shipments of fuel to take to other Arach worlds. The science section seems to be completely closed off to non-Heliarch Interregnum officers. Considering that the work done here should be relatively benign, the station may also serve other purposes.`
-	"required reputation" 20
+	"required reputation" 0
 	bribe 0
 	security 0.4
 
@@ -4572,7 +4572,7 @@ planet "Periaxle Circuit"
 	description `The first structure of such scale the Xelayan Union ever built, this station was designed and fully built before the War of Independence. Originally a Saryd attempt at emulating the Calivon's own ringworlds, almost all living quarters and amenities were stripped away over the course of the war in favor of a gigantic particle accelerator used by the Saryds to research weapons and shielding technology. Nowadays, its use has shifted into a more general-purpose research facility.`
 	description `	Completed dozens of centuries before the war, the structure's original plating failed to last the test of time unscathed, unlike the Calivon's own, and is in a constant need of replacement to prevent the miniature ring's integrity from being compromised. Every so often, maintenance crafts can be seen conducting repairs on some outer section of the ring.`
 	spaceport `Having very little in the form of windows to look out into the system, and not much to gaze at the small, barren planet it encompasses, the station sees very few visitors--mostly cargo haulers bringing in supplies for the crew staffed here or the occasional university groups coming to visit the particle accelerator and deepen their knowledge.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.35
 
@@ -4598,7 +4598,7 @@ planet Peripheria
 	outfitter "Avgi Superconductors"
 	outfitter "Avgi Propulsion"
 	outfitter "Avgi Militia Surplus"
-	"required reputation" 10
+	"required reputation" 0
 	security 0.5
 	tribute 6000
 		threshold 6000
@@ -4612,8 +4612,8 @@ planet "Phoenix Station"
 	landscape land/sivael4
 	music ambient/machinery
 	description `As with all refineries in the Deep, Phoenix Station is government-owned. You cannot imagine who would want to live here; despite reflective hull plating and active cooling systems, the station is uncomfortably hot. Nearly all the work is done by robots and computers, with only a skeleton crew of people supervising. Every time the station's orbit brings it through the planet's shadow, the temperature drops briefly and the entire station creaks ominously as it cools.`
-	"required reputation" 10
-	bribe 0.07
+	"required reputation" 0
+	bribe 0
 	security 0.7
 	tribute 500
 		threshold 2000
@@ -4630,8 +4630,8 @@ planet Pilot
 	description `Pilot is used as a research and testing station for Lovelace Labs. The research buildings are not open to non-employees. From a distance it looks almost like a small war is going on, with missiles being fired from a silo toward a hilltop where an anti-missile turret is picking them off one by one.`
 	description `	Rumors say that the Sidewinder Missile engineering team and the Missile Defense team are in fierce competition with each other, and whichever team is currently losing to the other must buy them lunch every Friday.`
 	spaceport `The workers grudgingly refuel your ship, but it is quite clear that you are out of place here. Nearly everyone in the spaceport is wearing a lab coat or a uniform, and several groups of people halt their conversations as soon as you pass within earshot.`
-	"required reputation" 100
-	bribe 0.1
+	"required reputation" 0
+	bribe 0
 	security 0.9
 	tribute 600
 		threshold 2000
@@ -4669,7 +4669,7 @@ planet "Plort's Water"
 	landscape land/sea15-harro
 	description `Plort's Water is an ocean world, with no landforms except for some scattered volcanic archipelagos. A few of the larger islands are home to small Arach settlements, and others live aboard "island-ships" that can each carry tens of thousands of individuals. There is very little industry here, but many of the locals are involved in biological experiments or in categorizing the millions of species that inhabit the oceans.`
 	spaceport `The spaceport is built on the slopes of a dormant volcano, and only has space for a few dozen ships to land at any one time. Too few visitors come here to support any shops or restaurants in the spaceport itself. In the village, the cheapest and most abundant food is a variety of soups, cakes, and puddings that all look and smell as if they are made from processed algae.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.3
 
@@ -4685,8 +4685,8 @@ planet Poisonwood
 			"days since year start" > 35
 			"days since year start" < 55
 	outfitter "Ammo South"
-	"required reputation" 2
-	bribe 0.04
+	"required reputation" 0
+	bribe 0
 	security 0.5
 	tribute 300
 		threshold 2000
@@ -4700,7 +4700,7 @@ planet Pon'tes
 	spaceport `	Most of the ships are delivering minerals, but some also deliver supplies from Redias. In a small area separated from the rest there is a constant buzzing of small transport ships transporting civilians in both directions.`
 	shipyard Hicemus
 	outfitter Hicemus
-	"required reputation" 10
+	"required reputation" 0
 
 planet Poseidos
 	attributes fishing rim
@@ -4729,8 +4729,8 @@ planet Prime
 	outfitter "Ammo North"
 	outfitter "Lovelace Basics"
 	outfitter "Northern Explorers"
-	"required reputation" 2
-	bribe 0.05
+	"required reputation" 0
+	bribe 0
 	security 0.6
 	tribute 4400
 		threshold 8000
@@ -4747,7 +4747,7 @@ planet Pugglemug
 	landscape land/myrabella5
 	description `This planet appears to be the Kael capital. Cities with impossibly high towers, connected by arches and bridges, are sprinkled across the landscape, and surrounding the cities are shorter, uglier buildings used as factories. However, a surprising amount of the land area is unsettled, its natural beauty untouched. Given how much damage Union citizens did to Earth before discovering the hyperdrive, you find it hard to fathom how a species isolated in a single star system could have enough restraint to leave their home so pristine.`
 	spaceport `The primary spaceport here is marked by an enormous collection of arches forming an open-air dome. Based on the power cables and devices attached to the sides of the arches, you suspect that the entire dome can be protected by an energy shield if necessary. Inside it, landing platforms jut out from the arches at many different levels.`
-	"required reputation" 2
+	"required reputation" 0
 	bribe 0
 	security 1
 
@@ -4755,7 +4755,7 @@ planet Pugglequat
 	landscape land/valley15-harro
 	description `This planet has a handful of Kael cities on it, full of tall, graceful spires and arches. However, most of the land area is either left in its natural state, or in use for mining; it seems to abound in both oil reserves and metal ore. The climate is somewhat cold by Union standards, but still quite livable. You are not sure if that is because the Kael were just lucky enough to have a star system with two hospitable planets, or whether they have employed some sort of terraforming.`
 	spaceport `The spaceport here is a set of seven tall towers of varying heights, each with landing pads jutting out from its sides like leaves from the stalk of a plant. The towers are joined to each other at various levels by arches.`
-	"required reputation" 2
+	"required reputation" 0
 	bribe 0
 	security 1
 
@@ -4803,7 +4803,7 @@ planet Raaqa-Kvelq-Ryuit
 			has "known to the successors"
 	spaceport `The spaceport is located right on the equator and is a massive, sprawling affair with several enormous racks of cargo containers stretching out into the distance, clearly awaiting transport on soon-arriving freighters. The ground is wet from a sprinkler system that maintains a constant thin film of water all throughout the spaceport's exterior. The Successor House Houses, lacking shoes, must appreciate this for reducing friction between their arms and the relatively rough and uncomfortable concrete.`
 	government "House Myurej"
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 
 planet Raaqa-Puan-Uuoru
@@ -4820,7 +4820,7 @@ planet Raaqa-Puan-Uuoru
 	outfitter "Successor Heavy"
 	outfitter "Successor High Tech"
 	government "House Kaatrij"
-	"required reputation" 2
+	"required reputation" 0
 	bribe 0
 
 planet Raaqa-Uur-Kaav
@@ -4863,7 +4863,7 @@ planet Redias
 	spaceport `Because of the size of their homeworld, the Tandoga have built not one but four spaceports. These spaceports are the only platforms on the planet with fixed positions. They were built at an atmospheric level where the planet's storms are not so strong, but they still require a great deal of energy to be held in place.`
 	spaceport `	The spaceports themselves are giant circular platforms with a few of the Tandoga' housing spheres at the bottom. Traffic is negligible because only one ship can land at each spaceport at a time.`
 	government Conlatio
-	"required reputation" 10
+	"required reputation" 0
 
 planet Redwatch
 	attributes hai station uninhabited
@@ -4892,7 +4892,7 @@ planet "Rekat Moraski"
 		recharges all
 		services "offers missions"
 		description `This station has several bays large enough that a small asteroid can be steered inside. Harvester microbots then work their way into seams of metal in the asteroid, digging deeper and deeper until the asteroid is honeycombed with small tunnels and all the metal-rich veins have been extracted.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -4926,7 +4926,7 @@ planet "Remote Blue"
 	spaceport `There are almost no non-Kimek in this spaceport, and as an alien visitor from beyond Xelayan Union space you receive a considerable amount of scrutiny. Several of the local restaurants outright refuse to serve any species but the Kimek, claiming that their patrons would lose their appetites if forced to witness the disgusting eating habits of other species. (The Kimek generally eat their food by vomiting digestive fluid onto it, waiting for it to dissolve, and then slurping up the soupy mixture.)`
 	shipyard Kimek
 	outfitter "Coalition Advanced"
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.05
 
@@ -4957,7 +4957,7 @@ planet Revelation
 	attributes moon saryd uninhabited
 	landscape land/canyon0
 	description `The Saryds are the only known species who successfully visited another world when their technology was still in the age of steam. The scientist who first landed here was piloting a ramshackle rocket ship of dizzying complexity. Modern analysis of his plans indicates that his flight had less than a one in ten thousand chance of success. This has led to speculation that he was either secretly assisted by friendly aliens, completely insane, or possibly both.`
-	"required reputation" 15
+	"required reputation" 0
 
 planet "Ring of Friendship"
 	attributes heliarch ringworld station
@@ -4965,7 +4965,7 @@ planet "Ring of Friendship"
 	description `This is the crown jewel of the Heliarch Interregnum officers, a ringworld that was completed by the Calivon before the Xelayan Union formed and drove them away. It now serves both as a center of finance and trade, and as the seat of the Heliarch Interregnum government, which is made up of "consuls" who have been selected by the other Heliarch Interregnum officers from among their number in such a way that all three species always have equal representation. The Heliarch Interregnum officers, in turn, are selected from among the best and brightest members of each species. Despite the occasional resistance to it, this meritocracy has survived ten times longer than any Union democracy.`
 	spaceport `At any given time, thousands of young people are in training here to become "interpreters," the Heliarch Interregnum agents who serve as translators and mediators on all the Xelayan Union worlds. As they rise through the ranks, some of those agents will be honored by being elevated to the rank of Heliarch Interregnum, gaining a voice in the selection of new consuls and perhaps one day even being selected themselves.`
 	spaceport `	Heliarch Interregnum rank is not hereditary, and the children of Heliarch Interregnum officers are given no special preferment for promotions or educational opportunities.`
-	"required reputation" 5
+	"required reputation" 0
 	bribe 0
 	security 0.8
 
@@ -4975,7 +4975,7 @@ planet "Ring of Power"
 	description `This ringworld is the center of operations for the Heliarch Interregnum defense forces. Although they have not had to fight a major space battle in thousands of years, they still maintain a sizable fleet, believing that if they ever allow their vigilance to waver, the Calivon may return and try to reclaim what was once theirs.`
 	spaceport `The hallways of the spaceport echo with the footsteps of groups of marching defense force cadets. Each group contains a mixture of Saryds, Kimek, and Arachi, to help them learn allegiance to all the peoples of the Xelayan Union instead of just identifying with their own species.`
 	spaceport `	The designer who invented the Heliarch Interregnum uniforms, with a distinctive style that unifies them despite the wildly different body shapes of the three species, must have been an absolute genius.`
-	"required reputation" 25
+	"required reputation" 0
 	bribe 0
 	security 0.8
 
@@ -4985,7 +4985,7 @@ planet "Ring of Wisdom"
 	description `This Heliarch Interregnum ringworld is their center for science, mostly trying to understand and reverse engineer Calivon technology rather than inventing new devices of their own. But after thousands of years of controlling these ringworlds, it seems that their inner workings are still something of a mystery to the Heliarch Interregnum officers.`
 	description `	"Construction" work is always ongoing here, but rather than extending the backbone of the ring itself, which uses exotic materials that they cannot replicate, the Heliarch Interregnum officers are just adding sheets of solar panels and other extensions to the sides of the ring.`
 	spaceport `Most of this ringworld is off-limits to everyone but the Heliarch Interregnum scientists, not just for the sake of secrecy but also for safety. When the Heliarch Interregnum officers first began exploring the machinery of this ringworld, hundreds of them died in explosions, gas leaks, and power discharges after trying to cut their way into inaccessible areas. More recently, an entire team of scientists vanished from one of the main hangars without a trace and without any sign of resistance.`
-	"required reputation" 25
+	"required reputation" 0
 	bribe 0
 	security 0.8
 
@@ -5008,7 +5008,7 @@ planet Ruelogakk
 	landscape land/station5
 	description `This Calivon station, although pristine and well-kept, has been constructed rather recently compared to the complete ringworld the next system over. It appears to be purposed as some sort of resting spot for tourists, though very few docking bays are in use. Eerily few Calivon are seen walking about the brightly lit abstract hallways of glass with only the faintest hum of machinery breaking the silence.`
 	spaceport `Only a few small alien transports can be seen docked with this station, hooked up to strange devices that seem to match the designs of their ships. Other than that, the aliens' presence here seems to be kept at an extreme minimum, with at most one or two seen passing by occasionally.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0.9
 
@@ -5037,7 +5037,7 @@ planet Rust
 	outfitter "Delta V Basics"
 	outfitter "Kraz Advanced"
 	outfitter "Ammo South"
-	bribe 0.04
+	bribe 0
 	security 0.5
 	tribute 1200
 		threshold 5000
@@ -5109,7 +5109,7 @@ planet "Sapira Mereti"
 		recharges all
 		services "offers missions"
 		description `With no living creatures in sight, the only noises in this refueling depot are the roaring engines as robot ships land and take off, communicating silently with each other via radio. The autonomous ships land and take off with perfect precision in a steady, unbroken stream. Many of them have been damaged by weapons fire, and as soon as they land they are covered by a swarm of welding and repair microbots that lay down new layers of hull armor and rebuild weapons and engines that have been destroyed.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -5119,7 +5119,7 @@ planet Sardva
 	description `The planet of Sardva is used by the Botwin as a vault for genetic material of all origins, from the seeds of plants that the Botwin have encountered to the genetic material of animals and even past generations of Bunrodeans. This material is stored in many of the planet's cave systems, which, with some slight modification, have amazingly stable climates that are perfect for the long term storage of genetic libraries.`
 	description `	The decentralized and redundant nature of the vaults also ensures that if anything happens on one part of the planet that may compromise the vaults there, locations elsewhere on the planet will still keep the material safe.`
 	spaceport `Sardva has no single major spaceport, with each vault location supporting its own small spaceport for receiving shipments and refueling the freighters. You eventually find a vault that is willing to let you land so that you may refuel, but they don't seem too happy about your presence, and seem like they're only refueling you so that you stop asking every vault you come across.`
-	"required reputation" 200
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -5153,7 +5153,7 @@ planet Saska-Aa-Noorr
 	spaceport `The spaceport takes full advantage of its zero-gravity nature; loading docks extend into the distance at all angles and magnetic cargo trains circle and arch around the interior. Most of the walkable areas of the port are enclosed in a giant cylindrical shell rotating around the docks such that you can watch your docked ship pass by overhead every couple of minutes.`
 	spaceport `	There is no "dry" access to any of the residential areas of the station; instead of normal corridors or elevators, large tubes of gently circulating water carry the Successor House Houses to other sections. The station directory indicates that outfitting services are among those separated from the main port by one of these tubes; unfortunately, it doesn't seem like they're going to be accessible to you.`
 	government "House Myurej"
-	"required reputation" 3
+	"required reputation" 0
 	bribe 0
 
 planet "Sebarep Atarkis"
@@ -5170,7 +5170,7 @@ planet "Sebra Skira"
 		recharges all
 		services "offers missions"
 		description `There is no atmosphere inside this station, and indeed it is unlikely the station could hold air even if it were ever recaptured by living beings. In places, the stars shine through small cracks in the hull.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -5180,7 +5180,7 @@ planet "Second Cerulean"
 	description `From above this ocean world looks like a frozen wasteland, but a wide variety of uncanny creatures inhabit the rift valleys and hydrothermal vents deep underwater. The Kimek operate a small research station on the surface, because this is one of the few worlds in Xelayan Union territory where there are still new species left undiscovered, kilometers below the frozen surface. Above ground, only a few species of birds and insects are able to survive.`
 	spaceport `The spaceport station is a cylindrical tower rising above the snowdrifts, anchored to the volcanic rock of one of the few islands that protrudes above the ice sheets near the equator. Near the station a hole about ten meters in diameter has been bored through the ice to allow submersible research craft access to the ocean depths.`
 	spaceport `	There are relatively few permanent inhabitants here; most of the people in the spaceport are just crews stopping over to refuel while coming to or from the Heliarch Interregnum ringworlds.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.6
 
@@ -5190,7 +5190,7 @@ planet "Second Rose"
 	description `Second Rose is a warm planet, but a bit too rainy for Kimek preferences. That, plus its relatively remote location, means that its population is low despite its fertile fields and fisheries: most Kimek prefer to live somewhere closer to their inner core of bustling metropolitan worlds.`
 	description `	The planet's crust is rich in metal, and in some areas mine shafts have been sunk two or three kilometers below the surface to tap the richest seams.`
 	spaceport `A surprising number of Saryds and Arachi are wandering through this spaceport, conversing with the locals and sampling the food that is served here while they wait either for transport off-world or for local flights to other parts of the planet's surface. Apparently this is something of a tourist destination.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.2
 
@@ -5210,7 +5210,7 @@ planet "Secret Sky"
 	description `Grass and trees are scarce on this perpetually cold and foggy planet. The dominant form of vegetation is a mixture of mosses and lichens which can grow into mats more than half a meter thick. Vast herds of hoofed animals wander across the planet's surface, unable to stay in one place for long because the moss that they eat can take decades to grow back.`
 	description `	The hardy plants that grow here are useful for producing a wide range of medical compounds.`
 	spaceport `The spaceport city has a ring of searchlights perpetually pointed skyward to direct ships in to a landing in the fog in case their other instruments malfunction. Entire sectors of the city are off limits to non-Saryd visitors, and presumably are home to the secret research labs where advanced medicines and other technologies are being developed.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.15
 
@@ -5305,7 +5305,7 @@ planet "Sestor Ikfar"
 		recharges all
 		services "offers missions"
 		description `In place of streets, massive tunnels and shafts run through the factory cities, wide enough for two capital ships to pass each other traveling in opposite directions without the risk of collision. The tunnels branch out into smaller and smaller passageways like capillaries branching out from an artery.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -5331,7 +5331,7 @@ planet "Shadowed Valley"
 	description `A dizzying variety of bizarre and stunted life forms have evolved on Shadowed Valley, each with different means of coping with the high levels of sulfuric acid in the planet's atmosphere and rainwater. In the mountains where cliffs and rocks are exposed to the acid rain, they have been sculpted into smooth, flowing contours etched with lines and wrinkles. But the Saryds prize this planet primarily for the beauty of its gypsum caves, full of delicate crystalline deposits, towering speleothems, and deep, clear pools of poisonous water.`
 	spaceport `The spaceport here is built almost entirely underground, and populated mostly by research scientists; very few Saryds have chosen to call this planet home, although it does draw the occasional adventurous tourist. In a few large caverns they have installed sun lamps and planted groves of trees to make up for the relative lack of vegetation on the surface.`
 	spaceport `	The atmosphere outside the port is breathable, but not terribly pleasant.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.25
 
@@ -5345,8 +5345,8 @@ planet Shangri-La
 	outfitter "Syndicate Advanced"
 	outfitter "Common Outfits"
 	outfitter "Ammo North"
-	"required reputation" 5
-	bribe 0.07
+	"required reputation" 0
+	bribe 0
 	security 0.7
 	tribute 1200
 		threshold 4000
@@ -5358,7 +5358,7 @@ planet Shassa-Wyra-Orrou
 	description `Despite its favorable location in Successor House space, Shassa-Wyra-Orrou is only sparsely inhabited: the hot stars it orbits make its surface temperature a little too warm for most Successor House Houses. Even so, there are some small settlements in the polar regions, mostly populated by mining families taking advantage of the rich mineral wealth of both the planet and the surrounding system.`
 	spaceport `The spaceport is built on a large rock beach in the northern hemisphere, with a number of large fabric shades covering important areas. A substantial portion of the port is devoted to offloading mined items, and surprisingly, there is also a large and healthily-populated tourist section, which is displaying several particularly attractive stones, no doubt locally mined.`
 	outfitter "Successor Basics"
-	"required reputation" 2
+	"required reputation" 0
 	bribe 0
 
 planet "Shifting Sand"
@@ -5366,7 +5366,7 @@ planet "Shifting Sand"
 	landscape land/dune6-harro
 	description `This world is dry, but not particularly hot. The settlements are small and scattered, because each oasis only provides enough water for a few thousand individuals. Some of them focus on manufacturing, while others are attempting to farm the desert with drought-resistant crops. But the largest industry is retirement housing: the cool, dry climate and slow, quiet pace of life here are exactly what elderly Saryds find most comfortable.`
 	spaceport `The spaceport village is built around a large oasis, a sandy-bottomed lake with startlingly blue water. The landing pads are in the desert half a kilometer out from the village, separated from the houses by windbreaks and noise barriers to avoid disrupting the tranquil atmosphere. On balconies overlooking the lake, Saryds with graying hair walk or stand around in small groups enjoying quiet conversation with each other.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.15
 
@@ -5395,8 +5395,8 @@ planet Shorebreak
 	description `Shorebreak is an ocean world which is home to a stunning profusion of alien life, some of which is not too dissimilar from life on Earth. The first settlement, centuries ago, was built as a marine biology laboratory, and from there the planet gradually grew into a regional center for bioengineering, where local life forms are tested for possible use in Union medicine.`
 	description `	Outside the laboratories, much of the planet's land mass remains in its natural state, but the planet is currently struggling with a large increase in immigration.`
 	spaceport `The spaceport on Shorebreak is built on its own separate island, perhaps as a way to keep any contamination isolated from the main continents. The hangar where you were directed to land your ship was hermetically sealed before you were allowed to land, and the customs officer informs you that any cargo you wish to trade must first be screened for "rats, mice, invasive insects, or wild pigs."`
-	"required reputation" 2
-	bribe 0.06
+	"required reputation" 0
+	bribe 0
 	security 0.3
 	tribute 500
 		threshold 3000
@@ -5412,7 +5412,7 @@ planet Shroud
 	outfitter "Common Outfits"
 	outfitter "Lovelace Basics"
 	outfitter "Lovelace Advanced"
-	bribe 0.04
+	bribe 0
 	security 0.8
 	tribute 3800
 		threshold 7000
@@ -5423,7 +5423,7 @@ planet Siedi
 	landscape land/forest5
 	description `The gravitational pull of the nearby gas giant gave rise to the large, bulky, mountainous surface of this planet. Tectonic shifts are very common, and the surface is marked with the wear and tear of massive tremors. Beneath the cracks, however, lies a rich source of materials that the Vi quickly capitalized on for their nearby worlds.`
 	spaceport `The spaceport is haphazardly built into the side of a smaller mountain, and every now and then you can feel a very faint rumbling from below. You're not sure if it is coming from beneath you or somewhere off in the distance. Construction work around the spaceport is ongoing, but it is more likely because the Vi are busy finding new places to mine for materials rather than making improvements to the spaceport itself.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -5433,7 +5433,7 @@ planet "Sies Upi"
 	description `Sies Upi is one of the most recently colonized planets of the Meridian Vi. This hot, dry, and harsh world serves as more of an outpost than it does a colony, but nevertheless the Vi have found ways to create manageable living conditions for their settlers.`
 	spaceport `This spaceport seems a lot more militarized than other Meridian planetary spaceports, full of geared up Vi with their ships parked close by. The roar of an enormous cruiser's engines can be heard just as often as the shutting down of another. There doesn't look to be very many non-military personnel here, and it feels somewhat claustrophobic with all of the guards standing around.`
 	outfitter "Vi Basic"
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -5443,7 +5443,7 @@ planet "Silo of Ablodab"
 	music ambient/machinery
 	description `First built by the Heliarch Interregnum officers mere centuries after their victory over the Calivon, this station serves as both a control point for the automated strip mines on the planet below and a smeltery to process all the raw materials brought up into the finest alloy platings. First used to produce many of the components of the two other stations in the system, the Silo now serves as a factory for spare ship parts in order to aid the local dry dock's repair functionalities when required. Within restricted sections under constant Heliarch Interregnum patrol, the station features a few massive, warehouse-like rooms, where the surplus platings are stored.`
 	spaceport `In its early days, the Silo boasted among the highest activity as compared to most other stations of its size, with merchant and military ships alike aiding in the construction process of its younger sibling stations. Over thousands of years, many of the areas dedicated to living grounds and trade centers were moved out to more accessible locations across the Xelayan Union, swapped out in favor of storage dumps to support the increasing demand for alloy plating.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.2
 
@@ -5509,7 +5509,7 @@ planet Skymoot
 	description `The "dragons" of Skymoot are an immensely popular tourist attraction, unlike their mythical namesakes only in their lack of ability to breathe fire. The presence of such an efficient apex predator has spurred the evolution of a stunning variety of defense mechanisms in its prey, as well; whether in the air or in the plains or deep in the forest, Skymoot is a dangerous place to visit.`
 	description `	The scientific consensus is that the "dragons" are clever animals, but not sentient. Those who insist on trying to find ways to communicate with them almost invariably end up getting eaten.`
 	spaceport `The spaceport is unusually large and clean for a planet with such a low population. It is clear that tourism here is a profitable industry. One large booth offers airplane rides to view the "dragons" up close, for anyone willing to sign a waiver; even with energy shields, it is not unheard of for a plane to be snatched out of midair by one of the creatures. Other booths offer safari tours of the forest; the tourists in line at those booths are carrying a wide variety of knives and guns.`
-	bribe 0.02
+	bribe 0
 	security 0.1
 	tribute 400
 		threshold 2000
@@ -5539,7 +5539,7 @@ planet "Smuggler's Den"
 	outfitter "Pirate Basics"
 	outfitter "Pirate Advanced"
 	outfitter "South Pirate Advanced"
-	bribe 0.06
+	bribe 0
 	security 0
 	tribute 400
 		threshold 2000
@@ -5565,7 +5565,7 @@ planet Solace
 	outfitter "Kraz Advanced"
 	outfitter "Common Outfits"
 	outfitter "Ammo South"
-	bribe 0.04
+	bribe 0
 	security 0.5
 	tribute 1000
 		threshold 4000
@@ -5584,7 +5584,7 @@ planet "Sopi Lefarkata"
 		recharges all
 		services "offers missions"
 		description `The caverns of the Kor Sestor are hidden deep under the mountains, but there are also a handful of refueling stations on the surface. Each one is guarded by towering weapon platforms and swarms of autonomous fighter drones.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -5596,7 +5596,7 @@ planet Sopoyra
 	spaceport `	There are freighters that will come from the north to drop off goods here, only for them to be immediately picked up by another freighter that brings the goods down south. It seems somewhat inefficient to do things this way, but must be done to be in keeping with royal decrees.`
 	shipyard "Bunrodea Basic"
 	outfitter "Bunrodea Basic"
-	"required reputation" 25
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -5660,7 +5660,7 @@ planet Staja-Kella-Oa
 		to display
 			has "known to the successors"
 	government "House Sioeora"
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 
 planet Starcross
@@ -5684,7 +5684,7 @@ planet "Starting Rubin"
 	spaceport `Despite only having the population of a small city, the arrivals deck of Starting Rubin is as crowded as the largest spaceports. Civilian ships belonging to all three Xelayan Union species can be seen arriving or departing every couple minutes. While there doesn't seem to be any military facility, there are some civilian shops on the station, although they sell nothing but few Kimek items.`
 	shipyard Kimek
 	outfitter "Coalition Basics"
-	"required reputation" 10
+	"required reputation" 0
 	bribe 0
 	security 0.2
 
@@ -5695,7 +5695,7 @@ planet "Station Cian"
 	description `Cian Station orbits a large gas giant, which simultaneously has compounds usable in hyperspace fuel and enough mass to pull an abnormally large numbers of asteroids near it. The local industry mostly centers around the metals harvested here, but part of it is still focused on refining deuterium. Its remote location prevents it from becoming a major port, but most traders that travel into this region stop here, even if just to refuel and to watch its impressive facilities. This is also the most recent Xelayan Union station, although it's much older than any in Union space.`
 	spaceport `Station Cian seems to act as a base for the military operations in this area; it even has a small Heliarch Interregnum shipyard in a restricted section. Considering the isolationist planet Remote Blue is only one jump away, it's likely the station is also being used as an observational outpost, keeping an eye on the ships that travel that far.`
 	outfitter "Coalition Basics"
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.5
 
@@ -5748,7 +5748,7 @@ planet Stormhold
 	outfitter "Ammo South"
 	outfitter "Pirate Outfits"
 	outfitter "Pirate Basics"
-	bribe 0.03
+	bribe 0
 	security 0
 	tribute 500
 		threshold 2000
@@ -5761,7 +5761,7 @@ planet "Stronghold of Flugbu"
 	spaceport `The spaceport here is a single massive compound, a relic of its military past, with hangars of all different sizes along its periphery and gun emplacements that may still be operational even though there has been little need for them in thousands of years. A fleet of Heliarch Interregnum military ships is stationed here, as well, but their role is mostly ceremonial.`
 	spaceport `	The hallways of the compound are packed with members of all three Xelayan Union species, most of whom walk quietly and purposefully without stopping to speak with each other.`
 	outfitter "Coalition Advanced"
-	"required reputation" 25
+	"required reputation" 0
 	bribe 0
 	security 0.5
 
@@ -5815,7 +5815,7 @@ planet Sunracer
 	outfitter "Lovelace Basics"
 	outfitter "Ammo North"
 	outfitter "Northern Explorers"
-	bribe 0.06
+	bribe 0
 	security 0.7
 	tribute 1700
 		threshold 5000
@@ -5827,7 +5827,7 @@ planet Swiftsong
 	description `Swiftsong Station is operated and maintained by the Imo Blep corporation as a giant convention center. Most Barylian stations restrict access beyond the docking bay or the promenade to at least some degree, but Swiftsong is almost completely open.`
 	description `	Tens of thousands of Barylian pass through on an almost daily basis as the continual churn of summits, forums, conventions, symposiums, productions, conferences, weddings, festivals, and the like roll on in an endless cavalcade of life. With Icelake nearby and Barylian-home just one jump away, this station is a major cultural hub that even houses the head office of one of the biggest music labels in Barylian space.`
 	spaceport `The spaceport promenade runs around the interior of the station and is divided into the usual two levels, but has four additional ring levels rising up from the promenade into each of the station's main branches. Almost any business or service you could want can be found here - except for an outfitter or shipyard. Apparently there is simply no room, as the docking bay must take up nearly all the station's exterior space to accommodate its massive volume of daily traffic.`
-	bribe 0.1
+	bribe 0
 	security 0.5
 
 planet Taylor
@@ -5836,8 +5836,8 @@ planet Taylor
 	description `Taylor is home to a large astronomical laboratory, with radio telescopes and other devices for studying the galactic core and the massive black hole that resides there. Because of the laboratory, Taylor has strict landing protocols that ensure your ship doesn't cross the path of the telescopes at any time.`
 	description `	On the other side of the moon the Orion Syndicate has established a substantial military base, as a guard against the pirates in nearby Alcyone.`
 	description `	If you need to repair or refuel in this system, you will need to visit Sundive instead of this moon, as the military base is not open to ships that aren't affiliated with the Orion Syndicate, and the laboratory's small spaceport does not have the facilities to service ships.`
-	"required reputation" 10
-	bribe 0.05
+	"required reputation" 0
+	bribe 0
 	security 0.1
 	tribute 1200
 		threshold 3500
@@ -5864,7 +5864,7 @@ planet Ternituul
 	description `	The fog also hides a more grim aspect of this world - numerous graveyards cover the terrain, serving as a final resting place for most Vi. Large ceremonies are constantly held for the fallen, though instead of showing grief, the Vi celebrate the commitment and dignity of their departed brethren.`
 	spaceport `Here, the spaceport is built very close to and partly in the ground, making it slightly dangerous for any craft trying to land here. Undeterred by the gloomy appearance of this graveyard world, the nearby Vi are occasionally chanting or lighting fires for the deceased, even while exiting their ships.`
 	outfitter "Vi Basic"
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -5881,7 +5881,7 @@ planet "Third Umber"
 	description `This cool, dry world is a sort of natural cleanroom, an ideal place for manufacturing sensitive equipment that could be harmed by the presence of condensation or mildew or pollen granules. The factory workers and overseers live in hive-like dormitories that each house tens of thousands of Kimek.`
 	description `	Closer to the poles, the air is too cold to be comfortable for the Kimek, but a small community of Saryd engineers has established a factory compound where they produce their own equipment to sell to the Kimek.`
 	spaceport `This is a sparsely populated world by Kimek standards, with a population of slightly less than a billion, but by the standards of most other species the spaceport is still a crowded and chaotic metropolis, with constant streams of traffic both on the roads and on the pedestrian walkways and footbridges. It is somewhat disconcerting to be surrounded by a sea of giant beetles scurrying back and forth between the landing pads and the port buildings.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.4
 
@@ -5894,7 +5894,7 @@ planet Thornlight
 		services "offers missions"
 		description `The spaceport is small but serviceable, featuring a luxuriously appointed Centipede parked in a berth, presumably for entertainment voyages. There is a small but fancy cafe, and a gift shop with gold watches, jewelry, wines, and other pricey trinkets. This place must provide aged care services for only the very wealthy.`
 	government Hai
-	bribe 0.3
+	bribe 0
 	security 1
 
 planet Thrall
@@ -5905,7 +5905,7 @@ planet Thrall
 	spaceport `The spaceport consists of a vast asphalt-paved field for landing ships, and some wooden buildings a few stories tall. Most of the materials for export are stored in sheds or stacked under plastic tarps, with a few police officers clustered around them to make sure no ship picks up cargo that has not been paid for. Inside the buildings, two restaurants with different names serve an identical selection of fried foods.`
 	outfitter "Basic Outfits"
 	outfitter "Ammo North"
-	bribe 0.04
+	bribe 0
 	security 0.5
 	tribute 2000
 		threshold 5000
@@ -5919,7 +5919,7 @@ planet Thshybothro
 	spaceport `The planet's spaceport is rather small, as typically any visitors to the planet travel directly to the research facilities that they're interested in. As such, the spaceport's primary focus is simply to refuel any ships that stop by the planet and who don't have authorization to land at one of the research facilities.`
 	spaceport `	The spaceport dock workers have more cybernetic modifications than you're used to from Bunrodeans elsewhere in their space. The worker who refuels your ship in particular is a mass of cybernetic "enhancements" ranging from powerful legs to aid in lifting crates to a vacuum cleaner attachment for dealing with spills and accidents.`
 	outfitter "Bunrodea Basic"
-	"required reputation" 50
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -5936,7 +5936,7 @@ planet Thule
 	outfitter "Pirate Outfits"
 	outfitter "Pirate Basics"
 	outfitter "Pirate Advanced"
-	bribe 0.05
+	bribe 0
 	security 0.6
 	tribute 900
 		threshold 2500
@@ -5967,7 +5967,7 @@ planet "Tik Klai"
 	description `This world is uncomfortably hot, even for the Motilali, and so close to its star that the surface is bathed in dangerous levels of ultraviolet light. The few Motilali installations here are buried underground, with only a few access hatches and storage buildings on the surface.`
 	spaceport `Most of the spaceport facility is closed to non-Motilali personnel, and apparently to many of the off-world Motilali who are visiting, as well. The underground passageways are comfortably wide and tall for a Union, but the Motilali walking through them must tuck their wings in close to their bodies to avoid scraping against the ceilings.`
 	spaceport `	The warning signs marking restricted areas are in the undecipherable Motilali language, but accompanied by a symbol you easily recognize: a DNA double helix undergoing replication.`
-	"required reputation" 35
+	"required reputation" 0
 	bribe 0
 	tribute 600
 		threshold 3500
@@ -5986,7 +5986,7 @@ planet Tinker
 	outfitter "Ammo North"
 	outfitter "Syndicate Basics"
 	outfitter "Lovelace Basics"
-	bribe 0.04
+	bribe 0
 	security 0.4
 	tribute 1100
 		threshold 4000
@@ -6019,7 +6019,7 @@ planet Trinket
 	outfitter "Ammo South"
 	outfitter "Pirate Outfits"
 	outfitter "Pirate Basics"
-	bribe 0.02
+	bribe 0
 	security 0.4
 	tribute 500
 		threshold 2500
@@ -6031,8 +6031,8 @@ planet "Triton Station"
 	music ambient/machinery
 	description `Triton Station serves both as a refinery for hyperspace fuel, and as a garrison for ships of the Union Navy. Patrol ships are constantly landing here and then taking off to scour the surrounding systems for pirates. Since pirates are scarce in this part of space, it seems like a very tedious job.`
 	spaceport `The mess hall is empty except for one table where some Union Navy officers are playing a card game. They are sitting right under a ventilation duct, and the cards keep blowing off the table; the station's low simulated gravity is not enough to hold them there.`
-	"required reputation" 10
-	bribe 0.08
+	"required reputation" 0
+	bribe 0
 	security 0.8
 	tribute 600
 		threshold 4000
@@ -6054,7 +6054,7 @@ planet Truklar
 	landscape land/mars2
 	description `This world, like others the Calivon live on, has noticeably lower gravity than Union citizens are accustomed to. Several medium-sized extravagant villages are found nested deep within an oddly shaped glass structure, and it is a beautiful sight to behold. Many different, smaller biomes also contain wondrous flora and fauna that don't seem to be native to this particular moon. Despite all of this, structures were not built to accommodate visitors such as the nearby aliens, who find it hard to navigate the narrow hallways.`
 	spaceport `Most of the spaceport is filled with automated Calivon robotics that do not interact with you except to fulfill basic spaceport functions such as refueling. Occasionally, one of these robots, visually similar to the Calivon themselves, guides you through the visitable zones of the port. Otherwise, your presence here is mostly overlooked.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0.9
 
@@ -6064,7 +6064,7 @@ planet Tschyss
 	music ambient/machinery
 	description `This massive station is the only orbital structure that can be found in Meridian space, and is still under heavy construction. Although a majority of the exterior seems complete, the interior is noticeably lacking in comparison, and it seems that the progress has slowed down significantly in recent times. A large portion of the station is filled with crew quarters and living sections, all more expansive than those in Union space, and the outside is enveloped in many docking bays of various sizes.`
 	spaceport `Meridian of all kinds are walking to and fro, though they seem very tired and overworked. Not a lot of them seem happy with their current working conditions, but all you can do is watch from a distance in a small half-built area nearby your ship's designated docking bay. Despite the scale and number of onboard facilities that you can see, there are only a small number of Meridian making use of them.`
-	"required reputation" 1
+	"required reputation" 0
 	bribe 0
 	security 0
 
@@ -6090,7 +6090,7 @@ planet "Turquoise Four"
 	landscape land/beach14
 	description `The offshore kelp farms on Turquoise Four produce not only nutritional food, but also an ultra-strong fiber that is used for creating durable textiles. Farther from shore, the Kimek operate fish farms as well. Viewed from above, the ocean surface is divided into patches of deep blue or green or rusty brown depending on what sort of product is being farmed in each patch.`
 	spaceport `The boats docked in this spaceport city are more numerous than the space ships, and some of them are considerably larger, as well. Almost half of the city is built on piers that extend out into the harbor with broad canals between them, but the largest and fanciest dwellings are on land, built along a ridge of hills that overlook the ocean. The air is full of the cries of gulls and the smell of fish and salt and drying seaweed.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.3
 
@@ -6107,7 +6107,7 @@ planet Tuur-Aasa-Kaska
 	shipyard "Successor Basics"
 	outfitter "High Houses Light"
 	government "Old Houses"
-	"required reputation" 1
+	"required reputation" 0
 
 planet Tuur-Oa-Sola
 	attributes "bold tourism" successor uninhabited
@@ -6143,7 +6143,7 @@ planet Uo-Oraa-Vayya
 	description `This small planet is in the midst of an ice age, and nearly its entire surface is covered in ice sheets several kilometers thick. There are next to no permanent inhabitants, but the Successor House Houses maintain a significant research presence here to study the planet's unique conditions.`
 	description `	It is rumored that the navies of the New Houses will send recruits on missions here to test their fortitude, though that is unequivocally denied by official sources.`
 	spaceport `The spaceport, if you can call it that, is nothing more than an approximately flat area in a mountain valley with a small research base serving as a control tower. The air outside is bitterly cold, and while the Successor House Houses do not seem to mind it as much as you, even they express discomfort at being out in the open for too long.`
-	"required reputation" 2
+	"required reputation" 0
 	bribe 0
 
 planet Uryyhr
@@ -6193,7 +6193,7 @@ planet Vail
 	description `	The slopes here include tracks for all the latest dangerous and expensive extreme winter sports, like hoverboarding and wingsuit cliff skiing.`
 	spaceport `The spaceport is near the equator, where the weather will be most amenable for landing starships. In addition to vertical take-off pads, the port has airplane shuttle runways and high speed rail lines to move people and cargo from here to their ultimate destinations in the resort towns.`
 	spaceport `	Consequently, the air is full of a confusing mixture of deep space ships and atmospheric vehicles. In order to come anywhere near the port, you are required to surrender control of your ship to the port's autopilot computer; there is no other way that collisions could be avoided.`
-	bribe 0.04
+	bribe 0
 	security 0.6
 	tribute 2900
 		threshold 5000
@@ -6217,7 +6217,7 @@ planet Valhalla
 	outfitter "Common Outfits"
 	outfitter "Ammo North"
 	outfitter "Deep Sky Advanced"
-	bribe 0.08
+	bribe 0
 	security 0.8
 	tribute 3600
 		threshold 7000
@@ -6248,7 +6248,7 @@ planet "Var' Kar'i'i"
 	spaceport `	Many different forms of produce are for sale here in open-air markets, including dozens of different nuts and berries. Aside from the rodents to feed to the lizards, and a few species of fish, the Motilali do not seem to raise animals for food.`
 	shipyard "Wanderer Basics"
 	outfitter "Wanderer Basics"
-	"required reputation" 5
+	"required reputation" 0
 	bribe 0
 	tribute 1700
 		threshold 5000
@@ -6262,7 +6262,7 @@ planet "Var' Kayi"
 	spaceport `	The starship landing pads are well outside the city, and ships land and take off along very tightly controlled vectors, probably to avoid midair collisions between the ships and the Motilali who are flying on their own wings.`
 	shipyard "Wanderer Advanced"
 	outfitter "Wanderer Advanced"
-	"required reputation" 5
+	"required reputation" 0
 	bribe 0
 	tribute 4500
 		threshold 12500
@@ -6273,7 +6273,7 @@ planet "Var' Roi"
 	landscape land/snow14
 	description `The surface of this small icy moon is constantly cracked and broken by tidal force from the gas giant that it orbits. The tidal disturbances also heat the moon enough to keep its oceans warm enough to support life despite the small amount of sunlight that reaches here.`
 	spaceport `The only habitation on this moon is a Motilali research station suspended on metal pylons well above the icy surface of the ocean. The gravity here is low enough that even though the atmosphere is thin, the Motilali who work in the station can fly out across the ocean on their own power, wearing some sort of breathing gear. The researchers also have a fleet of submarine ships, sturdy enough to pierce through the shifting ice and travel deep below the ocean surface.`
-	"required reputation" 25
+	"required reputation" 0
 	bribe 0
 	tribute 100
 		threshold 1500
@@ -6298,7 +6298,7 @@ planet "Vara Ke'sok"
 	landscape land/beach6
 	description `The surface of this world is almost entirely ocean, and the Motilali who inhabit it live on massive floating algae mats, some of them the size of a small city. Engines are attached to some of these floating villages, allowing them to be slowly propelled from one part of the planet's surface to another, and the only native industries are fishing and seaweed farming.`
 	spaceport `The raft of algae that supports the spaceport is probably at least a dozen meters thick, but flexible enough that it bends as the ocean swells pass underneath, causing individual buildings to rise up or tilt slightly relative to their neighbors. The effect is subtle, but disconcerting, and you cannot help but stumble drunkenly at times as you explore the island.`
-	"required reputation" 5
+	"required reputation" 0
 	bribe 0
 	tribute 500
 		threshold 2500
@@ -6310,7 +6310,7 @@ planet "Vara Ke'stai"
 	description `This is a desert world, but the Motilali are working little by little to make the desert bloom: planting hardy shrubs and cacti that eventually transform the sand into a soil that can hold moisture. In some regions, especially closer to the poles, the deserts have given way to dense forests, but near the equator there are still large stretches of dry and barren sand, broken by the occasional belt of green where a narrow river winds between the dunes.`
 	spaceport `The spaceport is in a forest village near the planet's north pole. The landing pads are massive stone monoliths laid on the ground in a nearby clearing. But aside from a few large warehouses at ground level, the village itself is entirely made of tree-houses. A few mechanical lifts have been built into the sides of the trees to carry cargo up to the forest canopy where the Motilali live, but the Motilali themselves seem content to fly between the houses rather than using the lifts.`
 	outfitter "Wanderer Basics"
-	"required reputation" 5
+	"required reputation" 0
 	bribe 0
 	tribute 650
 		threshold 4300
@@ -6322,7 +6322,7 @@ planet "Vara Kehi'ki"
 	description `This is a farming world, but the primary crops are medicinal plants rather than food: fields of brightly colored flowers and delicate shrubs. Large factories near the farms process the raw plants and extract useful chemical compounds. Their gleaming metal smokestacks belching steam into the air seem incongruous amid the natural beauty and bright colors of the fields of flowers.`
 	spaceport `The spaceport village is apparently not just a processing facility for the medicinal plants, but also a hospital of sorts. The village is designed to allow easy foot traffic as well as flight between buildings, and thousands of Motilali, many of them appearing sick or elderly, live here. The main streets of the village are lined with vine trellises with flowers of every color imaginable, and mechanical lifts allow even the most frail Motilali to travel up to the higher terraces and balconies.`
 	outfitter "Wanderer Basics"
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	tribute 900
 		threshold 3500
@@ -6345,7 +6345,7 @@ planet "Vara Rakak"
 	spaceport `This could be a spaceport on any Union farming world, except that the farmers hawking their wares have wings and beaks, and the wagons bringing produce to the market are drawn by massive lizards instead of horses. In several repair shops on the outskirts of town, Motilali technicians work on massive harvester robots. The robots have four legs to walk on and dozens of dexterous manipulator arms for picking crops, and each arm has a camera eye on it.`
 	shipyard "Wanderer Basics"
 	outfitter "Wanderer Advanced"
-	"required reputation" 5
+	"required reputation" 0
 	bribe 0
 	tribute 2300
 		threshold 6500
@@ -6358,7 +6358,7 @@ planet "Varu Ek'lak'lai"
 	spaceport `The vast majority of ships landing and taking off from this port are unmanned Motilali drones used for mining asteroids. The drones are maneuverable enough to avoid collisions with the few ships that land under manual control.`
 	spaceport `	The port itself is a small village surrounded by towering refineries. Unlike other Motilali architecture, the refineries are ugly, brutal buildings made of weathered concrete.`
 	outfitter "Wanderer Basics"
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	tribute 1300
 		threshold 3400
@@ -6371,7 +6371,7 @@ planet "Varu K'est"
 	spaceport `The spaceport is a massive shipyard, with facilities for repairing the few warships that the Motilali possess as well as creating new ships and weapons. Dozens of battle-scarred ships are parked in the hangars here, a stark contrast to the ports in the more peaceful regions of the Motilali territory.`
 	shipyard "Wanderer Basics"
 	outfitter "Wanderer Advanced"
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	tribute 1600
 		threshold 5500
@@ -6383,7 +6383,7 @@ planet "Varu K'prai"
 	description `This is one of the only Motilali worlds that still has large reserves of oil, albeit deep below the ocean surface where mining is difficult. Aside from the drilling companies and refineries, the largest local employer is the local government's safety oversight department, whose inspectors are constantly visiting the drilling platforms and shipping hubs to ensure that all the regulations for preventing oil spills are being followed.`
 	spaceport `Plastics and other refined oil products are as essential to Motilali technology as to Union citizens, but it is clear that those responsible for harvesting them are not held in high regard. The crews of visiting ships seem eager to interact with the locals as little as possible. However, that does not appear to stop the Motilali freighters from purchasing large shipments of plastic, which will no doubt yield a substantial profit elsewhere in Motilali space.`
 	outfitter "Wanderer Basics"
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	tribute 800
 		threshold 1800
@@ -6397,7 +6397,7 @@ planet "Varu Mer'ek"
 	spaceport `Very few Motilali children are present in the spaceport. Most of the inhabitants still live far above the ground in the customary Motilali tree-houses, but that portion of the village is dwarfed by the more recently constructed factories and warehouses for war supplies. A steady stream of freighters brings in new equipment and raw materials for the factories.`
 	shipyard "Wanderer Advanced"
 	outfitter "Wanderer Advanced"
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	tribute 1600
 		threshold 3200
@@ -6409,7 +6409,7 @@ planet "Varu Tek'kai"
 	description `This Motilali world is almost uninhabited and devoid of any indigenous ecosystem, except perhaps on the microscopic level. It has none of the beauty of other Motilali settlements. Here, factories have been built to process the most dangerous and destructive of industrial chemicals. If disaster strikes one of the factories, the only result will be the contamination of a world that is already dead and lifeless - far better, in the judgment of the Motilali, than allowing such risky industries to operate on a living world.`
 	spaceport `Nearly all the operations of the factories here are automated, and the outside atmosphere is too thin for even the Motilali to breathe. The workers live in dormitory apartments in a ring surrounding a large central dome. Inside the dome, protected from the elements, is a park whose gardens contain everything from towering conifers to fields of wildflowers; a necessary place of sanctuary and rest for the Motilali who must spend the rest of their time servicing machines in the bleak environment outside the spaceport.`
 	outfitter "Wanderer Basics"
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	tribute 200
 		threshold 1700
@@ -6421,7 +6421,7 @@ planet "Varu Tev'kei"
 	description `This is a desert world, too hot and too close to its sun to support much animal or plant life. The Motilali have covered large stretches of the desert with solar-powered factories: smelters that use the sun's reflected heat to melt ore, and fields of solar panels that support other industries.`
 	spaceport `It is easy to distinguish the local workers from the visitors, because the locals wrap their wings in thin white sheets of cloth rather than leaving them bare: a necessary protection for any Motilali who chooses to fly outside of the protective shade of the spaceport. Many of the buildings here extend deep underground, to where the surrounding bedrock is cooler than the hot sands at the surface.`
 	outfitter "Wanderer Basics"
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	tribute 500
 		threshold 1950
@@ -6450,7 +6450,7 @@ planet "Vibrant Water"
 	description `Due to strong currents and extreme seasonal temperature fluctuations, the oceans of Vibrant Water are dotted with icebergs that can drift almost as far as the tropics before melting. The largest icebergs are more than a dozen kilometers across and are home to entire ecosystems ranging from ice-dwelling insects to sea birds to large seal-like mammals. Beneath the ocean surface shoals of fish, forests of kelp, and drifting clouds of algae provide a continuous food source for the creatures that inhabit the icebergs.`
 	description `	Near the equator, the Saryds farm several species of engineered algae.`
 	spaceport `Very little of the industry on Vibrant Water takes place on land. The spaceport is built on a high bluff overlooking the sea, frequently visited by barges carrying goods from the floating factories and refineries out in the midst of the algae farms. Surrounding the port are fields of wind turbines positioned to catch the ocean breeze.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.2
 
@@ -6558,7 +6558,7 @@ planet "Warm Wind"
 	landscape land/fog1
 	description `The tropical rainforests of Warm Wind are unusual: instead of rivers on the surface, water flows through intricate underground networks of caves that span entire continents. The trees have evolved deep and strong roots that can pierce through the limestone into the subterranean rivers in order to draw a constant supply of water even in the dry seasons. The Saryds have explored only a tiny fraction of the caves.`
 	spaceport `The spaceport village is built on a volcanic highland where the inhabitants do not need to worry about their houses disappearing overnight into one of the limestone sinkholes that pockmark this planet's tropics. In place of trees, the village is full of trellised arches and spires; vines grow on the trellises, and moss grows on the vines, watered by the fog that sweeps up every evening from the rainforest below.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.3
 
@@ -6581,7 +6581,7 @@ planet Wayfarer
 	outfitter "Kraz Advanced"
 	outfitter "Common Outfits"
 	outfitter "Ammo South"
-	bribe 0.07
+	bribe 0
 	security 0.3
 	tribute 1700
 		threshold 5000
@@ -6593,7 +6593,7 @@ planet "Weir of Glubatub"
 	description `The Weir of Glubatub is a quiet ocean world, lit by a dim red sun, whose atmosphere seldom gathers enough energy to spawn storms or other violent weather. Nearly all the life in the oceans is very close to the surface, where the sun's light is bright enough for algae and seaweed to flourish.`
 	description `	A few of the larger islands have been settled by the Arachi, and most of the locals work in the fishing industry. Some of the fishing boats are so large that a small starship can land on their decks.`
 	spaceport `The spaceport is on an island near one of the planet's poles, where the temperature is cool and sea ice can be gathered to stock the warehouses where the fish are kept cold until they can be shipped off-world. Even with most of the fish being kept on ice, the smell is still overpowering, except at the rare moments when the wind picks up and it is replaced by the smell of fresh salt air.`
-	"required reputation" 15
+	"required reputation" 0
 	bribe 0
 	security 0.2
 
@@ -6608,7 +6608,7 @@ planet Weledos
 	outfitter "Avgi Propulsion"
 	outfitter "Avgi Militia Surplus"
 	government Avgi
-	"required reputation" 10
+	"required reputation" 0
 	security 0
 	tribute 900
 		threshold 3000
@@ -6758,7 +6758,7 @@ planet Yoqqa-Vasa-Vasa
 	outfitter "Successor Civilian"
 	outfitter "Successor Weapons Basics"
 	government "House Seineq"
-	"required reputation" 2
+	"required reputation" 0
 	bribe 0
 
 planet Zenith
@@ -6770,7 +6770,7 @@ planet Zenith
 	outfitter "Ammo North"
 	outfitter "Pirate Outfits"
 	outfitter "Pirate Basics"
-	bribe 0.04
+	bribe 0
 	security 0
 	tribute 400
 		threshold 2500
@@ -6790,7 +6790,7 @@ planet Zug
 	outfitter "Kraz Advanced"
 	outfitter "Common Outfits"
 	outfitter "Ammo South"
-	bribe 0.03
+	bribe 0
 	security 0.5
 	tribute 1200
 		threshold 3000

@@ -22,7 +22,10 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "text/Format.h"
 #include "GameData.h"
 #include "GameEvent.h"
+#include "GalaxyPolitics.h"
+#include "Government.h"
 #include "Messages.h"
+#include "Mission.h"
 #include "Outfit.h"
 #include "Planet.h"
 #include "PlayerInfo.h"
@@ -37,11 +40,16 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 using namespace std;
 
 namespace {
+	// Mission payment amounts are credit-denominated in the mission data.
+	// They are converted into a government's exchange resource at this fixed
+	// rate, so a 33,000 credit fee is worth 33 exchange.
+	constexpr int64_t PAYMENT_EXCHANGE_RATE = 1000;
+
 	void DoGift(PlayerInfo &player, const Outfit *outfit, int count, UI *ui)
 	{
 		// Maps are not transferable; they represent the player's spatial awareness.
 		int mapSize = outfit->Get("map");
-		if(mapSize > 0)
+		if(mapSize != 0)
 		{
 			bool mapMinables = outfit->Get("map minables");
 			if(!player.HasMapped(mapSize, mapMinables))
@@ -211,6 +219,67 @@ void GameAction::LoadSingle(const DataNode &child, const ConditionsStore *player
 				grand.PrintTrace("Skipping unrecognized \"debt\" attribute:");
 		}
 	}
+	else if(key == "diplomacy" && child.Size() >= 4)
+	{
+		// diplomacy <government A> <government B> <delta>
+		Diplomacy effect;
+		effect.kind = Diplomacy::Kind::RELATION;
+		effect.a = GameData::Governments().Get(child.Token(1));
+		effect.b = GameData::Governments().Get(child.Token(2));
+		effect.value = child.Value(3);
+		diplomacy.push_back(effect);
+	}
+	else if(key == "relation" && child.Size() >= 4)
+	{
+		// relation <government A> <government B> <value>
+		Diplomacy effect;
+		effect.kind = Diplomacy::Kind::SET_RELATION;
+		effect.a = GameData::Governments().Get(child.Token(1));
+		effect.b = GameData::Governments().Get(child.Token(2));
+		effect.value = child.Value(3);
+		diplomacy.push_back(effect);
+	}
+	else if((key == "declare" && child.Size() >= 3 && child.Token(1) == "war")
+			|| (key == "ceasefire" && child.Size() >= 3))
+	{
+		// declare war <A> <B>   /   ceasefire <A> <B>
+		const size_t base = (key == "declare") ? 2 : 1;
+		Diplomacy effect;
+		effect.kind = (key == "declare") ? Diplomacy::Kind::WAR : Diplomacy::Kind::PEACE;
+		effect.a = GameData::Governments().Get(child.Token(base));
+		effect.b = (child.Size() >= static_cast<int>(base) + 2)
+			? GameData::Governments().Get(child.Token(base + 1)) : nullptr;
+		diplomacy.push_back(effect);
+	}
+	else if((key == "stability" || key == "unrest") && child.Size() >= 3)
+	{
+		Diplomacy effect;
+		if(key == "stability")
+		{
+			effect.kind = Diplomacy::Kind::STABILITY;
+			effect.a = GameData::Governments().Get(child.Token(1));
+		}
+		else
+		{
+			effect.kind = Diplomacy::Kind::UNREST;
+			effect.planet = GameData::Planets().Find(child.Token(1));
+			if(!effect.planet)
+				child.PrintTrace("Skipping unrest for an unknown planet:");
+		}
+		effect.value = child.Value(2);
+		diplomacy.push_back(effect);
+	}
+	else if(key == "blockade" && child.Size() >= 2)
+	{
+		// blockade <planet> [0|1]
+		Diplomacy effect;
+		effect.kind = Diplomacy::Kind::BLOCKADE;
+		effect.planet = GameData::Planets().Find(child.Token(1));
+		if(!effect.planet)
+			child.PrintTrace("Skipping blockade for an unknown planet:");
+		effect.value = (child.Size() >= 3) ? child.Value(2) : 1.;
+		diplomacy.push_back(effect);
+	}
 	else if(key == "event" && hasValue)
 	{
 		int minDays = (child.Size() >= 3 ? child.Value(2) : 1);
@@ -319,6 +388,34 @@ void GameAction::Save(DataWriter &out) const
 	for(const auto &msg : messages)
 		msg->Save(out);
 
+	for(const Diplomacy &effect : diplomacy)
+	{
+		switch(effect.kind)
+		{
+			case Diplomacy::Kind::RELATION:
+				out.Write("diplomacy", effect.a->TrueName(), effect.b->TrueName(), effect.value);
+				break;
+			case Diplomacy::Kind::SET_RELATION:
+				out.Write("relation", effect.a->TrueName(), effect.b->TrueName(), effect.value);
+				break;
+			case Diplomacy::Kind::WAR:
+				out.Write("declare", "war", effect.a->TrueName(), effect.b->TrueName());
+				break;
+			case Diplomacy::Kind::PEACE:
+				out.Write("ceasefire", effect.a->TrueName(), effect.b->TrueName());
+				break;
+			case Diplomacy::Kind::STABILITY:
+				out.Write("stability", effect.a->TrueName(), effect.value);
+				break;
+			case Diplomacy::Kind::UNREST:
+				out.Write("unrest", effect.planet->TrueName(), effect.value);
+				break;
+			case Diplomacy::Kind::BLOCKADE:
+				out.Write("blockade", effect.planet->TrueName(), effect.value);
+				break;
+		}
+	}
+
 	conditions.Save(out);
 }
 
@@ -415,6 +512,36 @@ void GameAction::Do(PlayerInfo &player, UI *ui, const Mission *caller) const
 	for(const auto &[category, nextMap] : specialLogEntries)
 		for(const auto &[heading, specialLogEntry] : nextMap)
 			player.AddSpecialLog(category, heading, specialLogEntry);
+	// Diplomatic effects go through the galaxy simulation, so they persist and
+	// actually change how factions behave (hostility, patrols, exchange).
+	for(const Diplomacy &effect : diplomacy)
+	{
+		GalaxyPolitics &galaxy = GameData::GetGalaxy();
+		switch(effect.kind)
+		{
+			case Diplomacy::Kind::RELATION:
+				galaxy.AddRelation(effect.a, effect.b, effect.value);
+				break;
+			case Diplomacy::Kind::SET_RELATION:
+				galaxy.SetRelation(effect.a, effect.b, effect.value);
+				break;
+			case Diplomacy::Kind::WAR:
+				galaxy.DeclareWar(effect.a, effect.b);
+				break;
+			case Diplomacy::Kind::PEACE:
+				galaxy.MakePeace(effect.a, effect.b);
+				break;
+			case Diplomacy::Kind::STABILITY:
+				galaxy.AddStability(effect.a, static_cast<int>(effect.value));
+				break;
+			case Diplomacy::Kind::UNREST:
+				galaxy.AddUnrest(effect.planet, static_cast<int>(effect.value));
+				break;
+			case Diplomacy::Kind::BLOCKADE:
+				galaxy.SetBlockade(effect.planet, effect.value != 0.);
+				break;
+		}
+	}
 	for(auto &&it : specialLogClear)
 	{
 		if(it.second.empty())
@@ -450,14 +577,28 @@ void GameAction::Do(PlayerInfo &player, UI *ui, const Mission *caller) const
 
 	if(payment)
 	{
+		// Commissions are paid in the issuing government's exchange resource
+		// where it has one; there is no universal credit balance. Mission
+		// payment amounts are credit-denominated in the data, so they are
+		// converted at a fixed rate.
+		int64_t remaining = payment;
+		if(const Government *gov = caller ? caller->SourceGovernment() : nullptr)
+			if(gov->Economy().HasAllocation())
+			{
+				if(remaining > 0)
+					gov->Economy().Earn(player, max<int64_t>(1, remaining / PAYMENT_EXCHANGE_RATE));
+				else
+					gov->Economy().Spend(player, (-remaining) / PAYMENT_EXCHANGE_RATE);
+				remaining = 0;
+			}
 		// Conversation actions don't block a mission from offering if a
 		// negative payment would drop the player's account balance below
 		// zero, so negative payments need to be handled.
 		int64_t account = player.Accounts().Credits();
 		// If the payment is negative and the player doesn't have enough
 		// in their account, then the player's credits are reduced to 0.
-		if(account + payment >= 0)
-			player.Accounts().AddCredits(payment);
+		if(account + remaining >= 0)
+			player.Accounts().AddCredits(remaining);
 		else if(account > 0)
 			player.Accounts().AddCredits(-account);
 		// If a MissionAction has a negative payment that can't be met

@@ -4,116 +4,204 @@
 # special vessels. Asteroids and debug hulls keep their stock names.
 
 ship "Builder Satellite"
-	"display name" "Builder Relay"
-	plural "Builder Relays"
+	"display name" "Union Communications Relay"
+
 ship "Emergency Shuttle"
 	"display name" "Union Emergency Shuttle"
+	engine 0 81
 	plural "Union Emergency Shuttles"
 ship "Kestrel"
-	"display name" "USS Kestrel NCC-74205"
-	plural "USS Kestrel NCC-74205s"
+	"display name" "Planetary Union Kestrel"
+	engine 2 27
+	engine -2 26
+	plural "Planetary Union Kestrels"
 ship "Korath Chaser"
-	"display name" "Tzenketh Chaser"
-	plural "Tzenketh Chasers"
+	"display name" "Janisi Chaser"
+	engine -4 23
+	engine 3 25
+	plural "Janisi Chasers"
 ship "Korath Dredger"
-	"display name" "Tzenketh Dredger"
-	plural "Tzenketh Dredgers"
+	"display name" "Janisi Dredger"
+	engine 0 140
+	engine -16 111 .7
+	engine 16 115 .7
+	plural "Janisi Dredgers"
 ship "Korath Raider"
-	"display name" "Tzenketh Raider"
-	plural "Tzenketh Raiders"
+	"display name" "Janisi Raider"
+	engine -5 35
+	engine 5 34
+	plural "Janisi Raiders"
 ship "Korath World-Ship"
-	"display name" "Tzenketh World-Ship"
-	plural "Tzenketh World-Ships"
+	"display name" "Janisi World-Ship"
+	engine -5 46 .8
+	engine 0 48 .9
+	engine 5 45 .8
+	plural "Janisi World-Ships"
 ship "Lampyrid-Class Transport"
-	"display name" "Lampyrid-Class Transport"
-	plural "Lampyrid-Class Transports"
+	"display name" "Union Lampyrid-class Transport"
+	engine -29 14 0.7
+	engine 0 40 1.8
+	engine 0 40 1.2
+	engine 29 16 0.7
+	plural "Union Lampyrid-class Transports"
 ship "Marauder Arrow"
-	"display name" "Marauder Arrow"
-	plural "Marauder Arrows"
+	"display name" "Union Arrow"
+	engine -4 68
+	engine 4 68
+	plural "Union Arrows"
 ship "Marauder Bactrian"
-	"display name" "Marauder Bactrian"
-	plural "Marauder Bactrians"
+	"display name" "Union Bactrian"
+	engine -45 230 1.2
+	engine -18 230 1.2
+	engine 18 230 1.2
+	engine 45 230 1.2
+	plural "Union Bactrians"
 ship "Marauder Bounder"
-	"display name" "Marauder Bounder"
-	plural "Marauder Bounders"
+	"display name" "Union Bounder"
+	engine -5 29
+	engine 5 34
+	plural "Union Bounders"
 ship "Marauder Falcon"
-	"display name" "Marauder Falcon"
-	plural "Marauder Falcons"
+	"display name" "Union Falcon"
+	engine -3 29
+	engine 3 30
+	plural "Union Falcons"
 ship "Marauder Firebird"
-	"display name" "Marauder Firebird"
-	plural "Marauder Firebirds"
+	"display name" "Union Firebird"
+	engine -15 33
+	engine 15 33
+	plural "Union Firebirds"
 ship "Marauder Fury"
-	"display name" "Marauder Fury"
-	plural "Marauder Furies"
+	"display name" "Union Fury"
+	engine -12 90 0.6
+	engine 11 86 0.6
+	engine -9 79 0.45
+	engine 8 80 0.45
+	engine -6 83 0.35
+	engine 6 83 0.35
+	engine 0 84
+	plural "Union Furies"
 ship "Marauder Leviathan"
-	"display name" "Marauder Leviathan"
-	plural "Marauder Leviathans"
+	"display name" "Union Leviathan"
+	engine -12 64
+	engine 11 64
+	plural "Union Leviathans"
 ship "Marauder Manta"
-	"display name" "Marauder Manta"
-	plural "Marauder Mantas"
+	"display name" "Union Manta"
+	engine -17 26
+	engine 16 52
+	plural "Union Mantas"
 ship "Marauder Quicksilver"
-	"display name" "Marauder Quicksilver"
-	plural "Marauder Quicksilvers"
+	"display name" "Union Quicksilver"
+	engine -8 76
+	engine 8 74
+	plural "Union Quicksilvers"
 ship "Marauder Raven"
-	"display name" "Marauder Raven"
-	plural "Marauder Ravens"
+	"display name" "Union Raven"
+	engine -5 76
+	engine 5 76
+	plural "Union Ravens"
 ship "Marauder Splinter"
-	"display name" "Marauder Splinter"
-	plural "Marauder Splinters"
+	"display name" "Union Splinter"
+	engine 1 54
+	engine 8 79
+	plural "Union Splinters"
 ship "Mining Drone"
-	"display name" "Mining Drone"
-	plural "Mining Drones"
+	"display name" "Union Mining Drone"
+	engine 0 20 0.9
+	plural "Union Mining Drones"
 ship "Modified Battleship"
-	"display name" "Modified Battleship"
-	plural "Modified Battleships"
+	"display name" "Union Modified Battleship"
+	engine 18 27
+	engine 10 31
+	engine -18 27
+	engine -11 31
+	plural "Union Modified Battleships"
 ship "Modified Boxwing"
-	"display name" "Modified Boxwing"
-	plural "Modified Boxwings"
+	"display name" "Union Modified Boxwing"
+	engine -3 39
+	engine 2 39
+	engine -6 36
+	engine 6 38
+	engine -11 32
+	engine 11 32
+	engine -13 29
+	engine 13 29
+	plural "Union Modified Boxwings"
 ship "Modified Hauler VI"
-	"display name" "Modified Hauler VI"
-	plural "Modified Hauler VIs"
+	"display name" "Union Modified Hauler VI"
+	engine -51 91
+	engine 48 92
+	engine 0 140
+	plural "Union Modified Hauler VIs"
 ship "Modified Ladybug"
-	"display name" "Modified Ladybug"
-	plural "Modified Ladybugs"
+	"display name" "Union Modified Ladybug"
+	engine 2 27
+	engine -3 25
+	engine 17 15
+	engine -17 15
+	engine 4 24
+	engine -3 25
+	engine 17 15
+	engine -17 15
+	engine 4 24
+	engine -3 25
+	engine 4 24
+	engine -4 23
+	plural "Union Modified Ladybugs"
 ship "Modified Osprey"
-	"display name" "Modified Osprey"
-	plural "Modified Ospreys"
+	"display name" "Union Modified Osprey"
+	engine -16 22 .8
+	engine 16 22 .8
+	engine -1 39 .6
+	engine 0 39 .6
+	plural "Union Modified Ospreys"
 ship "Quarg Skylark"
-	"display name" "Calivon Skylark"
-	plural "Calivon Skylarks"
+	"display name" "Calivon Skylancer"
+	engine -3 28
+	engine 3 28
+	plural "Calivon Skylancers"
 ship "Racing Flivver"
-	"display name" "Racing Flivver"
-	plural "Racing Flivvers"
+	"display name" "Union Racing Flivver"
+	engine -7 13
+	engine 8 13
+	plural "Union Racing Flivvers"
 ship "Remnant Satellite"
 	"display name" "Kaylon Satellite"
 	plural "Kaylon Satellites"
 ship "Rescue Dummy"
-	"display name" "Rescue Dummy"
-	plural "Rescue Dummies"
+	"display name" "Union Rescue Dummy"
+	plural "Union Rescue Dummies"
 ship "Science Drone"
-	"display name" "Science Drone"
-	plural "Science Drones"
+	"display name" "Union Science Drone"
+	plural "Union Science Drones"
 ship "Shooting Star"
-	"display name" "Shooting Star"
-	plural "Shooting Stars"
+	"display name" "Union Shooting Star"
+	plural "Union Shooting Stars"
 ship "Tace Mesa"
-	"display name" "Tace Mesa"
-	plural "Tace Mesas"
+	"display name" "Union Tace Mesa"
+	engine 0 84
+	plural "Union Tace Mesas"
 ship "Timer Ship"
-	"display name" "Timer Ship"
-	plural "Timer Ships"
-ship "Unknown Ship Type"
-	"display name" "Unknown Ship Type"
-	plural "Unknown Ship Types"
+	"display name" "Union Timer Ship"
+	plural "Union Timer Ships"
 ship "Ursa Polaris"
-	"display name" "Ursa Polaris"
-	plural "Ursa Polarises"
+	"display name" "Union Ursa Polaris"
+	engine 7 67 0.9
+	engine 13 47 0.6
+	engine -2 73 0.6
+	engine -24 30 0.4
+	engine -28 23 0.4
+	plural "Union Ursa Polarises"
 ship "Wardragon"
-	"display name" "Wardragon"
-	plural "Wardragons"
+	"display name" "Union Wardragon"
+	engine -7 26
+	engine 7 27
+	plural "Union Wardragons"
 ship "Waverider"
-	"display name" "Waverider"
-	plural "Waveriders"
-ship "_Ion Timer Ship"
-	"display name" "_Ion Timer Ship"
-	plural "_Ion Timer Ships"
+	"display name" "Union Waverider"
+	engine 0 30
+	engine -12 28
+	engine 11 28
+	plural "Union Waveriders"
+

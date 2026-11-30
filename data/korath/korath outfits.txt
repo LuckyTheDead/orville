@@ -261,7 +261,7 @@ outfit "Afterburner (Asteroid Class)"
 	"afterburner fuel" 0.075
 	"afterburner effect" "korath afterburner tiny"
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 
 outfit "Afterburner (Comet Class)"
 	plural "Afterburners (Comet Class)"
@@ -279,7 +279,7 @@ outfit "Afterburner (Comet Class)"
 	"afterburner fuel" 0.25
 	"afterburner effect" "korath afterburner small"
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 outfit "Afterburner (Lunar Class)"
 	plural "Afterburners (Lunar Class)"
@@ -297,7 +297,7 @@ outfit "Afterburner (Lunar Class)"
 	"afterburner fuel" 0.45
 	"afterburner effect" "korath afterburner medium"
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 outfit "Afterburner (Planetary Class)"
 	plural "Afterburners (Planetary Class)"
@@ -316,7 +316,7 @@ outfit "Afterburner (Planetary Class)"
 	"afterburner effect" "korath afterburner large"
 	"heat capacity" 150
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 outfit "Afterburner (Stellar Class)"
 	plural "Afterburners (Stellar Class)"
@@ -337,7 +337,7 @@ outfit "Afterburner (Stellar Class)"
 	"cooling energy" 0.4
 	"heat capacity" 150
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 effect "korath afterburner tiny"
 	sprite "effect/korath afterburner"
@@ -476,7 +476,7 @@ outfit "Reverser (Asteroid Class)"
 		"frame rate" 8
 	"reverse flare sound" "plasma tiny"
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 outfit "Reverser (Comet Class)"
 	plural "Reversers (Comet Class)"
@@ -496,7 +496,7 @@ outfit "Reverser (Comet Class)"
 		"frame rate" 7.5
 	"reverse flare sound" "plasma small"
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 outfit "Reverser (Lunar Class)"
 	plural "Reversers (Lunar Class)"
@@ -516,7 +516,7 @@ outfit "Reverser (Lunar Class)"
 		"frame rate" 7
 	"reverse flare sound" "plasma medium"
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 outfit "Reverser (Planetary Class)"
 	plural "Reversers (Planetary Class)"
@@ -536,7 +536,7 @@ outfit "Reverser (Planetary Class)"
 		"frame rate" 6.5
 	"reverse flare sound" "plasma large"
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 outfit "Reverser (Stellar Class)"
 	plural "Reversers (Stellar Class)"
@@ -556,7 +556,7 @@ outfit "Reverser (Stellar Class)"
 		"frame rate" 6
 	"reverse flare sound" "plasma huge"
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 
 outfit "Thruster (Asteroid Class)"
@@ -806,7 +806,7 @@ outfit "Nelmeb GP Hybrid Thruster"
 		"frame rate" 6.5
 	"flare sound" "ion large"
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 outfit "Arkrof GP Hybrid Steering"
 	category "Engines"
@@ -859,7 +859,7 @@ outfit "Gaktem GP Hybrid Steering"
 		"frame rate" 7
 	"steering flare sound" "ion medium"
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 outfit "Nelmeb GP Hybrid Steering"
 	category "Engines"
@@ -877,7 +877,7 @@ outfit "Nelmeb GP Hybrid Steering"
 		"frame rate" 6.5
 	"steering flare sound" "ion large"
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 
 outfit "Thermal Repeater Rifle"
 	category "Hand to Hand"
@@ -905,4 +905,4 @@ outfit "Microbot Defense Station"
 	"heat generation" 0.1
 	unplunderable 1
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."

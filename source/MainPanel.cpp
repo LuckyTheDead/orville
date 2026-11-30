@@ -62,6 +62,9 @@ void MainPanel::Step()
 {
 	engine.Wait();
 
+	// The engine draws its border-warning hails through this panel's UI.
+	engine.SetUI(&GetUI());
+
 	// Depending on what UI element is on top, the game is "paused." This
 	// checks only already-drawn panels.
 	bool isActive = GetUI().IsTop(this);
@@ -113,6 +116,19 @@ void MainPanel::Step()
 			player.HandleBlockedInflightMissions(GetUI());
 		// Determine if a Dialog or ConversationPanel is being drawn next frame.
 		isActive = (GetUI().Top().get() == this);
+	}
+
+	// A hostile government's border force hailing the player. The engine queues
+	// this on the calculation thread; the panel itself is pushed here.
+	if(isActive && engine.BorderHailPending() && player.Flagship())
+	{
+		shared_ptr<Ship> ship = engine.TakeBorderHail();
+		if(ship)
+		{
+			GetUI().Push(new HailPanel(player, ship,
+				[&](const Government *bribed) { MainPanel::OnBribeCallback(bribed); }));
+			isActive = false;
+		}
 	}
 
 	// Display any relevant help/tutorial messages.
@@ -228,6 +244,8 @@ bool MainPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 		Preferences::ZoomViewIn();
 	else if(key >= '0' && key <= '9' && !command)
 		engine.SelectGroup(key - '0', mod & KMOD_SHIFT, mod & (KMOD_CTRL | KMOD_GUI));
+	else if(key == 'x' && !command)
+		engine.RequestLongRangeScan();
 	else
 		return false;
 

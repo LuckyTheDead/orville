@@ -19,6 +19,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Fleet.h"
 #include "text/Format.h"
 #include "GameData.h"
+#include "GalaxyPolitics.h"
 #include "Government.h"
 #include "Logger.h"
 #include "PlayerInfo.h"
@@ -816,7 +817,9 @@ Planet::Friendliness Planet::GetFriendliness() const
 
 bool Planet::CanUseServices() const
 {
-	return GameData::GetPolitics().CanUseServices(this) && port.CanAccess();
+	// A blockaded world is cut off: nothing to buy, sell, refit or refuel.
+	return GameData::GetPolitics().CanUseServices(this) && port.CanAccess()
+		&& !GameData::GetGalaxy().Blockaded(this);
 }
 
 

@@ -46,6 +46,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include <vector>
 
 class Flotsam;
+class ConditionsStore;
 class Government;
 class NPC;
 class Outfit;
@@ -54,6 +55,7 @@ class Ship;
 class ShipEvent;
 class Sprite;
 class Swizzle;
+class UI;
 class Visual;
 class Weather;
 
@@ -87,6 +89,19 @@ public:
 
 	// Give a command on behalf of the player, used for integration tests.
 	void GiveCommand(const Command &command);
+
+	// Begin a long-range stellar scan (the HUD button or its key binding).
+	void RequestLongRangeScan() { scanRequested = true; }
+
+	// Let the engine show panels (a border warning hail) through the UI that
+	// owns this engine. Called by MainPanel once its own UI pointer is valid.
+	void SetUI(UI *ui);
+
+	// A hostile government has hailed the player from their flagship. The
+	// request is queued on the calculation thread and consumed by MainPanel,
+	// which pushes the panel on the drawing thread.
+	bool BorderHailPending() const;
+	std::shared_ptr<Ship> TakeBorderHail();
 
 	// Get any special events that happened in this step.
 	// MainPanel::Step will clear this list.
@@ -202,6 +217,13 @@ private:
 	void SpawnPersons();
 	void GenerateWeather();
 	void SendHails();
+
+	// Regulated borders: what an opposed government's frontier force does when
+	// a Union ship crosses into their space.
+	enum class BorderStance { NONE, WARN, ATTACK };
+	void CheckBorder();
+	void StepBorderWatches(const Ship *flagship, const System *playerSystem);
+	static BorderStance StanceFor(const Government *gov, const ConditionsStore &conditions);
 	void HandleKeyboardInputs();
 	void HandleMouseClicks();
 	void HandleMouseInput(Command &activeCommands);
@@ -215,6 +237,12 @@ private:
 	void DoScanning(const std::shared_ptr<Ship> &ship);
 
 	void FillRadar();
+
+	// Long-range stellar scan: a timed, energy-hungry ship action that charts
+	// every system within the Union Stellar Chart radius of the current system.
+	void StepLongRangeScan();
+	Rectangle ScanButtonRect() const;
+	void DrawLongRangeScanButton() const;
 
 	void DoGrudge(const std::shared_ptr<Ship> &target, const Government *attacker);
 
@@ -338,4 +366,28 @@ private:
 	Zoom zoom;
 	// Tracks the next zoom change so that objects aren't drawn at different zooms in a single frame.
 	Zoom nextZoom;
+
+	// Long-range scan state. The scan runs in real time while the game is
+	// unpaused, drains the flagship's energy, and charts the surrounding
+	// systems on completion (the same radius as the Union Stellar Chart).
+	bool scanRequested = false;
+	bool isScanning = false;
+	double scanProgress = 0.;
+	static constexpr double SCAN_SECONDS = 5.;
+	static constexpr double SCAN_ENERGY_PER_SECOND = 0.03;
+	static constexpr int SCAN_RADIUS = 150;
+
+	// Regulated border state: a world that has warned the player and will
+	// answer further approach with force.
+	struct BorderWatch {
+		const Government *gov = nullptr;
+		const System *system = nullptr;
+		Point position;
+		int armTime = 0;
+	};
+	std::vector<BorderWatch> borderWatches;
+	const System *lastSystem = nullptr;
+	UI *borderUI = nullptr;
+	bool borderHailPending = false;
+	std::shared_ptr<Ship> borderHailShip;
 };

@@ -22,6 +22,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Files.h"
 #include "text/Format.h"
 #include "GameData.h"
+#include "Government.h"
 #include "Information.h"
 #include "Planet.h"
 #include "PlayerInfo.h"
@@ -56,7 +57,9 @@ SavedGame::SavedGame(const PlayerInfo &player)
 		shipSprite = flagship->GetSprite();
 		shipName = flagship->GivenName();
 	}
-	credits = Format::AbbreviatedNumber(player.Accounts().Credits());
+	// There is no universal credit balance; the save list shows the player
+	// government's exchange (the Union's allocation) instead of net worth.
+	credits = Format::Number(GameData::PlayerGovernment()->Economy().Allocation(player));
 }
 
 

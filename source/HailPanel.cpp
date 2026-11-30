@@ -351,13 +351,17 @@ bool HailPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 		if((ship && !shipIsEnemy) || (planet && planet->CanLand()))
 			return true;
 
-		if(bribe > player.Accounts().Credits())
-			SetMessage("Sorry, but you don't have enough money to be worth my while.");
+		// A bribe is paid in the other party's exchange resource; there is
+		// no universal credit balance.
+		const string exchangeName = gov->Economy().HasAllocation()
+			? gov->Economy().AllocationName() : string("exchange");
+		if(bribe > gov->Economy().Exchange(player))
+			SetMessage("Sorry, but you don't have enough " + exchangeName + " to be worth my while.");
 		else if(bribe)
 		{
 			if(!ship || requestedToBribeShip)
 			{
-				player.Accounts().AddCredits(-bribe);
+				gov->Economy().Spend(player, bribe);
 				if(planet)
 					SetMessage(gov->GetPlanetBribeAcceptanceHail());
 				else
@@ -368,7 +372,7 @@ bool HailPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 				if(!requestedToBribeShip)
 				{
 					SetMessage("If you want us to leave you alone, it'll cost you "
-						+ Format::CreditString(bribe) + ".");
+						+ Format::Number(bribe) + " " + exchangeName + ".");
 					requestedToBribeShip = true;
 				}
 				else

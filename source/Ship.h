@@ -22,6 +22,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "CargoHold.h"
 #include "Command.h"
 #include "Confusion.h"
+#include "Crew.h"
 #include "Drawable.h"
 #include "EsUuid.h"
 #include "FireCommand.h"
@@ -474,6 +475,9 @@ public:
 	// accounting for the effects of insufficient crew.
 	double CrewAcceleration() const;
 	double CrewTurnRate() const;
+	// Shipboard crew modifiers (see Crew.h). Set by PlayerInfo; defaults to 1.
+	void SetCrewModifiers(const CrewModifiers &modifiers) { crewModifiers = modifiers; }
+	const CrewModifiers &GetCrewModifiers() const { return crewModifiers; }
 	// The ship's current speed right now
 	double CurrentSpeed() const;
 
@@ -789,6 +793,8 @@ private:
 	// Installed outfits, cargo, etc.:
 	Outfit baseAttributes;
 	bool addAttributes = false;
+	// Crew complements are scaled once, after the chassis is fully loaded.
+	bool crewScaled = false;
 	const Weapon *explosionWeapon = nullptr;
 	std::map<const Outfit *, int> outfits;
 	CargoHold cargo;
@@ -820,6 +826,8 @@ private:
 	int crew = 0;
 	int pilotError = 0;
 	int pilotOkay = 0;
+	// Department bonuses applied by PlayerInfo (see Crew.h).
+	CrewModifiers crewModifiers;
 
 	// Current status of this particular ship:
 	const System *currentSystem = nullptr;

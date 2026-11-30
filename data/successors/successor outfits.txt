@@ -24,7 +24,7 @@ outfit "High Houses License"
 	index 11020
 	thumbnail "outfit/high houses license"
 	description "This is Successor House equipment, built by a house whose claim to the forge that made it is older than the Union."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 outfit "Harmonic Keystone"
 	category "Systems"
@@ -39,7 +39,7 @@ outfit "Harmonic Keystone"
 	"quantum keystone" 1
 	"jump sound" "harmonic jump"
 	description "This is Successor House equipment, built by a house whose claim to the forge that made it is older than the Union."
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
 
 outfit `"Byiaa" Shield Cortex`
 	plural `"Byiaa" Shield Cortices`
@@ -57,7 +57,7 @@ outfit `"Byiaa" Shield Cortex`
 	"shield energy" 2.53
 	"shield connection point" 1
 	linked "Shield Cortex Interface"
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 outfit `"Ej" Shield Cortex`
 	plural `"Ej" Shield Cortices`
@@ -75,7 +75,7 @@ outfit `"Ej" Shield Cortex`
 	"shield energy" 4.0
 	"shield connection point" 1
 	linked "Shield Cortex Interface"
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 outfit `"Jaase" Shield Cortex`
 	plural `"Jaase" Shield Cortices`
@@ -93,7 +93,7 @@ outfit `"Jaase" Shield Cortex`
 	"shield energy" 6.4
 	"shield connection point" 1
 	linked "Shield Cortex Interface"
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 outfit `"Jorv" Shield Cortex`
 	plural `"Jorv" Shield Cortices`
@@ -111,7 +111,7 @@ outfit `"Jorv" Shield Cortex`
 	"shield energy" 14.0
 	"shield connection point" 1
 	linked "Shield Cortex Interface"
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 outfit "Shield Cortex Interface"
 	category "Systems"
@@ -141,7 +141,7 @@ outfit `1-"Uurau" Betavoltaic Cell`
 	"energy generation" 0.85
 	"heat generation" 0.65
 	"energy capacity" 1200
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 outfit `OC-"Mavra" Betavoltaic Cell`
 	category "Power"
@@ -156,7 +156,7 @@ outfit `OC-"Mavra" Betavoltaic Cell`
 	"energy generation" 2.25
 	"heat generation" 3.8
 	"energy capacity" 2000
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 outfit `3-"Kaska" Betavoltaic Cell`
 	category "Power"
@@ -171,7 +171,7 @@ outfit `3-"Kaska" Betavoltaic Cell`
 	"energy generation" 3.5
 	"heat generation" 2.6
 	"energy capacity" 3100
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 
 outfit `6-"Ruuv" Betavoltaic Cell`
 	category "Power"
@@ -186,7 +186,7 @@ outfit `6-"Ruuv" Betavoltaic Cell`
 	"energy generation" 8.1
 	"heat generation" 5.3
 	"energy capacity" 8500
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 
 
 outfit "Auxiliary Power Reserve"
@@ -232,7 +232,7 @@ outfit `"Nnesa" Fusion Core`
 	"heat generation" 14.6
 	"shield energy multiplier" -0.08
 	"hull energy multiplier" -0.08
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 outfit `"Ryuit" Fusion Core`
 	category "Power"
@@ -248,8 +248,8 @@ outfit `"Ryuit" Fusion Core`
 	"heat generation" 23.5
 	"shield energy multiplier" -0.14
 	"hull energy multiplier" -0.14
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 outfit `"Uoret" Fusion Core`
 	category "Power"
@@ -265,7 +265,7 @@ outfit `"Uoret" Fusion Core`
 	"heat generation" 35.1
 	"shield energy multiplier" -0.22
 	"hull energy multiplier" -0.22
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 
 
 outfit "Successor Cooling"
@@ -314,8 +314,8 @@ outfit `"Veldt" Combat Scanner`
 	"tactical scan power" 50
 	"cargo scan power" 50
 	"cargo scan efficiency" 15
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 outfit `"Tuur" Scanning Suite`
 	category "Systems"
@@ -330,8 +330,8 @@ outfit `"Tuur" Scanning Suite`
 	"energy consumption" 0.10
 	"asteroid scan power" 35
 	"atmosphere scan" 100
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 
 outfit `"Niis" Inductive Engines`
@@ -362,7 +362,7 @@ outfit `"Niis" Inductive Engines`
 	"steering flare sprite" "effect/successor flare/tiny"
 		"frame rate" 20
 	"steering flare sound" "ion tiny"
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 outfit `"Aqra" Inductive Thruster`
 	category "Engines"
@@ -386,7 +386,7 @@ outfit `"Aqra" Inductive Thruster`
 	"flare sprite" "effect/successor flare/small"
 		"frame rate" 20
 	"flare sound" "ion small"
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 outfit `"Aqra" Inductive Steering`
 	category "Engines"
@@ -406,7 +406,7 @@ outfit `"Aqra" Inductive Steering`
 	"steering flare sprite" "effect/successor flare/small"
 		"frame rate" 20
 	"steering flare sound" "ion small"
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 outfit `"Aqra" Inductive Reverser`
 	category "Engines"
@@ -426,8 +426,8 @@ outfit `"Aqra" Inductive Reverser`
 	"reverse flare sprite" "effect/successor flare/small"
 		"frame rate" 20
 	"reverse flare sound" "ion small"
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 outfit `"Chyyra" Inductive Thruster`
 	category "Engines"
@@ -451,7 +451,7 @@ outfit `"Chyyra" Inductive Thruster`
 	"flare sprite" "effect/successor flare/medium"
 		"frame rate" 20
 	"flare sound" "ion medium"
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 outfit `"Chyyra" Inductive Steering`
 	category "Engines"
@@ -471,7 +471,7 @@ outfit `"Chyyra" Inductive Steering`
 	"steering flare sprite" "effect/successor flare/medium"
 		"frame rate" 20
 	"steering flare sound" "ion medium"
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 outfit `"Chyyra" Inductive Reverser`
 	category "Engines"
@@ -491,8 +491,8 @@ outfit `"Chyyra" Inductive Reverser`
 	"reverse flare sprite" "effect/successor flare/medium"
 		"frame rate" 20
 	"reverse flare sound" "ion medium"
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 outfit `"Veusa" Inductive Thruster`
 	category "Engines"
@@ -516,7 +516,7 @@ outfit `"Veusa" Inductive Thruster`
 	"flare sprite" "effect/successor flare/large"
 		"frame rate" 20
 	"flare sound" "ion large"
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 outfit `"Veusa" Inductive Steering`
 	category "Engines"
@@ -536,7 +536,7 @@ outfit `"Veusa" Inductive Steering`
 	"steering flare sprite" "effect/successor flare/large"
 		"frame rate" 20
 	"steering flare sound" "ion large"
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 outfit `"Veusa" Inductive Reverser`
 	category "Engines"
@@ -556,8 +556,8 @@ outfit `"Veusa" Inductive Reverser`
 	"reverse flare sprite" "effect/successor flare/large"
 		"frame rate" 20
 	"reverse flare sound" "ion large"
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 outfit "Multimodal Armor: Light"
@@ -572,7 +572,7 @@ outfit "Multimodal Armor: Light"
 	"multimodal armor" -1
 	"unplunderable" 1
 	description "This is Successor House equipment, built by a house whose claim to the forge that made it is older than the Union."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 outfit "Multimodal Armor: Heavy"
 	category "Systems"
@@ -585,7 +585,7 @@ outfit "Multimodal Armor: Heavy"
 	"multimodal armor" -1
 	"unplunderable" 1
 	description "This is Successor House equipment, built by a house whose claim to the forge that made it is older than the Union."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 outfit "Multimodal Armor: Regen"
 	category "Systems"
@@ -598,7 +598,7 @@ outfit "Multimodal Armor: Regen"
 	"multimodal armor" -1
 	"unplunderable" 1
 	description "This is Successor House equipment, built by a house whose claim to the forge that made it is older than the Union."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 outfit "Multimodal Armor: Keystone"
 	category "Systems"
@@ -613,7 +613,7 @@ outfit "Multimodal Armor: Keystone"
 	"multimodal armor" -1
 	"unplunderable" 1
 	description "This is Successor House equipment, built by a house whose claim to the forge that made it is older than the Union."
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
 
 
 outfit "Kinetic Rail Rifle"
@@ -643,8 +643,8 @@ outfit "Radiant Shield Shunt"
 	"unique" 1
 	"installable" -1
 	description "This is Successor House equipment, built by a house whose claim to the forge that made it is older than the Union."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 effect "tiny successor afterburner"
 	sprite "effect/successor flare/afterburner/afterburner"

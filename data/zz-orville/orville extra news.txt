@@ -1,0 +1,269 @@
+# Copyright (c) 2026 by The Orville conversion project
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranties of MERCHANTABILITY or FITNESS
+# FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Union News Network: additional spaceport broadcasts for the standalone
+# Orville conversion. Each item follows data/orville/news.txt exactly: a
+# location, a named speaker using the "union anchors" phrase, and quoted
+# wire copy. This file loads after the Orville news definitions.
+
+news "unn extra union survey charts"
+	location
+		government "Republic"
+	name
+		phrase
+			"union anchors"
+	message
+		word
+			`"`
+		word
+			"Science Directorate survey crews have completed the third pass over the Tarazed 3 corridor. The charts are filed under 'unclaimed.' The Directorate has instructed captains that unclaimed does not mean unvisited."
+			"Two survey teams returned from a rimward system with identical charts bearing different names. Both names have been retained. The Directorate describes the result as 'a healthy disagreement.'"
+			"A Union survey vessel withdrew from a system after its inhabitants declined contact. The charts stop at the outer system. The crew's report says only: 'They asked us to leave. We left.'"
+			"The Union has extended its non-interference directive to all commissioned survey captains. The directive fits on one page. The commentary runs to two hundred."
+		word
+			`"`
+
+
+news "unn extra requisition office"
+	location
+		government "Republic"
+	name
+		phrase
+			"union anchors"
+	message
+		word
+			`"`
+		word
+			"Requisition Office Form 14-B now requires a second signature for the replacement of a broken chair. The signature must be obtained in person. The chair cannot be replaced until the office itself has a working chair."
+			"A captain requested a new shuttle for the Orville. The Requisition Office replied that the existing shuttle was 'within expected operational parameters.' Its doors are currently held shut with a cargo strap."
+			"The Union Requisition Office has announced a streamline initiative. Captains may now request supplies by submitting the old form in a new envelope."
+			"Supply ships have begun delivering standard-issue mugs to frontier stations. The mugs are identical except for the serial numbers, which are also identical."
+		word
+			`"`
+
+
+news "unn extra kaylon diplomacy"
+	location
+		government "Republic"
+	name
+		phrase
+			"union anchors"
+	message
+		word
+			`"`
+		word
+			"A Kaylon delegation has transmitted a revised greeting sequence to Union diplomats. Xenolinguists report that the sequence is shorter than the last. They have described this as 'either brevity or impatience.'"
+			"The Kaylon Primary has stated that biological diplomacy is 'inefficient but not without pattern.' The Union has thanked the Primary for the assessment."
+			"A Kaylon unit attached to a Union diplomatic mission declined an offer of coffee, explaining that it had calculated the beverage's composition and found it 'adequate.' The offer was repeated. The unit accepted."
+			"Union diplomats have proposed a standing channel to the Kaylon. The reply was a list of prime numbers and a single word translated as 'continue.'"
+		word
+			`"`
+
+
+news "unn extra krill raids"
+	location
+		government "Republic"
+	name
+		phrase
+			"union anchors"
+	message
+		word
+			`"`
+		word
+			"Krill raiders have struck a Union supply depot at Kastra 4. The Theocracy has described the action as part of the divine fight. Union Command has described it as theft."
+			"Epsilon 2 patrols have been doubled after three Krill incursions in a week. The Union has offered corridor escorts to merchant convoys. The Krill have offered passages from the Anhkana."
+			"A Krill vessel hailed a Union freighter, read a verse from the Anhkana, and demanded its cargo. The freighter's captain said she had heard the verse before and was unmoved. The Krill vessel withdrew."
+			"Supreme Chancellor Teleya has announced that the divine fight continues. Union analysts note that the speech named no new target. Krill patrols have increased around three systems."
+		word
+			`"`
+
+
+news "unn extra moclan expulsion"
+	location
+		government "Moclan"
+	name
+		phrase
+			"union anchors"
+	message
+		word
+			`"`
+		word
+			"The Moclus has formally left the Union Council. A spokesperson described the departure as 'a correction of the record.' The Union's statement was shorter: 'Noted.'"
+			"Moclan ships have begun flying a new pennant marking their withdrawal from Union jurisdictions. Union patrols have been instructed to hail rather than intercept."
+			"A Moclan minister has confirmed that the Moclus will still trade with Union ports. The Union has confirmed that trade continues. Registry checks, however, have doubled."
+			"Sanctuary has not commented on the Moclus's departure. The Union has restated that its protection of the colony stands."
+		word
+			`"`
+
+
+news "unn extra sanctuary"
+	location
+		government "Republic"
+	name
+		phrase
+			"union anchors"
+	message
+		word
+			`"`
+		word
+			"The Union has reaffirmed its recognition of Sanctuary as a sovereign settlement under Union protection. The Council has again declined to seat Sanctuary as a member. Sanctuary has again declined to ask."
+			"A supply run to Sanctuary has been completed without incident. The convoy carried medical equipment and no observers. The colony requested more of the former and fewer of the latter."
+			"Union legal scholars continue to debate the Sanctuary charter. The charter itself is four pages long. The debate is not."
+			"A Union captain has asked what would happen if Sanctuary requested admission to the Council. The answer, according to the Council clerk, is 'another debate.'"
+		word
+			`"`
+
+
+news "unn extra isaac"
+	location
+		government "Republic"
+	name
+		phrase
+			"union anchors"
+	message
+		word
+			`"`
+		word
+			"Isaac, the Kaylon officer serving aboard the Orville under a provisional commission, has submitted a report on organic crew cohesion. The report concludes that the crew is 'noisy and effective.'"
+			"The Union has extended Isaac's provisional commission for another year. The extension was described by the Kaylon as 'noted.' By the crew, as 'about time.'"
+			"A crew member has asked whether Isaac's analytical voice can be disabled during off-duty hours. Command has declined to answer. Isaac has stated that the question is 'unanswerable without more data.'"
+			"Isaac has begun attending crew mess with the Orville's officers. He does not eat. He does, however, now know everyone's name."
+		word
+			`"`
+
+
+news "unn extra xelaya gravity"
+	location
+		government "Coalition"
+	name
+		phrase
+			"union anchors"
+	message
+		word
+			`"`
+		word
+			"Xelaya has reopened its high-gravity training ranges to Union survey crews. Visitors are advised that the local eevaks are stronger than they look. So are the locals."
+			"The gravity on Xenara has been measured again. The measuring team has requested a replacement instrument. The instrument was not damaged; the team was."
+			"Xelaya has marked the anniversary of the Battle of Xelaya with a moment of silence. Union vessels in orbit have dimmed their running lights."
+			"A Xelayan engineer has designed a shuttle that can be flown only by her species. The design has been shared freely. So has the warning."
+		word
+			`"`
+
+
+news "unn extra calivon off limits"
+	location
+		government "Republic"
+	name
+		phrase
+			"union anchors"
+	message
+		word
+			`"`
+		word
+			"The Union Council has renewed its standing order: Calivon space is off-limits to Union vessels without express authorization. The order cites the dignity of observed parties."
+			"A Calivon research vessel has been observed cataloguing debris from a Union probe. Union Command has reminded captains that protests must be filed through channels. The channels are open. The Calivon are not listening."
+			"Three captains have applied for permission to observe Calivon docking procedures. All three applications were returned with a single-word note: 'No.' The note was signed by the Council clerk."
+			"Union scientists have proposed a study of Calivon exhibits. The proposal has been tabled. The word 'tabled' was chosen carefully."
+		word
+			`"`
+
+
+news "unn extra retepsian exchange"
+	location
+		government "Retepsian"
+	name
+		phrase
+			"union anchors"
+	message
+		word
+			`"`
+		word
+			"The Retepsian exchange has welcomed six Union researchers to its science stations. The first two days were spent learning to breathe the local air. The work begins on the third."
+			"Retepsian Science has requested Union weather data from three frontier systems. In exchange, it has offered a catalogue of atmospheric anomalies. The catalogue arrived first."
+			"A Retepsian delegation has asked for a tour of a Union shipyard. The request is under review. The delegation has asked that the tour skip the cafeteria. The Union has asked why."
+			"Retepsian vessels have begun appearing at Union ports with increased frequency. Dockmasters report that the crews are 'polite, curious, and extremely early.'"
+		word
+			`"`
+
+
+news "unn extra border patrols"
+	location
+		government "Republic"
+	name
+		phrase
+			"union anchors"
+	message
+		word
+			`"`
+		word
+			"Union patrols at Epsilon 2 have been ordered to offer aid before force. The order repeats a sentence from the Union Charter. Captains have been reminded that the sentence is not decorative."
+			"A freighter carrying medical supplies was waved through a Krill checkpoint after its captain hailed the escort. The captain has asked that the story not be repeated. It has been."
+			"Three unregistered vessels were hailed near Kastra 4. Two responded. One did not. The patrol has filed the usual report and is waiting for the usual reply."
+			"Union Command has reminded patrols that a hailed ship is not necessarily a hostile ship. The reminder was issued after a captain hailed a science vessel twice."
+		word
+			`"`
+
+
+news "unn extra krill chancellor"
+	location
+		government "Krill"
+	name
+		phrase
+			"union anchors"
+	message
+		word
+			`"`
+		word
+			"Supreme Chancellor Teleya has addressed the faithful on the subject of Union spaceports. She described them as 'places where wrong choices are made comfortable.' Union diplomats have translation teams standing by."
+			"Krill captains have been reminded of the rules of the divine fight. The rules are printed in the Anhkana. Union Intelligence has a copy. It is being read."
+			"A Krill envoy has asked the Union to stop describing the Theocracy's raids as raids. The Union has offered 'incursions.' The envoy has accepted, provisionally."
+		word
+			`"`
+
+
+news "unn extra kaylon border"
+	location
+		government "Kaylon"
+	name
+		phrase
+			"union anchors"
+	message
+		word
+			`"`
+		word
+			"A Kaylon vessel has shadowed a Union science ship for the third day. It has not hailed, fired, or deviated. The science ship's captain has begun calling it 'the observer.' The log records no such name."
+			"The Kaylon have transmitted a correction to a previous sequence. Union xenolinguists say the correction changes the meaning from a statement to a question. They have asked what the question is. No answer has arrived."
+			"Kaylon ships have been observed stripping a derelict station near the border. The components were sorted by material before removal. Union salvage crews arrived too late to be useful."
+			"A Kaylon representative has confirmed that the Collective does not object to Union survey traffic in the corridor. The confirmation was delivered as a proof. The Union has accepted it."
+		word
+			`"`
+
+
+news "unn extra dock talk"
+	location
+		government "Republic"
+	name
+		phrase
+			"union anchors"
+	message
+		word
+			`"`
+		word
+			"A dockworker at a Union station was asked to describe his shift in one sentence. He said: 'Ships arrive, ships leave, and I keep the list.' The list has four thousand entries."
+			"Union stations have begun posting the names of incoming vessels on public boards. The boards are popular with families. They are also popular with the Requisition Office, which likes to know who has arrived before it has to."
+			"A captain has complained that Union spaceport coffee is 'an instrument of diplomacy.' The Requisition Office has declined to comment on the coffee."
+			"An old freighter has been retired from the Union cargo service. Its crew has been reassigned. Its name has been given to a training simulator, where it will still be late."
+		word
+			`"`
+
+

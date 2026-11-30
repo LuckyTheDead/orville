@@ -106,7 +106,7 @@ outfit "Shunt-Strike Turret"
 		"missile strength" 80
 		"safe"
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 effect "shunt-strike hit"
 	sprite "effect/shunt-strike-hit"
@@ -470,7 +470,7 @@ outfit "Piercer Missile Launcher"
 		"missile strength" 23
 		"stream"
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -656,7 +656,7 @@ outfit "Cluster Mine Layer"
 		"hit force" -225
 		"stream"
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -927,7 +927,7 @@ outfit "Langrage Hyper-Heaver"
 		"hit force" 5400
 		submunition "Heaver Shard" 20
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 effect "heaver hyperspace hit"
 	sprite "effect/heaver hyperspace hit"
@@ -1047,8 +1047,8 @@ outfit "Firelight Missile Bank"
 		submunition "Firelight Turning"
 		"stream"
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -1219,7 +1219,7 @@ outfit "Firestorm Battery"
 		"hit force" 6000
 		"missile strength" 115
 	description "This is Tzenketh equipment, and the Tzenketh have been building weapons on this pattern since before the Union existed."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 		to display
 			has "gamerule: universal ammo restocking"
 

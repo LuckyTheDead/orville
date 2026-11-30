@@ -40,6 +40,8 @@ public:
 	// Fuel/days needed to get to this system using the route through 'prev'.
 	int fuel = 0;
 	int days = 0;
+	// Total distance (in system-position units) from the center to this system.
+	double distance = 0.;
 	// Danger tracks up to the 'prev' system, not to the this system.
 	// It's used for comparison purposes only. Anyone going to this system
 	// is going to hit its danger anyway, so it doesn't change anything.

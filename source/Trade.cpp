@@ -46,7 +46,12 @@ void Trade::Load(const DataNode &node)
 				it->high = child.Value(3);
 			}
 			for(const DataNode &grand : child)
-				it->items.push_back(grand.Token(0));
+			{
+				if(grand.Token(0) == "replicable")
+					it->replicable = true;
+				else
+					it->items.push_back(grand.Token(0));
+			}
 		}
 		else if(key == "clear")
 			commodities.clear();

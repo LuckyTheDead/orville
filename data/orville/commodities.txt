@@ -21,28 +21,17 @@
 # Faction goods are themed to The Orville:
 #   Union   - rations, quantum drive components, medical, textiles
 #   Moclan  - biotech, alloys
-#   Krill   - Avis scriptures, relics
+#   Krill   - Anhkana facsimiles, relics
 #   Kaylon  - processor cores, memory archives
-#   Calivon - exotic specimens
-#   Crildari- bioluminescent algae
-#   Moritali- relics, tribute
+#   Calivon - holographic beacons
+#   Kamalid- bioluminescent algae
+#   Retepsian- relics, spices
 
 trade
 	# ---- PLANETARY UNION -------------------------------------------------
 
-	commodity "Union Rations" 120 520
-		"field rations"
-		"protein paste"
-		"sealed meal packs"
-		"emergency rations"
-		"hydrated meals"
-		"nutrient bars"
-		"synthetic coffee"
-		"recycled water"
-		"vitamin supplements"
-		"shipboard rations"
-
-	commodity "Quantum Drive Components" 650 1150
+	commodity "Drive Components" 550 1650
+		replicable
 		"quantum drive coils"
 		"drive stabilizers"
 		"phase inverters"
@@ -53,16 +42,8 @@ trade
 		"drive coolant"
 		"spare drive cores"
 
-	commodity "Union Textiles" 140 460
-		"uniform fabric"
-		"deck carpeting"
-		"insulating felt"
-		"synthetic wool"
-		"duty uniforms"
-		"thermal blankets"
-		"shipboard upholstery"
-
-	commodity "Union Medical Supplies" 430 930
+	commodity "Medical Supplies" 380 1150
+		replicable
 		"trauma kits"
 		"antibiotic gels"
 		"regenerative serums"
@@ -74,7 +55,8 @@ trade
 
 	# ---- MOCLAN -----------------------------------------------------------
 
-	commodity "Moclan Biotech" 750 1300
+	commodity "Moclan Biotech" 650 1950
+		replicable
 		"biogenic cultures"
 		"gene therapies"
 		"synthetic tissue"
@@ -84,7 +66,8 @@ trade
 		"bioreactor samples"
 		"stem cell banks"
 
-	commodity "Moclan Alloys" 320 720
+	commodity "Moclan Alloys" 280 850
+		replicable
 		"hull plating"
 		"armor laminate"
 		"structural trusses"
@@ -95,28 +78,22 @@ trade
 
 	# ---- KRILL ------------------------------------------------------------
 
-	commodity "Krill Avis Scriptures" 400 900
+	commodity "Anhkana Facsimile" 350 1050
+		replicable
 		"bound Avis"
 		"scripture scrolls"
 		"illuminated Avis"
 		"prayer texts"
 		"sermon recordings"
-		"temple transcripts"
+		"commentary transcripts"
 		"commentary volumes"
 		"consecrated bindings"
 
-	commodity "Krill Relics" 500 1100
-		"temple artifacts"
-		"burning word insignia"
-		"reliquary fragments"
-		"consecrated icons"
-		"pilgrimage tokens"
-		"altar fittings"
-		"ceremonial daggers"
 
 	# ---- KAYLON -----------------------------------------------------------
 
-	commodity "Kaylon Processors" 950 1700
+	commodity "Kaylon Processors" 800 2400
+		replicable
 		"processor cores"
 		"neural lattice"
 		"logic substrates"
@@ -126,7 +103,8 @@ trade
 		"synthesis matrices"
 		"redundancy arrays"
 
-	commodity "Kaylon Memory Archives" 700 1400
+	commodity "Kaylon Memories" 600 1800
+		replicable
 		"memory archives"
 		"collective records"
 		"historical cores"
@@ -137,26 +115,28 @@ trade
 
 	# ---- CALIVON ---------------------------------------------------------
 
-	commodity "Calivon Exotic Specimens" 850 1500
-		"habitat specimens"
-		"preserved fauna"
-		"genetic samples"
-		"display specimens"
-		"exotic flora"
-		"specimen jars"
-		"taxidermied specimens"
+	commodity "Calivon Holographic Beacons" 700 2100
+		replicable
+		"holographic emitters"
+		"beacon cores"
+		"projection arrays"
+		"hardlight projectors"
+		"beacon housings"
+		"phase converters"
 
-	commodity "Calivon Collectibles" 900 1600
-		"curated exhibits"
+	commodity "Calivon Specimens" 700 2100
+		replicable
+		"keeper records"
 		"specimen catalogs"
 		"exhibit plaques"
-		"collection catalogs"
-		"taxidermy tools"
-		"preservation fluids"
+		"habitat inventories"
+		"habitat fittings"
+		"veterinary supplies"
 
 	# ---- CRILDARI --------------------------------------------------------
 
-	commodity "Crildari Bioluminescent Algae" 280 680
+	commodity "Bioluminescent Algae" 280 680
+		replicable
 		"glow algae"
 		"bioluminescent cultures"
 		"algae vials"
@@ -165,7 +145,8 @@ trade
 		"glowing cultures"
 		"algae colonies"
 
-	commodity "Crildari Textiles" 200 560
+	commodity "Kamalid Cipher Plaques" 200 560
+		replicable
 		"woven algae cloth"
 		"bioluminescent fabric"
 		"glowing tapestries"
@@ -173,18 +154,20 @@ trade
 		"dyed fibers"
 		"ceremonial cloth"
 
-	# ---- MOTIALI ---------------------------------------------------------
+	# ---- RETEPSIAN ---------------------------------------------------------
 
-	commodity "Moritali Relics" 480 1050
-		"tribute relics"
-		"honor-bound artifacts"
-		"warrior relics"
-		"clan insignia"
-		"battle trophies"
-		"ancestral totems"
-		"tribute plaques"
+	commodity "Retepsian Relics" 480 1050
+		replicable
+		"ceremonial relics"
+		"courtesy tokens"
+		"hearth offerings"
+		"house insignia"
+		"exchange gifts"
+		"ancestral ledgers"
+		"hall plaques"
 
-	commodity "Moritali Spices" 180 500
+	commodity "Retepsian Spices" 180 500
+		replicable
 		"fermented pastes"
 		"spice clusters"
 		"dried fungi"
@@ -194,7 +177,8 @@ trade
 
 	# ---- NAVARIAN ---------------------------------------------------------
 
-	commodity "Navarian Crystals" 550 1150
+	commodity "Union Crystals" 550 1150
+		replicable
 		"resonance crystals"
 		"harmonic crystals"
 		"cut crystals"
@@ -204,11 +188,6 @@ trade
 
 	# ---- SPECIAL COMMODITIES (mission cargo; no price range) -------------
 
-	commodity "Kaylon Processor Core"
-		"processor core"
-		"logic core"
-		"neural core"
-		"quantum core"
 
 	commodity "Union Diplomatic Pouch"
 		"diplomatic pouch"
@@ -216,50 +195,34 @@ trade
 		"classified briefcase"
 		"envoy's pouch"
 
-	commodity "Krill Scripture"
+	commodity "Anhkana Facsimile"
 		"sacred Avis"
 		"scripture bundle"
 		"prayer codex"
 
-	commodity "Moclan Bioweapon Sample"
-		"bioweapon sample"
-		"biogenic sample"
-		"culture sample"
+	commodity "Moclan Alloys"
+		"alloy billet"
+		"forge plate"
+		"structural laminate"
 
-	commodity "Crildari Tribute"
-		"tribute algae"
-		"tribute cloth"
-		"diplomatic cargo"
 
-	commodity "Calivon Specimen"
-		"live specimen"
-		"habitat specimen"
-		"exotic specimen"
-
-	commodity "Moritali Tribute"
-		"warrior tribute"
-		"honor tribute"
-		"clan tribute"
+	commodity "Calivon Holographic Beacons"
+		"holographic beacon"
+		"projection core"
+		"beacon emitter"
 
 	commodity "Union Surplus"
 		"surplus cargo"
 		"military surplus"
 		"decommissioned gear"
 
-	commodity "Kaylon Memory Archive"
-		"memory archive"
-		"collective record"
+	commodity "Kaylon Vandicon Dossier"
+		"vandicon ledger"
+		"production record"
 		"historical core"
-
-	commodity "Builder Artifact"
-		"ancient artifact"
-		"builder relic"
+		"collective record"
 		"pre-union cache"
 
-	commodity "Kaylon Defector"
-		"defector"
-		"fugitive"
-		"asylum seeker"
 
 	commodity "Union Expedition Supplies"
 		"expedition supplies"
@@ -274,6 +237,12 @@ trade
 		"survey equipment"
 		"spare drive coil"
 		"sealed tool crate"
+
+	commodity "Krill Relics"
+		"sealed tithe"
+		"chapel relic"
+		"illuminated Avis"
+		"pilgrim offering"
 
 	commodity "Kaylon Mission Supplies"
 		"processor core"
@@ -303,12 +272,12 @@ trade
 		"field laboratory"
 		"preservation tank"
 
-	commodity "Motilali Mission Supplies"
-		"hive nutrient"
-		"brood chamber"
-		"tribute goods"
-		"pheromone stores"
-		"resin block"
+	commodity "Retepsian Mission Supplies"
+		"field rations"
+		"survey equipment"
+		"cultural liaison kit"
+		"translation records"
+		"spice samples"
 
 	commodity "Xelayan Mission Supplies"
 		"academy materials"
@@ -317,80 +286,57 @@ trade
 		"canyon timber"
 		"forge mould"
 
-	commodity "Meridian Mission Supplies"
+	commodity "Planetary Union Survey Supplies"
 		"genealogy scroll"
 		"duelling kit"
 		"assembly records"
 		"lineage seal"
 		"archive case"
-
-	commodity "Orfan Mission Supplies"
 		"tents"
 		"rope"
 		"seasonal goods"
 		"cooking fuel"
 		"trade goods"
-
-	commodity "Botwin Mission Supplies"
 		"precision tools"
 		"measured alloy"
 		"archive ledger"
 		"calibration kit"
 		"blueprint case"
-
-	commodity "Tandoga Mission Supplies"
 		"survey equipment"
 		"jungle kit"
 		"containment unit"
 		"preservation tank"
 		"mapping gear"
-
-	commodity "Kael Mission Supplies"
 		"negotiation goods"
 		"relic case"
 		"spare parts"
 		"trade samples"
 		"trophy case"
-
-	commodity "Goth Mission Supplies"
 		"excavation tools"
 		"shoring timber"
 		"artifact crate"
 		"brushes"
 		"site survey kit"
-
-	commodity "Them Mission Supplies"
 		"unmarked crate"
 		"sensor kit"
-		"survey equipment"
-		"containment unit"
-		"mapping gear"
-
-	commodity "Silurian Mission Supplies"
 		"medical kit"
 		"cavern lamp"
 		"air filtration unit"
 		"field rations"
 		"water purifier"
-
-	commodity "Bender Mission Supplies"
 		"foundry parts"
-		"calibration kit"
 		"precision tool"
 		"alloy billet"
 		"quality gauge"
-
-	commodity "Tzenketh Mission Supplies"
 		"forge alloy"
 		"slag container"
 		"smelting tools"
 		"heat shield"
 		"ore sample"
 
-	commodity "Successor Mission Supplies"
-		"archive case"
-		"house seal"
-		"genealogy scroll"
-		"ceremonial goods"
-		"tribute goods"
+	commodity "Site Survey Kit"
+		"survey kit"
+		"scanner array"
+		"probe launcher"
+		"sensor drone"
 

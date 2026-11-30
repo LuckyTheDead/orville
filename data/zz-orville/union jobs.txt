@@ -1,0 +1,290 @@
+# Orville conversion -- extra Planetary Union jobs.
+#
+# The main campaign is deliberately one-quest-at-a-time, so between chapters the
+# board can look empty. These are ordinary Union commissions: small service
+# record gains (reputation), occasional allocation, no killing required. Most
+# are available from the first landing; two open up as the story moves.
+
+mission "Union Courier Run"
+	name "The Sealed Pouch"
+	description "A sealed Union pouch needs carrying to <destination>. No manifest, no inspection, no questions; the courier office settles the run in service credit and a line in your record."
+	job
+	repeat
+	cargo "Union Diplomatic Pouch" 1 1
+	to offer
+		random < 40
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 1 3
+	on complete
+		"reputation: Republic" += 2
+		dialog `The courier signs for the pouch without reading your name. "The Union runs because somebody carries the small things," she says, and stamps your service record. "Admiral Halsey once said the same thing about Arbor Day decorations — someone has to hang them."`
+
+mission "Union Passenger Run"
+	name "Berths for the Quiet"
+	description "Families, technicians and one insomnia-prone xenologist need berths to <destination>. The Transport Office keeps a list of captains who carry people gently, and settles in service credit."
+	job
+	repeat
+	passengers 2 8 .9
+	to offer
+		random < 45
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 1 4
+	on visit
+		dialog `A passenger presses her hand to the viewport. "I've never seen the Kaylon home star from this angle," she says. "The brochures don't prepare you for how small it looks up close."`
+	on complete
+		"reputation: Republic" += 2
+		dialog `The last passenger lingers at the ramp. "You flew like someone who likes the quiet," she says. "I told the office so. Put me on your ship again if they ask."`
+
+mission "Union Charting Kit"
+	name "Kits Before the Season Turns"
+	description "A cartography team on <destination> has run out of survey spares. The Stellar Cartography Office wants its kits moved before the season turns, and releases allocation when the crates are counted."
+	job
+	repeat
+	cargo "Site Survey Kit" 1 3
+	to offer
+		random < 35
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 2 5
+	on visit
+		dialog `The survey team checks each kit against the season's plotted routes. "One bad seal cost us a season of observations once," the lead says. "We count the crates at this end before we sign for them."`
+	on complete
+		"reputation: Republic" += 2
+		"union allocation" += 2
+		dialog `The cartographer weighs the crate and nods. "Every chart the Council argues over started in a box like this one," she says. "Sign here and I'll file it where nobody will argue with it."`
+
+mission "Union Colony Resupply"
+	name "Behind Three Committees"
+	description "A rimward colony on <destination> has asked Union Central for ordinary stores. The request sits in a queue behind three committees and one captain; the colony settles in service credit."
+	job
+	repeat
+	cargo "Union Mission Supplies" 6 16
+	deadline
+	to offer
+		random < 45
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 2 6
+	on visit
+		dialog `The quartermaster checks the manifest against the hold. "Last crate of old Earth music recordings made it intact," he notes. "Colony voted it 'cultural preservation'."`
+	on complete
+		"reputation: Republic" += 2
+		dialog `The colony quartermaster inventories every crate twice. "Union supply, Union care," he says, and adds your ship's name to the colony ledger. "Two counts, because the first one is always wrong. I intend to be the one who finds the mistake."`
+
+mission "Union Clinic Resupply"
+	name "No Please, Just Cold-Chain"
+	description "A clinic on <destination> needs cold-chain stores within the week, and the Health Directorate does not say please often. Allocation and record on delivery."
+	job
+	repeat
+	cargo "Medical Supplies" 8 20
+	deadline
+	to offer
+		random < 40
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 1 5
+	on visit
+		dialog `The clinic coordinator holds a vial up to the light and compares it with a faded colour chart. "Clear," she says. "The last delivery wasn't, and I spent a week explaining why. You're early. Let's keep it that way."`
+	on complete
+		"reputation: Republic" += 2
+		dialog `The clinic coordinator closes the log and finally looks up. "Every vial still in spec," she says. "The Directorate doesn't say thank you, so I will: you kept the chain intact."`
+
+mission "Union Merchant Escort"
+	name "A Uniform on the Lane"
+	description "A merchant skipper flying a slow freighter wants a uniform on the lane as far as <destination>. The Union answers with a captain, not a warship, and pays in standing."
+	job
+	repeat
+	passengers 1 2
+	to offer
+		random < 40
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 2 5
+	npc
+		government "Merchant"
+		personality escort timid
+		fleet "Small Southern Merchants"
+		system destination
+	on visit
+		dialog `The merchant skipper pours coffee in your mess while a Krill hymn carries across the open channel. "Somebody on that ship has studied the mathematics," she says. "All I hear is that it's loud at 0300."`
+	on complete
+		"reputation: Republic" += 3
+		dialog `The merchant skipper insists on buying the coffee. "No raiders, no incidents, no committee," she reports. "Just a captain who showed up. I'll tell the office you're worth waiting for."`
+
+mission "Union Census Lift"
+	name "The Counting Engines"
+	description "The Census Office rotates its teams through the outer colonies and needs berths, cargo space for the counting engines, and a captain who does not mind forms. Settled in service credit."
+	job
+	repeat
+	passengers 2 6 .85
+	cargo "Site Survey Kit" 1 2
+	to offer
+		random < 35
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 2 6
+	on visit
+		dialog `The census team wheels the counting engines down the ramp and argues about the power draw. "If these miscount, we enumerate nobody," one says. "I've asked for a second pass on every ward."`
+	on complete
+		"reputation: Republic" += 2
+		dialog `A census clerk hands you the receipt in triplicate. "Households counted, services planned, union strengthened," she recites. "In that order. Sign here — the third copy is yours, if you want it."`
+
+mission "Union Relay Repair"
+	name "One More Voice on the Lane"
+	description "A navigation relay beyond <destination> has gone quiet. The Engineering Directorate has the parts and needs a hull willing to fly them out; allocation and record on completion."
+	job
+	repeat
+	cargo "Drive Components" 4 10
+	to offer
+		random < 30
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 3 7
+	on visit
+		dialog `The relay technician checks each drive component against the allocation manifest. "The Directorate sends what it can spare and expects the array to hold until the next service cycle," he says. "That's the job out here."`
+	on complete
+		"reputation: Republic" += 3
+		"union allocation" += 3
+		dialog `The relay technician torques the last fitting and powers the array back up. "One more voice on the lane," he says. "Yours, next time you call in. We'll know it's you."`
+
+mission "Union Reserve Lift"
+	name "Reservists in Civilian Clothes"
+	description "Union Navy reservists report to <destination> for their refresher rotation, in civilian clothes and with no expectation of a parade. The Navy settles in service credit."
+	job
+	repeat
+	passengers 4 10 .9
+	to offer
+		random < 30
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 1 4
+	on visit
+		dialog `A reservist deals cards in the mess. "Latchkum rules," she says. "Loser has to recite the whole refresher manual. Nobody's volunteered yet."`
+	on complete
+		"reputation: Republic" += 2
+		dialog `A reservist salutes, remembers you are a civilian captain, and offers a handshake instead. "Thank you for the lift," he says. "We noticed. Not every captain does."`
+
+mission "Union Rim Survey Support"
+	name "Spares Past the Rim"
+	description "A charting detail working past <destination> has asked for cold-weather spares and one more set of hands' worth of cargo space. The Corps releases allocation when the crate is logged."
+	job
+	repeat
+	cargo "Planetary Union Survey Supplies" 2 6
+	to offer
+		random < 30
+	source
+		system "Midgard System" "Deep Region"
+		attributes "spaceport"
+	destination
+		system "Epsilon Reach" "Kastra Reach" "Tarazed Reach"
+		attributes "spaceport"
+		distance 2 6
+	on visit
+		dialog `The survey lead logs the resupply crate. "Out here, the Calivon zoo exhibits show up on long-range scans," she says. "We log them as anomalies. The Calivons log us the same way, I expect."`
+	on complete
+		"reputation: Republic" += 3
+		dialog `The survey lead logs your ship's name beside the resupply date and seals the spares crate against the cold. "Out here," she says, "that record is the only map that matters. The next detail will know someone came through before them."`
+
+mission "Union Memorial Detail"
+	name "Flowers for the Names"
+	description "A colony on <destination> is dedicating a memorial to the crews lost in the border fighting. The Union sends flowers and one captain to fly them; the colony settles in service credit."
+	job
+	repeat
+	cargo "Union Mission Supplies" 2 6
+	to offer
+		random < 25
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 1 3
+	on visit
+		dialog `The flowers are packed in climate crates. "Arbor Day code," the quartermaster says. "Every root, every name. We don't let the names go out of order."`
+	on complete
+		"reputation: Republic" += 1
+		dialog `The dedication is short and well attended. Somebody reads the names. Somebody else reads yours, from the transport roster, and thanks you anyway. You stay until the last crate is empty.`
+
+mission "Union Border Liaison"
+	name "Liaisons, Talking Shop"
+	description "Two Union liaison officers are rotating through the border stations and need a lift to <destination>. They travel light, talk shop, and the Union settles in standing."
+	job
+	repeat
+	passengers 2 2
+	to offer
+		has "orville arc: ch4"
+		random < 35
+	source
+		system "Midgard System" "Deep Region"
+		attributes "spaceport"
+	destination
+		system "Ekos" "Velos" "Frontier Zone"
+		attributes "spaceport"
+		distance 2 5
+	on visit
+		dialog `The liaisons debate Krill Anhkana hymn structure over rations. "Mathematically recursive," one says. "The acolytes will tell you it's a proof. I'm not qualified to argue."`
+	on complete
+		"reputation: Republic" += 3
+		dialog `The senior liaison files a one-line report: "Transport reliable; captain steady; border calm." It is filed under your name. "Don't let it go to your head," she adds. "I write that about everyone who survives the lane."`
+
+mission "Union Provisional Observers"
+	name "Observers on the Old Line"
+	description "With the provisional settlement holding, the Council rotates observers through the former battle line and wants a captain who has seen the border and lived. Allocation and record on completion."
+	job
+	repeat
+	passengers 3 6 .9
+	to offer
+		has "orville arc: ch29"
+		random < 30
+	source
+		system "Midgard System" "Sanctuary"
+		attributes "spaceport"
+	destination
+		system "Ekos" "Gendel 3" "Aldebaran"
+		attributes "spaceport"
+		distance 2 5
+	on visit
+		dialog `An observer watches the border slide past the viewport. "Moclan cactus-wasabi-glass diet," she dictates. "Ja'loja cycles sync with harvest. Record both, or the log is useless."`
+	on complete
+		"reputation: Republic" += 5
+		"union allocation" += 5
+		dialog `An observer watches the border slide past the viewport and writes without looking down. "Still there," she says. "Both sides. That is the whole finding. The Council will want it in one sentence."`

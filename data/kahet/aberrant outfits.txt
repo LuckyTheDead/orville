@@ -111,7 +111,7 @@ outfit "Nucleolysis Beam"
 		"fuel damage" 1.66
 		"corrosion damage" 0.015
 	description "This is Kaylon equipment, built by the Kaylon for a purpose the Union has not yet been told."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 outfit "Telescopic Antimissile"
 	category "Turrets"
@@ -135,7 +135,7 @@ outfit "Telescopic Antimissile"
 		"reload" 15
 		"firing energy" 90
 	description "This is Kaylon equipment, built by the Kaylon for a purpose the Union has not yet been told."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 
 # Systems:

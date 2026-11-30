@@ -301,6 +301,8 @@ ship "Firebird" "Firebird (Derelict)"
 
 
 ship "Freighter" "Freighter (Derelict)"
+	engine -4 60
+	engine 4 64
 	"uncapturable"
 	add attributes
 		"bunks" -7

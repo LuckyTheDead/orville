@@ -38,7 +38,7 @@ class TextArea;
 
 // Dialog that pops up when you land on a planet. The shipyard and outfitter are
 // shown in full-screen panels that pop up above this one, but the remaining views
-// (trading, jobs, bank, port, and crew) are displayed within this dialog.
+// (trading, jobs, port, and crew) are displayed within this dialog.
 class PlanetPanel : public Panel {
 public:
 	PlanetPanel(PlayerInfo &player, std::function<void()> callback);
@@ -85,9 +85,10 @@ private:
 	bool hasLoadedThumbnails = false;
 
 	std::shared_ptr<Panel> trading;
-	std::shared_ptr<Panel> bank;
 	std::shared_ptr<SpaceportPanel> spaceport;
 	std::shared_ptr<Panel> hiring;
+	// Shipboard roster: named, persistent crew (see Crew.h).
+	std::shared_ptr<Panel> crew;
 	std::shared_ptr<Panel> selectedPanel;
 
 	std::shared_ptr<TextArea> description;

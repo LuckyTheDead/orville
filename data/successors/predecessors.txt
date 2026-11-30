@@ -98,7 +98,7 @@ ship "Resja, of the Nine Eyes"
 	gun -34 -20
 	gun 32 -19
 	gun -32 -19
-	engine 0 0
+	engine 0 162
 		zoom 1.1
 	explode "tiny explosion" 18
 	explode "small explosion" 36
@@ -106,10 +106,10 @@ ship "Resja, of the Nine Eyes"
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
 	description "Resja, of the Nine Eyes is a Medium Warship of the Successor House Houses, and the Successor House Houses have been flying it for longer than the Union has been keeping records."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 effect "resja afterburner"
 	sprite "effect/resja afterburner"
@@ -198,7 +198,7 @@ ship "Hasur, Vowsworn"
 	gun -7 -60
 	gun 7 -60
 	gun 12 -64
-	engine 0 0
+	engine 0 78
 		zoom .8
 	explode "tiny explosion" 18
 	explode "small explosion" 36
@@ -206,7 +206,7 @@ ship "Hasur, Vowsworn"
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
 	description "Hasur, Vowsworn is a Light Warship of the Successor House Houses, and the Successor House Houses have been flying it for longer than the Union has been keeping records."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 effect "hasur afterburner"
 	sprite "effect/hasur afterburner"
@@ -297,7 +297,7 @@ ship "Queru, Luminous Gaze"
 		under
 	turret 32 -21
 	turret -32 -21
-	engine 0 0
+	engine 0 58
 		zoom .5
 	explode "tiny explosion" 18
 	explode "small explosion" 36
@@ -345,7 +345,7 @@ outfit `"Iasa," Lethal Word`
 		"hit force" 18
 		"piercing" 0.33
 		"firing shields" 11
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 effect "iasa fire"
 	sprite "effect/emp torpedo fire"
@@ -378,7 +378,7 @@ outfit `"Kis," Lethal Wish`
 		"firing heat" 600
 		"firing shields" 120
 		"submunition" "kis short range" 4
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 outfit "kis short range"
 	weapon
@@ -443,7 +443,7 @@ outfit `"Torji," Lethal Sight`
 		"shield damage" 520
 		"hull damage" 720
 		"hit force" 400
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 
 outfit `Crimson Halo`
@@ -458,7 +458,7 @@ outfit `Crimson Halo`
 	"shield energy" 6.6
 	"shield protection" -0.5
 	"shield connection point" 1
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 
 
 outfit `Visions of Rime`
@@ -472,7 +472,7 @@ outfit `Visions of Rime`
 	cooling 28
 	"shield generation" -0.6
 	unique 1
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 
 
 # Heirloom Ships
@@ -523,8 +523,8 @@ ship "Valkkyiara-Khorasaqra"
 
 		"Point Drive"
 		"Stolen Cloak (Deactivated)"
-	engine -5 69
-	engine 5 69
+	engine -6 178
+	engine 4 178
 	gun -31 -22
 	gun -27 -28
 	gun -22 -36
@@ -566,7 +566,7 @@ ship "Valkkyiara-Khorasaqra"
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
 	description "Valkkyiara-Khorasaqra is a Medium Warship of the Successor House Houses, and the Successor House Houses have been flying it for longer than the Union has been keeping records."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 # Heirloom outfits
 
@@ -605,7 +605,7 @@ outfit `"Sarija" Heirloom Coilgun`
 		"hit force" 120
 		"cluster"
 		"submunition" "Bimodal Switch" 3
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 
 outfit `"Tijra" Heirloom Lance`
@@ -645,7 +645,7 @@ outfit `"Tijra" Heirloom Lance`
 		"hit force" 800
 		"ion damage" 20
 		"penetration count" 5
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 
 outfit `"Ija" Heirloom Reactor`
@@ -660,7 +660,7 @@ outfit `"Ija" Heirloom Reactor`
 	"heat generation" 15
 	"shield energy multiplier" -0.15
 	"hull energy multiplier" -0.15
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 
 outfit "Heirloom Power Reserve"
@@ -673,7 +673,7 @@ outfit "Heirloom Power Reserve"
 	"outfit space" -26
 	"energy capacity" 26000
 	"hull energy" -1
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 
 outfit "Heirloom Cooling"
@@ -687,7 +687,7 @@ outfit "Heirloom Cooling"
 	"cooling" 24
 	"active cooling" 60
 	"cooling energy" 4.4
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 outfit `"Jiita" Heirloom Shielding`
@@ -702,7 +702,7 @@ outfit `"Jiita" Heirloom Shielding`
 	"shield protection" -0.33
 	"shield energy" 8.0
 	"shield connection point" 1
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 outfit "Point Drive"
@@ -725,7 +725,7 @@ outfit "Point Drive"
 	"jump effect" "jump drive 2"
 	"jump effect" "jump drive 3"
 	"jump effect" "jump drive 4"
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
 
 effect "point drive void small"
 	sprite "effect/void spark"
@@ -779,4 +779,4 @@ outfit "Stolen Cloak (Deactivated)"
 	"cloaking shields" 3.2
 	"unique" 1
 	"unplunderable" 1
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."

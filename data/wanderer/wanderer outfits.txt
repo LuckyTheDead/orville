@@ -268,7 +268,7 @@ outfit "Thunderhead Launcher"
 		"radar tracking" .3
 		"missile strength" 12
 	description "This is Motilali equipment, and the hive that produced it considers the design a matter of honour."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 		to display
 			has "gamerule: universal ammo restocking"
 

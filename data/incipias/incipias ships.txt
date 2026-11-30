@@ -122,7 +122,7 @@ ship "Nimbus"
 	explode "huge explosion" 10
 	"final explode" "final explosion large"
 	description "Nimbus is a Medium Warship of the Tandoga, and the Tandoga have been flying it for longer than the Union has been keeping records."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 ship "Nimbus" "Nimbus (Civilian)"
 	outfits

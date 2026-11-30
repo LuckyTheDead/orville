@@ -26,7 +26,7 @@ outfit "Radiative Lamina"
 	"heat dissipation" 0.3
 	"solar heat" 3
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 
 outfit "Concealment Lamina"
@@ -45,7 +45,7 @@ outfit "Concealment Lamina"
 	"optical jamming" 1.2
 	"solar heat" 6
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 
 outfit "Magnetic Scoop"
@@ -61,7 +61,7 @@ outfit "Magnetic Scoop"
 	"energy consumption" 1.2
 	"solar heat" 2.4
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 outfit "Plasmadyne Scoop"
@@ -82,7 +82,7 @@ outfit "Plasmadyne Scoop"
 	weapon
 		"hardpoint sprite" "hardpoint/plasmadyne scoop"
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 
 
 outfit "Deuterium Slush Tank"
@@ -137,7 +137,7 @@ outfit "Multispectral Scanner"
 	"energy consumption" 0.45
 	"heat generation" 1.8
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 
 outfit "Spectrometer Array"
@@ -156,7 +156,7 @@ outfit "Spectrometer Array"
 	"atmosphere scan" 90
 	"energy consumption" 0.12
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 outfit "Diffuse Deflector"
@@ -173,7 +173,7 @@ outfit "Diffuse Deflector"
 	"delayed shield heat" 4.8
 	"shield delay" 3
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 
 outfit "Specular Deflector"
@@ -190,7 +190,7 @@ outfit "Specular Deflector"
 	"delayed shield heat" 9.6
 	"shield delay" 3
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 
 
 # Power:
@@ -220,7 +220,7 @@ outfit "Concentrating Solar Array"
 	"solar collection" 2.4
 	"solar heat" 1.02
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 
 outfit "Photoelectric Lamina"
@@ -235,7 +235,7 @@ outfit "Photoelectric Lamina"
 	"solar collection" 6
 	"solar heat" 1.8
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 
 
 outfit "Lantern Fission Core"
@@ -250,7 +250,7 @@ outfit "Lantern Fission Core"
 	"heat generation" 48
 	"overheat damage rate" 3
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 
 outfit "Ultracapacitor Cell"
@@ -312,7 +312,7 @@ outfit "Magnetoplasma Drive"
 		"frame rate" 5
 	"reverse flare sound" "plasma tiny"
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 
 outfit "Vapor Nuclear Rocket"
@@ -335,7 +335,7 @@ outfit "Vapor Nuclear Rocket"
 		"frame rate" 15
 	"flare sound" "atomic small"
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 
 outfit `A-3600 "Beam" Amat Drive`
@@ -365,7 +365,7 @@ outfit `A-3600 "Beam" Amat Drive`
 	"magnetic nozzle" 18
 	linked "Remass Injector"
 	linked "Inductive Extractor"
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 
 outfit `Z-333 "Spark" Fusion Torch`
@@ -393,8 +393,8 @@ outfit `Z-333 "Spark" Fusion Torch`
 	"magnetic nozzle" 3
 	linked "Remass Injector"
 	linked "Inductive Extractor"
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 
 
 outfit `Z-666 "Zap" Fusion Torch`
@@ -421,8 +421,8 @@ outfit `Z-666 "Zap" Fusion Torch`
 	"magnetic nozzle" 6
 	linked "Remass Injector"
 	linked "Inductive Extractor"
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 
 outfit `Z-999 "Arc" Fusion Torch`
@@ -450,8 +450,8 @@ outfit `Z-999 "Arc" Fusion Torch`
 	"magnetic nozzle" 9
 	linked "Remass Injector"
 	linked "Inductive Extractor"
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 effect "small remass injection"
@@ -495,7 +495,7 @@ outfit "Remass Injector"
 	"afterburner fuel" 0.6
 	"magnetic nozzle" -1
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
 
 
 outfit "Inductive Extractor"
@@ -516,7 +516,7 @@ outfit "Inductive Extractor"
 	"thrusting heat" 6
 	"magnetic nozzle" -1
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 
 outfit "R-180 RCS Thrusters"
@@ -614,7 +614,7 @@ outfit "Optical Laser Rifle"
 	"unplunderable" 1
 	"can jettison" 1
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 
 outfit "Trefoil Board"
@@ -629,7 +629,7 @@ outfit "Trefoil Board"
 	"unplunderable" 1
 	"can jettison" 1
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 outfit "Damselflyman"

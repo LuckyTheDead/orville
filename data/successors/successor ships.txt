@@ -72,8 +72,8 @@ ship "Aaulqra"
 	gun 12 -83 `"Ojet" Bimodal Coilgun`
 	turret -17 4
 	turret 17 4
-	engine -17 50
-	engine 17 50
+	engine -18 60
+	engine 16 56
 	"reverse engine" -36 -20
 		zoom .8
 	"reverse engine" 36 -20
@@ -151,9 +151,9 @@ ship "Ejniisde"
 	gun 0 -106
 	turret 22 10
 	turret -22 10
-	engine 25 67
+	engine 22 62
 		zoom .8
-	engine -25 67
+	engine -22 62
 		zoom .8
 	"steering engine" 7 -83
 		zoom .5
@@ -247,9 +247,9 @@ ship "Ejniisde-Khora"
 		over
 	turret -22 10
 		over
-	engine 25 67
+	engine 24 158
 		zoom .8
-	engine -25 67
+	engine -26 256
 		zoom .8
 	"steering engine" 7 -83
 		zoom .5
@@ -281,7 +281,7 @@ ship "Ejniisde-Khora"
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
 	description "Ejniisde-Khora is a Medium Warship of the Successor House Houses, and the Successor House Houses have been flying it for longer than the Union has been keeping records."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 
 
@@ -343,9 +343,9 @@ ship "Kaskhorade"
 	turret 31 6
 	turret 0 -15 "Bimodal Coilgun Turret"
 	turret 0 30
-	engine -8 80
+	engine -8 100
 		zoom .8
-	engine 8 80
+	engine 8 104
 		zoom .8
 	"reverse engine" -40 -13
 		zoom .8
@@ -420,8 +420,8 @@ ship "Kvelqde"
 
 	gun 0 -32
 	turret 0 0
-	engine -8 28
-	engine 8 28
+	engine -8 196
+	engine 8 194
 	"steering engine" 9 -20.5
 		zoom .5
 		over
@@ -456,7 +456,7 @@ ship "Kvelqde"
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
 	description "Kvelqde is a Transport of the Successor House Houses, and the Successor House Houses have been flying it for longer than the Union has been keeping records."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 
 ship "Kvelqde" "Kvelqde (Naive)"
@@ -507,8 +507,8 @@ ship "Kvelqde-Khora"
 	gun -4 -30
 	gun 4 -30
 	turret 0 0
-	engine -8 28
-	engine 8 28
+	engine -8 136
+	engine 8 136
 	"steering engine" 9 -20.5
 		zoom .5
 		over
@@ -589,8 +589,8 @@ ship "Myaede"
 	gun 3 -60
 	turret -33 -11 "Pulse Laser Turret"
 	turret 33 -11 "Pulse Laser Turret"
-	engine -40 10
-	engine 40 10
+	engine -40 14
+	engine 40 8
 	"steering engine" 20 -50
 		zoom .5
 		over
@@ -675,7 +675,7 @@ ship "Nnaatej"
 		"Hyperdrive"
 
 	turret 0 -10
-	engine 0 62
+	engine 0 56
 	"steering engine" 5 -75
 		zoom .5
 		over
@@ -754,7 +754,7 @@ ship "Nnesaarau"
 	gun -7.5 -38
 	gun 0 -34
 	gun 7.5 -38
-	engine 0 34
+	engine 0 56
 	"steering engine" -10 -29
 		zoom .5
 		right
@@ -831,8 +831,8 @@ ship "Ojde"
 	turret 34 37
 	turret -34 37
 	turret 0 32
-	engine 15 93
-	engine -15 93
+	engine 14 180
+	engine -16 182
 	"reverse engine" -19 -117
 		zoom .8
 	"reverse engine" 19 -117
@@ -861,7 +861,7 @@ ship "Ojde"
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
 	description "Ojde is a Heavy Freighter of the Successor House Houses, and the Successor House Houses have been flying it for longer than the Union has been keeping records."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 
 ship "Ojde" "Ojde (Naive)"
@@ -919,8 +919,8 @@ ship "Seiitej"
 	gun 5 -86
 	gun 10 -78
 	turret 0 -29
-	engine -25 44
-	engine 25 44
+	engine -26 52
+	engine 24 58
 	"reverse engine" -25 -35
 		zoom .7
 	"reverse engine" 25 -35
@@ -951,7 +951,7 @@ ship "Seiitej"
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
 	description "Seiitej is a Utility of the Successor House Houses, and the Successor House Houses have been flying it for longer than the Union has been keeping records."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 
 
@@ -1002,8 +1002,8 @@ ship "Stolsaqra"
 	gun 0 -40 "Successor Pulse Laser"
 	gun -10.5 -20 "Successor Pulse Laser"
 	gun 10.5 -20 "Successor Pulse Laser"
-	engine -8 35
-	engine 8 35
+	engine -8 46
+	engine 8 48
 	"steering engine" 4 -41
 		zoom .4
 		over
@@ -1038,7 +1038,7 @@ ship "Stolsaqra"
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
 	description "Stolsaqra is a Interceptor of the Successor House Houses, and the Successor House Houses have been flying it for longer than the Union has been keeping records."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 ship "Stolsaqra" "Stolsaqra (Naive)"
@@ -1100,9 +1100,9 @@ ship "Veusade"
 	gun 11 -64 "Drag Cannon"
 	gun 22 -34 "Drag Cannon"
 	gun 25 -32 "Drag Cannon"
-	engine -11 21
+	engine -12 122
 		zoom .8
-	engine 11 21
+	engine 10 130
 		zoom .8
 	"reverse engine" -27 -25
 		zoom .7
@@ -1134,7 +1134,7 @@ ship "Veusade"
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
 	description "Veusade is a Light Warship of the Successor House Houses, and the Successor House Houses have been flying it for longer than the Union has been keeping records."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 
 
 ship "Veusade" "Veusade (Naive)"
@@ -1194,9 +1194,9 @@ ship "Vujlet"
 	gun 6 -46 `"Ojet" Bimodal Coilgun`
 	gun -9 -30
 	gun 9 -30
-	engine -16 49
+	engine -16 70
 		zoom .9
-	engine 16 49
+	engine 16 72
 		zoom .9
 	"reverse engine" -16 -6
 		zoom .9
@@ -1232,7 +1232,7 @@ ship "Vujlet"
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
 	description "Vujlet is a Light Warship of the Successor House Houses, and the Successor House Houses have been flying it for longer than the Union has been keeping records."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 
 ship "Vujlet" "Vujlet (Naive)"
@@ -1297,9 +1297,9 @@ ship "Vujlet-Usaqri"
 	gun 6 -46 `"Ojet" Bimodal Coilgun`
 	gun -9 -30
 	gun 9 -30
-	engine -16 49
+	engine -16 264
 		zoom .9
-	engine 16 49
+	engine 16 264
 		zoom .9
 	"reverse engine" -16 -6
 		zoom .9
@@ -1335,4 +1335,4 @@ ship "Vujlet-Usaqri"
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
 	description "Vujlet-Usaqri is a Light Warship of the Successor House Houses, and the Successor House Houses have been flying it for longer than the Union has been keeping records."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."

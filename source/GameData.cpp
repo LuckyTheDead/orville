@@ -37,6 +37,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Hazard.h"
 #include "image/ImageFileData.h"
 #include "image/ImageSet.h"
+#include "GalaxyPolitics.h"
 #include "Interface.h"
 #include "shader/LineShader.h"
 #include "image/MaskManager.h"
@@ -94,6 +95,7 @@ namespace {
 	const Gamerules *activeGamerules = nullptr;
 
 	Politics politics;
+	GalaxyPolitics galaxy;
 
 	StarField background;
 
@@ -190,8 +192,8 @@ void GameData::FinishLoading()
 	defaultSubstitutions = objects.substitutions;
 
 	activeGamerules = objects.gamerulesPresets.Get("Default");
+	ResetGalaxy();
 	playerGovernment = objects.governments.Get("Escort");
-
 	politics.Reset();
 	background.FinishLoading();
 }
@@ -321,6 +323,7 @@ void GameData::Revert()
 	objects.substitutions.Revert(defaultSubstitutions);
 
 	activeGamerules = objects.gamerulesPresets.Get("Default");
+	ResetGalaxy();
 
 	for(auto &it : objects.persons)
 		it.second.Restore();
@@ -595,6 +598,13 @@ const Set<Government> &GameData::Governments()
 
 
 
+Set<Government> &GameData::MutableGovernments()
+{
+	return objects.governments;
+}
+
+
+
 const Set<Hazard> &GameData::Hazards()
 {
 	return objects.hazards;
@@ -679,6 +689,13 @@ const Set<Planet> &GameData::Planets()
 
 
 
+Set<Planet> &GameData::MutablePlanets()
+{
+	return objects.planets;
+}
+
+
+
 const Set<Shader> &GameData::Shaders()
 {
 	return objects.shaders;
@@ -728,6 +745,13 @@ const Set<System> &GameData::Systems()
 
 
 
+Set<System> &GameData::MutableSystems()
+{
+	return objects.systems;
+}
+
+
+
 const Set<Wormhole> &GameData::Wormholes()
 {
 	return objects.wormholes;
@@ -738,6 +762,35 @@ const Set<Wormhole> &GameData::Wormholes()
 const Set<Gamerules> &GameData::GamerulesPresets()
 {
 	return objects.gamerulesPresets;
+}
+
+
+
+const Set<GalaxyPolitics> &GameData::GalaxyPresets()
+{
+	return objects.galaxyPresets;
+}
+
+
+
+GalaxyPolitics &GameData::GetGalaxy()
+{
+	return galaxy;
+}
+
+
+
+void GameData::ResetGalaxy()
+{
+	// Copy the pristine preset over the live state. This is what makes a new
+	// game or a revert start clean, rather than inheriting the last session.
+	galaxy = *objects.galaxyPresets.Get("Default");
+	// Snapshot the data-defined borders once, then restore them. Without this a
+	// new game would inherit whatever the previous session had conquered.
+	galaxy.CaptureSystemBaselines();
+	galaxy.RestoreSystemBaselines();
+	galaxy.ApplyTerritory();
+	galaxy.ApplyToGovernments();
 }
 
 

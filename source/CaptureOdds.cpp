@@ -41,6 +41,15 @@ void CaptureOdds::Calculate()
 	if(powerD.empty() || powerA.empty() || !capture.empty())
 		return;
 
+	// Apply any shipboard crew multipliers before deriving the odds, so the
+	// whole table (odds and casualties) stays consistent with the powers shown.
+	if(attackerPowerMult != 1.)
+		for(double &power : powerA)
+			power *= attackerPowerMult;
+	if(defenderPowerMult != 1.)
+		for(double &power : powerD)
+			power *= defenderPowerMult;
+
 	// The first row represents the case where the attacker has only one crew left.
 	// In that case, the defending ship can never be successfully captured.
 	capture.resize(powerD.size(), 0.);

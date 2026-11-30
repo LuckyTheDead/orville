@@ -10,14 +10,13 @@
 #
 # You should have received a copy of the GNU General Public License along with
 # this program. If not, see <https://www.gnu.org/licenses/>.
-
 ship "Aerie"
 	sprite "ship/aerie"
 	thumbnail "thumbnail/aerie"
 	"administrative cost" 2
 	attributes
 		category "Medium Warship"
-		"cost" 3500000
+		"cost" 3850000
 		"shields" 5700
 		"hull" 1900
 		"required crew" 10
@@ -52,13 +51,13 @@ ship "Aerie"
 		"X3200 Ion Steering"
 		"Hyperdrive"
 		
-	engine 15 97
-	engine -15 97
-	gun -12 -78 "Sidewinder Missile Launcher"
-	gun 12 -78 "Sidewinder Missile Launcher"
+	engine -11 62
+	engine 11 62
+	gun -6 -39 "Sidewinder Missile Launcher"
+	gun 6 -39 "Sidewinder Missile Launcher"
 	turret 0 1.5 "Heavy Anti-Missile Turret"
-	turret -31 15.5 "Heavy Laser Turret"
-	turret 31 15.5 "Heavy Laser Turret"
+	turret -15.5 7.75 "Heavy Laser Turret"
+	turret 15.5 7.75 "Heavy Laser Turret"
 	bay "Fighter" -43.5 2
 		"launch effect" "human internal"
 	bay "Fighter" 43.5 2
@@ -76,7 +75,6 @@ ship "Aerie"
 	explode "large explosion" 10
 	"final explode" "final explosion medium"
 	description "USS Orville (ECV-197) is one of the older Medium Warship classes still flying under the Union flag, and is most often found on escort and patrol work, convoy duty and the occasional show of force in disputed space. She carries a shuttlebay amidships, and the crew will tell you the shuttle is worth more than the ship in a pinch. She is a popular command for officers who want to be left alone, which is exactly why she is never left alone."
-
 
 
 ship "Argosy"
@@ -120,10 +118,10 @@ ship "Argosy"
 		"Capybara Reverse Thruster"
 		"Hyperdrive"
 		
-	engine -25 91 0.6
-	engine -14 91 0.8
-	engine 14 91 0.8
-	engine 25 91 0.6
+	engine -13 82 0.6
+	engine -7 92 0.8
+	engine 7 90 0.8
+	engine 12 80 0.6
 	gun -22 -37 "Energy Blaster"
 	gun -22 -37 "Meteor Missile Launcher"
 	gun 22 -37 "Energy Blaster"
@@ -137,9 +135,8 @@ ship "Argosy"
 	explode "medium explosion" 25
 	explode "large explosion" 10
 	"final explode" "final explosion medium"
-	description "USS Enterprise NCC-1701 is one of the older Light Freighter classes still flying under the Union flag, and is most often found on short-haul trade along the busy Union corridors, and for operators who need a hold that will fit a small dock. She was laid down in a Union yard and refitted twice since, and the second refit is the one that gave her the sensor suite she flies with now. The Union's own manuals describe her as 'adequate', and her crews consider that a challenge."
-	description "\tShe has been photographed more often than most ships of her size, usually by people who are about to ask her crew for a favour."
-
+	description "USS Roosevelt is one of the older Light Freighter classes still flying under the Union flag, and is most often found on short-haul trade along the busy Union corridors, and for operators who need a hold that will fit a small dock. She was laid down in a Union yard and refitted twice since, and the second refit is the one that gave her the sensor suite she flies with now. The Union's own manuals describe her as 'adequate', and her crews consider that a challenge."
+	description "	She has been photographed more often than most ships of her size, usually by people who are about to ask her crew for a favour."
 
 
 ship "Arrow"
@@ -148,7 +145,7 @@ ship "Arrow"
 	"administrative cost" 1
 	attributes
 		category "Transport"
-		"cost" 1200000
+		"cost" 1260000
 		"shields" 2000
 		"hull" 400
 		"required crew" 1
@@ -181,18 +178,17 @@ ship "Arrow"
 		"A255 Atomic Steering"
 		"Hyperdrive"
 		
-	engine -8 56
-	engine 8 56
-	gun -7.5 -36 "Sidewinder Missile Pod"
-	gun 7.5 -36 "Sidewinder Missile Pod"
+	engine -4 45
+	engine 4 43
+	gun -3.75 -18 "Sidewinder Missile Pod"
+	gun 3.75 -18 "Sidewinder Missile Pod"
 	turret 0 17.5 "Anti-Missile Turret"
 	leak "leak" 80 50
 	explode "tiny explosion" 12
 	explode "small explosion" 18
 	explode "medium explosion" 6
 	"final explode" "final explosion small"
-	description "USS Defiant NX-74205 is a Transport of the Planetary Union, built for moving passengers and cargo between Union worlds, and for the long routes where a jump drive is not worth the mass. Her registry is carried on the port nacelle, in paint that has been renewed more often than the hull beneath it. Her shuttlebay door sticks in wet weather, and the crew have learned to live with it."
-
+	description "Leviathan-class Explorer is a Transport of the Planetary Union, built for moving passengers and cargo between Union worlds, and for the long routes where a jump drive is not worth the mass. Her registry is carried on the port nacelle, in paint that has been renewed more often than the hull beneath it. Her shuttlebay door sticks in wet weather, and the crew have learned to live with it."
 
 
 ship "Auxiliary"
@@ -204,7 +200,7 @@ ship "Auxiliary"
 		category "Utility"
 		licenses
 			"Navy Auxiliary"
-		"cost" 13720000
+		"cost" 12348000
 		"shields" 17100
 		"hull" 5900
 		"required crew" 87
@@ -240,10 +236,10 @@ ship "Auxiliary"
 		"X1700 Ion Thruster"
 		"X5200 Ion Steering"
 		"Scram Drive"
-	engine -41. 180.5 0.45
-	engine 41. 180.5 0.45
-	gun -12.5 -182
-	gun 12.5 -182
+	engine -8 86 0.45
+	engine 7 87 0.45
+	gun -6 -83
+	gun 6 -83
 	turret 0 -74 "Heavy Anti-Missile Turret"
 	turret 0 -17
 	turret 0 32
@@ -265,22 +261,23 @@ ship "Auxiliary"
 	explode "large explosion" 40
 	explode "huge explosion" 10
 	"final explode" "final explosion large"
-	description "USS Voyager NCC-74656 is a Utility of the Planetary Union, built for support work that no warship wants and no freighter can do: towing, survey, salvage and the long, dull patrols between the interesting bits. The hull is laid out around a single impulse spine, with the quantum drive mounted aft and a deflector array forward. Most of her kind end their days as a training hulk in a Union dockyard, which is a fate she seems in no hurry to meet."
-	description "\tShe was laid down in a Union yard and refitted twice since, and the second refit is the one that gave her the sensor suite she flies with now."
-
+	description "Olympus-class Survey Vessel is a Utility of the Planetary Union, built for support work that no warship wants and no freighter can do: towing, survey, salvage and the long, dull patrols between the interesting bits. The hull is laid out around a single impulse spine, with the quantum drive mounted aft and a deflector array forward. Most of her kind end their days as a training hulk in a Union dockyard, which is a fate she seems in no hurry to meet."
+	description "	She was laid down in a Union yard and refitted twice since, and the second refit is the one that gave her the sensor suite she flies with now."
 ship "Auxiliary" "Auxiliary (Cargo)"
 	plural "Auxiliaries"
 	sprite "ship/auxiliaryc"
+	engine -7 37
+	engine 6 39
 	thumbnail "thumbnail/auxiliaryc"
 	add attributes
 		"bunks" -112
 		"cargo space" 200
-	gun -12 -186
-	gun 12.5 -186
-	turret 0 -72 "Heavy Anti-Missile Turret"
+	gun -6 -19
+	gun 7 -19
+	turret 0 -19 "Heavy Anti-Missile Turret"
 	turret 0 -20
 	turret 0 32
-	turret 0 83 "Heavy Anti-Missile Turret"
+	turret 0 40 "Heavy Anti-Missile Turret"
 	bay "Fighter" 0 -72
 		"launch effect" "human internal"
 	bay "Fighter" 0 -20
@@ -289,20 +286,21 @@ ship "Auxiliary" "Auxiliary (Cargo)"
 		"launch effect" "human internal"
 	bay "Fighter" 0 83
 		"launch effect" "human internal"
-
 ship "Auxiliary" "Auxiliary (Transport)"
 	plural "Auxiliaries"
 	sprite "ship/auxiliaryt"
+	engine -6 28
+	engine 7 28
 	thumbnail "thumbnail/auxiliaryt"
 	add attributes
 		"bunks" 112
 		"cargo space" -200
-	gun -12 -186
-	gun 12.5 -186
-	turret 0 -74 "Heavy Anti-Missile Turret"
-	turret 0 -17
+	gun -6 -9
+	gun 6 -9
+	turret 0 -9 "Heavy Anti-Missile Turret"
+	turret 0 -8.5
 	turret 0 20
-	turret 0 78 "Heavy Anti-Missile Turret"
+	turret 0 30 "Heavy Anti-Missile Turret"
 	bay "Fighter" 0 -74
 		"launch effect" "human internal"
 	bay "Fighter" 0 -17
@@ -313,7 +311,6 @@ ship "Auxiliary" "Auxiliary (Transport)"
 		"launch effect" "human internal"
 
 
-
 ship "Bactrian"
 	sprite "ship/bactrian"
 	thumbnail "thumbnail/bactrian"
@@ -322,7 +319,7 @@ ship "Bactrian"
 		licenses
 			City-Ship
 		category "Utility"
-		"cost" 17600000
+		"cost" 15840000
 		"shields" 17500
 		"hull" 8600
 		"required crew" 70
@@ -359,18 +356,18 @@ ship "Bactrian"
 		"X5200 Ion Steering"
 		"Hyperdrive"
 		
-	engine 18.5 232
-	engine -15 232
-	gun -9 -231.5
-	gun 13.5 -231.5 "Torpedo Launcher"
-	gun 36.5 -197 "Sidewinder Missile Launcher"
-	gun 42 -193 "Sidewinder Missile Launcher"
-	turret 37 -132.5 "Heavy Anti-Missile Turret"
-	turret -39 -39 "Heavy Laser Turret"
-	turret 31.5 -26 "Heavy Laser Turret"
-	turret -42.5 75 "Heavy Laser Turret"
-	turret 32.5 132 "Heavy Laser Turret"
-	turret -33.5 192.5 "Heavy Anti-Missile Turret"
+	engine 4 53
+	engine -4 55
+	gun -5 -48
+	gun 7 -48 "Torpedo Launcher"
+	gun 12 -48 "Sidewinder Missile Launcher"
+	gun 13 -47 "Sidewinder Missile Launcher"
+	turret 11 -48 "Heavy Anti-Missile Turret"
+	turret -19.5 -19.5 "Heavy Laser Turret"
+	turret 15.75 -13 "Heavy Laser Turret"
+	turret -15 34 "Heavy Laser Turret"
+	turret 10 50 "Heavy Laser Turret"
+	turret -11 49 "Heavy Anti-Missile Turret"
 	bay "Fighter" -43.5 -125
 		"launch effect" "human internal"
 	bay "Fighter" 53 -72.5
@@ -385,9 +382,8 @@ ship "Bactrian"
 	explode "large explosion" 45
 	explode "huge explosion" 30
 	"final explode" "final explosion large"
-	description "Romulan Warbird is a Utility in service with the Planetary Union, and is most often employed on support work that no warship wants and no freighter can do: towing, survey, salvage and the long, dull patrols between the interesting bits. A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch. She has been photographed more often than most ships of her size, usually by people who are about to ask her crew for a favour."
-	description "\tShe has never once been late on a scheduled jump, and the crew are quietly proud of it."
-
+	description "Yakar-class Battle Cruiser is a Utility in service with the Planetary Union, and is most often employed on support work that no warship wants and no freighter can do: towing, survey, salvage and the long, dull patrols between the interesting bits. A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch. She has been photographed more often than most ships of her size, usually by people who are about to ask her crew for a favour."
+	description "	She has never once been late on a scheduled jump, and the crew are quietly proud of it."
 
 
 ship "Barb"
@@ -396,7 +392,7 @@ ship "Barb"
 	"administrative cost" 0
 	attributes
 		category "Fighter"
-		"cost" 50000
+		"cost" 62000
 		"shields" 800
 		"hull" 200
 		"required crew" 1
@@ -422,17 +418,16 @@ ship "Barb"
 
 		"X1050 Ion Engines"
 		
-	engine 9 25
-	engine -8 25
-	gun -7.5 -24.5 "Energy Blaster"
+	engine 8 24
+	engine -8 26
+	gun -7.5 -20 "Energy Blaster"
 	turret 9.5 8.5 "Blaster Turret"
 	leak "leak" 60 50
 	explode "tiny explosion" 15
 	explode "small explosion" 5
-	description "Romulan Scout is a Fighter that has been in continuous service with the Union for the better part of a century, most often on carrier-based strike work, launched in wings from the Union's larger hulls. Her armament is all Union pattern: plasma cannon in the forward mounts and a point-defence turret to keep the small craft off her tail."
-	description "\tA Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch."
-	description "\tShe is a good ship, and the crews who fly her tend to stay with her."
-
+	description "Kakov-class Scout is a Fighter that has been in continuous service with the Union for the better part of a century, most often on carrier-based strike work, launched in wings from the Union's larger hulls. Her armament is all Union pattern: plasma cannon in the forward mounts and a point-defence turret to keep the small craft off her tail."
+	description "	A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch."
+	description "	She is a good ship, and the crews who fly her tend to stay with her."
 
 
 ship "Bastion"
@@ -441,7 +436,7 @@ ship "Bastion"
 	"administrative cost" 4
 	attributes
 		category "Medium Warship"
-		"cost" 3860000
+		"cost" 4246000
 		"shields" 8600
 		"hull" 5300
 		"required crew" 17
@@ -479,15 +474,15 @@ ship "Bastion"
 		"Impala Plasma Steering"
 		"Hyperdrive"
 		
-	engine 31.5 89.5
-	engine -31.5 89.5
+	engine -5 43
+	engine -16 65
 	gun -52.5 -0.5 "Heavy Rocket Launcher"
 	gun -52.5 -0.5 "Plasma Cannon"
 	gun 52.5 -0.5 "Heavy Rocket Launcher"
 	gun 52.5 -0.5 "Plasma Cannon"
 	turret 0 0.5 "Anti-Missile Turret"
 	turret -35.5 29.5 "Blaster Turret"
-	turret 35.5 29.5 "Blaster Turret"
+	turret 12 12 "Blaster Turret"
 	leak "leak" 40 50
 	leak "flame" 40 80
 	leak "big leak" 70 30
@@ -496,8 +491,7 @@ ship "Bastion"
 	explode "medium explosion" 30
 	explode "large explosion" 20
 	"final explode" "final explosion medium"
-	description "Cardassian Space Station is a Medium Warship in service with the Planetary Union, and is most often employed on escort and patrol work, convoy duty and the occasional show of force in disputed space. The hull is laid out around a single impulse spine, with the quantum drive mounted aft and a deflector array forward. Her captain will usually know her quirks by name, and will defend them."
-
+	description "Moclan Orbital Station is a Medium Warship in service with the Planetary Union, and is most often employed on escort and patrol work, convoy duty and the occasional show of force in disputed space. The hull is laid out around a single impulse spine, with the quantum drive mounted aft and a deflector array forward. Her captain will usually know her quirks by name, and will defend them."
 
 
 ship "Behemoth"
@@ -506,7 +500,7 @@ ship "Behemoth"
 	"administrative cost" 4
 	attributes
 		category "Heavy Freighter"
-		"cost" 10800000
+		"cost" 11340000
 		"shields" 7600
 		"hull" 6300
 		"required crew" 12
@@ -539,18 +533,18 @@ ship "Behemoth"
 		"X1100 Ion Reverse Thruster" 2
 		"Scram Drive"
 		
-	engine -34 143 0.8
-	engine 34 143 0.8
-	engine -56 148.5 0.6
-	engine 56 148.5 0.6
-	gun -47.5 -57.5
-	gun 47.5 -57.5
-	turret -31 -50 "Heavy Laser Turret"
-	turret 31 -50 "Heavy Anti-Missile Turret"
-	turret -47.5 33.5 "Heavy Laser Turret"
-	turret 47.5 33.5 "Heavy Laser Turret"
-	turret -22 66.5 "Heavy Anti-Missile Turret"
-	turret 22 66.5 "Heavy Laser Turret"
+	engine -7 51 0.8
+	engine 11 45 0.8
+	engine -18 47 0.6
+	engine 15 41 0.6
+	gun -23.75 -28.75
+	gun 23.75 -28.75
+	turret -15.5 -25 "Heavy Laser Turret"
+	turret 15.5 -25 "Heavy Anti-Missile Turret"
+	turret -23.75 16.75 "Heavy Laser Turret"
+	turret 23.75 16.75 "Heavy Laser Turret"
+	turret -11 33.25 "Heavy Anti-Missile Turret"
+	turret 11 33.25 "Heavy Laser Turret"
 	leak "leak" 30 50
 	leak "flame" 30 80
 	leak "big leak" 50 30
@@ -559,8 +553,7 @@ ship "Behemoth"
 	explode "large explosion" 35
 	explode "huge explosion" 20
 	"final explode" "final explosion large"
-	description "Borg Cube is a Heavy Freighter that has been in continuous service with the Union for the better part of a century, most often on the long bulk routes, moving ore, grain and prefabricated hull sections between the Union's industrial worlds. She was laid down in a Union yard and refitted twice since, and the second refit is the one that gave her the sensor suite she flies with now."
-
+	description "Kaylon Sphere (Capital) is a Heavy Freighter that has been in continuous service with the Union for the better part of a century, most often on the long bulk routes, moving ore, grain and prefabricated hull sections between the Union's industrial worlds. She was laid down in a Union yard and refitted twice since, and the second refit is the one that gave her the sensor suite she flies with now."
 
 
 ship "Berserker"
@@ -569,7 +562,7 @@ ship "Berserker"
 	"administrative cost" 1
 	attributes
 		category "Interceptor"
-		"cost" 520000
+		"cost" 598000
 		"shields" 2400
 		"hull" 900
 		"required crew" 1
@@ -600,19 +593,18 @@ ship "Berserker"
 		"X3200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -10 45
-	engine 10 45
+	engine -5 29
+	engine 5 28
 	gun -20 12 "Energy Blaster"
 	gun 20 12 "Energy Blaster"
-	gun -44 10 "Javelin Mini Pod"
-	gun 44 10 "Javelin Mini Pod"
+	gun -22 5 "Javelin Mini Pod"
+	gun 22 5 "Javelin Mini Pod"
 	leak "leak" 60 50
 	leak "flame" 80 80
 	explode "tiny explosion" 10
 	explode "small explosion" 15
 	"final explode" "final explosion small"
-	description "Borg Sphere is a Interceptor that has been in continuous service with the Union for the better part of a century, most often on the short, sharp work of closing with a target before it can bring its weapons to bear. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown."
-
+	description "Kaylon Construct (Assault) is a Interceptor that has been in continuous service with the Union for the better part of a century, most often on the short, sharp work of closing with a target before it can bring its weapons to bear. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown."
 
 
 ship "Blackbird"
@@ -621,7 +613,7 @@ ship "Blackbird"
 	"administrative cost" 1
 	attributes
 		category "Transport"
-		"cost" 2230000
+		"cost" 2342000
 		"shields" 4400
 		"hull" 900
 		"required crew" 3
@@ -654,8 +646,8 @@ ship "Blackbird"
 		"Impala Plasma Steering"
 		"Hyperdrive"
 		
-	engine -42.5 52
-	engine 42.5 52
+	engine -20 26
+	engine 21 23
 	turret -26 15 "Heavy Laser Turret"
 	turret 26 15 "Heavy Anti-Missile Turret"
 	leak "leak" 50 50
@@ -665,8 +657,7 @@ ship "Blackbird"
 	explode "medium explosion" 18
 	explode "large explosion" 2
 	"final explode" "final explosion small"
-	description "USS Discovery NCC-1031 is a Transport in service with the Planetary Union, and is most often employed on moving passengers and cargo between Union worlds, and for the long routes where a jump drive is not worth the mass. She carries a shuttlebay amidships, and the crew will tell you the shuttle is worth more than the ship in a pinch. She is the sort of ship that gets the job done and then goes home, which is all anyone asks of her."
-
+	description "Sagittarius-class Stealth Surveyor is a Transport in service with the Planetary Union, and is most often employed on moving passengers and cargo between Union worlds, and for the long routes where a jump drive is not worth the mass. She carries a shuttlebay amidships, and the crew will tell you the shuttle is worth more than the ship in a pinch. She is the sort of ship that gets the job done and then goes home, which is all anyone asks of her."
 
 
 ship "Bounder"
@@ -675,7 +666,7 @@ ship "Bounder"
 	"administrative cost" 1
 	attributes
 		category "Transport"
-		"cost" 1140000
+		"cost" 1197000
 		"shields" 2200
 		"hull" 700
 		"required crew" 1
@@ -705,17 +696,16 @@ ship "Bounder"
 		"X3200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -10 44
-	engine 10 44
-	turret -38 12 "Anti-Missile Turret"
-	turret 38 12 "Anti-Missile Turret"
+	engine -5 33
+	engine 5 33
+	turret -19 6 "Anti-Missile Turret"
+	turret 19 6 "Anti-Missile Turret"
 	leak "leak" 60 50
 	explode "tiny explosion" 10
 	explode "small explosion" 20
 	explode "medium explosion" 15
 	"final explode" "final explosion small"
-	description "Romulan D'Deridex is one of the older Transport classes still flying under the Union flag, and is most often found on moving passengers and cargo between Union worlds, and for the long routes where a jump drive is not worth the mass. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
-
+	description "Kakov-class Raider is one of the older Transport classes still flying under the Union flag, and is most often found on moving passengers and cargo between Union worlds, and for the long routes where a jump drive is not worth the mass. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
 
 
 ship "Boxwing"
@@ -745,17 +735,16 @@ ship "Boxwing"
 
 		"X1050 Ion Engines"
 
-	engine 23 -1
-	engine -23 -1
-	engine 19 29
-	engine -19 29
+	engine 22 16
+	engine -24 14
+	engine 14 22
+	engine -14 22
 	leak "leak" 70 50
 	leak "flame" 50 80
 	explode "tiny explosion" 15
 	explode "small explosion" 5
-	description "Klingon Bird-of-Prey is one of the older Fighter classes still flying under the Union flag, and is most often found on carrier-based strike work, launched in wings from the Union's larger hulls. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking. Her captain will usually know her quirks by name, and will defend them."
-	description "\tOut in the black she is quiet company, and the mess deck is the best place on board for a conversation."
-
+	description "Moclan Kivala-class Escort is one of the older Fighter classes still flying under the Union flag, and is most often found on carrier-based strike work, launched in wings from the Union's larger hulls. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking. Her captain will usually know her quirks by name, and will defend them."
+	description "	Out in the black she is quiet company, and the mess deck is the best place on board for a conversation."
 
 ship "Bulk Freighter"
 	sprite "ship/bulk freighter"
@@ -763,7 +752,7 @@ ship "Bulk Freighter"
 	"administrative cost" 4
 	attributes
 		category "Heavy Freighter"
-		"cost" 11100000
+		"cost" 11655000
 		"shields" 4000
 		"hull" 7600
 		"required crew" 12
@@ -797,15 +786,15 @@ ship "Bulk Freighter"
 		"X1100 Ion Reverse Thruster"
 		"Scram Drive"
 		
-	engine -22 198
-	engine 22 198
-	gun -20 -175 "Sidewinder Missile Launcher"
-	gun 20 -175
-	turret -12 -155 "Laser Turret"
-	turret 12 -155 "Heavy Anti-Missile Turret"
+	engine -4 87
+	engine 9 86
+	gun -10 -78 "Sidewinder Missile Launcher"
+	gun 10 -78
+	turret -6 -77.5 "Laser Turret"
+	turret 6 -77.5 "Heavy Anti-Missile Turret"
 	turret 0 5 "Laser Turret"
-	turret -30 175 "Heavy Anti-Missile Turret"
-	turret 30 175 "Laser Turret"
+	turret -15 84 "Heavy Anti-Missile Turret"
+	turret 15 84 "Laser Turret"
 	leak "leak" 40 50
 	leak "flame" 30 80
 	leak "big leak" 50 30
@@ -814,9 +803,8 @@ ship "Bulk Freighter"
 	explode "large explosion" 35
 	explode "huge explosion" 20
 	"final explode" "final explosion large"
-	description "USS Constitution is one of the older Heavy Freighter classes still flying under the Union flag, and is most often found on the long bulk routes, moving ore, grain and prefabricated hull sections between the Union's industrial worlds. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
-	description "\tHer armament is all Union pattern: plasma cannon in the forward mounts and a point-defence turret to keep the small craft off her tail."
-
+	description "Olympus-class Heavy Cruiser is one of the older Heavy Freighter classes still flying under the Union flag, and is most often found on the long bulk routes, moving ore, grain and prefabricated hull sections between the Union's industrial worlds. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
+	description "	Her armament is all Union pattern: plasma cannon in the forward mounts and a point-defence turret to keep the small craft off her tail."
 
 
 ship "Bulwark"
@@ -825,7 +813,7 @@ ship "Bulwark"
 	"administrative cost" 5
 	attributes
 		category "Medium Warship"
-		"cost" 4360000
+		"cost" 4796000
 		"shields" 8000
 		"hull" 6500
 		"required crew" 19
@@ -864,12 +852,12 @@ ship "Bulwark"
 		"Impala Plasma Steering"
 		"Hyperdrive"
 		
-	engine 31.5 89.5
-	engine -31.5 89.5
-	gun -52.5 -0.5 "Heavy Rocket Launcher"
-	gun -52.5 -0.5 "Plasma Cannon"
-	gun 52.5 -0.5 "Heavy Rocket Launcher"
-	gun 52.5 -0.5 "Plasma Cannon"
+	engine 16 71
+	engine -16 72
+	gun -26.25 -0.25 "Heavy Rocket Launcher"
+	gun -26.25 -0.25 "Plasma Cannon"
+	gun 26.25 -0.25 "Heavy Rocket Launcher"
+	gun 26.25 -0.25 "Plasma Cannon"
 	turret 0 0.5 "Heavy Anti-Missile Turret"
 	turret -35.5 29.5 "Quad Blaster Turret"
 	turret 35.5 29.5 "Quad Blaster Turret"
@@ -880,19 +868,20 @@ ship "Bulwark"
 	explode "medium explosion" 40
 	explode "large explosion" 20
 	"final explode" "final explosion medium"
-	description "Klingon Vor'cha is one of the older Medium Warship classes still flying under the Union flag, and is most often found on escort and patrol work, convoy duty and the occasional show of force in disputed space. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown."
-
+	description "Moclan Dreadnought (Bulwark) is one of the older Medium Warship classes still flying under the Union flag, and is most often found on escort and patrol work, convoy duty and the occasional show of force in disputed space. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown."
 
 
 ship "Carrier"
 	sprite "ship/carrier"
+	engine -43 78
+	engine 42 78
 	thumbnail "thumbnail/carrier"
 	"administrative cost" 8
 	attributes
 		category "Heavy Warship"
 		licenses
 			"Navy Carrier"
-		"cost" 15200000
+		"cost" 16720000
 		"shields" 21400
 		"hull" 8300
 		"required crew" 111
@@ -935,12 +924,12 @@ ship "Carrier"
 		"X4200 Ion Steering"
 		"Hyperdrive"
 
-	engine -36.5 200 0.65
-	engine 36.5 200 0.65
-	gun -17.5 -176.5 "Torpedo Launcher"
-	gun 17.5 -176.5 "Torpedo Launcher"
-	gun -26 -167.5 "Meteor Missile Launcher"
-	gun 26 -167.5 "Meteor Missile Launcher"
+	engine -86 150
+	engine 84 152
+	gun -17.5 -146 "Torpedo Launcher"
+	gun 17.5 -146 "Torpedo Launcher"
+	gun -26 -146 "Meteor Missile Launcher"
+	gun 26 -146 "Meteor Missile Launcher"
 	turret 0 -49 "Heavy Laser Turret"
 	turret -22 22 "Heavy Anti-Missile Turret"
 	turret 22 22 "Heavy Anti-Missile Turret"
@@ -981,8 +970,7 @@ ship "Carrier"
 	explode "large explosion" 40
 	explode "huge explosion" 10
 	"final explode" "final explosion large"
-	description "USS Enterprise NCC-1701-D is one of the older Heavy Warship classes still flying under the Union flag, and is most often found on fleet actions and the defence of Union colonies, carrying the heaviest armament the service can mount on a hull this size. Her registry is carried on the port nacelle, in paint that has been renewed more often than the hull beneath it. She has been photographed more often than most ships of her size, usually by people who are about to ask her crew for a favour."
-
+	description "Spruance-class Carrier is one of the older Heavy Warship classes still flying under the Union flag, and is most often found on fleet actions and the defence of Union colonies, carrying the heaviest armament the service can mount on a hull this size. Her registry is carried on the port nacelle, in paint that has been renewed more often than the hull beneath it. She has been photographed more often than most ships of her size, usually by people who are about to ask her crew for a favour."
 
 
 ship "Class C Freighter"
@@ -991,7 +979,7 @@ ship "Class C Freighter"
 	"administrative cost" 5
 	attributes
 		category "Heavy Warship"
-		"cost" 13400000
+		"cost" 14740000
 		"shields" 13500
 		"hull" 7600
 		"required crew" 18
@@ -1031,15 +1019,15 @@ ship "Class C Freighter"
 		"A255 Atomic Steering"
 		"Scram Drive"
 		
-	engine -20 195.5
-	engine 20 195.5
-	gun -20 -175 "Sidewinder Missile Launcher"
-	gun 20 -175
-	turret -12 -155 "Quad Blaster Turret"
-	turret 12 -155 "Heavy Anti-Missile Turret"
+	engine -4 87
+	engine 9 86
+	gun -10 -78 "Sidewinder Missile Launcher"
+	gun 10 -78
+	turret -6 -77.5 "Quad Blaster Turret"
+	turret 6 -77.5 "Heavy Anti-Missile Turret"
 	turret 0 5 "Proton Turret"
-	turret 30 175 "Quad Blaster Turret"
-	turret -30 175 "Anti-Missile Turret"
+	turret 15 84 "Quad Blaster Turret"
+	turret -15 84 "Anti-Missile Turret"
 	bay "Drone" -66 -115 left
 		"launch effect" "human internal"
 	bay "Drone" -66 -65 left
@@ -1072,9 +1060,8 @@ ship "Class C Freighter"
 	explode "large explosion" 35
 	explode "huge explosion" 20
 	"final explode" "final explosion large"
-	description "Romulan Transport is a Heavy Warship of the Planetary Union, built for fleet actions and the defence of Union colonies, carrying the heaviest armament the service can mount on a hull this size. Her registry is carried on the port nacelle, in paint that has been renewed more often than the hull beneath it."
-	description "\tHer captain will usually know her quirks by name, and will defend them."
-
+	description "Krill Yakar-class Freighter is a Heavy Warship of the Planetary Union, built for fleet actions and the defence of Union colonies, carrying the heaviest armament the service can mount on a hull this size. Her registry is carried on the port nacelle, in paint that has been renewed more often than the hull beneath it."
+	description "	Her captain will usually know her quirks by name, and will defend them."
 
 
 ship "Clipper"
@@ -1114,8 +1101,8 @@ ship "Clipper"
 		"Greyhound Plasma Steering"
 		"Hyperdrive"
 		
-	engine -22 47
-	engine 22 47
+	engine -22 48
+	engine 22 48
 	gun -21.5 -18 "Javelin Mini Pod"
 	gun 21.5 -18 "Javelin Mini Pod"
 	gun -11 -8.5 "Beam Laser"
@@ -1126,8 +1113,7 @@ ship "Clipper"
 	explode "small explosion" 20
 	explode "medium explosion" 10
 	"final explode" "final explosion small"
-	description "USS Excelsior NCC-2000 is a Union Light Freighter, designed around short-haul trade along the busy Union corridors, and for operators who need a hold that will fit a small dock. Her armament is all Union pattern: plasma cannon in the forward mounts and a point-defence turret to keep the small craft off her tail. The shipyards that built her are still turning out hulls to the same plan, which is either a compliment to the design or an admission that nobody has thought of a better one."
-
+	description "Union Clipper (Olympus) is a Union Light Freighter, designed around short-haul trade along the busy Union corridors, and for operators who need a hold that will fit a small dock. Her armament is all Union pattern: plasma cannon in the forward mounts and a point-defence turret to keep the small craft off her tail. The shipyards that built her are still turning out hulls to the same plan, which is either a compliment to the design or an admission that nobody has thought of a better one."
 
 
 ship "Combat Drone"
@@ -1138,7 +1124,7 @@ ship "Combat Drone"
 		category "Drone"
 		licenses
 			Navy
-		"cost" 63000
+		"cost" 88000
 		"hull" 700
 		"automaton" 1
 		"mass" 20
@@ -1161,13 +1147,12 @@ ship "Combat Drone"
 		"X1700 Ion Thruster"
 		"X1200 Ion Steering"
 		
-	engine -8.5 28.5 0.9
-	engine 8.5 28.5 0.9
-	gun 0 -29 "Beam Laser"
+	engine -4 18 0.9
+	engine 4 17 0.9
+	gun 0 1 "Beam Laser"
 	explode "tiny explosion" 15
-	description "Borg Probe is a Drone that has been in continuous service with the Union for the better part of a century, most often on unmanned survey, escort and target-practice work, controlled from a tender ship. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown. The Union Navy keeps a file on every hull of this class, and the file is mostly complaints about the wiring."
-	description "\tShe is the sort of ship that gets the job done and then goes home, which is all anyone asks of her."
-
+	description "Kaylon Surveillance Construct is a Drone that has been in continuous service with the Union for the better part of a century, most often on unmanned survey, escort and target-practice work, controlled from a tender ship. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown. The Union Navy keeps a file on every hull of this class, and the file is mostly complaints about the wiring."
+	description "	She is the sort of ship that gets the job done and then goes home, which is all anyone asks of her."
 
 
 ship "Container Transport"
@@ -1176,7 +1161,7 @@ ship "Container Transport"
 	"administrative cost" 4
 	attributes
 		category "Heavy Freighter"
-		"cost" 9200000
+		"cost" 9660000
 		"shields" 3500
 		"hull" 8000
 		"required crew" 6
@@ -1210,15 +1195,15 @@ ship "Container Transport"
 		"X1100 Ion Reverse Thruster"
 		"Scram Drive"
 		
-	engine -20 195.5
-	engine 20 195.5
-	gun -23.5 -182 "Sidewinder Missile Launcher"
-	gun 23.5 -182
+	engine -25 96
+	engine 6 83
+	gun -11.75 -91 "Sidewinder Missile Launcher"
+	gun 11.75 -91
 	turret 0 -90.5 "Laser Turret"
 	turret 0 -40.5 "Heavy Anti-Missile Turret"
 	turret 0 9.5 "Laser Turret"
 	turret 0 59.5 "Heavy Anti-Missile Turret"
-	turret 0 109 "Laser Turret"
+	turret 0 54.5 "Laser Turret"
 	leak "leak" 40 50
 	leak "flame" 30 80
 	leak "big leak" 50 30
@@ -1228,8 +1213,7 @@ ship "Container Transport"
 	explode "huge explosion" 20
 	"final explode" "final explosion large"
 	description "Planetary Union Heavy Freighter is a Heavy Freighter of the Planetary Union, built for the long bulk routes, moving ore, grain and prefabricated hull sections between the Union's industrial worlds. Her armament is all Union pattern: plasma cannon in the forward mounts and a point-defence turret to keep the small craft off her tail. She is a good ship, and the crews who fly her tend to stay with her."
-	description "\tHer shuttlebay door sticks in wet weather, and the crew have learned to live with it."
-
+	description "	Her shuttlebay door sticks in wet weather, and the crew have learned to live with it."
 
 
 ship "Corvette"
@@ -1238,7 +1222,7 @@ ship "Corvette"
 	"administrative cost" 2
 	attributes
 		category "Medium Warship"
-		"cost" 4400000
+		"cost" 4840000
 		"shields" 6800
 		"hull" 800
 		"required crew" 8
@@ -1275,14 +1259,14 @@ ship "Corvette"
 		"X3200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -11.5 119
-	engine 11.5 119
-	gun -11.5 -68.5 "Heavy Laser"
-	gun 11.5 -68.5 "Heavy Laser"
+	engine -5 59
+	engine 4 58
+	gun -5.75 -34.25 "Heavy Laser"
+	gun 5.75 -34.25 "Heavy Laser"
 	gun -26 -8 "Sidewinder Missile Launcher"
 	gun 26 -8 "Sidewinder Missile Launcher"
 	turret 0 -10 "Heavy Laser Turret"
-	turret 0 76 "Anti-Missile Turret"
+	turret 0 38 "Anti-Missile Turret"
 	leak "leak" 40 50
 	leak "flame" 50 80
 	leak "big leak" 90 30
@@ -1291,8 +1275,7 @@ ship "Corvette"
 	explode "medium explosion" 24
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
-	description "USS Enterprise NCC-1701-A is a Medium Warship of the Planetary Union, built for escort and patrol work, convoy duty and the occasional show of force in disputed space. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown."
-
+	description "Xelayan Corvette (Vorak) is a Medium Warship of the Planetary Union, built for escort and patrol work, convoy duty and the occasional show of force in disputed space. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown."
 
 
 ship "Cruiser"
@@ -1303,7 +1286,7 @@ ship "Cruiser"
 		category "Heavy Warship"
 		licenses
 			"Navy Cruiser"
-		"cost" 11200000
+		"cost" 12320000
 		"shields" 19600
 		"hull" 6400
 		"required crew" 81
@@ -1342,10 +1325,10 @@ ship "Cruiser"
 		"X4200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -28 154 0.95
-	engine 28 154 0.95
-	engine -52 151 0.75
-	engine 52 151 0.75
+	engine -13 77 0.95
+	engine 14 78 0.95
+	engine -27 74 0.75
+	engine 29 74 0.75
 	gun -30 -55 "Particle Cannon"
 	gun 30 -55 "Particle Cannon"
 	gun -40.5 -52 "Particle Cannon"
@@ -1373,8 +1356,7 @@ ship "Cruiser"
 	explode "large explosion" 40
 	explode "huge explosion" 10
 	"final explode" "final explosion large"
-	description "USS Excelsior NCC-2000-B is a Heavy Warship that has been in continuous service with the Union for the better part of a century, most often on fleet actions and the defence of Union colonies, carrying the heaviest armament the service can mount on a hull this size. Her armament is all Union pattern: plasma cannon in the forward mounts and a point-defence turret to keep the small craft off her tail."
-
+	description "Calivon Destroyer (Zoo) is a Heavy Warship that has been in continuous service with the Union for the better part of a century, most often on fleet actions and the defence of Union colonies, carrying the heaviest armament the service can mount on a hull this size. Her armament is all Union pattern: plasma cannon in the forward mounts and a point-defence turret to keep the small craft off her tail."
 
 
 ship "Cutthroat"
@@ -1383,7 +1365,7 @@ ship "Cutthroat"
 	"administrative cost" 1
 	attributes
 		category "Light Warship"
-		"cost" 1100000
+		"cost" 1210000
 		"shields" 3000
 		"hull" 1000
 		"required crew" 3
@@ -1415,10 +1397,10 @@ ship "Cutthroat"
 		"Volcano Afterburner"
 		"Hyperdrive"
 		
-	engine -22 47
-	engine 22 47
-	engine -13 43.5 .7
-	engine 13 43.5 .7
+	engine -8 24
+	engine 8 24
+	engine -7 27 .7
+	engine 6 31 .7
 	gun -21.5 -18 "Gatling Gun"
 	gun 21.5 -18 "Gatling Gun"
 	gun -11 -8.5 "Gatling Gun"
@@ -1432,14 +1414,13 @@ ship "Cutthroat"
 	description "Krill Cutthroat is a Light Warship in service with the Planetary Union, and is most often employed on system patrol and customs work, and as a fast response vessel for the Union Navy. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown."
 
 
-
 ship "Dagger"
 	sprite "ship/dagger"
 	thumbnail "thumbnail/dagger"
 	"administrative cost" 0
 	attributes
 		category "Fighter"
-		"cost" 129000
+		"cost" 161000
 		"shields" 1000
 		"hull" 300
 		"required crew" 1
@@ -1468,17 +1449,16 @@ ship "Dagger"
 		"A120 Atomic Thruster"
 		"X1200 Ion Steering"
 		
-	engine -8 34
-	engine 8 34
-	gun 0 -35 "Beam Laser"
+	engine -4 38
+	engine 4 35
+	gun 0 -17.5 "Beam Laser"
 	gun -11 -21 "Javelin Mini Pod"
 	gun 11 -21 "Javelin Mini Pod"
 	leak "leak" 60 50
 	explode "tiny explosion" 15
 	explode "small explosion" 5
-	description "USS Defiant NX-74205-B is a Union Fighter, designed around carrier-based strike work, launched in wings from the Union's larger hulls. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown. Her captain will usually know her quirks by name, and will defend them."
-	description "\tShe is the sort of ship that gets the job done and then goes home, which is all anyone asks of her."
-
+	description "Leviathan-class Interceptor is a Union Fighter, designed around carrier-based strike work, launched in wings from the Union's larger hulls. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown. Her captain will usually know her quirks by name, and will defend them."
+	description "	She is the sort of ship that gets the job done and then goes home, which is all anyone asks of her."
 
 
 ship "Dreadnought"
@@ -1489,7 +1469,7 @@ ship "Dreadnought"
 		category "Heavy Warship"
 		licenses
 			"Militia"
-		"cost" 11900000
+		"cost" 13090000
 		"shields" 18100
 		"hull" 7300
 		"required crew" 84
@@ -1526,17 +1506,17 @@ ship "Dreadnought"
 		"Orca Plasma Steering"
 		"Hyperdrive"
 		
-	engine -25.5 173.5
-	engine 25.5 173.5
-	gun -9.5 -186 "Torpedo Launcher"
-	gun 9.5 -186 "Torpedo Launcher"
-	gun -18.5 -173.5 "Torpedo Launcher"
-	gun 18.5 -173.5 "Torpedo Launcher"
-	turret 0 -99.5 "Plasma Turret"
-	turret -39 -63.5 "Heavy Anti-Missile Turret"
-	turret 39 -63.5 "Heavy Anti-Missile Turret"
-	turret -39 107.5 "Plasma Turret"
-	turret 39 107.5 "Plasma Turret"
+	engine 0 73
+	engine 8 72
+	gun -5 -54 "Torpedo Launcher"
+	gun 5 -54 "Torpedo Launcher"
+	gun -4 -54 "Torpedo Launcher"
+	gun 9 -54 "Torpedo Launcher"
+	turret 0 -49.75 "Plasma Turret"
+	turret -19.5 -31.75 "Heavy Anti-Missile Turret"
+	turret 19.5 -31.75 "Heavy Anti-Missile Turret"
+	turret -9.75 26.875 "Plasma Turret"
+	turret 19.5 53.75 "Plasma Turret"
 	leak "leak" 40 50
 	leak "flame" 20 80
 	leak "big leak" 80 30
@@ -1548,7 +1528,6 @@ ship "Dreadnought"
 	"final explode" "final explosion large"
 	description "Moclan Dreadnought is one of the older Heavy Warship classes still flying under the Union flag, and is most often found on fleet actions and the defence of Union colonies, carrying the heaviest armament the service can mount on a hull this size. The hull is laid out around a single impulse spine, with the quantum drive mounted aft and a deflector array forward."
 
-
 ship "Dropship"
 	sprite "ship/dropship"
 	thumbnail "thumbnail/dropship"
@@ -1557,7 +1536,7 @@ ship "Dropship"
 		category "Fighter"
 		licenses
 			Navy
-		"cost" 91000
+		"cost" 114000
 		"shields" 600
 		"hull" 200
 		"required crew" 1
@@ -1585,16 +1564,15 @@ ship "Dropship"
 		"X1700 Ion Thruster"
 		"X1200 Ion Steering"
 	
-	engine 13 26
-	engine -13 26
-	gun 2 -27 "Beam Laser"
-	gun -2 -27 "Beam Laser"
+	engine 6 13
+	engine -7 13
+	gun 1 1 "Beam Laser"
+	gun -1 1 "Beam Laser"
 	leak "leak" 60 50
 	explode "tiny explosion" 15
 	explode "small explosion" 5
-	description "USS Voyager NCC-74656 is one of the older Fighter classes still flying under the Union flag, and is most often found on carrier-based strike work, launched in wings from the Union's larger hulls. A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch."
-	description "\tShe is the sort of ship that gets the job done and then goes home, which is all anyone asks of her."
-
+	description "Union Dropship (Assault) is one of the older Fighter classes still flying under the Union flag, and is most often found on carrier-based strike work, launched in wings from the Union's larger hulls. A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch."
+	description "	She is the sort of ship that gets the job done and then goes home, which is all anyone asks of her."
 
 
 ship "Enforcer"
@@ -1603,7 +1581,7 @@ ship "Enforcer"
 	"administrative cost" 1
 	attributes
 		category "Light Warship"
-		"cost" 490000
+		"cost" 539000
 		"shields" 2300
 		"hull" 1100
 		"required crew" 3
@@ -1633,7 +1611,7 @@ ship "Enforcer"
 		"X2200 Ion Steering"
 		"Hyperdrive"
 
-	engine 0 39
+	engine 0 66
 	gun -11 -52
 	gun 11 -52
 	gun -5.5 -48
@@ -1644,9 +1622,8 @@ ship "Enforcer"
 	explode "tiny explosion" 8
 	explode "small explosion" 12
 	explode "medium explosion" 4
-	description "USS Discovery NCC-1031 is a Light Warship that has been in continuous service with the Union for the better part of a century, most often on system patrol and customs work, and as a fast response vessel for the Union Navy. Her armament is all Union pattern: plasma cannon in the forward mounts and a point-defence turret to keep the small craft off her tail."
-	description "\tThe crew tend to describe her as 'sound', which is the highest praise a shipyard can buy."
-
+	description "Leviathan-class Enforcer is a Light Warship that has been in continuous service with the Union for the better part of a century, most often on system patrol and customs work, and as a fast response vessel for the Union Navy. Her armament is all Union pattern: plasma cannon in the forward mounts and a point-defence turret to keep the small craft off her tail."
+	description "	The crew tend to describe her as 'sound', which is the highest praise a shipyard can buy."
 
 
 ship "Falcon"
@@ -1655,7 +1632,7 @@ ship "Falcon"
 	"administrative cost" 5
 	attributes
 		category "Heavy Warship"
-		"cost" 10900000
+		"cost" 11990000
 		"shields" 12800
 		"hull" 3700
 		"required crew" 52
@@ -1693,12 +1670,12 @@ ship "Falcon"
 		"Impala Plasma Steering"
 		"Hyperdrive"
 		
-	engine -16.5 143
-	engine 16.5 143
-	gun -16 -86.5 "Plasma Cannon"
-	gun 16 -86.5 "Plasma Cannon"
-	gun -19 -76.5 "Torpedo Launcher"
-	gun 19 -76.5 "Torpedo Launcher"
+	engine -8 77
+	engine 8 78
+	gun -8 -43.25 "Plasma Cannon"
+	gun 8 -43.25 "Plasma Cannon"
+	gun -9.5 -38.25 "Torpedo Launcher"
+	gun 9.5 -38.25 "Torpedo Launcher"
 	turret -16 -29 "Heavy Anti-Missile Turret"
 	turret 16 -29 "Quad Blaster Turret"
 	turret -50 39.5 "Quad Blaster Turret"
@@ -1711,8 +1688,7 @@ ship "Falcon"
 	explode "medium explosion" 60
 	explode "large explosion" 40
 	"final explode" "final explosion medium"
-	description "USS Phoenix is a Heavy Warship in service with the Planetary Union, and is most often employed on fleet actions and the defence of Union colonies, carrying the heaviest armament the service can mount on a hull this size. A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch."
-
+	description "Sagittarius-class Scout is a Heavy Warship in service with the Planetary Union, and is most often employed on fleet actions and the defence of Union colonies, carrying the heaviest armament the service can mount on a hull this size. A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch."
 
 
 ship "Finch"
@@ -1722,7 +1698,7 @@ ship "Finch"
 	"administrative cost" 0
 	attributes
 		category "Fighter"
-		"cost" 126000
+		"cost" 158000
 		"shields" 1100
 		"hull" 200
 		"required crew" 1
@@ -1751,17 +1727,16 @@ ship "Finch"
 		"Chipmunk Plasma Thruster"
 		"Chipmunk Plasma Steering"
 		
-	engine -5 32
-	engine 5 32
-	gun 0 -31.5 "Beam Laser"
+	engine -3 39
+	engine 2 40
+	gun 0 -15.75 "Beam Laser"
 	gun -7 -14 "Javelin Mini Pod"
 	gun 7 -14 "Javelin Mini Pod"
 	leak "flame" 60 80
 	explode "tiny explosion" 15
 	explode "small explosion" 5
-	description "USS Enterprise NCC-1701-C is a Union Fighter, designed around carrier-based strike work, launched in wings from the Union's larger hulls. The hull is laid out around a single impulse spine, with the quantum drive mounted aft and a deflector array forward. Her captain will usually know her quirks by name, and will defend them."
-	description "\tA Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch."
-
+	description "Union Light Courier is a Union Fighter, designed around carrier-based strike work, launched in wings from the Union's larger hulls. The hull is laid out around a single impulse spine, with the quantum drive mounted aft and a deflector array forward. Her captain will usually know her quirks by name, and will defend them."
+	description "	A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch."
 
 
 ship "Firebird"
@@ -1770,7 +1745,7 @@ ship "Firebird"
 	"administrative cost" 3
 	attributes
 		category "Medium Warship"
-		"cost" 3700000
+		"cost" 4070000
 		"shields" 5800
 		"hull" 3400
 		"required crew" 7
@@ -1805,10 +1780,10 @@ ship "Firebird"
 		"X3200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -31.5 67
-	engine 31.5 67
-	gun -27 -28 "Particle Cannon"
-	gun 27 -28 "Particle Cannon"
+	engine -16 73
+	engine 16 73
+	gun -13.5 -14 "Particle Cannon"
+	gun 13.5 -14 "Particle Cannon"
 	gun -38 -13 "Meteor Missile Launcher"
 	gun 38 -13 "Meteor Missile Launcher"
 	turret 0 -38 "Anti-Missile Turret"
@@ -1820,8 +1795,7 @@ ship "Firebird"
 	explode "medium explosion" 24
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
-	description "USS Enterprise NCC-1701-D is a Medium Warship that has been in continuous service with the Union for the better part of a century, most often on escort and patrol work, convoy duty and the occasional show of force in disputed space. Her registry is carried on the port nacelle, in paint that has been renewed more often than the hull beneath it. She has been photographed more often than most ships of her size, usually by people who are about to ask her crew for a favour."
-
+	description "Spruance-class Carrier (Firebird) is a Medium Warship that has been in continuous service with the Union for the better part of a century, most often on escort and patrol work, convoy duty and the occasional show of force in disputed space. Her registry is carried on the port nacelle, in paint that has been renewed more often than the hull beneath it. She has been photographed more often than most ships of her size, usually by people who are about to ask her crew for a favour."
 
 
 ship "Flivver"
@@ -1830,7 +1804,7 @@ ship "Flivver"
 	"administrative cost" 1
 	attributes
 		category "Transport"
-		"cost" 180000
+		"cost" 189000
 		"shields" 1400
 		"hull" 200
 		"required crew" 1
@@ -1860,15 +1834,14 @@ ship "Flivver"
 		"X1100 Ion Reverse Thruster"
 		"Hyperdrive"
 		
-	engine -16.5 26
-	engine 16.5 26
-	gun -6 -35.5
-	gun 6 -35.5
+	engine -7 13
+	engine 6 13
+	gun -3 1
+	gun 3 1
 	leak "leak" 60 50
 	explode "tiny explosion" 10
 	explode "small explosion" 10
-	description "USS Enterprise NCC-1701-E is a Transport in service with the Planetary Union, and is most often employed on moving passengers and cargo between Union worlds, and for the long routes where a jump drive is not worth the mass. She was laid down in a Union yard and refitted twice since, and the second refit is the one that gave her the sensor suite she flies with now."
-
+	description "Union Flivver (Runabout) is a Transport in service with the Planetary Union, and is most often employed on moving passengers and cargo between Union worlds, and for the long routes where a jump drive is not worth the mass. She was laid down in a Union yard and refitted twice since, and the second refit is the one that gave her the sensor suite she flies with now."
 
 
 ship "Freighter"
@@ -1908,9 +1881,9 @@ ship "Freighter"
 		"X1100 Ion Reverse Thruster"
 		"Scram Drive"
 		
-	engine -7.5 92
-	engine 7.5 92
-	turret 0 -64 "Blaster Turret"
+	engine -4 51
+	engine 4 53
+	turret 0 -32 "Blaster Turret"
 	turret 0 -4.5 "Heavy Anti-Missile Turret"
 	turret 0 64.5 "Blaster Turret"
 	leak "leak" 60 50
@@ -1919,9 +1892,8 @@ ship "Freighter"
 	explode "small explosion" 30
 	explode "medium explosion" 20
 	"final explode" "final explosion small"
-	description "USS Constitution is a Light Freighter in service with the Planetary Union, and is most often employed on short-haul trade along the busy Union corridors, and for operators who need a hold that will fit a small dock. A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch. She has never once been late on a scheduled jump, and the crew are quietly proud of it."
-	description "\tHer deflector array was upgraded twice in the last decade, and the chief engineer will happily explain why both upgrades were necessary."
-
+	description "Calivon Freighter (Zoo) is a Light Freighter in service with the Planetary Union, and is most often employed on short-haul trade along the busy Union corridors, and for operators who need a hold that will fit a small dock. A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch. She has never once been late on a scheduled jump, and the crew are quietly proud of it."
+	description "	Her deflector array was upgraded twice in the last decade, and the chief engineer will happily explain why both upgrades were necessary."
 
 
 ship "Frigate"
@@ -1932,7 +1904,7 @@ ship "Frigate"
 		category "Medium Warship"
 		licenses
 			Navy
-		"cost" 5200000
+		"cost" 5720000
 		"shields" 8000
 		"hull" 2500
 		"required crew" 21
@@ -1970,12 +1942,12 @@ ship "Frigate"
 		"X3200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -26 96.5
-	engine 26 96.5
-	gun -11 -84.5 "Particle Cannon"
-	gun 11 -84.5 "Particle Cannon"
-	gun -11 -84.5 "Torpedo Launcher"
-	gun 11 -84.5 "Torpedo Launcher"
+	engine -13 85
+	engine 13 85
+	gun -5.5 -42.25 "Particle Cannon"
+	gun 5.5 -42.25 "Particle Cannon"
+	gun -5.5 -42.25 "Torpedo Launcher"
+	gun 5.5 -42.25 "Torpedo Launcher"
 	turret 0 -37.5 "Anti-Missile Turret"
 	turret -15.5 -12.5 "Blaster Turret"
 	turret 15.5 -12.5 "Blaster Turret"
@@ -1987,8 +1959,7 @@ ship "Frigate"
 	explode "medium explosion" 24
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
-	description "USS Enterprise NCC-1701-F is a Medium Warship of the Planetary Union, built for escort and patrol work, convoy duty and the occasional show of force in disputed space. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
-
+	description "Calivon Frigate (Zoo) is a Medium Warship of the Planetary Union, built for escort and patrol work, convoy duty and the occasional show of force in disputed space. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
 
 
 ship "Fury"
@@ -1998,7 +1969,7 @@ ship "Fury"
 	"administrative cost" 1
 	attributes
 		category "Interceptor"
-		"cost" 490000
+		"cost" 564000
 		"shields" 2000
 		"hull" 400
 		"required crew" 1
@@ -2028,21 +1999,20 @@ ship "Fury"
 		"X2200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -11 35 0.8
-	engine 11 35 0.8
-	engine -18 37 0.6
-	engine 18 37 0.6
-	gun -11 -28
-	gun 11 -28
-	gun -17 -19.5
-	gun 17 -19.5
-	gun -5.5 -33
-	gun 5.5 -33
+	engine -6 27 0.8
+	engine 5 28 0.8
+	engine -9 22 0.6
+	engine 9 25 0.6
+	gun -5.5 -14
+	gun 5.5 -14
+	gun -8.5 -9.75
+	gun 8.5 -9.75
+	gun -2.75 -16.5
+	gun 2.75 -16.5
 	leak "flame" 50 80
 	explode "tiny explosion" 10
 	explode "small explosion" 20
 	description "Kaylon Fury is a Union Interceptor, designed around the short, sharp work of closing with a target before it can bring its weapons to bear. She was laid down in a Union yard and refitted twice since, and the second refit is the one that gave her the sensor suite she flies with now. Her captain will usually know her quirks by name, and will defend them."
-
 
 
 ship "Gunboat"
@@ -2053,7 +2023,7 @@ ship "Gunboat"
 		category "Light Warship"
 		licenses
 			Navy
-		"cost" 3200000
+		"cost" 3520000
 		"shields" 5800
 		"hull" 1400
 		"required crew" 7
@@ -2088,8 +2058,8 @@ ship "Gunboat"
 		"X2200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -12 57.5 0.7
-	engine 12 57.5 0.7
+	engine -6 43 0.7
+	engine 6 38 0.7
 	gun -28.5 -27.5 "Heavy Laser"
 	gun 28.5 -27.5 "Heavy Laser"
 	turret 0 -1 "Heavy Laser Turret"
@@ -2099,8 +2069,7 @@ ship "Gunboat"
 	explode "small explosion" 20
 	explode "medium explosion" 15
 	"final explode" "final explosion small"
-	description "USS Enterprise NCC-1701-G is a Light Warship that has been in continuous service with the Union for the better part of a century, most often on system patrol and customs work, and as a fast response vessel for the Union Navy. She carries a shuttlebay amidships, and the crew will tell you the shuttle is worth more than the ship in a pinch. The Union keeps a dozen or so of this class in service at any given time."
-
+	description "Leviathan-class Gunboat is a Light Warship that has been in continuous service with the Union for the better part of a century, most often on system patrol and customs work, and as a fast response vessel for the Union Navy. She carries a shuttlebay amidships, and the crew will tell you the shuttle is worth more than the ship in a pinch. The Union keeps a dozen or so of this class in service at any given time."
 
 
 ship "Hauler"
@@ -2143,8 +2112,8 @@ ship "Hauler"
 		"Capybara Reverse Thruster"
 		"Hyperdrive"
 
-	engine -45 122.5
-	engine 45 122.5
+	engine -36 118
+	engine 32 120
 	gun -14.5 -92.5
 	gun 14.5 -92.5
 	turret -21.5 -48 "Quad Blaster Turret"
@@ -2162,14 +2131,13 @@ ship "Hauler"
 	description "Planetary Union Transport is a Union Light Freighter, designed around short-haul trade along the busy Union corridors, and for operators who need a hold that will fit a small dock. A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch."
 
 
-
 ship "Hauler II"
 	sprite "ship/hauler ii"
 	thumbnail "thumbnail/hauler ii"
 	"administrative cost" 2
 	attributes
 		category "Heavy Freighter"
-		"cost" 2340000
+		"cost" 2457000
 		"shields" 2900
 		"hull" 5200
 		"required crew" 3
@@ -2205,14 +2173,14 @@ ship "Hauler II"
 		"Capybara Reverse Thruster"
 		"Hyperdrive"
 		
-	engine -45 159.5
-	engine 45 159.5
-	gun -14.5 -129.5
-	gun 14.5 -129.5
-	turret -21.5 -84.5 "Quad Blaster Turret"
-	turret 21.5 -84.5 "Heavy Anti-Missile Turret"
-	turret -18.5 115.5 "Heavy Anti-Missile Turret"
-	turret 18.5 115.5 "Quad Blaster Turret"
+	engine -29 72
+	engine 28 73
+	gun -7.25 -64.75
+	gun 7.25 -64.75
+	turret -10.75 -42.25 "Quad Blaster Turret"
+	turret 10.75 -42.25 "Heavy Anti-Missile Turret"
+	turret -9.25 57.75 "Heavy Anti-Missile Turret"
+	turret 9.25 57.75 "Quad Blaster Turret"
 	leak "leak" 60 50
 	leak "flame" 40 80
 	leak "big leak" 80 30
@@ -2224,14 +2192,13 @@ ship "Hauler II"
 	description "Planetary Union Heavy Transport is a Heavy Freighter of the Planetary Union, built for the long bulk routes, moving ore, grain and prefabricated hull sections between the Union's industrial worlds. The hull is laid out around a single impulse spine, with the quantum drive mounted aft and a deflector array forward."
 
 
-
 ship "Hauler III"
 	sprite "ship/hauler iii"
 	thumbnail "thumbnail/hauler iii"
 	"administrative cost" 2
 	attributes
 		category "Heavy Freighter"
-		"cost" 3260000
+		"cost" 3423000
 		"shields" 3300
 		"hull" 6700
 		"required crew" 3
@@ -2267,8 +2234,8 @@ ship "Hauler III"
 		"Capybara Reverse Thruster"
 		"Hyperdrive"
 
-	engine -45 196.5
-	engine 45 196.5
+	engine -36 186
+	engine 36 186
 	gun -14.5 -166.5
 	gun 14.5 -166.5
 	turret -21.5 -122 "Quad Blaster Turret"
@@ -2286,14 +2253,13 @@ ship "Hauler III"
 	description "Planetary Union Cargo is a Union Heavy Freighter, designed around the long bulk routes, moving ore, grain and prefabricated hull sections between the Union's industrial worlds. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
 
 
-
 ship "Hawk"
 	sprite "ship/hawk"
 	thumbnail "thumbnail/hawk"
 	"administrative cost" 1
 	attributes
 		category "Interceptor"
-		"cost" 670000
+		"cost" 770000
 		"shields" 2500
 		"hull" 500
 		"required crew" 1
@@ -2324,16 +2290,15 @@ ship "Hawk"
 		"Greyhound Plasma Steering"
 		"Hyperdrive"
 		
-	engine -23.5 41
-	engine 23.5 41
+	engine -12 25
+	engine 12 24
 	gun -8.5 -17.5
 	gun 8.5 -17.5
 	leak "leak" 60 50
 	explode "tiny explosion" 15
 	explode "small explosion" 5
 	"final explode" "final explosion small"
-	description "USS Enterprise NCC-1701-H is a Interceptor that has been in continuous service with the Union for the better part of a century, most often on the short, sharp work of closing with a target before it can bring its weapons to bear. She carries a shuttlebay amidships, and the crew will tell you the shuttle is worth more than the ship in a pinch. She is the sort of ship that gets the job done and then goes home, which is all anyone asks of her."
-
+	description "Sagittarius-class Interceptor is a Interceptor that has been in continuous service with the Union for the better part of a century, most often on the short, sharp work of closing with a target before it can bring its weapons to bear. She carries a shuttlebay amidships, and the crew will tell you the shuttle is worth more than the ship in a pinch. She is the sort of ship that gets the job done and then goes home, which is all anyone asks of her."
 
 
 ship "Headhunter"
@@ -2342,7 +2307,7 @@ ship "Headhunter"
 	"administrative cost" 1
 	attributes
 		category "Light Warship"
-		"cost" 1850000
+		"cost" 2035000
 		"shields" 3800
 		"hull" 700
 		"required crew" 2
@@ -2373,12 +2338,12 @@ ship "Headhunter"
 		"Greyhound Plasma Steering"
 		"Hyperdrive"
 	
-	engine -16 47
-	engine 16 47
-	gun -17.5 -17
-	gun 17.5 -17
-	gun -12 -25.5 "Heavy Laser"
-	gun 12 -25.5 "Heavy Laser"
+	engine -7 23
+	engine 7 25
+	gun -8.75 -8.5
+	gun 8.75 -8.5
+	gun -6 -12.75 "Heavy Laser"
+	gun 6 -12.75 "Heavy Laser"
 	turret 0 9 "Heavy Anti-Missile Turret"
 	leak "leak" 60 50
 	leak "flame" 80 80
@@ -2389,14 +2354,13 @@ ship "Headhunter"
 	description "Krill Headhunter is a Light Warship that has been in continuous service with the Union for the better part of a century, most often on system patrol and customs work, and as a fast response vessel for the Union Navy. Her registry is carried on the port nacelle, in paint that has been renewed more often than the hull beneath it."
 
 
-
 ship "Heavy Shuttle"
 	sprite "ship/heavy shuttle"
 	thumbnail "thumbnail/heavy shuttle"
 	"administrative cost" 1
 	attributes
 		category "Transport"
-		"cost" 470000
+		"cost" 494000
 		"shields" 700
 		"hull" 700
 		"required crew" 1
@@ -2423,15 +2387,14 @@ ship "Heavy Shuttle"
 		"X2200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -6.5 38.5
-	engine 6.5 38.5
-	gun -3 -38.5
-	gun 3 -38.5
+	engine -3 27
+	engine 3 29
+	gun -2 -12
+	gun 1 -12
 	leak "leak" 60 50
 	explode "tiny explosion" 10
 	explode "small explosion" 5
 	description "Planetary Union Shuttle is one of the older Transport classes still flying under the Union flag, and is most often found on moving passengers and cargo between Union worlds, and for the long routes where a jump drive is not worth the mass. A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch."
-
 
 
 ship "Hogshead"
@@ -2440,7 +2403,7 @@ ship "Hogshead"
 	"administrative cost" 2
 	attributes
 		category "Space Liner"
-		"cost" 3150000
+		"cost" 3465000
 		"shields" 3200
 		"hull" 1900
 		"required crew" 18
@@ -2474,8 +2437,8 @@ ship "Hogshead"
 		"Greyhound Plasma Steering"
 		"Hyperdrive"
 
-	engine 34 42
-	engine -34 42
+	engine 34 124
+	engine -34 122
 	gun -17.5 -79.5
 	gun 17.5 -79.5
 	turret 0 -44 "Heavy Anti-Missile Turret"
@@ -2487,9 +2450,8 @@ ship "Hogshead"
 	explode "medium explosion" 25
 	explode "large explosion" 10
 	"final explode" "final explosion medium"
-	description "USS Voyager NCC-74656-A is a Union Space Liner, designed around scheduled passenger service between the Union's older worlds. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
-	description "\tShe has never once been late on a scheduled jump, and the crew are quietly proud of it."
-
+	description "Union Tanker (Hogshead) is a Union Space Liner, designed around scheduled passenger service between the Union's older worlds. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
+	description "	She has never once been late on a scheduled jump, and the crew are quietly proud of it."
 
 
 ship "Jackal"
@@ -2498,7 +2460,7 @@ ship "Jackal"
 	"administrative cost" 1
 	attributes
 		category "Interceptor"
-		"cost" 320000
+		"cost" 368000
 		"shields" 1600
 		"hull" 500
 		"required crew" 1
@@ -2527,8 +2489,8 @@ ship "Jackal"
 		"Chipmunk Plasma Steering"
 		"Hyperdrive"
 
-	engine -10 35
-	engine 10 35
+	engine -10 42
+	engine 10 42
 	gun -17 -8.5
 	gun 17 -8.5
 	gun -25 -6
@@ -2538,8 +2500,7 @@ ship "Jackal"
 	explode "tiny explosion" 10
 	explode "small explosion" 10
 	"final explode" "final explosion small"
-	description "USS Defiant NX-74205-A is a Interceptor of the Planetary Union, built for the short, sharp work of closing with a target before it can bring its weapons to bear. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
-
+	description "Leviathan-class Raider is a Interceptor of the Planetary Union, built for the short, sharp work of closing with a target before it can bring its weapons to bear. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
 
 
 ship "Lance"
@@ -2548,7 +2509,7 @@ ship "Lance"
 	"administrative cost" 0
 	attributes
 		category "Fighter"
-		"cost" 93000
+		"cost" 116000
 		"shields" 800
 		"hull" 400
 		"required crew" 1
@@ -2577,16 +2538,15 @@ ship "Lance"
 		"X1700 Ion Thruster"
 		"X1200 Ion Steering"
 		
-	engine -14.5 30.5
-	engine 14.5 30.5
-	gun 0 -34 "Energy Blaster"
-	gun -13.5 -6.5 "Sidewinder Missile Pod"
-	gun 13.5 -6.5 "Sidewinder Missile Pod"
+	engine -6 14
+	engine 8 14
+	gun 0 2 "Energy Blaster"
+	gun -7 2 "Sidewinder Missile Pod"
+	gun 7 2 "Sidewinder Missile Pod"
 	explode "tiny explosion" 15
 	explode "small explosion" 5
-	description "USS Enterprise NCC-1701-I is a Fighter that has been in continuous service with the Union for the better part of a century, most often on carrier-based strike work, launched in wings from the Union's larger hulls. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown. Her mess deck runs on a coffee roster that the crew guard more jealously than the weapons locker."
-	description "\tThe Union's own manuals describe her as 'adequate', and her crews consider that a challenge."
-
+	description "Leviathan-class Lancer is a Fighter that has been in continuous service with the Union for the better part of a century, most often on carrier-based strike work, launched in wings from the Union's larger hulls. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown. Her mess deck runs on a coffee roster that the crew guard more jealously than the weapons locker."
+	description "	The Union's own manuals describe her as 'adequate', and her crews consider that a challenge."
 
 
 ship "Leviathan"
@@ -2595,7 +2555,7 @@ ship "Leviathan"
 	"administrative cost" 5
 	attributes
 		category "Heavy Warship"
-		"cost" 9800000
+		"cost" 10780000
 		"shields" 14400
 		"hull" 5000
 		"required crew" 43
@@ -2628,8 +2588,8 @@ ship "Leviathan"
 		"X4200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -24 126
-	engine 24 126
+	engine -17 58
+	engine 17 59
 	gun -37.5 -31.5 "Particle Cannon"
 	gun 37.5 -31.5 "Particle Cannon"
 	gun -49 -19.5 "Particle Cannon"
@@ -2649,14 +2609,13 @@ ship "Leviathan"
 	description "Calivon Leviathan is a Union Heavy Warship, designed around fleet actions and the defence of Union colonies, carrying the heaviest armament the service can mount on a hull this size. The hull is laid out around a single impulse spine, with the quantum drive mounted aft and a deflector array forward."
 
 
-
 ship "Mammoth"
 	sprite "ship/pirate mammoth"
 	thumbnail "thumbnail/pirate mammoth"
 	"administrative cost" 4
 	attributes
 		category "Utility"
-		"cost" 18800000
+		"cost" 16920000
 		"shields" 6200
 		"hull" 7400
 		"required crew" 18
@@ -2696,20 +2655,20 @@ ship "Mammoth"
 		"A375 Atomic Steering"
 		"Scram Drive"
 		
-	engine 17 147 0.8
-	engine -17 147 0.8
-	engine -34 143 0.8
-	engine 34 143 0.8
-	engine -56 148.5 0.6
-	engine 56 148.5 0.6
-	gun -47.5 -57.5
-	gun 47.5 -57.5
+	engine 8 81 0.8
+	engine -9 83 0.8
+	engine -17 80 0.8
+	engine 17 78 0.8
+	engine -21 73 0.6
+	engine 20 71 0.6
+	gun -23.75 -28.75
+	gun 23.75 -28.75
 	turret -31 -50 "Anti-Missile Turret"
 	turret 31 -50 "Anti-Missile Turret"
 	turret -14.5 0 "Quad Blaster Turret"
 	turret 14.5 0 "Quad Blaster Turret"
-	turret -47.5 33.5 "Proton Turret"
-	turret 47.5 33.5 "Proton Turret"
+	turret -23.75 16.75 "Proton Turret"
+	turret 23.75 16.75 "Proton Turret"
 	turret -22 66.5 "Anti-Missile Turret"
 	turret 22 66.5 "Anti-Missile Turret"
 	leak "leak" 40 50
@@ -2723,14 +2682,13 @@ ship "Mammoth"
 	description "Calivon Mammoth is one of the older Utility classes still flying under the Union flag, and is most often found on support work that no warship wants and no freighter can do: towing, survey, salvage and the long, dull patrols between the interesting bits. The hull is laid out around a single impulse spine, with the quantum drive mounted aft and a deflector array forward. She has never once been late on a scheduled jump, and the crew are quietly proud of it."
 
 
-
 ship "Manta"
 	sprite "ship/manta"
 	thumbnail "thumbnail/manta"
 	"administrative cost" 2
 	attributes
 		category "Medium Warship"
-		"cost" 3400000
+		"cost" 3740000
 		"shields" 5900
 		"hull" 1500
 		"required crew" 6
@@ -2763,14 +2721,14 @@ ship "Manta"
 		"X3200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -33 40
-	engine 33 40
-	gun -68.5 -33 "Torpedo Pod"
-	gun 68.5 -33 "Torpedo Pod"
-	gun -20 -31 "Particle Cannon"
-	gun 20 -31 "Particle Cannon"
-	gun -26.5 -30 "Particle Cannon"
-	gun 26.5 -30 "Particle Cannon"
+	engine -17 33
+	engine 16 35
+	gun -30 -16.5 "Torpedo Pod"
+	gun 30 -16.5 "Torpedo Pod"
+	gun -10 -15.5 "Particle Cannon"
+	gun 10 -15.5 "Particle Cannon"
+	gun -13.25 -15 "Particle Cannon"
+	gun 13.25 -15 "Particle Cannon"
 	leak "leak" 60 50
 	leak "flame" 40 80
 	explode "tiny explosion" 10
@@ -2780,14 +2738,13 @@ ship "Manta"
 	description "Calivon Manta is a Medium Warship that has been in continuous service with the Union for the better part of a century, most often on escort and patrol work, convoy duty and the occasional show of force in disputed space. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown. Most of her kind end their days as a training hulk in a Union dockyard, which is a fate she seems in no hurry to meet."
 
 
-
 ship "Mining Drone"
 	sprite "ship/mining drone"
 	thumbnail "thumbnail/mining drone"
 	"administrative cost" 0
 	attributes
 		category "Drone"
-		"cost" 58000
+		"cost" 81000
 		"hull" 300
 		"automaton" 1
 		"mass" 12
@@ -2810,12 +2767,11 @@ ship "Mining Drone"
 		"X1700 Ion Thruster"
 		"X1200 Ion Steering"
 		
-	engine 0 22 0.9
+	engine 0 40 0.9
 	gun 0 -22
 	explode "tiny explosion" 10
 	description "Mining Drone is a Union Drone, designed around unmanned survey, escort and target-practice work, controlled from a tender ship. She was laid down in a Union yard and refitted twice since, and the second refit is the one that gave her the sensor suite she flies with now."
-	description "\tThe crew tend to describe her as 'sound', which is the highest praise a shipyard can buy."
-
+	description "	The crew tend to describe her as 'sound', which is the highest praise a shipyard can buy."
 
 
 ship "Modified Argosy"
@@ -2825,7 +2781,7 @@ ship "Modified Argosy"
 	"administrative cost" 2
 	attributes
 		category "Light Warship"
-		"cost" 1960000
+		"cost" 2156000
 		"shields" 4800
 		"hull" 1900
 		"required crew" 5
@@ -2861,15 +2817,15 @@ ship "Modified Argosy"
 		"X3200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -25 93 0.6
-	engine -14 93 0.8
-	engine 14 93 0.8
-	engine 25 93 0.6
-	gun -22 -37 "Heavy Laser"
-	gun 22.5 -37 "Heavy Laser"
-	gun -22 -37 "Meteor Missile Launcher"
-	gun 22.5 -37 "Meteor Missile Launcher"
-	turret 0 -12.5 "Heavy Anti-Missile Turret"
+	engine -3 28 0.6
+	engine 0 29 0.8
+	engine 1 29 0.8
+	engine 3 28 0.6
+	gun -11 -8 "Heavy Laser"
+	gun 11 -8 "Heavy Laser"
+	gun -12 -8 "Meteor Missile Launcher"
+	gun 10 -8 "Meteor Missile Launcher"
+	turret 0 -6.25 "Heavy Anti-Missile Turret"
 	turret 0 9.5 "Heavy Laser Turret"
 	leak "leak" 70 50
 	leak "flame" 30 80
@@ -2881,14 +2837,13 @@ ship "Modified Argosy"
 	description "Modified Planetary Union Transport is a Union Light Warship, designed around system patrol and customs work, and as a fast response vessel for the Union Navy. Her armament is all Union pattern: plasma cannon in the forward mounts and a point-defence turret to keep the small craft off her tail. She is not fast, but she is honest, and that counts for a great deal on a long route."
 
 
-
 ship "Monitor"
 	sprite "ship/monitor"
 	thumbnail "thumbnail/monitor"
 	"administrative cost" 2
 	attributes
 		category "Medium Warship"
-		"cost" 2900000
+		"cost" 3190000
 		"shields" 4900
 		"hull" 2400
 		"required crew" 20
@@ -2922,11 +2877,11 @@ ship "Monitor"
 		"X3200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -20.5 92
-	engine 20.5 92
-	gun 0 -94.5 "Heavy Blaster"
-	gun -11 -86 "Heavy Blaster"
-	gun 11 -86 "Heavy Blaster"
+	engine -10 71
+	engine 10 67
+	gun 0 -47.25 "Heavy Blaster"
+	gun -5.5 -43 "Heavy Blaster"
+	gun 5.5 -43 "Heavy Blaster"
 	turret -17.5 -19.5 "Laser Turret"
 	turret 17.5 -19.5 "Laser Turret"
 	turret 0 17 "Anti-Missile Turret"
@@ -2939,8 +2894,7 @@ ship "Monitor"
 	explode "large explosion" 5
 	"final explode" "final explosion medium"
 	description "Moclan Monitor is a Medium Warship in service with the Planetary Union, and is most often employed on escort and patrol work, convoy duty and the occasional show of force in disputed space. Her armament is all Union pattern: plasma cannon in the forward mounts and a point-defence turret to keep the small craft off her tail."
-	description "\tThe deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown."
-
+	description "	The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown."
 
 
 ship "Mule"
@@ -2949,7 +2903,7 @@ ship "Mule"
 	"administrative cost" 3
 	attributes
 		category "Utility"
-		"cost" 4080000
+		"cost" 3672000
 		"shields" 5400
 		"hull" 4400
 		"required crew" 14
@@ -2987,14 +2941,14 @@ ship "Mule"
 		"X1100 Ion Reverse Thruster"
 		"Hyperdrive"
 		
-	engine 11 128
-	engine -8 128
-	gun -11 -125 "Sidewinder Missile Launcher"
-	gun 11 -125 "Sidewinder Missile Launcher"
+	engine 5 63
+	engine -4 64
+	gun -5.5 -62.5 "Sidewinder Missile Launcher"
+	gun 5.5 -62.5 "Sidewinder Missile Launcher"
 	turret -22 -53.5 "Heavy Laser Turret"
 	turret 19.5 -39 "Anti-Missile Turret"
 	turret 20 33 "Heavy Laser Turret"
-	turret -20.5 103.5 "Anti-Missile Turret"
+	turret -10.25 51.75 "Anti-Missile Turret"
 	bay "Fighter" -25 -25
 		"launch effect" "human internal"
 	leak "leak" 50 50
@@ -3007,14 +2961,13 @@ ship "Mule"
 	description "Planetary Union Mule is a Utility in service with the Planetary Union, and is most often employed on support work that no warship wants and no freighter can do: towing, survey, salvage and the long, dull patrols between the interesting bits. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking. Her captain will usually know her quirks by name, and will defend them."
 
 
-
 ship "Nest"
 	sprite "ship/nest"
 	thumbnail "thumbnail/nest"
 	"administrative cost" 2
 	attributes
 		category "Utility"
-		"cost" 2500000
+		"cost" 2250000
 		"shields" 2500
 		"hull" 3700
 		"required crew" 5
@@ -3048,14 +3001,14 @@ ship "Nest"
 		"Impala Plasma Steering"
 		"Hyperdrive"
 		
-	engine -45 122.5
-	engine 45 122.5
-	gun -14.5 -92.5
-	gun 14.5 -92.5
-	turret -21.5 -48 "Quad Blaster Turret"
-	turret 21.5 -48 "Heavy Anti-Missile Turret"
-	turret -18.5 78.5 "Heavy Anti-Missile Turret"
-	turret 18.5 78.5 "Quad Blaster Turret"
+	engine -14 53
+	engine 15 53
+	gun -7 -41
+	gun 7 -41
+	turret -10.75 -24 "Quad Blaster Turret"
+	turret 10.75 -24 "Heavy Anti-Missile Turret"
+	turret -9.25 39.25 "Heavy Anti-Missile Turret"
+	turret 9.25 39.25 "Quad Blaster Turret"
 	bay "Fighter" -47 12 under
 		"launch effect" "human external"
 	bay "Fighter" 47 12 under
@@ -3071,14 +3024,13 @@ ship "Nest"
 	description "Kaylon Nest is one of the older Utility classes still flying under the Union flag, and is most often found on support work that no warship wants and no freighter can do: towing, survey, salvage and the long, dull patrols between the interesting bits. A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch."
 
 
-
 ship "Nighthawk"
 	sprite "ship/pirate nighthawk"
 	thumbnail "thumbnail/pirate nighthawk"
 	"administrative cost" 2
 	attributes
 		category "Transport"
-		"cost" 2630000
+		"cost" 2762000
 		"shields" 4000
 		"hull" 1100
 		"required crew" 6
@@ -3114,13 +3066,13 @@ ship "Nighthawk"
 		"Impala Plasma Steering"
 		"Hyperdrive"
 		
-	engine -42.5 63 .8
-	engine 42.5 63 .8
-	engine -24 68 .6
-	engine 24 68 .6
+	engine -14 28 .8
+	engine 12 31 .8
+	engine -12 37 .6
+	engine 11 37 .6
 	turret 0 -6 "Quad Blaster Turret"
 	turret -26 15 "Anti-Missile Turret"
-	turret 26 15 "Anti-Missile Turret"
+	turret 13 7.5 "Anti-Missile Turret"
 	leak "leak" 40 50
 	leak "flame" 70 80
 	explode "tiny explosion" 20
@@ -3131,14 +3083,13 @@ ship "Nighthawk"
 	description "Krill Nighthawk is a Union Transport, designed around moving passengers and cargo between Union worlds, and for the long routes where a jump drive is not worth the mass. She was laid down in a Union yard and refitted twice since, and the second refit is the one that gave her the sensor suite she flies with now. The Union keeps a dozen or so of this class in service at any given time."
 
 
-
 ship "Osprey"
 	sprite "ship/osprey"
 	thumbnail "thumbnail/osprey"
 	"administrative cost" 3
 	attributes
 		category "Medium Warship"
-		"cost" 4200000
+		"cost" 4620000
 		"shields" 7200
 		"hull" 1600
 		"required crew" 9
@@ -3172,12 +3123,12 @@ ship "Osprey"
 		"Impala Plasma Steering"
 		"Hyperdrive"
 		
-	engine -42.5 62.5 .8
-	engine 42.5 62.5 .8
-	engine -16.5 105 .6
-	engine 16.5 105 .6
-	gun -9.5 -95.5 "Plasma Cannon"
-	gun 9.5 -95.5 "Plasma Cannon"
+	engine -21 38 .8
+	engine 21 38 .8
+	engine -8 53 .6
+	engine 8 54 .6
+	gun -4.75 -47.75 "Plasma Cannon"
+	gun 4.75 -47.75 "Plasma Cannon"
 	gun -25 -49.5 "Plasma Cannon"
 	gun 25 -49.5 "Plasma Cannon"
 	turret -15.5 -12 "Quad Blaster Turret"
@@ -3193,14 +3144,13 @@ ship "Osprey"
 	description "Planetary Union Scout is a Union Medium Warship, designed around escort and patrol work, convoy duty and the occasional show of force in disputed space. A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch. Most of her kind end their days as a training hulk in a Union dockyard, which is a fate she seems in no hurry to meet."
 
 
-
 ship "Protector"
 	sprite "ship/protector"
 	thumbnail "thumbnail/protector"
 	"administrative cost" 5
 	attributes
 		category "Heavy Warship"
-		"cost" 5500000
+		"cost" 6050000
 		"shields" 10000
 		"hull" 7800
 		"required crew" 30
@@ -3236,18 +3186,18 @@ ship "Protector"
 		"X3200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -12 122.5
-	engine 12 122.5
-	gun -17.5 -101 "Meteor Missile Launcher"
-	gun 17.5 -101 "Meteor Missile Launcher"
-	turret -48.5 -48.5 "Quad Blaster Turret"
-	turret 48.5 -48.5 "Quad Blaster Turret"
+	engine -6 73
+	engine 6 73
+	gun -8.75 -50.5 "Meteor Missile Launcher"
+	gun 8.75 -50.5 "Meteor Missile Launcher"
+	turret -24.25 -24.25 "Quad Blaster Turret"
+	turret 24.25 -24.25 "Quad Blaster Turret"
 	turret 0 -28.5 "Heavy Anti-Missile Turret"
 	turret -68.5 0 "Quad Blaster Turret"
 	turret 68.5 0 "Quad Blaster Turret"
 	turret 0 30 "Anti-Missile Turret"
-	turret -48.5 48.5 "Quad Blaster Turret"
-	turret 48.5 48.5 "Quad Blaster Turret"
+	turret -24.25 24.25 "Quad Blaster Turret"
+	turret 24.25 24.25 "Quad Blaster Turret"
 	leak "leak" 60 50
 	leak "flame" 20 80
 	explode "tiny explosion" 18
@@ -3258,14 +3208,13 @@ ship "Protector"
 	description "Moclan Protector is a Heavy Warship that has been in continuous service with the Union for the better part of a century, most often on fleet actions and the defence of Union colonies, carrying the heaviest armament the service can mount on a hull this size. The hull is laid out around a single impulse spine, with the quantum drive mounted aft and a deflector array forward. Her shuttlebay door sticks in wet weather, and the crew have learned to live with it."
 
 
-
 ship "Quicksilver"
 	sprite "ship/quicksilver"
 	thumbnail "thumbnail/quicksilver"
 	"administrative cost" 1
 	attributes
 		category "Light Warship"
-		"cost" 836000
+		"cost" 920000
 		"shields" 3000
 		"hull" 800
 		"required crew" 3
@@ -3294,16 +3243,15 @@ ship "Quicksilver"
 		"Greyhound Plasma Steering"
 		"Hyperdrive"
 		
-	engine -15.5 54
-	engine 15.5 54
+	engine -16 90
+	engine 16 90
 	gun -6 -39.5 "Particle Cannon"
 	gun 6 -39.5 "Particle Cannon"
 	leak "leak" 50 50
 	explode "tiny explosion" 12
 	explode "small explosion" 16
 	"final explode" "final explosion small"
-	description "USS Discovery NCC-1031-A is a Light Warship of the Planetary Union, built for system patrol and customs work, and as a fast response vessel for the Union Navy. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown. She is the sort of ship that gets the job done and then goes home, which is all anyone asks of her."
-
+	description "Leviathan-class Quicksilver is a Light Warship of the Planetary Union, built for system patrol and customs work, and as a fast response vessel for the Union Navy. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown. She is the sort of ship that gets the job done and then goes home, which is all anyone asks of her."
 
 
 ship "Rainmaker"
@@ -3314,7 +3262,7 @@ ship "Rainmaker"
 		category "Light Warship"
 		licenses
 			Navy
-		"cost" 1580000
+		"cost" 1738000
 		"shields" 3500
 		"hull" 1200
 		"required crew" 3
@@ -3348,10 +3296,10 @@ ship "Rainmaker"
 		"X2200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -11.5 44.5 0.4
-	engine 11.5 44.5 0.4
-	gun -7.5 -36.5 "Energy Blaster"
-	gun 7.5 -36.5 "Energy Blaster"
+	engine -6 36 0.4
+	engine 6 34 0.4
+	gun -3.75 -18.25 "Energy Blaster"
+	gun 3.75 -18.25 "Energy Blaster"
 	gun -27 8 "Meteor Missile Launcher"
 	gun 27 8 "Meteor Missile Launcher"
 	gun -22 8 "Meteor Missile Launcher"
@@ -3364,14 +3312,13 @@ ship "Rainmaker"
 	description "Planetary Union Weather is a Light Warship in service with the Planetary Union, and is most often employed on system patrol and customs work, and as a fast response vessel for the Union Navy. The hull is laid out around a single impulse spine, with the quantum drive mounted aft and a deflector array forward."
 
 
-
 ship "Raven"
 	sprite "ship/raven"
 	thumbnail "thumbnail/raven"
 	"administrative cost" 2
 	attributes
 		category "Light Warship"
-		"cost" 2200000
+		"cost" 2420000
 		"shields" 4700
 		"hull" 1400
 		"required crew" 6
@@ -3406,11 +3353,11 @@ ship "Raven"
 		"X3200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -9.5 63
-	engine 9.5 63
-	gun -13.5 -35.5 "Heavy Laser"
-	gun 13.5 -35.5 "Heavy Laser"
-	gun -21 -28 "Torpedo Launcher"
+	engine -5 43
+	engine 5 43
+	gun -6.75 -17.75 "Heavy Laser"
+	gun 6.75 -17.75 "Heavy Laser"
+	gun -10.5 -14 "Torpedo Launcher"
 	gun 21 -28 "Sidewinder Missile Launcher"
 	leak "leak" 60 50
 	leak "flame" 50 80
@@ -3422,14 +3369,13 @@ ship "Raven"
 	description "Krill Raven is a Light Warship that has been in continuous service with the Union for the better part of a century, most often on system patrol and customs work, and as a fast response vessel for the Union Navy. Her registry is carried on the port nacelle, in paint that has been renewed more often than the hull beneath it."
 
 
-
 ship "Roost"
 	sprite "ship/roost"
 	thumbnail "thumbnail/roost"
 	"administrative cost" 2
 	attributes
 		category "Utility"
-		"cost" 3000000
+		"cost" 2700000
 		"shields" 2900
 		"hull" 5200
 		"required crew" 7
@@ -3464,14 +3410,14 @@ ship "Roost"
 		"Impala Plasma Steering"
 		"Hyperdrive"
 		
-	engine -45 159.5
-	engine 45 159.5
-	gun -14.5 -129.5
-	gun 14.5 -129.5
-	turret -21.5 -84.5 "Quad Blaster Turret"
-	turret 21.5 -84.5 "Heavy Anti-Missile Turret"
-	turret -18.5 115.5 "Heavy Anti-Missile Turret"
-	turret 18.5 115.5 "Quad Blaster Turret"
+	engine -1 78
+	engine 1 77
+	gun -7 -58
+	gun 7 -58
+	turret -10.75 -42.25 "Quad Blaster Turret"
+	turret 10.75 -42.25 "Heavy Anti-Missile Turret"
+	turret -9.25 57.75 "Heavy Anti-Missile Turret"
+	turret 9.25 57.75 "Quad Blaster Turret"
 	bay "Fighter" -47 -24 under
 		"launch effect" "human external"
 	bay "Fighter" 47 -24 under
@@ -3491,14 +3437,13 @@ ship "Roost"
 	description "Kaylon Roost is a Utility of the Planetary Union, built for support work that no warship wants and no freighter can do: towing, survey, salvage and the long, dull patrols between the interesting bits. She carries a shuttlebay amidships, and the crew will tell you the shuttle is worth more than the ship in a pinch."
 
 
-
 ship "Saber"
 	sprite "ship/saber"
 	thumbnail "thumbnail/saber"
 	"administrative cost" 2
 	attributes
 		category "Medium Warship"
-		"cost" 2200000
+		"cost" 2420000
 		"shields" 4600
 		"hull" 2600
 		"required crew" 16
@@ -3531,7 +3476,7 @@ ship "Saber"
 		"X3200 Ion Steering"
 		"Hyperdrive"
 
-	engine 0 105
+	engine 0 108
 	gun -10.5 -105 "Beam Laser"
 	gun 0 -105 "Beam Laser"
 	gun 10.5 -105 "Beam Laser"
@@ -3546,8 +3491,7 @@ ship "Saber"
 	explode "medium explosion" 28
 	explode "large explosion" 10
 	"final explode" "final explosion medium"
-	description "USS Enterprise NCC-1701-J is a Medium Warship in service with the Planetary Union, and is most often employed on escort and patrol work, convoy duty and the occasional show of force in disputed space. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking. The crew tend to describe her as 'sound', which is the highest praise a shipyard can buy."
-
+	description "Leviathan-class Saber is a Medium Warship in service with the Planetary Union, and is most often employed on escort and patrol work, convoy duty and the occasional show of force in disputed space. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking. The crew tend to describe her as 'sound', which is the highest praise a shipyard can buy."
 
 
 ship "Scout"
@@ -3556,7 +3500,7 @@ ship "Scout"
 	"administrative cost" 1
 	attributes
 		category "Transport"
-		"cost" 850000
+		"cost" 892000
 		"shields" 2000
 		"hull" 400
 		"required crew" 1
@@ -3588,8 +3532,8 @@ ship "Scout"
 		"X3200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -7 40
-	engine 7 40
+	engine -4 36
+	engine 3 36
 	gun -18.5 -6 "Energy Blaster"
 	gun 18.5 -6 "Energy Blaster"
 	turret 0 -2.5 "Anti-Missile Turret"
@@ -3599,8 +3543,7 @@ ship "Scout"
 	leak "leak" 50 50
 	leak "flame" 60 80
 	"final explode" "final explosion small"
-	description "USS Discovery NCC-1031 is one of the older Transport classes still flying under the Union flag, and is most often found on moving passengers and cargo between Union worlds, and for the long routes where a jump drive is not worth the mass. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
-
+	description "Leviathan-class Scout is one of the older Transport classes still flying under the Union flag, and is most often found on moving passengers and cargo between Union worlds, and for the long routes where a jump drive is not worth the mass. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
 
 
 ship "Scrapper"
@@ -3609,7 +3552,7 @@ ship "Scrapper"
 	"administrative cost" 1
 	attributes
 		category "Interceptor"
-		"cost" 60000
+		"cost" 69000
 		"shields" 450
 		"hull" 520
 		"required crew" 1
@@ -3637,14 +3580,13 @@ ship "Scrapper"
 		"X2200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -6 30
-	engine 6 30
-	gun 0 -31
+	engine -3 17
+	engine 3 18
+	gun 0 -12
 	leak "leak" 60 50
 	explode "tiny explosion" 10
 	explode "small explosion" 5
 	description "Planetary Union Salvage is a Union Interceptor, designed around the short, sharp work of closing with a target before it can bring its weapons to bear. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
-
 
 
 ship "Shuttle"
@@ -3656,7 +3598,7 @@ ship "Shuttle"
 	"administrative cost" 1
 	attributes
 		category "Transport"
-		"cost" 180000
+		"cost" 189000
 		"shields" 500
 		"hull" 600
 		"required crew" 1
@@ -3683,15 +3625,14 @@ ship "Shuttle"
 		"X2200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -6 30
-	engine 6 30
-	gun 0 -31
+	engine -3 25
+	engine 3 23
+	gun 0 -5
 	leak "leak" 60 50
 	explode "tiny explosion" 10
 	explode "small explosion" 5
 	description "Planetary Union Shuttle is a Transport of the Planetary Union, built for moving passengers and cargo between Union worlds, and for the long routes where a jump drive is not worth the mass. Her registry is carried on the port nacelle, in paint that has been renewed more often than the hull beneath it."
-	description "\tThe shipyards that built her are still turning out hulls to the same plan, which is either a compliment to the design or an admission that nobody has thought of a better one."
-
+	description "	The shipyards that built her are still turning out hulls to the same plan, which is either a compliment to the design or an admission that nobody has thought of a better one."
 
 
 ship "Skein"
@@ -3702,7 +3643,7 @@ ship "Skein"
 		category "Utility"
 		licenses
 			"Militia"
-		"cost" 3500000
+		"cost" 3150000
 		"shields" 3300
 		"hull" 6700
 		"required crew" 9
@@ -3739,14 +3680,14 @@ ship "Skein"
 		"Capybara Reverse Thruster"
 		"Hyperdrive"
 
-	engine -45 196.5
-	engine 45 196.5
-	gun -14.5 -166.5
-	gun 14.5 -166.5
+	engine -24 104
+	engine 22 108
+	gun -14.5 -136
+	gun 14.5 -136
 	turret -21.5 -122 "Quad Blaster Turret"
 	turret 21.5 -122 "Heavy Anti-Missile Turret"
-	turret -18.5 152.5 "Anti-Missile Turret"
-	turret 18.5 152.5 "Quad Blaster Turret"
+	turret -18.5 136 "Anti-Missile Turret"
+	turret 18.5 136 "Quad Blaster Turret"
 	bay "Fighter" -47 -61 under
 		"launch effect" "human external"
 	bay "Fighter" 47 -61 under
@@ -3770,14 +3711,13 @@ ship "Skein"
 	description "Kaylon Skein is a Utility of the Planetary Union, built for support work that no warship wants and no freighter can do: towing, survey, salvage and the long, dull patrols between the interesting bits. She was laid down in a Union yard and refitted twice since, and the second refit is the one that gave her the sensor suite she flies with now. Her mess deck runs on a coffee roster that the crew guard more jealously than the weapons locker."
 
 
-
 ship "Sparrow"
 	sprite "ship/sparrow"
 	thumbnail "thumbnail/sparrow"
 	"administrative cost" 1
 	attributes
 		category "Interceptor"
-		"cost" 225000
+		"cost" 259000
 		"shields" 1400
 		"hull" 300
 		"required crew" 1
@@ -3806,8 +3746,8 @@ ship "Sparrow"
 		"Chipmunk Plasma Steering"
 		"Hyperdrive"
 		
-	engine -5 35
-	engine 5 35
+	engine -3 39
+	engine 2 38
 	gun -7 -10
 	gun 7 -10
 	gun -10.5 -8.5
@@ -3816,8 +3756,7 @@ ship "Sparrow"
 	explode "tiny explosion" 15
 	explode "small explosion" 5
 	description "Planetary Union Sparrow is a Interceptor in service with the Planetary Union, and is most often employed on the short, sharp work of closing with a target before it can bring its weapons to bear. Her armament is all Union pattern: plasma cannon in the forward mounts and a point-defence turret to keep the small craft off her tail. She has never once been late on a scheduled jump, and the crew are quietly proud of it."
-	description "\tA Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch."
-
+	description "	A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch."
 
 
 ship "Splinter"
@@ -3826,7 +3765,7 @@ ship "Splinter"
 	"administrative cost" 2
 	attributes
 		category "Medium Warship"
-		"cost" 3100000
+		"cost" 3410000
 		"shields" 5200
 		"hull" 1700
 		"required crew" 7
@@ -3860,10 +3799,10 @@ ship "Splinter"
 		"X3200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -15.5 115
-	engine 15.5 115
-	gun -12 -93 "Proton Gun"
-	gun 12 -93 "Proton Gun"
+	engine -5 58
+	engine 4 56
+	gun -6 -46.5 "Proton Gun"
+	gun 6 -46.5 "Proton Gun"
 	turret -13 42 "Blaster Turret"
 	turret 0 9 "Anti-Missile Turret"
 	turret 13 42 "Blaster Turret"
@@ -3876,7 +3815,6 @@ ship "Splinter"
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
 	description "Kaylon Splinter is a Medium Warship in service with the Planetary Union, and is most often employed on escort and patrol work, convoy duty and the occasional show of force in disputed space. Her registry is carried on the port nacelle, in paint that has been renewed more often than the hull beneath it. She handles like a ship that was designed by people who had actually flown one, which is rarer than it should be."
-
 
 
 ship "Star Barge"
@@ -3914,15 +3852,14 @@ ship "Star Barge"
 		"X1200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -9.5 38
-	engine 9.5 38
+	engine -10 66
+	engine 10 64
 	turret 0 -18 "Anti-Missile Turret"
 	leak "leak" 60 50
 	explode "tiny explosion" 10
 	explode "small explosion" 10
 	description "Planetary Union Star Barge is a Union Light Freighter, designed around short-haul trade along the busy Union corridors, and for operators who need a hold that will fit a small dock. She carries a shuttlebay amidships, and the crew will tell you the shuttle is worth more than the ship in a pinch."
-	description "\tShe carries a shuttlebay amidships, and the crew will tell you the shuttle is worth more than the ship in a pinch."
-
+	description "	She carries a shuttlebay amidships, and the crew will tell you the shuttle is worth more than the ship in a pinch."
 
 
 ship "Star Queen"
@@ -3931,7 +3868,7 @@ ship "Star Queen"
 	"administrative cost" 3
 	attributes
 		category "Space Liner"
-		"cost" 4200000
+		"cost" 4620000
 		"shields" 4100
 		"hull" 2200
 		"required crew" 33
@@ -3965,17 +3902,17 @@ ship "Star Queen"
 		"AR120 Reverse Thruster"
 		"Hyperdrive"
 		
-	engine -18.5 115
-	engine 18.5 115
+	engine -6 55
+	engine 4 56
 	"reverse engine" -19 51
 		over
 	"reverse engine" 19 51
 		over
-	gun 0 -113
-	gun -24 -76 "Sidewinder Missile Launcher"
-	gun 24 -76
+	gun 0 -48
+	gun -6 -19 "Sidewinder Missile Launcher"
+	gun 9 -36
 	turret -21.5 2.5 "Heavy Anti-Missile Turret"
-	turret 21.5 2.5 "Heavy Anti-Missile Turret"
+	turret 10.75 1.25 "Heavy Anti-Missile Turret"
 	leak "leak" 50 50
 	leak "big leak" 80 30
 	explode "tiny explosion" 10
@@ -3984,8 +3921,7 @@ ship "Star Queen"
 	explode "large explosion" 10
 	"final explode" "final explosion medium"
 	description "Planetary Union Queen is a Space Liner in service with the Planetary Union, and is most often employed on scheduled passenger service between the Union's older worlds. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
-	description "\tThe hull is laid out around a single impulse spine, with the quantum drive mounted aft and a deflector array forward."
-
+	description "	The hull is laid out around a single impulse spine, with the quantum drive mounted aft and a deflector array forward."
 
 
 ship "Sunder"
@@ -3994,7 +3930,7 @@ ship "Sunder"
 	"administrative cost" 1
 	attributes
 		category "Utility"
-		"cost" 1000000
+		"cost" 900000
 		"shields" 1200
 		"hull" 1600
 		"required crew" 3
@@ -4025,8 +3961,8 @@ ship "Sunder"
 		"X3200 Ion Steering"
 		"Hyperdrive"
 
-	engine -11.5 54
-	engine 11.5 54
+	engine -12 68
+	engine 12 80
 	gun -9.5 -53
 	gun 9.5 -53
 	turret 0 28.5
@@ -4047,7 +3983,6 @@ ship "Sunder"
 
 
 
-
 ship "Surveillance Drone"
 	sprite "ship/surveillance drone"
 	thumbnail "thumbnail/surveillance drone"
@@ -4056,7 +3991,7 @@ ship "Surveillance Drone"
 		category "Drone"
 		licenses
 			Navy
-		"cost" 50000
+		"cost" 70000
 		"hull" 300
 		"automaton" 1
 		"mass" 15
@@ -4077,12 +4012,11 @@ ship "Surveillance Drone"
 		"X1700 Ion Thruster"
 		"X1200 Ion Steering"
 		
-	engine -3 29
-	engine 3 29
+	engine -2 49
+	engine 1 49
 	explode "tiny explosion" 15
 	description "Kaylon Surveillance Drone is one of the older Drone classes still flying under the Union flag, and is most often found on unmanned survey, escort and target-practice work, controlled from a tender ship. A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch. The Union's own manuals describe her as 'adequate', and her crews consider that a challenge."
-	description "\tThe quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
-
+	description "	The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
 
 
 ship "Valkyrie"
@@ -4091,7 +4025,7 @@ ship "Valkyrie"
 	"administrative cost" 2
 	attributes
 		category "Medium Warship"
-		"cost" 3900000
+		"cost" 4290000
 		"shields" 4800
 		"hull" 2800
 		"required crew" 9
@@ -4127,14 +4061,14 @@ ship "Valkyrie"
 		"X3200 Ion Steering"
 		"Hyperdrive"
 		
-	engine 15 97
-	engine -15 97
-	gun -12 -78 "Particle Cannon"
-	gun 12 -78 "Particle Cannon"
-	gun -64 -19 "Torpedo Launcher"
-	gun 64 -19 "Torpedo Launcher"
-	turret -31 15.5
-	turret 31 15.5
+	engine 7 56
+	engine -8 55
+	gun -6 -39 "Particle Cannon"
+	gun 6 -39 "Particle Cannon"
+	gun -26 -9.5 "Torpedo Launcher"
+	gun 26 -9.5 "Torpedo Launcher"
+	turret -15.5 7.75
+	turret 15.5 7.75
 	bay "Fighter" -43.5 2
 	bay "Fighter" 43.5 2
 	leak "leak" 50 50
@@ -4148,14 +4082,15 @@ ship "Valkyrie"
 	description "Moclan Valkyrie is a Medium Warship that has been in continuous service with the Union for the better part of a century, most often on escort and patrol work, convoy duty and the occasional show of force in disputed space. She carries a shuttlebay amidships, and the crew will tell you the shuttle is worth more than the ship in a pinch. She is not fast, but she is honest, and that counts for a great deal on a long route."
 
 
-
 ship "Vanguard"
 	sprite "ship/vanguard"
+	engine -8 82
+	engine 8 79
 	thumbnail "thumbnail/vanguard"
 	"administrative cost" 4
 	attributes
 		category "Heavy Warship"
-		"cost" 7200000
+		"cost" 7920000
 		"shields" 9800
 		"hull" 6000
 		"required crew" 23
@@ -4187,8 +4122,8 @@ ship "Vanguard"
 		"X4200 Ion Steering"
 		"Hyperdrive"
 	
-	engine -16.5 131
-	engine 16.5 131
+	engine -16 156
+	engine 16 150
 	gun 0 -132.5 "Proton Gun"
 		parallel
 	gun -24 -122.5 "Proton Gun"
@@ -4211,8 +4146,7 @@ ship "Vanguard"
 	explode "medium explosion" 24
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
-	description "USS Enterprise NCC-1701-K is a Union Heavy Warship, designed around fleet actions and the defence of Union colonies, carrying the heaviest armament the service can mount on a hull this size. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
-
+	description "Leviathan-class Vanguard is a Union Heavy Warship, designed around fleet actions and the defence of Union colonies, carrying the heaviest armament the service can mount on a hull this size. The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
 
 
 ship "Wasp"
@@ -4221,7 +4155,7 @@ ship "Wasp"
 	"administrative cost" 1
 	attributes
 		category "Interceptor"
-		"cost" 400000
+		"cost" 460000
 		"shields" 1500
 		"hull" 500
 		"required crew" 1
@@ -4253,11 +4187,11 @@ ship "Wasp"
 		"X2200 Ion Steering"
 		"Hyperdrive"
 		
-	engine -5.5 32.5
-	engine 5.5 32.5
-	gun 0 -41 "Sidewinder Missile Pod"
-	gun -13.5 -35 "Energy Blaster"
-	gun 13.5 -35 "Energy Blaster"
+	engine -3 37
+	engine 3 36
+	gun 0 -20.5 "Sidewinder Missile Pod"
+	gun -6.75 -17.5 "Energy Blaster"
+	gun 6.75 -17.5 "Energy Blaster"
 	gun -18.5 -27
 	gun 18.5 -27
 	leak "leak" 60 50

@@ -110,6 +110,9 @@ public:
 
 	// Information about what you are doing.
 	const Ship *SourceShip() const;
+	// The government that issued this mission: the source planet's
+	// government, or the player government if the mission has no source.
+	const Government *SourceGovernment() const;
 	const Planet *Destination() const;
 	const std::set<const System *> &Waypoints() const;
 	const std::set<const System *> &VisitedWaypoints() const;

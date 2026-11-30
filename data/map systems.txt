@@ -19727,6 +19727,7 @@ system "Kor Men"
 	haze _menu/haze-blackbody
 	link "Kor En'lakfar"
 	link "Kor Fel'tar"
+	link "Anhkana"
 	asteroids "small rock" 3 1.7442
 	asteroids "large rock" 1 1.7784
 	asteroids "small metal" 13 3.249

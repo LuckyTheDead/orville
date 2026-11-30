@@ -103,7 +103,7 @@ outfit "Drak Draining Field (Augmented)"
 		"disruption damage" 2
 		"safe"
 	description "This is equipment of the Them, and the Them do not build anything for the reason the Union would assume."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 
 outfit "Drak Anti-Missile Field"
@@ -147,7 +147,7 @@ outfit "Drak Anti-Missile Field (Augmented)"
 		"firing heat" 1
 		"anti-missile" 500
 	description "This is equipment of the Them, and the Them do not build anything for the reason the Union would assume."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 outfit "Drak Turret"
@@ -207,7 +207,7 @@ outfit "Drak Turret (Augmented)"
 		"hull damage" 2560
 		"hit force" 180
 	description "This is equipment of the Them, and the Them do not build anything for the reason the Union would assume."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 effect "drak bolt impact"
 	sprite "effect/drak bolt impact"

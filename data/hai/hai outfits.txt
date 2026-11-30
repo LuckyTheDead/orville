@@ -41,8 +41,8 @@ outfit "Holovid Zone"
 	"cargo scan opacity" 150
 	"outfit scan opacity" 150
 	description "This is Barylian equipment, grown rather than assembled and carried by the ships of the Barylian Conglomerate."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 outfit "Pulse Cannon"
 	category "Guns"
@@ -237,7 +237,7 @@ outfit "Ionic Turret Prototype"
 		"ion damage" 17.5
 		"scrambling damage" 10
 	description "This is Barylian equipment, grown rather than assembled and carried by the ships of the Barylian Conglomerate."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 effect "ionic impact"
 	sprite "effect/ionic impact"
@@ -305,8 +305,8 @@ outfit "Railgun"
 		"stream"
 		"submunition" "rslug" 1
 	description "This is Barylian equipment, grown rather than assembled and carried by the ships of the Barylian Conglomerate."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -413,7 +413,7 @@ outfit "Hai Tracker Pod"
 		"hit force" 525
 		"missile strength" 16
 	description "This is Barylian equipment, grown rather than assembled and carried by the ships of the Barylian Conglomerate."
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -583,7 +583,7 @@ outfit "Quantum Keystone"
 	"outfit space" -1
 	"quantum keystone" 1
 	description "This is Barylian equipment, grown rather than assembled and carried by the ships of the Barylian Conglomerate."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 outfit "Value Detector"
 	category "Systems"
@@ -733,7 +733,7 @@ outfit `"Baellie" Atomic Engines`
 		"frame rate" 14
 		"scale" 0.8
 	"steering flare sound" "atomic tiny"
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 outfit `"Basrem" Atomic Thruster`
 	category "Engines"
@@ -751,7 +751,7 @@ outfit `"Basrem" Atomic Thruster`
 		"frame rate" 14
 		"scale" 0.8
 	"flare sound" "atomic tiny"
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 
 outfit `"Benga" Atomic Thruster`
 	category "Engines"
@@ -768,7 +768,7 @@ outfit `"Benga" Atomic Thruster`
 	"flare sprite" "effect/atomic flare/tiny"
 		"frame rate" 14
 	"flare sound" "atomic tiny"
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 outfit `"Biroo" Atomic Thruster`
 	category "Engines"
@@ -785,7 +785,7 @@ outfit `"Biroo" Atomic Thruster`
 	"flare sprite" "effect/atomic flare/small"
 		"frame rate" 13
 	"flare sound" "atomic small"
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 outfit `"Bondir" Atomic Thruster`
 	category "Engines"
@@ -802,7 +802,7 @@ outfit `"Bondir" Atomic Thruster`
 	"flare sprite" "effect/atomic flare/medium"
 		"frame rate" 12
 	"flare sound" "atomic medium"
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 outfit `"Bufaer" Atomic Thruster`
 	category "Engines"
@@ -819,7 +819,7 @@ outfit `"Bufaer" Atomic Thruster`
 	"flare sprite" "effect/atomic flare/large"
 		"frame rate" 11
 	"flare sound" "atomic large"
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 outfit `"Basrem" Reverse Thruster`
 	category "Engines"
@@ -837,7 +837,7 @@ outfit `"Basrem" Reverse Thruster`
 		"frame rate" 14
 		"scale" 0.8
 	"reverse flare sound" "atomic tiny"
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 outfit `"Benga" Reverse Thruster`
 	category "Engines"
@@ -854,7 +854,7 @@ outfit `"Benga" Reverse Thruster`
 	"reverse flare sprite" "effect/atomic flare/tiny"
 		"frame rate" 14
 	"reverse flare sound" "atomic tiny"
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 outfit `"Biroo" Reverse Thruster`
 	category "Engines"
@@ -871,7 +871,7 @@ outfit `"Biroo" Reverse Thruster`
 	"reverse flare sprite" "effect/atomic flare/small"
 		"frame rate" 13
 	"reverse flare sound" "atomic small"
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 outfit `"Basrem" Atomic Steering`
 	category "Engines"
@@ -889,7 +889,7 @@ outfit `"Basrem" Atomic Steering`
 		"frame rate" 14
 		"scale" 0.8
 	"steering flare sound" "atomic tiny"
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 outfit `"Benga" Atomic Steering`
 	category "Engines"
@@ -906,7 +906,7 @@ outfit `"Benga" Atomic Steering`
 	"steering flare sprite" "effect/atomic flare/tiny"
 		"frame rate" 14
 	"steering flare sound" "atomic tiny"
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 outfit `"Biroo" Atomic Steering`
 	category "Engines"
@@ -923,7 +923,7 @@ outfit `"Biroo" Atomic Steering`
 	"steering flare sprite" "effect/atomic flare/small"
 		"frame rate" 13
 	"steering flare sound" "atomic small"
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 
 outfit `"Bondir" Atomic Steering`
 	category "Engines"
@@ -940,7 +940,7 @@ outfit `"Bondir" Atomic Steering`
 	"steering flare sprite" "effect/atomic flare/medium"
 		"frame rate" 12
 	"steering flare sound" "atomic medium"
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 outfit `"Bufaer" Atomic Steering`
 	category "Engines"
@@ -957,7 +957,7 @@ outfit `"Bufaer" Atomic Steering`
 	"steering flare sprite" "effect/atomic flare/large"
 		"frame rate" 11
 	"steering flare sound" "atomic large"
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 
 outfit "Pulse Rifle"
@@ -981,4 +981,4 @@ outfit "Shield Beetle Pendant"
 	"quantum keystone" 1
 	"unique" 1
 	description "This is Barylian equipment, grown rather than assembled and carried by the ships of the Barylian Conglomerate."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."

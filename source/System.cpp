@@ -749,6 +749,13 @@ const Government *System::GetGovernment() const
 
 
 
+void System::SetGovernment(const Government *newGovernment)
+{
+	government = newGovernment;
+}
+
+
+
 // Get this system's map icons.
 const vector<const Sprite *> &System::GetMapIcons() const
 {
@@ -777,6 +784,13 @@ const set<string> &System::Attributes() const
 const set<const System *> &System::Links() const
 {
 	return accessibleLinks;
+}
+
+
+
+const set<const System *> &System::AllLinks() const
+{
+	return links;
 }
 
 

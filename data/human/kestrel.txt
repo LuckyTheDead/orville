@@ -320,18 +320,18 @@ ship "Unknown Ship Type"
 		"Orca Plasma Thruster"
 		"Orca Plasma Steering"
 		"Hyperdrive"
-	engine 13 170
-	engine -13 170
-	gun -73.5 46 "Torpedo Launcher"
-	gun 73.5 46 "Torpedo Launcher"
-	gun -51 49.5 "Particle Cannon"
-	gun 51 49.5 "Particle Cannon"
-	gun -29.5 52 "Particle Cannon"
-	gun 29.5 52 "Particle Cannon"
+	engine 2 27
+	engine -2 26
+	gun -18 14 "Torpedo Launcher"
+	gun 18 14 "Torpedo Launcher"
+	gun -17 15 "Particle Cannon"
+	gun 17 15 "Particle Cannon"
+	gun -16 15 "Particle Cannon"
+	gun 5 22 "Particle Cannon"
 	turret -8 -10.5 "Heavy Laser Turret"
 	turret 8 -10.5 "Heavy Laser Turret"
 	turret -20.5 9 "Heavy Laser Turret"
-	turret 20.5 9 "Heavy Laser Turret"
+	turret 10.25 4.5 "Heavy Laser Turret"
 	explode "small explosion" 25
 	explode "medium explosion" 35
 	explode "large explosion" 45
@@ -378,18 +378,18 @@ ship "Kestrel"
 		"Orca Plasma Thruster"
 		"Orca Plasma Steering"
 		"Hyperdrive"
-	engine 13 170
-	engine -13 170
-	gun -73.5 46 "Torpedo Launcher"
-	gun 73.5 46 "Torpedo Launcher"
-	gun -51 49.5 "Particle Cannon"
-	gun 51 49.5 "Particle Cannon"
-	gun -29.5 52 "Particle Cannon"
-	gun 29.5 52 "Particle Cannon"
+	engine 2 27
+	engine -2 26
+	gun -18 14 "Torpedo Launcher"
+	gun 18 14 "Torpedo Launcher"
+	gun -17 15 "Particle Cannon"
+	gun 17 15 "Particle Cannon"
+	gun -16 15 "Particle Cannon"
+	gun 5 22 "Particle Cannon"
 	turret -8 -10.5 "Heavy Laser Turret"
 	turret 8 -10.5 "Heavy Laser Turret"
 	turret -20.5 9 "Heavy Laser Turret"
-	turret 20.5 9 "Heavy Laser Turret"
+	turret 10.25 4.5 "Heavy Laser Turret"
 	bay "Fighter" -46 106 under
 		"launch effect" "human internal"
 	bay "Fighter" 46 106 under
@@ -409,13 +409,15 @@ ship "Kestrel" "Kestrel (More Engines)"
 		"drag" -1.9
 		"fuel capacity" 100
 		"engine capacity" 30
-	engine 13 170
-	engine -13 170
-	engine 24.5 160 0.4
-	engine -24.5 160 0.4
+	engine 4 49
+	engine -4 51
+	engine 6 44 0.4
+	engine -7 46 0.4
 
 ship "Kestrel" "Kestrel (More Shields)"
 	sprite "ship/kestrels"
+	engine 2 84
+	engine -2 84
 	thumbnail "thumbnail/kestrels"
 	add attributes
 		"shields" 3000
@@ -424,17 +426,19 @@ ship "Kestrel" "Kestrel (More Shields)"
 
 ship "Kestrel" "Kestrel (More Weapons)"
 	sprite "ship/kestrelw"
+	engine 2 83
+	engine -2 84
 	thumbnail "thumbnail/kestrelw"
 	add attributes
 		"weapon capacity" 40
-	gun -76.5 49
-	gun 76.5 49
-	gun -73.5 46 "Torpedo Launcher"
-	gun 73.5 46 "Torpedo Launcher"
-	gun -55.5 52.5
-	gun 55.5 52.5
-	gun -51 49.5 "Particle Cannon"
-	gun 51 49.5 "Particle Cannon"
+	gun -38.25 24.5
+	gun 38.25 24.5
+	gun -36.75 23 "Torpedo Launcher"
+	gun 36.75 23 "Torpedo Launcher"
+	gun -27.75 26.25
+	gun 27.75 26.25
+	gun -25.5 24.75 "Particle Cannon"
+	gun 25.5 24.75 "Particle Cannon"
 	gun -33 55
 	gun 33 55
 	gun -29.5 52 "Particle Cannon"
@@ -446,6 +450,8 @@ ship "Kestrel" "Kestrel (More Weapons)"
 
 ship "Kestrel" "Kestrel (More Bays)"
 	sprite "ship/kestrelc"
+	engine 2 37
+	engine -2 37
 	thumbnail "thumbnail/kestrelc"
 	add attributes
 		"mass" 60
@@ -465,10 +471,10 @@ ship "Kestrel" "Kestrel (More Bays)"
 		"Orca Plasma Thruster"
 		"Orca Plasma Steering"
 		"Hyperdrive"
-	gun -73.5 46 "Torpedo Launcher"
-	gun 73.5 46 "Torpedo Launcher"
-	gun -29.5 52 "Particle Cannon"
-	gun 29.5 52 "Particle Cannon"
+	gun -29 12 "Torpedo Launcher"
+	gun 27 14 "Torpedo Launcher"
+	gun -7.375 13 "Particle Cannon"
+	gun 12 25 "Particle Cannon"
 	turret -8 -10.5 "Heavy Laser Turret"
 	turret 8 -10.5 "Heavy Laser Turret"
 	turret -20.5 9 "Heavy Laser Turret"

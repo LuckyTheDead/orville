@@ -63,6 +63,8 @@ public:
 	double EnergyLevel() const;
 	double HeatLevel() const;
 	double DisruptionLevel() const;
+	// Spend up to the given amount of energy. Returns the amount actually spent.
+	double SpendEnergy(double amount);
 	// Get the resource levels available for use from this entity.
 	ResourceLevels AvailableResources() const;
 

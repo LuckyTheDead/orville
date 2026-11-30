@@ -395,9 +395,18 @@ pair<const Conversation *, string> Politics::Fine(PlayerInfo &player,
 	{
 		// Scale the fine based on how lenient this government is.
 		maxFine = lround(maxFine * gov->GetFineFraction());
-		reason = "The " + gov->DisplayName() + " authorities fine you "
-			+ Format::CreditString(maxFine) + reason;
-		player.Accounts().AddFine(maxFine);
+		// A fine is paid out of the government's exchange resource where it
+		// has one; if the player cannot cover it the offense costs reputation
+		// instead. There is no credit balance to seize.
+		const int64_t fine = max<int64_t>(1, maxFine / 1000);
+		if(gov->Economy().HasAllocation() && gov->Economy().Spend(player, fine))
+			reason = "The " + gov->DisplayName() + " authorities levy " + Format::Number(fine) + " "
+				+ gov->Economy().AllocationName() + " against your standing" + reason;
+		else
+		{
+			gov->AddReputation(-0.1);
+			reason = "The " + gov->DisplayName() + " authorities record the offense against you" + reason;
+		}
 		fined.insert(gov);
 	}
 	return {deathSentence, reason};

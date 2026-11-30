@@ -113,7 +113,7 @@ event "successors: ghosts incident"
 event "successors: ghosts restrict"
 	planet "Qasa-Sija-Iri"
 		government "House Kaatrij"
-		"required reputation" 2
+		"required reputation" 0
 
 event "successors: ghosts saajret contact"
 

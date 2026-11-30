@@ -103,6 +103,10 @@ private:
 	const System *center = nullptr;
 	int maxSystems = -1;
 	int maxDays = -1;
+	// If maxSystems is below -1, it is interpreted as a maximum distance (in
+	// system-position units) from the center instead of a system count.
+	// -1 means "no limit" and must stay distinct from a distance.
+	double maxDistance = 0.;
 	const System *destination = nullptr;
 	WormholeStrategy wormholeStrategy = WormholeStrategy::ALL;
 

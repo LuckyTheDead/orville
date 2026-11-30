@@ -152,7 +152,7 @@ outfit "Drag Cannon"
 		"cluster"
 		"submunition" "Drag Projectile" 3
 	description "This is Successor House equipment, built by a house whose claim to the forge that made it is older than the Union."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 outfit "Drag Projectile"
 	weapon
@@ -363,8 +363,8 @@ outfit `"Sjeja" Kinetic Lance`
 		"piercing" 0.15
 		"hit force" 800
 		"penetration count" 5
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 		to display
 			has "gamerule: universal ammo restocking"
 

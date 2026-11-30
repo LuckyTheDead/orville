@@ -27,6 +27,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #include "Interface.h"
 #include "MapDetailPanel.h"
 #include "Messages.h"
+#include "Government.h"
 #include "Outfit.h"
 #include "Planet.h"
 #include "PlayerInfo.h"
@@ -58,8 +59,12 @@ namespace {
 
 TradingPanel::TradingPanel(PlayerInfo &player)
 	: player(player), planet(*player.GetPlanet()), system(*player.GetSystem()),
-	COMMODITY_COUNT(GameData::Commodities().size())
+	COMMODITY_COUNT(count_if(GameData::Commodities().begin(), GameData::Commodities().end(),
+		[](const Trade::Commodity &commodity) { return !commodity.replicable; }))
 {
+	for(const Trade::Commodity &commodity : GameData::Commodities())
+		if(!commodity.replicable)
+			commodities.push_back(&commodity);
 	SetTrapAllEvents(false);
 }
 
@@ -94,6 +99,19 @@ void TradingPanel::Draw()
 	Information info;
 	const Interface *tradeUi = GameData::Interfaces().Get(Screen::Width() < 1280 ? "trade (small screen)" : "trade");
 	Rectangle box = tradeUi->GetBox("content");
+	// Keep the scroll offset within bounds (list shows ~15-17 rows at once).
+	int visibleRows = max(1, min(12, static_cast<int>(box.Height() / 20)));
+	int maxScroll = max(0, COMMODITY_COUNT - visibleRows);
+	scrollOffset = max(0, min(maxScroll, scrollOffset));
+	// Follow the selected row so keyboard navigation always stays visible.
+	int selected0 = player.MapColoring();
+	if(selected0 >= 0 && selected0 < COMMODITY_COUNT)
+	{
+		if(selected0 < scrollOffset)
+			scrollOffset = selected0;
+		else if(selected0 >= scrollOffset + visibleRows)
+			scrollOffset = selected0 - visibleRows + 1;
+	}
 	int minX = box.Left();
 	int firstY = box.Top();
 	int nameX = tradeUi->GetValue("column: name");
@@ -108,7 +126,7 @@ void TradingPanel::Draw()
 	int selectedRow = player.MapColoring();
 	if(selectedRow >= 0 && selectedRow < COMMODITY_COUNT)
 	{
-		const Point center(box.Center().X(), firstY + 20 * selectedRow + 33);
+		const Point center(box.Center().X(), firstY + 20 * (selectedRow - scrollOffset) + 53);
 		const Point dimensions(box.Width() - 20., 20.);
 		FillShader::Fill(center, dimensions, back);
 	}
@@ -144,38 +162,44 @@ void TradingPanel::Draw()
 	}
 
 	int i = 0;
-	int y = firstY + 5;
+	int y = firstY + 30;
 	bool canSell = false;
 	bool canBuy = false;
-	for(const Trade::Commodity &commodity : GameData::Commodities())
+	for(const Trade::Commodity *commodity : commodities)
 	{
+		// Skip rows outside the scrolling window.
+		if(i < scrollOffset || i >= scrollOffset + visibleRows)
+		{
+			++i;
+			continue;
+		}
 		y += 20;
-		int price = system.Trade(commodity.name);
-		int hold = player.Cargo().Get(commodity.name);
+		int price = system.Trade(commodity->name);
+		int hold = player.Cargo().Get(commodity->name);
 
 		bool isSelected = (i++ == selectedRow);
 		const Color &color = (isSelected ? selected : unselected);
-		font.Draw(commodity.name, Point(minX + nameX, y), color);
+		font.Draw(commodity->name, Point(minX + nameX, y), color);
 
 		if(price)
 		{
 			canBuy |= isSelected;
 			font.Draw(to_string(price), Point(minX + priceX, y), color);
 
-			int basis = player.GetBasis(commodity.name);
+			int basis = player.GetBasis(commodity->name);
 			if(basis && basis != price && hold)
 			{
 				string profit = to_string(price - basis);
 				font.Draw(profit, Point(minX + profitX, y), color);
 				info.SetCondition("has profit");
 			}
-			int level = (price - commodity.low);
+			int level = (price - commodity->low);
 			if(level < 0)
 				level = 0;
-			else if(level >= (commodity.high - commodity.low))
+			else if(level >= (commodity->high - commodity->low))
 				level = 4;
 			else
-				level = (5 * level) / (commodity.high - commodity.low);
+				level = (5 * level) / (commodity->high - commodity->low);
 			font.Draw(TRADE_LEVEL[level], Point(minX + levelX, y), color);
 
 			font.Draw("[buy]", Point(minX + buyX, y), color);
@@ -245,7 +269,7 @@ bool TradingPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, 
 
 			GameData::AddPurchase(system, commodity, -amount);
 			player.AdjustBasis(commodity, basis);
-			player.Accounts().AddCredits(amount * price);
+			player.EarnPort(amount * price);
 			player.Cargo().Remove(commodity, amount);
 		}
 	}
@@ -277,6 +301,23 @@ bool TradingPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, 
 
 
 
+bool TradingPanel::Scroll(double dx, double dy)
+{
+	// Mouse wheel: move the selection within the list; Draw() follows it.
+	int steps = static_cast<int>(dy);
+	if(steps)
+	{
+		int sel = player.MapColoring();
+		if(sel < 0)
+			sel = 0;
+		sel = max(0, min(COMMODITY_COUNT - 1, sel + steps));
+		player.SetMapColoring(sel);
+		return true;
+	}
+	return false;
+}
+
+
 bool TradingPanel::Click(int x, int y, MouseButton button, int clicks)
 {
 	if(button != MouseButton::LEFT)
@@ -290,10 +331,11 @@ bool TradingPanel::Click(int x, int y, MouseButton button, int clicks)
 	int buyX = tradeUi->GetValue("column: buy");
 	int sellX = tradeUi->GetValue("column: sell");
 	int holdX = tradeUi->GetValue("column: in cargo hold");
-	int maxY = firstY + 25 + 20 * COMMODITY_COUNT;
+	int maxY = firstY + 45 + 20 * COMMODITY_COUNT;
 	if(x >= minX && x <= maxX && y >= firstY + 25 && y < maxY)
 	{
-		player.SetMapColoring((y - firstY - 25) / 20);
+		int row = (y - firstY - 45) / 20 + scrollOffset;
+		player.SetMapColoring(row);
 		if(x >= minX + buyX && x < minX + sellX)
 			Buy(1);
 		else if(x >= minX + sellX && x < minX + holdX)
@@ -314,18 +356,35 @@ void TradingPanel::Buy(int64_t amount)
 		return;
 
 	amount *= Modifier();
-	const string &type = GameData::Commodities()[selectedRow].name;
+	const string &type = commodities[selectedRow]->name;
 	int64_t price = system.Trade(type);
 	if(!price)
 		return;
 
+	// Post-scarcity economies allocate necessities without payment for
+	// eligible visitors; physical supply (trade exports) still limits stock.
+	const Government *planetGov = planet.GetGovernment();
+	bool freeNecessities = planetGov && planetGov->Economy().AreNecessitiesFree(*planetGov);
+	if(freeNecessities)
+		price = 0;
+
 	if(amount > 0)
 	{
-		amount = min(amount, min<int64_t>(player.Cargo().Free(), player.Accounts().Credits() / price));
+		// Free allocation ignores exchange but not cargo space / supply.
+		amount = price ? min(amount, min<int64_t>(player.Cargo().Free(), player.PortBalance() / price))
+			: min<int64_t>(amount, player.Cargo().Free());
 		player.AdjustBasis(type, amount * price);
 	}
 	else
 	{
+		// Allocation/barter economies do not buy goods back for credits, and a
+		// government with no exchange resource does not trade at all.
+		if(planetGov && (!planetGov->Economy().salesEnabled || !planetGov->Economy().TradesWithPlayer()))
+		{
+			Messages::Add({"This economy does not purchase goods. Allocation only.",
+				GameData::MessageCategories().Get("normal")});
+			return;
+		}
 		// Selling cargo:
 		amount = max<int64_t>(amount, -player.Cargo().Get(type));
 
@@ -335,7 +394,7 @@ void TradingPanel::Buy(int64_t amount)
 		tonsSold += -amount;
 	}
 	amount = player.Cargo().Add(type, amount);
-	player.Accounts().AddCredits(-amount * price);
+	player.SpendPort(amount * price);
 	GameData::AddPurchase(system, type, amount);
 }
 
@@ -353,7 +412,7 @@ void TradingPanel::SellOutfitsOrMinables(bool sellMinables)
 		tonsSold += static_cast<int>(count * outfit->Mass());
 
 		player.AddStock(outfit, count);
-		player.Accounts().AddCredits(value);
+		player.EarnPort(value);
 		player.Cargo().Remove(outfit, count);
 	}
 }

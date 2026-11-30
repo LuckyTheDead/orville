@@ -58,6 +58,9 @@ private:
 	void SellShipAndOutfits();
 	void SellShipChassis();
 	void SellShip(bool toStorage);
+	// Allocation economies (Union, Kaylon) issue ships by requisition instead
+	// of selling them, so the shipyard hides prices and purchasing.
+	bool IsAllocationEconomy() const;
 
 
 private:

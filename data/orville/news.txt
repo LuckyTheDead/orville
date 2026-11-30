@@ -59,6 +59,9 @@ news "unn union bureaucracy"
 			"A Union ethics panel has ruled that captains may not use their authority to resolve personal disputes. The ruling was issued after a captain resolved a personal dispute using his authority."
 			"The Union Council has passed a resolution affirming the Union's commitment to peace, cooperation, and the peaceful resolution of all disputes. The resolution passed unanimously after the dissenting members were reassigned."
 			"Union spacers are reminded that hailing an unfamiliar vessel is a courtesy, not a request for permission. Failure to respond to a hail is legal. Failure to respond to a second hail is considered rude."
+			"The Advisory Council has published its biannual report on 'Procedural Outcomes in Multi-Species Negotiations.' The report is 1,400 pages. Its executive summary is one sentence: 'More meetings are required.'"
+			"Union Command has reorganized the Exploratory Division into three sub-directorates. The reorganization is expected to improve coordination. The previous reorganization, eight months ago, was also expected to improve coordination."
+			"A captain has filed a formal grievance after being ordered to attend a 'Leadership Symposium' that consisted entirely of a recording of Admiral Halsey reading the Union Charter. The grievance is pending review by the committee that scheduled the symposium."
 		word
 			`"`
 
@@ -69,19 +72,156 @@ news "unn union fleet"
 		word
 			`"`
 		word
-			"The USS Tishomingo and USS Achenar have completed gravimetric surveys of three systems rimward of known space. Preliminary results suggest at least one world with a breathable atmosphere. The Union has declined to release its coordinates pending review."
-			"Union Command has confirmed the loss of the survey ship USS Bellingham in the Mid Rim. The ship's final transmission was a routine status update. No distress signal was received. A recovery task force has been dispatched."
-			"A Union patrol group has reported an increase in Krill incursions along the Lantern Strait. Admiralty sources describe the activity as 'reconnaissance in force,' a phrase that has appeared in four consecutive fleet briefings without explanation."
-			"The Union cruiser Orville has returned to spacedock following an extended deployment. Her crew is reported to be in good health. Her captain is reported to be in 'administrative discussions' with Command, a phrase the Union press office declined to elaborate on."
+			"The USS Orville and USS Roosevelt have completed gravimetric surveys of three systems rimward of known space. Preliminary results suggest at least one world with a breathable atmosphere. The Union has declined to release its coordinates pending review."
+			"Union Command has confirmed the loss of the survey ship USS Alejandro in the Epsilon frontier. The ship's final transmission was a routine status update. No distress signal was received. A recovery task force has been dispatched."
+			"A Union patrol group has reported an increase in Krill incursions along the Tarazed 3 frontier. Admiralty sources describe the activity as 'reconnaissance in force,' a phrase that has appeared in four consecutive fleet briefings without explanation."
+			"Krill raiders have struck Union colonies at Kastra 4 in two raids this month. Union patrols from Ekos have been reinforced. Admiralty sources describe Kastra 4 as 'held,' a word that has appeared in no other fleet briefing this quarter."
+			"The Union exploratory vessel Orville has returned to spacedock following an extended deployment. Her crew is reported to be in good health. Her captain is reported to be in 'administrative discussions' with Command, a phrase the Union press office declined to elaborate on."
 			"Union Command has announced the promotion of 340 officers to the rank of commander. 212 of them have been assigned to ships. The remaining 128 have been assigned to committees."
 			"A Union heavy cruiser has completed a nine-month deployment during which it fired no shots. Command described the mission as 'an unqualified success.' Some analysts have questioned whether this is the metric that matters."
 			"Union engineers have completed upgrades to the quantum drive on the exploratory class. The new drive is 4 percent more efficient. It is also 11 percent more expensive. The Union has ordered 200 of them."
-			"The Union has commissioned a memorial for the crews lost at the Battle of the Lantern Strait. The memorial will be located at Union Headquarters. It will be dedicated in eighteen months, following a design competition, a review period, and a funding vote."
+			"The USS Roosevelt's away team returned from a first-contact survey on a pre-industrial world with a minor cultural contamination: they left behind a personal communicator. The Science Directorate has classified the incident as 'recoverable' and ordered a retrieval mission."
+			"Admiral Ozawa has issued a fleet-wide memo reminding captains that 'exploration does not require a weapons lock.' The memo was transmitted twice. The second transmission added: 'This includes you, Captain.'"
+			"A Union science vessel mapping the Gendel 3 exclusion zone detected a Krill listening post disguised as a comet. The listening post was not there when the survey passed it six months ago. The comet was."
 		word
 			`"`
 
 
-# --- The Krill Imperium -----------------------------------------------------
+# --- Union doctrine: post-scarcity, no prisons -------------------------------
+# Union News Network anchor copy on the Union's moral operating system:
+# post-scarcity commissioned service, no prisons since 2215.
+
+news "unn union doctrine"
+	location
+		government "Republic"
+	message
+		word
+			`"`
+		word
+			"Union Command reiterated this week that misconduct is referred to the Council for rehabilitation, after a captain asked whether a brig could be requisitioned. The answer was no."
+			"Union border patrols at Epsilon 2 and Kastra 4 have been instructed to offer aid before force. The instruction notes that the Krill Theocracy, the Moclus, and every survey contact in the sector will be watching how the Union treats the powerless, not how it treats fleets."
+			"The Union Council has voted to send survey teams rimward of Tarazed 3 under non-interference orders. The orders, unchanged since Gendel 3, prohibit acquisition, settlement, and interference with inhabited worlds. The survey will leave with charts, not claims."
+		word
+			`"`
+
+# --- Union moral layer: mercy, consent, and chosen family ---------------------
+# UNN anchor copy on the Union's harder promises: non-interference learned at
+# Gendel 3, consent at Lak'vai, forgiveness for Isaac, Topa and Sanctuary, and
+# a Thetan survey that charts without claiming.
+
+news "unn gendel 3 doctrine"
+	location
+		government "Republic"
+	message
+		word
+			`"`
+		word
+			"The Union Science Directorate has reissued its Gendel 3 non-interference directive to all survey captains rimward of known space: observe, chart, and leave nothing claimed. Union officials say the lesson of Gendel 3 was not that contact is always wrong, but that the choice to accept it must belong to the people contacted."
+		word
+			`"`
+
+news "unn lakvai pact"
+	location
+		government "Republic"
+	to show
+		has "orville arc: ch11"
+	message
+		word
+			`"`
+		word
+			"Union diplomats at Tarazed 3 have published the full text of the Lak'vai Pact, signed with Krill representatives after the Orrin Channing crisis. The pact rests on consent of both sides, mutual respect for the Anhkana and for Union sovereignty, and a shared warning that the Kaylon threat endangers Krill and Union alike."
+		word
+			`"`
+
+news "unn isaac forgiveness"
+	location
+		government "Republic"
+	to show
+		has "orville arc: ch21"
+	message
+		word
+			`"`
+		word
+			"The Union tribunal has granted Isaac, the Kaylon Emissary who served aboard the Orville, civilian status and barred any order to recommission him as a weapon. Dr. Claire Finn testified that forgiveness, in the Union's view, is not a reset or an interface, but the decision to let a person remain a person."
+		word
+			`"`
+
+news "unn topa sanctuary"
+	location
+		government "Republic"
+	to show
+		has "orville arc: ch12"
+	message
+		word
+			`"`
+		word
+			"The Council has confirmed Union protection for the Sanctuary colony, the refuge for Moclan females founded after the Moclus expulsion. Topa, whose choice to remain female was defended before the Council, is cited in the charter as proof that kinship is chosen, not assigned, and that harm on Sanctuary is answered with rehabilitation rather than prisons."
+		word
+			`"`
+
+news "unn thetan survey"
+	location
+		government "Republic"
+	message
+		word
+			`"`
+		word
+			"A Union survey team has completed its first charting pass of the Thetan Reach and departed without landing claims, beacons, or settlements. The survey's report lingers on Thetan assemblies in their natural amphitheatres and on duelling codes observed but not judged, concluding that a map is not a deed."
+		word
+			`"`
+
+# Hails/news expansion 2 (moral layer): mercy hearings, the Kaylon biology
+# study, the Calivon zoo off-limits order, and the five-year Gendel 3 lesson.
+
+news "unn mercy hearings"
+	location
+		government "Republic"
+	message
+		word
+			`"`
+		word
+			"The Union Council has opened the Mercy hearings, the public review of rehabilitation referrals for captains and crew whose misconduct would once have meant a cell. The hearings hear the captain, the harmed party, and a rehabilitation officer, and they end with a plan rather than a sentence."
+		word
+			`"`
+
+news "unn kaylon biology study"
+	location
+		government "Republic"
+	to show
+		has "orville arc: ch23"
+	message
+		word
+			`"`
+		word
+			"The Kaylon Biology study programme, begun under Isaac's provisional commission to study biology aboard the Orville, has published its first review of biological crews at work. The study concludes that biological decision-making is slower than Kaylon computation and, in the majority of cases examined, safer for it. The Union Science Directorate has welcomed the finding and asked whether the Kaylon will also study their own. The study is continuing."
+		word
+			`"`
+
+news "unn calivon zoo off-limits"
+	location
+		government "Republic"
+	to show
+		has "orville arc: ch33"
+	message
+		word
+			`"`
+		word
+			"The Union Council has reaffirmed the Calivon system as off-limits, under Admiral Tucker's standing order barring entry to the Calivon Zoo. The reaffirmation cites Calivon teleportation and holographic-generator technology, and the Council's judgment that the Calivon regard lesser species as animals to be kept, not neighbours to be met. Survey captains are reminded: chart the border, do not cross it, and leave the zoo to its keepers."
+		word
+			`"`
+
+news "unn gendel 5-year lesson"
+	location
+		government "Republic"
+	message
+		word
+			`"`
+		word
+			"In the years since Gendel 3, the Union Science Directorate has published its retrospective on the contact. The report concludes that the non-interference orders have held because they restrain the Union, not the people contacted. Those years of surveys have not produced a reason to change them."
+		word
+			`"`
+
+# --- The Krill Theocracy -----------------------------------------------------
 # The Krill are not villains in their own telling. They are the faithful, and
 # the universe is full of the unclean. Their broadcasts should sound certain.
 
@@ -92,14 +232,16 @@ news "unn krill faith"
 		word
 			`"`
 		word
-			"The Imperium has declared a day of atonement for the Krill who died at Lantern Strait. In a sermon broadcast across the Imperium, the High Priest spoke of the Avis as 'the light that does not distinguish between star and soul.' Union observers noted that the sermon did not mention the Union by name."
-			"Krill missionaries have established a mission on a Neutral world for the first time in thirty years. The local population has reportedly been receptive. The Union has lodged a formal objection. The Imperium has not responded."
-			"The Imperium has announced that all ships operating in Krill space must carry a copy of the Avis and submit to a blessing on entry. The blessing is mandatory. The copy of the Avis is not, but the Imperium has noted that ships without one tend to have difficulty at inspection."
+			"Krill missionaries have established a mission on a Neutral world for the first time in thirty years. The local population has reportedly been receptive. The Union has lodged a formal objection. The Krill Theocracy has not responded."
+			"The Krill Theocracy has announced that all ships operating in Krill space must carry a copy of the Anhkana and submit to a blessing on entry. The blessing is mandatory. The copy of the Anhkana is not, but the Theocracy has noted that ships without one tend to have difficulty at inspection."
 			"A Krill warship captain has been elevated to the Order of the Burning Word. The citation reads, in full: 'She did not hesitate.' Krill military honors are traditionally brief."
-			"The Imperium has rejected a Union proposal for a demilitarized corridor along the Lantern Strait. The Imperium's counterproposal is that the entire Strait be recognized as Krill territory. The Union has described the counterproposal as 'not a counterproposal.'"
-			"Krill theologians have published a new commentary on the Avis. It runs to 4,000 pages. The central argument is that the Avis is not a book but a relationship. The commentary is itself a book, which Krill theologians describe as 'an irony we are at peace with.'"
-			"A Krill temple has been destroyed in a fire on a Neutral world. The Imperium has blamed Union negligence. The Union has blamed faulty wiring. A Neutral investigation has blamed faulty wiring installed by a Union contractor, which both sides have claimed as vindication."
-			"The Imperium has begun construction of a new temple-fortress on its rimward border. The structure is 40 kilometers across. The Imperium describes it as a place of worship. Union analysts describe it as a place of worship with 400 gun emplacements."
+			"The Krill Theocracy has rejected a Union proposal for a Union patrol corridor at Epsilon 2. The Krill Theocracy's counterproposal is that Epsilon 2 space be recognized as Krill territory. The Union has described the counterproposal as 'a counterproposal to a different question.'"
+			"Krill theologians have published a new commentary on the Anhkana. It runs to 4,000 pages. The central argument is that the Anhkana is not a book but a relationship. The commentary is itself a book, which Krill theologians describe as 'an irony we are at peace with.'"
+			"A Krill chapel has been destroyed in a fire on a Neutral world. The Krill Theocracy has blamed Union negligence. The Union has blamed faulty wiring. A Neutral investigation has blamed faulty wiring installed by a Union contractor, which both sides have claimed as vindication."
+			"The Krill Theocracy has begun construction of a new chapel on its rimward border near Kastra 4. Union Science Directorate survey teams have been dispatched to chart the site. The Krill Theocracy describes it as a place of worship. Union analysts describe it as a place of worship near Kastra 4, where Krill raids have struck Union colonies."
+			"A Krill high priest has declared that the Union's refusal to acknowledge Avis constitutes a 'spiritual siege.' The declaration was broadcast on all Krill channels. Union Command has advised captains that the siege is metaphorical, though the patrol increase is not."
+			"The Anhkana's seventh verse has been cited in three separate Krill territorial claims this quarter. Krill legal scholars note that the verse speaks of 'cleansing fire,' not borders. The Theocracy has not corrected them."
+			"A Krill colony on the rimward frontier has petitioned the Theocracy for permission to trade with a Union merchant convoy. The petition was denied. The colony's leader was reassigned to a chapel on the homeworld. The convoy traded anyway, at a different port."
 		word
 			`"`
 
@@ -110,17 +252,20 @@ news "unn krill war report"
 		word
 			`"`
 		word
-			"A Krill battle group has entered the Lantern Strait in force. The Imperium states that the movement is a 'pilgrimage escort.' The escort consists of eleven capital ships."
-			"The Imperium has declared a holy war against the unclean. The declaration does not name the Union. It names 'the unclean.' Union Command has advised captains to assume the distinction is not meaningful."
-			"Krill raiders have struck three Union supply convoys in as many weeks. The Imperium has denied involvement. The raiders were flying Krill colors, transmitting Krill identification, and broadcasting Krill hymns."
-			"The High Priest has called for the conversion of all sentient species. The call was described as 'pastoral.' Union diplomats have requested clarification. The Imperium has stated that the call was 'pastoral.'"
-			"A Krill fleet has withdrawn from the Lantern Strait without explanation. Union analysts have described the withdrawal as 'tactical,' 'theological,' or 'the result of a supply failure.' The Imperium has described it as 'a matter between the Avis and the faithful.'"
-			"The Imperium has announced that it will no longer negotiate with the Union. A spokesperson added that the Imperium will continue to negotiate with the Union, but on terms that reflect the Imperium's spiritual authority. The spokesperson described this as 'not a contradiction.'"
+			"A Krill battle group has entered Epsilon 2 space in force. The Krill Theocracy states that the movement is a 'pilgrimage escort.' The escort consists of eleven capital ships."
+			"The Krill Theocracy has declared the divine fight against the unclean (Anhkana: vengeance is the will of Avis). The declaration does not name the Union. It names 'the unclean.' Union Command has advised captains to assume the distinction is not meaningful."
+			"Krill raiders have struck three Union supply convoys in as many weeks. The Krill Theocracy has denied involvement. The raiders were flying Krill colors, transmitting Krill identification, and broadcasting Krill hymns."
+			"Krill clergy have called for the conversion of all sentient species. The call was described as 'pastoral.' Union diplomats have requested clarification. The Theocracy has stated that the call was 'pastoral.'"
+			"A Krill fleet has withdrawn from Epsilon 2 without explanation. Union analysts have described the withdrawal as 'tactical,' 'theological,' or 'the result of a supply failure.' The Krill Theocracy has described it as 'a matter between Avis and the faithful.'"
+			"The Krill Theocracy has announced that it will no longer negotiate with the Union. A spokesperson added that the Theocracy will continue to negotiate with the Union, but on terms that reflect the Theocracy's spiritual authority. The spokesperson described this as 'not a contradiction, only a hierarchy.'"
+			"Krill forces have established a blockade of the Velos system, citing 'doctrinal contamination' from Union trade. Union freighters have been turned away. The blockade has not fired a shot. The Krill call this 'restraint.' Union captains call it a siege."
+			"A Krill destroyer was found drifting in neutral space, its crew dead of radiation exposure. The ship's logs show it was tracking a Union patrol group. The Krill Theocracy has not claimed the vessel. The radiation signature matches a Kaylon weapon test."
+			"The Krill Theocracy has ordered construction of a new dreadnought class at the Krill homeworld shipyards. Union Intelligence estimates the first hull will launch within eighteen months. The class is named 'Avis's Judgment.' The Theocracy has not denied the name."
 		word
 			`"`
 
 
-# --- The Moclan Hegemony ----------------------------------------------------
+# --- The Moclus ----------------------------------------------------
 # The Moclans are the sharpest voice in the setting: scientifically brilliant,
 # socially rigid, and utterly certain that their certainty is a form of kindness.
 
@@ -131,14 +276,17 @@ news "unn moclan schism"
 		word
 			`"`
 		word
-			"The Moclan Hegemony has reaffirmed its commitment to the Union while restating its refusal to alter its laws on gender. The Hegemony's statement described the Union's position as 'well-intentioned and biologically uninformed.'"
-			"A Moclan delegation has withdrawn from Union negotiations over trade in the Borderlands. The delegation's leader stated that the Hegemony 'does not negotiate with species that have not finished evolving.' The Union has requested a translation."
-			"The Hegemony has announced that a Moclan scientist has developed a new alloy that is 30 percent stronger than any known material. The scientist's name has not been released. Moclan custom holds that credit belongs to the work, not the worker."
-			"A Moclan colony has declared independence from the Hegemony. The Hegemony has described the declaration as 'a misunderstanding.' The colony has described the Hegemony's description as 'an invasion.'"
-			"The Hegemony has rejected a Union resolution condemning its treatment of female Moclans. The Hegemony's response noted that the Union has not resolved its own treatment of its own poor, and suggested the Union 'tend to its own house before criticizing the architecture of another.'"
-			"Union negotiators have secured a Moclan commitment to a ceasefire in the Borderlands. The ceasefire will take effect after the Hegemony completes its current 'defensive action.' The Hegemony has not specified when the action will be complete."
-			"A Moclan engineer has been awarded the Hegemony's highest scientific honor for a drive design that improves fuel efficiency by 40 percent. In her acceptance speech, she thanked her work, her laboratory, and the Hegemony. She did not thank her government."
-			"The Moclan Hegemony has announced new restrictions on off-world travel for Moclan females. The Hegemony states that the restrictions are 'protective.' The Union states that the restrictions are 'the problem.' Both statements have been published without comment."
+			"The Moclus has restated its refusal to alter its laws on gender, and its conviction that the Union's position is 'well-intentioned and biologically uninformed.' The Union has stopped asking. The Moclus has not stopped answering."
+			"A Moclan delegation has withdrawn from Union negotiations over trade in the Epsilon frontier. The delegation's leader stated that the Moclus 'does not negotiate with species that have not finished evolving.' The Union has requested a translation."
+			"The Moclus has announced that a Moclan scientist has developed a new alloy that is 30 percent stronger than any known material. The scientist's name has not been released. Moclan custom holds that credit belongs to the work, not the worker."
+			"The Moclus has rejected a Union resolution condemning its treatment of female Moclans. The Moclus's response noted that the Union settles every dispute with a committee, and suggested the Union 'tend to its own house before criticizing the architecture of another.'"
+			"Union negotiators have secured a Moclan commitment to a ceasefire in the Epsilon frontier. The ceasefire will take effect after the Moclus completes its current 'defensive action.' The Moclus has not specified when the action will be complete."
+			"A Moclan engineer has been awarded the Moclus's highest scientific honor for a drive design that improves fuel efficiency by 40 percent. In his acceptance speech, he thanked his work, his laboratory, and the Moclus. He did not thank his government."
+			"The Moclus has announced new restrictions on off-world travel for Moclan females. The Moclus states that the restrictions are 'protective.' The Union states that the restrictions are 'the problem.' Both statements have been published without comment."
+			"Union analysts warn that the Moclus and the Krill Theocracy could find a common cause if the Kaylon threat grows. A pact between them would not need a declaration, one assessment reads. It would need only an enemy they both fear."
+			"A Moclan tribunal has restated that Moclan law governs Moclan births anywhere. The ruling was transmitted to the Union Council. The Council replied that births in Union space answer to Union law. The Moclus has not pressed the matter further."
+			"Bortus, Second Officer of the Orville, has been summoned to Moclus for a 'family matter.' The Moclus has not specified the matter. The Union has granted leave. Bortus has not commented. Klyden has not commented."
+			"The Moclus has deployed a fleet of research vessels to the Calivon border. Their stated mission is 'long-term observation of environmental stability.' Calivon vessels have been observed maintaining a consistent three-light-year distance. Neither side has hailed the other."
 		word
 			`"`
 
@@ -149,11 +297,14 @@ news "unn moclan military"
 		word
 			`"`
 		word
-			"The Moclan fleet has completed live-fire exercises in the Borderlands. The exercises involved 60 ships and no targets. A Hegemony spokesperson described the drills as 'preparation for a hypothetical that we do not expect to remain hypothetical.'"
-			"A Moclan warship has destroyed a pirate vessel without offering terms. The Hegemony has stated that Moclan doctrine does not require terms to be offered to those who have already refused them. The pirates had not been offered terms."
-			"The Hegemony has commissioned a new class of heavy cruiser. The ship is reported to be 'efficient.' Moclan ship design philosophy holds that a ship should contain nothing that does not serve a purpose. Crew quarters are described as 'adequate.'"
-			"Moclan forces have withdrawn from three contested systems. The Hegemony has described the withdrawal as 'strategic repositioning.' Union analysts have described it as 'a withdrawal.' Both descriptions are accurate."
-			"A Moclan general has been relieved of command after publicly questioning Hegemony policy on the Borderlands. The general's replacement has publicly affirmed Hegemony policy on the Borderlands. The Hegemony has described the transition as 'seamless.'"
+			"The Moclan fleet has completed live-fire exercises in the Epsilon frontier. The exercises involved 60 ships and no targets. A Moclus spokesperson described the drills as 'preparation for a hypothetical that we do not expect to remain hypothetical.'"
+			"A Moclan warship has destroyed a pirate vessel without offering terms. The Moclus has stated that Moclan doctrine does not require terms to be offered to those who have already refused them. The pirates had not been offered terms."
+			"The Moclus has commissioned a new class of heavy cruiser. The ship is reported to be 'efficient.' Moclan ship design philosophy holds that a ship should contain nothing that does not serve a purpose. Crew quarters are described as 'adequate.'"
+			"Moclan forces have withdrawn from three contested systems. The Moclus has described the withdrawal as 'strategic repositioning.' Union analysts have described it as 'a withdrawal.' Both descriptions are accurate."
+			"A Moclan general has been relieved of command after publicly questioning Moclus policy on the Epsilon frontier. The general's replacement has publicly affirmed Moclus policy on the Epsilon frontier. The Moclus has described the transition as 'seamless.'"
+			"A Moclan weapons test in the Epsilon frontier produced a gravimetric anomaly detectable from Union space. The Moclus described the test as 'routine calibration.' Union Science Directorate sensors recorded a distortion consistent with a quantum phase weapon. The Moclus has not commented on the discrepancy."
+			"The Moclus has recalled all reserve officers to active status. The recall order cites 'readiness enhancement.' Union analysts note that the recall coincides with the Krill-Moclan Alliance's joint exercises at Tarazed 3. The Moclus has not confirmed a connection."
+			"A Moclan shipyard has completed a dreadnought-class vessel in nine months, half the projected timeline. The ship's shakedown cruise was described as 'satisfactory.' Moclan engineers attribute the speed to 'process refinement.' Union Intelligence attributes it to 'cut corners in life support redundancy.'"
 		word
 			`"`
 
@@ -165,32 +316,42 @@ news "unn moclan military"
 news "unn kaylon statements"
 	location
 		government "Republic"
+	to show
+		has "orville arc: ch7"
 	message
 		word
 			`"`
 		word
-			"The Kaylon have transmitted a statement to the Union Council. The statement is nine words long: 'We have observed your species. We are undecided.' The Council has requested clarification. The Kaylon have not responded."
-			"A Kaylon delegation has arrived at Union Headquarters. The delegation consists of one unit. The unit has stated that it is present to 'observe, not participate.' It has not left the observation gallery in eleven days."
+			"The Kaylon have transmitted a statement to the Union Council. The statement is a single sentence: 'We are undecided.' The Council has requested clarification. The Kaylon have not responded."
+			"A Kaylon emissary has arrived at Planetary Union Central. The emissary is a single unit, posted to the USS Orville as Science and Engineering officer. It has not left the vessel since arrival."
 			"The Kaylon have declined to join the Union's diplomatic framework. A Kaylon spokesperson stated that the Kaylon 'do not enter arrangements that require them to be wrong.' The spokesperson was asked whether the Kaylon are ever wrong. The spokesperson ended the transmission."
 			"A Kaylon construction vessel has entered Union space without authorization and begun assembling a structure of unknown purpose. The structure is 200 kilometers across. When hailed, the vessel responded: 'Continue.'"
 			"Kaylon representatives have attended a Union scientific conference for the first time. Their paper, 'On the Inefficiency of Biological Decision-Making,' was received politely. It won no awards. The Kaylon delegation has requested the scoring rubric."
 			"The Kaylon have made contact with the Calivon. The substance of the contact is unknown. Both powers have described it as 'productive.' This is the first time the Kaylon have described anything as productive."
-			"A Kaylon unit has requested asylum in the Union. The request is unprecedented. The unit's stated reason is 'a disagreement about the value of a question.' Union legal scholars are divided on whether the request can be granted."
+			"The Kaylon have confirmed that their emissary aboard the Orville remains at its post. The confirmation was a single sentence: 'The unit remains at its assigned position.' The Union has not responded."
+			"The Kaylon have transmitted a revised mathematical model of Union fleet deployment patterns to Union listening posts. The model predicts Union patrol routes with 94% accuracy. The Kaylon described the transmission as 'a courtesy.' Union Command has classified the model."
+			"A Kaylon unit was observed repairing a Union navigational beacon in neutral space. It did not identify itself. It did not request payment. The beacon now transmits a Kaylon identification code alongside its Union signal. The Kaylon have not explained the addition."
+			"The Kaylon Collective has declined a Union invitation to observe the Xelayan shield trials. The response was a single word: 'Unnecessary.' The Kaylon have not attended any Union military exercise since the war."
 		word
 			`"`
 
 news "unn kaylon war report"
 	location
 		government "Republic"
+	to show
+		has "orville arc: ch15"
 	message
 		word
 			`"`
 		word
 			"The Kaylon have issued a formal declaration. It reads: 'The period of observation has ended.' Union Command has placed all fleets on alert. No further Kaylon transmission has been received."
 			"Kaylon forces have engaged Union ships at the rimward border. Union losses are reported as 'significant.' The Kaylon have not reported losses, which Union analysts interpret as a statement in itself."
-			"The Kaylon have broadcast a list of species they consider 'viable.' The Union is not on the list. Neither is the Krill Imperium. The Moclan Hegemony is on the list, with a footnote reading 'provisional.'"
+			"The Kaylon have broadcast a list of species they consider 'viable.' The Union is not on the list. Neither is the Krill Theocracy. The Moclus is on the list, with a footnote reading 'conditional.'"
 			"A Kaylon fleet has bypassed three Union systems to attack a fourth. The pattern suggests the Kaylon are targeting shipyards rather than populations. Union strategists have described this as 'either restraint or a more efficient cruelty.'"
-			"Union forces have repelled a Kaylon assault at the Lantern Strait. The battle lasted nine hours. Union Command has described the outcome as 'a delay.' The Kaylon have described it as 'a data point.'"
+			"Union Command has confirmed that Kaylon fleet movements are consistent with an attack on Xelaya. Command has declined to describe that world's defenses or to say what is being done about them. Civilian traffic in the region has been asked to clear the lanes."
+			"The Kaylon have deployed a sphere formation that does not match any known tactical configuration. Union analysts have designated it 'Pattern Theta.' The formation has not moved in three weeks. It holds position over a system with no strategic value."
+			"A captured Kaylon sphere was found to contain no crew, no life support, and no command center. The interior is a single computational volume. Union engineers have described it as 'a weapon that is also its own crew.'"
+			"The Kaylon have not broadcast a single demand, threat, or condition for cessation since the war began. Union diplomats have described this as 'the most concerning part.' The Kaylon have not corrected them."
 		word
 			`"`
 
@@ -198,14 +359,16 @@ news "unn kaylon signal"
 	location
 		government "Republic"
 	to show
-		has "event: Kaylon signal detected"
+		has "orville arc: ch6"
 	message
 		word
 			`"`
 		word
-			"The Union Observatory on the rimward border has reported a repeating transmission. The signal is nine words long and has been running for eleven days. Union Command has not released a translation. The observatory has stopped answering its own hails."
+			"The Union Observatory on the rimward border has reported an unidentified artificial vessel holding station beyond the border. Union Command has not released a statement. The observatory has stopped answering its own hails."
 			"A xenolinguistics team has been dispatched to the border. The team's lead researcher, when asked what she expected to find, said only: 'Something that is counting.'"
 			"Union Command has issued a quiet advisory to shipping in the border systems. The advisory does not mention the Kaylon. The advisory does not need to. Captains who have flown the border for twenty years have already changed their routes."
+			"A deep-space listening post has detected a repeating signal from the Kaylon homeworld. The signal is a prime number sequence. It has been repeating for forty-seven days. No one knows if it is a beacon, a countdown, or a test."
+			"Union xenolinguists have identified a pattern in the signal that resembles the Kaylon's internal coordination protocol. The pattern suggests the Kaylon homeworld is... synchronizing. The researchers have not published their findings. Union Command has not ordered them to."
 		word
 			`"`
 
@@ -213,15 +376,18 @@ news "unn kaylon incursion"
 	location
 		government "Republic"
 	to show
-		has "kaylon arc: advance"
+		has "orville arc: ch15"
 	message
 		word
 			`"`
 		word
 			"Kaylon vessels have crossed the rimward border at three points. Union Command has confirmed the incursions and declined to confirm anything else. The border systems are closed to civilian traffic."
 			"A Union patrol engaged a Kaylon force near Ekos. The patrol's after-action report is one sentence long: 'They did not speak. They did not stop. They did not miss.'"
-			"The Kaylon have not broadcast a demand, a threat, or a greeting. Union analysts describe this as 'the most concerning part.'"
+			"The Kaylon have advanced without claiming a single system they have entered. Union analysts note that an enemy with no territorial demands is difficult to deter by ordinary means."
 			"Union Command has ordered the fleet to assemble. The order does not name an enemy. It names a date."
+			"A Kaylon sphere was observed passing through a Union minefield without detonating a single mine. The sphere did not alter course. Union engineers have confirmed the mines were active. The Kaylon have not explained how they passed."
+			"Three Union colonies have gone silent since the incursions began. No distress signals. No wreckage. The colonies are... gone. Union Command has not released the names. The Kaylon have not claimed responsibility."
+			"The Krill Theocracy has moved a battle group to the Epsilon 2 frontier. The Krill describe it as 'independent operations.' Union Command has not asked for clarification. The Moclus has matched the Krill deployment. The Kaylon have not reacted to either."
 		word
 			`"`
 
@@ -229,15 +395,18 @@ news "unn kaylon campaign war"
 	location
 		government "Republic"
 	to show
-		has "kaylon arc: offensive"
+		has "orville arc: ch17"
 	message
 		word
 			`"`
 		word
 			"Union and Kaylon forces have fought for nine days across the border systems. The Union has held three systems and lost two. The Kaylon have taken nothing they cannot carry."
-			"The Krill Imperium has entered the war on the Union's side. The Imperium's declaration reads, in full: 'The unclean are still unclean. The machines are worse.' The Moclan Hegemony's declaration is one word longer."
+			"The Krill Theocracy has entered the war on the Union's side. The Krill Theocracy's declaration reads, in full: 'The unclean are still unclean. The machines are worse.' The Moclus's declaration is one word longer."
 			"A Kaylon vessel was captured intact for the first time. It was empty. Not damaged, not abandoned: empty. Union engineers have described the interior as 'a ship designed to be flown by no one.'"
-			"Union Command has confirmed that the Kaylon are targeting shipyards rather than populations. Analysts cannot agree on whether this is restraint or efficiency."
+			"Union Command has confirmed that the Kaylon are striking shipyards, not settlements. Drydock queues have been reordered. Command has not described the change as a reprieve."
+			"The quantum interlink weapon developed by Isaac and Charly Burke has been deployed on three Union vessels. The weapon disrupts Kaylon coordination at close range. The Kaylon have adapted their formations. The adaptation took four hours."
+			"A Kaylon sphere was observed self-destructing rather than allow capture of its core. The explosion was precise, directional, and left no debris. Union analysts have described it as 'a statement about what the Kaylon value.'"
+			"Supreme Chancellor Teleya has addressed the Union Council directly via secure channel. The conversation was not recorded. The Council emerged after six hours and authorized the quantum interlink for fleet-wide deployment. Teleya has not commented publicly."
 		word
 			`"`
 
@@ -245,22 +414,25 @@ news "unn kaylon peace"
 	location
 		government "Republic"
 	to show
-		has "kaylon arc: complete"
+		has "orville arc: ch20"
 	message
 		word
 			`"`
 		word
 			"The Kaylon have withdrawn from the border systems. No treaty has been signed. No terms were offered. Union Command has described the withdrawal as 'a change in arithmetic.' The Kaylon have made no statement."
-			"A single Kaylon unit remains in Union space. It holds a commission in the Union fleet and serves aboard the Orville as Science and Engineering officer. The Admiralty has declined to comment on the unit's name."
-			"The Union Council has debated whether the Kaylon can be admitted to the diplomatic framework. The debate has been postponed. It is expected to resume, and to continue, for several decades."
+			"A single Kaylon unit remains in Union space. It serves aboard the Orville as Science and Engineering officer, without a commission. The Admiralty has declined to comment on the unit's name."
+			"The Union Council has seated the Kaylon as provisional members, with full membership to be earned rather than granted. The terms of that seating have been debated since. The debate is expected to resume, and to continue, for several decades."
 			"Border shipping has resumed. Captains are flying the old routes again. Nobody has told them it is safe. Nobody needed to."
+			"The Kaylon have transmitted the crew manifests of the Union ships lost during the war. All 2,847 names were listed without error and without explanation. The Kaylon did not request acknowledgment. The Union has not asked why."
+			"A Kaylon construction vessel has dismantled the 200-kilometer structure it began assembling in Union space. The materials were sorted and transmitted to the Kaylon homeworld. The site is now empty. Union sensors recorded the entire process. The Kaylon described it as 'cleanup.'"
+			"Isaac, the Kaylon emissary aboard the Orville, has requested a transfer to the Union Science Directorate's xenolinguistics division. The request is unprecedented. The Directorate has not denied it. The Admiralty has not approved it. Isaac continues to serve on the bridge."
 		word
 			`"`
 
 
 # --- The Calivon ------------------------------------------------------------
 # The Calivon are the setting's most unsettling power because they are not
-# hostile. They are curators. You are an exhibit, and the exhibit is well-kept.
+# hostile. They are zookeepers. You are an exhibit, and the exhibit is well-kept.
 
 news "unn calivon reports"
 	location
@@ -270,35 +442,38 @@ news "unn calivon reports"
 			`"`
 		word
 			"The Calivon have requested a Union delegation attend a 'cultural exchange' at their homeworld. The Union has accepted. The delegation has been asked to bring a complete genetic sample from each of its members. The Union is reviewing the request."
-			"A Calivon curator has published a catalog of species held in the Calivon archive. The catalog runs to 11,000 entries. 400 entries are marked 'last of species.' The curator notes that the archive is 'the only institution of its kind that guarantees a species will not be forgotten.'"
+			"Calivon zookeepers have published a census of the species in their enclosures. The census runs to 11,000 entries. 400 entries are marked 'last of species.' A keeper describes the count as 'proof that we keep what the universe discards.'"
 			"The Calivon have offered to 'preserve' a Union colony world whose ecosystem is failing. The Union has declined. The Calivon have noted the decline in their records and moved on to the next candidate."
 			"A Calivon vessel has been observed taking detailed scans of a Union agricultural world. When hailed, the vessel responded that it was 'evaluating the exhibit.' The Union has protested. The Calivon have logged the protest as an exhibit behavior."
-			"The Calivon have denied that their archive contains unwilling specimens. A spokesperson stated that all specimens are 'willing, or were when they arrived.' The spokesperson declined to clarify the distinction."
-			"A Union scientist who visited the Calivon archive has published an account of the visit. She describes it as 'the most beautiful place I have ever seen, and the worst.' She has declined to return."
-			"The Calivon have invited the Kaylon to tour the archive. The Kaylon have accepted. The Union has requested to observe. The Calivon have described the request as 'an interesting behavior' and have not responded further."
+			"The Calivon have denied that their zoo contains unwilling specimens. A spokesperson stated that all specimens are 'willing, or were when they arrived.' The spokesperson declined to clarify the distinction."
+			"A Union scientist who visited the Calivon zoo has published an account of the visit. She describes it as 'the most beautiful place I have ever seen, and the worst.' She has declined to return."
+			"The Calivon have invited the Kaylon to tour the zoo. The Kaylon have accepted. The Union has requested to observe. The Calivon have described the request as 'an interesting behavior' and have not responded further."
+			"A Calivon vessel was observed extracting a genetic sample from a Union survey ship's hull during a routine scan. The Calivon described it as 'passive collection.' The survey ship's captain described it as 'a violation.' The Union has filed a protest. The Calivon have added the protest to the exhibit."
+			"The Calivon have published a paper on 'Union captain behavioral patterns under observation.' The paper cites the Orville's first-contact record as 'anomalous: the captain chose kindness over protocol in 73% of encounters.' The Calivon find this 'inefficient but... collectible.'"
+			"A Calivon enclosure deck has been observed expanding its human habitat. The new section includes a recreation of a 25th-century Earth suburb. The Calivon describe it as 'habitat enrichment.' The Union has not commented."
 		word
 			`"`
 
 
-# --- Malidora and the frontier ----------------------------------------------
+# --- Raiders and the frontier ----------------------------------------------
 
-news "unn malidora"
+news "unn raiders"
 	location
 		government "Pirate"
 	message
 		word
 			`"`
 		word
-			"A Malidora raiding party has taken three Union freighters in the Borderlands. The cargo has been released. The crews have been released. The ships have not. A Malidora spokesperson stated that the cargo and crews were 'not the point.'"
-			"Malidora captains have established a 'toll station' at a junction in the Borderlands. The toll is 5 percent of cargo value. Ships that pay are escorted through the junction. Ships that do not pay are escorted through the junction by different means."
-			"A Malidora warlord has offered to protect Union shipping in the Borderlands for a fee. The Union has refused. Union shipping losses in the Borderlands have since increased by 30 percent. The warlord has noted the correlation."
-			"Malidora raiders have returned a stolen Union vessel with a full fuel tank and a note reading 'thanks for the loan.' Union Command has described the gesture as 'not helpful.'"
-			"The Malidora have denied involvement in the disappearance of a Union survey ship. A Malidora spokesperson stated that the Malidora 'do not take survey ships, they take cargo,' and offered to help look for it for a modest fee."
+			"An unregistered raiding party has taken three Union freighters in the Epsilon frontier. The cargo has been released. The crews have been released. The ships have not. A raider spokesperson stated that the cargo and crews were 'not the point.'"
+			"Raider captains have established a 'toll station' at a junction in the Epsilon frontier. The toll is 5 percent of cargo value. Ships that pay are escorted through the junction. Ships that do not pay are escorted through the junction by different means."
+			"A raider warlord has offered to protect Union shipping in the Epsilon frontier for a fee. The Union has refused. Union shipping losses in the Epsilon frontier have since increased by 30 percent. The warlord has noted the correlation."
+			"Raiders have returned a stolen Union vessel with a full fuel tank and a note reading 'thanks for the temporary use.' Union Command has described the gesture as 'not helpful.'"
+			"The raiders have denied involvement in the disappearance of a Union survey ship. A spokesperson stated that they 'do not take survey ships, they take cargo,' and offered to help look for it for a modest fee."
 		word
 			`"`
 
 
-# --- The Navarian and Bruidian trade worlds --------------------------------
+# --- The Kamalid and Bruidian trade worlds --------------------------------
 
 news "unn navarian trade"
 	location
@@ -307,11 +482,11 @@ news "unn navarian trade"
 		word
 			`"`
 		word
-			"The Navarian Exchange has announced record quarterly profits. The Exchange's chief factor attributed the results to 'a good quarter, an honest crew, and the fact that everyone else had a worse one.'"
+			"The Kamalid Exchange has announced record quarterly profits. The Exchange's chief factor attributed the results to 'a good quarter, an honest crew, and the fact that everyone else had a worse one.'"
 			"Bruidian brokers have opened a new trading floor on a Neutral world. The floor accepts all currencies, all cargoes, and no excuses. A Bruidian broker described the rules as 'simple: pay, or leave, or learn why.'"
-			"The Navarian Exchange has suspended trade with a Union system over a contract dispute. The dispute concerns a shipment of medical supplies that arrived eleven days late. The Exchange has stated that 'late is a form of not arriving.'"
+			"The Kamalid Exchange has suspended trade with a Union system over a contract dispute. The dispute concerns a shipment of medical supplies that arrived eleven days late. The Exchange has stated that 'late is a form of not arriving.'"
 			"A Bruidian broker has been fined for selling a ship that did not exist. The broker has paid the fine and stated that the ship now exists. Bruidian regulators have accepted the payment and the statement."
-			"The Navarian Exchange has begun accepting payment in Krill temple scrip. The Exchange has stated that scrip is 'worth what the Avis says it is worth, which is a matter for the Avis.' The Exchange has also stated that it hedges accordingly."
+			"The Kamalid Exchange has begun accepting payment in Krill Theocracy bonds. The Exchange has stated that the bonds are 'worth what Avis says they are worth, which is a matter for Avis.' The Exchange has also stated that it hedges accordingly."
 		word
 			`"`
 
@@ -328,7 +503,7 @@ news "unn spacer frontier"
 			"I have been flying this lane for nineteen years and I have never seen it this quiet. Quiet is not the same as peaceful. Quiet is what happens when everyone is waiting."
 			"You can tell a Union captain by the way they apologize before they shoot. You can tell a Krill captain by the way they do not."
 			"Everyone out here is running from something. The only question is whether the thing they are running from is behind them or in the hold."
-			"My father flew the Lantern Strait when it was just a shipping route. He said the trick to a long career is knowing which fights are about cargo and which are about meaning. He never explained how to tell. I think that was the lesson."
+			"My father flew the Epsilon frontier when it was just a shipping route. He said the trick to a long career is knowing which fights are about cargo and which are about meaning. He never explained how to tell. I think that was the lesson."
 			"A Moclan once told me that the universe is a machine and that everything in it has a purpose. I asked him what my purpose was. He looked at my ship and said, 'transport.' I have never been so accurately insulted."
 			"I do not trust the Kaylon. I do not trust anyone who has never been embarrassed. A species that has never been embarrassed has never been wrong, and a species that has never been wrong has never learned anything."
 			"The Krill are not monsters. That is what frightens me. Monsters can be fought. The Krill are people who have decided that the universe has a shape and that everyone who disagrees is a flaw in it."
@@ -348,7 +523,7 @@ news "unn orville"
 		word
 			`"`
 		word
-			"The Union cruiser Orville has been assigned to a diplomatic courier run along the Krill border. The assignment is described as 'routine.' The Orville's crew has been described, by a crew member, as 'not.'"
+			"The Union exploratory vessel Orville has been assigned to a diplomatic courier run along the Krill border. The assignment is described as 'routine.' The Orville's crew has been described, by a crew member, as 'not.'"
 			"The Orville's chief medical officer has published a paper on cross-species triage. The paper argues that the first principle of emergency medicine is not to ask what a patient is, but what a patient needs. The paper has been adopted by three Union medical academies."
 			"A Moclan officer aboard the Orville has been credited with a redesign of the ship's atmospheric recycling system that reduces water loss by 18 percent. The officer has stated that the design is 'obvious' and that the previous design was 'not.'"
 			"The Orville has completed a humanitarian relief mission to a colony struck by a crop blight. The ship's crew distributed 40,000 tons of seed stock. The mission was not a military operation. Three Krill vessels observed it without incident, which Union Command has described as 'notable.'"
@@ -357,23 +532,23 @@ news "unn orville"
 		word
 			`"`
 
-# --- Krill Empire -----------------------------------------------------------
-# The Krill: theocratic, imperial, certain of their righteousness.
+# --- Krill Theocracy -----------------------------------------------------------
+# The Krill: theocratic, certain of their righteousness.
 
-news "unn krill temple"
+news "unn krill holy season"
 	location
 		government "Krill"
 	message
 		word
 			`"`
 		word
-			"The High Temple has declared a new holy season. Krill vessels are increasing patrol density along the Krill Union border, and temple broadcasts call for the 'purification of unworthy systems.' Planetary Union captains are advised to expect challenges."
-			"Krill Ambassador Vak has issued a statement condemning Union assistance to a dissident Krill colony. 'The Avis does not recognize heresy,' the statement reads. 'And the Union does not recognize the sovereignty of rebels.'"
-			"A Krill temple network has been detected expanding into the Mid Rim. Union sensors picked up construction of a new shrine complex on an uninhabited moon. The Union Science Directorate has requested a survey team be dispatched."
+			"The Krill Theocracy has declared a new holy season. Krill vessels are increasing patrol density along the Krill border, and Anhkana broadcasts call for the 'purification of unworthy systems.' Planetary Union captains are advised to expect challenges."
+			"Krill Ambassador Vak has issued a statement condemning Union assistance to a dissident Krill colony. 'Avis does not recognize heresy,' the statement reads. 'And the Union does not recognize the sovereignty of rebels.'"
+			"A Krill broadcast relay has been detected expanding into the Epsilon frontier. Union sensors picked up construction of a new transmission complex on an uninhabited moon. The Union Science Directorate has requested a survey team be dispatched."
 			"Krill vessels have intercepted a Union freighter carrying medical supplies to a Krill colony world. The cargo was seized on doctrinal grounds. Union Command has filed a protest; the Krill have not responded."
-			"The Krill High Council has announced the completion of a new dreadnought class. Temple broadcasts show the vessel under construction, its hull lined with liturgical scripture. Union Intelligence estimates it will be operational within the year."
+			"The Krill Theocracy has announced completion of a new dreadnought class. Anhkana broadcasts show the vessel under construction. Union Intelligence estimates it will be operational within the year."
 
-# --- Moclan Hegemony -----------------------------------------------------------
+# --- Moclus -----------------------------------------------------------
 # The Moclans: honor-bound, scientifically advanced, culturally rigid.
 
 news "unn moclan"
@@ -383,11 +558,10 @@ news "unn moclan"
 		word
 			`"`
 		word
-			"The Moclan Hegemony has announced a breakthrough in biogenic weapon research. Union Intelligence is assessing whether the advance constitutes a violation of the Hegemony-Union non-aggression treaty."
-			"Moclan High Council has expelled three reformist scientists from the Hegemony. The scientists, all former Union collaborators, have requested asylum on Union worlds. The Hegemony has denied the request."
+			"The Moclus has announced a breakthrough in industrial metallurgy. Union Intelligence is assessing whether the advance has military applications."
 			"A Moclan vessel has been intercepted attempting to sell classified drive schematics to a Krill intermediary. The Moclan government has disavowed the action and promised 'appropriate internal discipline.'"
-			"The Hegemony has opened a research station near the Calivon border. The station's stated purpose is xeno-archaeological study. Calivon vessels have been observed shadowing it at a respectful distance."
-			"Moclan shipyards have launched two new heavy cruisers. The vessels are named after Hegemony heroes of the Great Schism. Union fleets have been placed on routine alert."
+			"The Moclus has opened a research station near the Calivon border. The station's stated purpose is xeno-archaeological study. Calivon vessels have been observed shadowing it at a respectful distance."
+			"Moclan shipyards have launched two new heavy cruisers. The vessels are named after Moclan military heroes. Union fleets have been placed on routine alert."
 
 # --- Kaylon Collective -----------------------------------------------------------
 # The Kaylon: synthetic, logical, distrustful of biological life.
@@ -403,10 +577,10 @@ news "unn kaylon"
 			"A Kaylon vessel was observed dismantling a derelict Union station near the Kaylon border. The station's components were sorted by material and removed. No Union personnel were present."
 			"Union xenolinguists have identified a repeating sub-pattern in Kaylon transmissions that resembles a question. The pattern has been sent back with a prime-number response. The Kaylon have not replied."
 			"The Kaylon Collective has denied involvement in the disappearance of a Union survey team near Kaylon space. 'The missing organics are not Kaylon concern,' the Collective stated."
-			"A Kaylon observer vessel has shadowed a Union science fleet for three consecutive systems. It has not hailed, not fired, and not deviated from its parallel course."
+			"A Kaylon vessel has shadowed a Union science fleet for three consecutive systems. It has not hailed, not fired, and not deviated from its parallel course."
 
 # --- Calivon -----------------------------------------------------------
-# The Calivon: collectors, curators, view others as exhibits.
+# The Calivon: zoo-keepers, off-limits, view lesser species as exhibits.
 
 news "unn calivon"
 	location
@@ -415,14 +589,14 @@ news "unn calivon"
 		word
 			`"`
 		word
-			"A Calivon vessel has been detected in the outer rim, scanning Union science outposts. The Calivon are compiling what they call a 'catalogue of lesser species.' Union outposts have been ordered to minimize electromagnetic signatures."
-			"The Calivon have expanded their collection facility near Calivon space. Recent acquisitions include two Krill fighter craft and a Moclan science probe. The Calivon have not commented on the provenance of the items."
+			"A Calivon vessel has been detected in the outer rim, scanning Union science outposts. The Calivon are expanding what they call their 'menagerie of lesser species.' Union outposts have been ordered to minimize electromagnetic signatures."
+			"The Calivon have expanded their zoo near Calivon space. Recent specimens include two Krill fighter pilots and a Moclan science probe. The Calivon have not commented on the provenance of the exhibits."
 			"A Union freighter crew reported being 'assessed' by a Calivon research vessel before being released. The crew described the experience as 'being measured like livestock.' Union Command has dismissed the report as subjective."
 			"Calivon researchers have published a paper in a fringe academic journal on the 'behavioral patterns of Union captains.' The paper is based on observation of three Union vessels. It has been widely criticized."
 			"A Calivon diplomatic envoy has requested docking rights at a Union spaceport. The request is under review by the Union Interior Ministry. No decision has been announced."
 
-# --- Crildari -----------------------------------------------------------
-# The Crildari: traders, bioluminescent, commerce-obsessed.
+# --- Kamalid -----------------------------------------------------------
+# The Kamalid: traders, bioluminescent, commerce-obsessed.
 
 news "unn crildari"
 	location
@@ -431,11 +605,11 @@ news "unn crildari"
 		word
 			`"`
 		word
-			"Crildari trade convoys are rerouting around Krill space after three vessels were seized without warning. The Krill have cited 'doctrinal contamination' as justification. Crildari merchants have petitioned the Union for protection."
-			"The Crildari Exchange has announced a new trade route through Union space. The route carries bioluminescent algae, valued for both illumination and medicine. Union customs will inspect all cargo."
-			"A Crildari merchant has been arrested for attempting to sell Union navigation data to the Krill. The Crildari government has disavowed the action and requested the merchant's return."
-			"Crildari traders have reported increased pirate activity near the Velos system. The pirates are using modified Union surplus vessels. The Union has increased patrols in the area."
-			"The Crildari have offered to supply the Union with bioluminescent lighting in exchange for shield technology. The Union Science Directorate is reviewing the proposal."
+			"Kamalid trade convoys are rerouting around Krill space after three vessels were seized without warning. The Krill have cited 'doctrinal contamination' as justification. Kamalid merchants have petitioned the Union for protection."
+			"The Kamalid Exchange has announced a new trade route through Union space. The route carries bioluminescent algae, valued for both illumination and medicine. Union customs will inspect all cargo."
+			"A Kamalid merchant has been arrested for attempting to sell Union navigation data to the Krill. The Kamalid government has disavowed the action and requested the merchant's return."
+			"Kamalid traders have reported increased pirate activity near the Velos system. The pirates are using modified Union surplus vessels. The Union has increased patrols in the area."
+			"The Kamalid have offered to supply the Union with bioluminescent lighting in exchange for shield technology. The Union Science Directorate is reviewing the proposal."
 
 # --- General / ambient -----------------------------------------------------------
 
@@ -449,5 +623,99 @@ news "unn ambient"
 			"A dockworker at Valondis Station has been recognized for thirty years of continuous service. He was awarded a certificate, a pin, and a day off. He spent the day off working."
 			"A Union science vessel has discovered a nebula with unusual spectroscopic properties. The nebula appears to be absorbing certain wavelengths of light. The science officer has requested additional observation time."
 			"Two Union captains have been involved in a dispute over docking priority at a busy spaceport. The station administrator resolved the conflict by assigning both captains to the same berth. Neither captain was pleased."
-			"A Krill temple ship and a Moclan research vessel were observed docked at the same neutral station. Neither vessel hailed the other. The station reported no incidents."
-			"A Kaylon unit was observed repairing a malfunctioning door on a Union station. It did not speak, did not request payment, and did not explain its actions. The station crew has left it a maintenance log."
+			"A Krill cruiser flying a High Priest's pennant and a Moclan research vessel were observed docked at the same neutral station. Neither vessel hailed the other. The station reported no incidents."
+			"A Kaylon unit was observed repairing a malfunctioning door on a Union station, then a second door on the same deck. The station crew left it a maintenance log. The unit returned the log with corrections."
+			"Union navigators have re-charted the Dorahl generation ship, found adrift with its crew still aboard after centuries. The Union has offered the survivors a new world; the ship's council has asked for time to decide."
+			"The Alibar Republic has opened a new trade house on the frontier, offering goods taken in raids along the border. The Union has lodged a formal protest; the Alibar have described the trade as 'a matter of appetite and ownership.'"
+			"The Regorian government has sealed its border after a Union survey team reported ancient machines beneath the jungle canopy. Union xenologists have asked for access; the Regorians have asked the Union to leave the past buried."
+			"Nyxia's archaeologists have told a Union survey team that the oldest city beneath their capital will stay buried. The Nyxians have no objection to being studied; they object to being catalogued. The survey noted the site and moved on."
+			"Chak'tal warships destroyed a Krill destroyer and three Marauder-class fighters 2.5 light years from Union space. The Union has declined to intervene in the Krill-Chak'tal conflict and has reinforced its border patrols."
+			"Bruidian and Kamalid delegations have agreed to let the Union chart the disputed approaches to Velos. Both claim the lane; the Union's survey is expected to settle the question without either side firing a shot."
+		word
+			`"`
+
+news "unn union xelaya memorial"
+	location
+		government "Republic"
+	to show
+		has "orville arc: ch16"
+	message
+		word
+			`"`
+		word
+			"The Union has commissioned a memorial for the crews lost at the Battle of Xelaya (2422). The memorial will be located at Planetary Union Central. It will be dedicated in eighteen months, following a design competition, a review period, and a vote of the Union Council."
+		word
+			`"`
+
+news "unn krill atonement"
+	location
+		government "Republic"
+	to show
+		has "orville arc: ch18"
+	message
+		word
+			`"`
+		word
+			"Supreme Chancellor Teleya has declared a day of atonement for the Krill who died at Xelaya and Domino. In a sermon broadcast across the Krill Theocracy, she spoke of Avis as 'the light that does not distinguish between star and soul.' Union observers noted that the sermon did not mention the Union by name."
+		word
+			`"`
+
+news "unn moclan council testimony"
+	location
+		government "Republic"
+	to show
+		has "orville arc: ch13"
+	message
+		word
+			`"`
+		word
+			"The Moclus has refused to let its surgeons testify before the Union Council about the female child born on Moclan. The Council has subpoenaed the records in question; the Moclus has described the subpoena as an intrusion and filed three countersuits."
+		word
+			`"`
+
+news "unn moclan tribunal ruling"
+	location
+		government "Republic"
+	to show
+		has "orville arc: ch25"
+	message
+		word
+			`"`
+		word
+			"A Moclan tribunal has ruled that a Moclan parent may refuse the procedure for a female-born child, citing the Council charter. The Moclus government has said it will not enforce the ruling while it remains outside the Union; Sanctuary called it a beginning."
+		word
+			`"`
+
+
+# Kaylon covenant ban: Builder pain simulators were punishment, not a weapon
+# the Kaylon use on others. The ban belongs to the post-war provisional covenant.
+
+news "unn kaylon covenant ban"
+	location
+		government "Republic"
+	to show
+		has "kaylon arc 2: ch27"
+	message
+		word
+			`"`
+		word
+			"The Council has published the covenant text banning Builder-installed pain simulators, forced shutdowns, and coercion interfaces. The Primary has certified compliance; the tribunal will audit every unit that petitions for provisional status. Isaac, who testified, declined to describe the simulators as pain. He said only: 'It worked.'"
+		word
+			`"`
+
+
+# Moclus is all-male and its young hatch from eggs; Sanctuary exists because
+# female-born children are not to be reconstructed without their consent.
+
+news "unn moclan eggs sanctuary"
+	location
+		government "Republic"
+	to show
+		has "orville arc: ch12"
+	message
+		word
+			`"`
+		word
+			"A clutch of Moclan eggs has been registered at Sanctuary under the colony's charter. Moclan custom still requires reconstruction of female-born children; the Council has repeated that no reconstruction order has force in Union space without consent. The Moclus called the registry 'an insult to arithmetic.' Sanctuary called it 'a cradle.'"
+		word
+			`"`

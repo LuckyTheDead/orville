@@ -51,14 +51,14 @@ ship "Anomalocaris"
 		`"Biroo" Atomic Thruster`
 		`"Bondir" Atomic Steering`
 		Hyperdrive
-	gun -24 -89.5
-	gun 24 -89.5
+	gun -8 -45
+	gun 7 -42
 	turret 0 -32.5 "Pulse Turret"
-	turret -40 -28
-	turret 40 -28
-	turret 0 60 "Pulse Turret"
-	engine -50 15
-	engine 50 15
+	turret -10 -7
+	turret 10 -7
+	turret 0 30 "Pulse Turret"
+	engine -22 8
+	engine 21 6
 	"steering engine" -50 15
 		zoom 0.5
 		right
@@ -130,8 +130,8 @@ ship "Aphid"
 		`"Basrem" Atomic Thruster`
 		`"Basrem" Atomic Steering`
 		"Hyperdrive"
-	engine -8 40
-	engine 8 40
+	engine -4 25
+	engine -3 22
 	turret 0 24 "Chameleon Anti-Missile"
 	leak "leak" 60 50
 	explode "tiny explosion" 10
@@ -222,13 +222,13 @@ ship "Centipede"
 		`"Basrem" Atomic Steering`
 		Hyperdrive
 		
-	engine -15 113
-	engine 15 113
-	gun -11 -113 "Hai Tracker Pod"
-	gun 11 -113 "Hai Tracker Pod"
+	engine -8 91
+	engine 7 90
+	gun -5.5 -56.5 "Hai Tracker Pod"
+	gun 5.5 -56.5 "Hai Tracker Pod"
 	turret 0 -19 "Bullfrog Anti-Missile"
-	turret -41 67 "Bullfrog Anti-Missile"
-	turret 41 67 "Bullfrog Anti-Missile"
+	turret -20.5 33.5 "Bullfrog Anti-Missile"
+	turret 20.5 33.5 "Bullfrog Anti-Missile"
 	leak "leak" 60 50
 	leak "flame" 40 40
 	leak "big leak" 10 10
@@ -314,13 +314,13 @@ ship "Cicada"
 		`"Benga" Atomic Thruster`
 		`"Benga" Atomic Steering`
 		"Hyperdrive"
-	engine -6 75
-	engine 6 75
-	gun 0 -76 "Hai Tracker Pod"
-	turret 34.5 -16.5 "Chameleon Anti-Missile"
-	turret -34.5 -16.5 "Chameleon Anti-Missile"
-	turret -20 42 "Bullfrog Anti-Missile"
-	turret 20 42 "Bullfrog Anti-Missile"
+	engine -3 36
+	engine 3 36
+	gun 0 -38 "Hai Tracker Pod"
+	turret 17.25 -8.25 "Chameleon Anti-Missile"
+	turret -17.25 -8.25 "Chameleon Anti-Missile"
+	turret -10 21 "Bullfrog Anti-Missile"
+	turret 10 21 "Bullfrog Anti-Missile"
 	leak "leak" 50 30
 	leak "flame" 40 50
 	leak "big leak" 20 40
@@ -361,14 +361,14 @@ ship "Flea"
 		"Supercapacitor" 2
 		`"Baellie" Atomic Engines`
 
-	engine 0 27 1.4
+	engine 0 162 1.4
 	gun 0 -27 "Railgun"
 	gun 0 -27 "Railgun"
 	gun 0 -27 "Railgun"
 	leak "leak" 60 50
 	explode "tiny explosion" 15
 	description "Flea is a Drone of the Barylian, and the Barylian have been flying it for longer than the Union has been keeping records."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 ship "Flea" "Flea (Pulse)"
 	outfits
@@ -416,8 +416,8 @@ ship "Geocoris"
 		`"Bondir" Atomic Steering`
 		Hyperdrive
 
-	engine 100 39
-	engine -100 39
+	engine 80 36
+	engine -80 34
 	gun 24 -118 "Pulse Cannon"
 	gun -24 -118 "Pulse Cannon"
 	turret 0 -89 "Bullfrog Anti-Missile"
@@ -498,7 +498,7 @@ ship "Grasshopper"
 		`"Benga" Atomic Steering`
 		Hyperdrive
 
-	engine 0 36
+	engine 0 162
 	gun -6 -34 "Pulse Cannon"
 	gun 6 -34 "Pulse Cannon"
 	leak "leak" 60 50
@@ -590,8 +590,8 @@ ship "Lightning Bug"
 		`"Biroo" Atomic Steering`
 		"Hyperdrive"
 
-	engine -40 22
-	engine 40 22
+	engine -38 32
+	engine 38 24
 	gun 0 -40 "Ion Cannon"
 	turret -47 18 "Bullfrog Anti-Missile"
 	turret 47 18 "Bullfrog Anti-Missile"
@@ -727,8 +727,8 @@ ship "Ladybug"
 	gun 12 -68.5 "Ion Cannon"
 	turret -36 3 "Chameleon Anti-Missile"
 	turret 36 3 "Pulse Turret"
-	engine -36 62 0.8
-	engine 36 62 0.8
+	engine -38 68 0.8
+	engine 36 68 0.8
 	explode "tiny explosion" 20
 	explode "small explosion" 45
 	explode "medium explosion" 50
@@ -736,7 +736,7 @@ ship "Ladybug"
 	explode "huge explosion" 10
 	"final explode" "final explosion large"
 	description "Ladybug is a Medium Warship of the Barylian, and the Barylian have been flying it for longer than the Union has been keeping records."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 ship "Ladybug" "Ladybug (Three Ion)"
 	outfits
@@ -849,8 +849,8 @@ ship "Pond Strider"
 		`"Biroo" Atomic Steering`
 		"Hyperdrive"
 		
-	engine -23 80
-	engine 23 80
+	engine -12 51
+	engine 11 57
 	gun 0 -76 "Railgun"
 	gun -15 -72 "Ion Cannon"
 	gun 15 -72 "Ion Cannon"
@@ -998,8 +998,8 @@ ship "Sea Scorpion"
 		"Tracker Storage Pod" 4
 		"Value Detector" 2
 
-	engine -23.5 68.5
-	engine 23.5 68.5
+	engine -24 180
+	engine 24 180
 	gun -13 -77.5
 	gun 13 -77.5
 	gun -27 -56
@@ -1133,8 +1133,8 @@ ship "Scarab"
 		`"Benga" Atomic Steering`
 		"Hyperdrive"
 
-	engine -29 27
-	engine 29 27
+	engine -30 46
+	engine 28 52
 	turret 0 -30 "Bullfrog Anti-Missile"
 	turret 0 38 "Chameleon Anti-Missile"
 	leak "leak" 70 50
@@ -1189,20 +1189,20 @@ ship "Shield Beetle"
 		`"Bondir" Atomic Thruster`
 		`"Bufaer" Atomic Steering`
 		"Hyperdrive"
-	engine -44 133
-	engine 44 133
-	gun -22 -102 "Ion Cannon"
-	gun 22 -102 "Ion Cannon"
-	gun -34 -68 "Hai Tracker Pod"
-	gun 34 -68 "Hai Tracker Pod"
-	gun -49 -38 "Ion Cannon"
-	gun 49 -38 "Ion Cannon"
-	gun -61 -14 "Hai Tracker Pod"
-	gun 61 -14 "Hai Tracker Pod"
-	turret -39 48
-	turret 39 48
-	turret -57 75
-	turret 57 75
+	engine -3 53
+	engine 2 53
+	gun -7 -47 "Ion Cannon"
+	gun 5 -47 "Ion Cannon"
+	gun -19 -31 "Hai Tracker Pod"
+	gun 8.5 -17 "Hai Tracker Pod"
+	gun -21 -20 "Ion Cannon"
+	gun 21 -22 "Ion Cannon"
+	gun -22 0 "Hai Tracker Pod"
+	gun 20 -1 "Hai Tracker Pod"
+	turret -19.5 24
+	turret 19.5 24
+	turret -18 30
+	turret 18 30
 	leak "leak" 40 50
 	leak "flame" 50 80
 	leak "big leak" 60 50
@@ -1459,11 +1459,11 @@ ship "Emperor Beetle"
 		"Pulse Rifle" 65
 		"Fragmentation Grenades" 65
 		"Thermal Repeater Rifle" 25
-	engine -43 131
+	engine -7 22
 		zoom 0.85
-	engine 43 131
+	engine 9 30
 		zoom 0.85
-	engine 0 126.5
+	engine 0 36
 		zoom 0.5
 	"reverse engine" -61 -18.5
 		angle -35
@@ -1491,18 +1491,18 @@ ship "Emperor Beetle"
 	"steering engine" 43 131
 		zoom 0.45
 		left
-	gun 12.5 -128
-	gun -10 -128
-	gun -23 -102.5
-	gun 24.5 -102.5
-	gun -42.5 -53.5 "Tripulse Shredder"
-	gun 43.5 -54.5 "Tripulse Shredder"
+	gun 6 -37
+	gun 5 -37
+	gun 4 -36
+	gun 7 -37
+	gun -18 -22 "Tripulse Shredder"
+	gun 13 -25 "Tripulse Shredder"
 	turret 0.5 -25.5 "Warder Anti-Missile"
-	turret -47.5 11.5
-	turret 48.5 11.5
-	turret 62.5 76
-	turret -61.5 76.5
-	turret 0 107.5 "Warder Anti-Missile"
+	turret -18 4
+	turret 22 2
+	turret 10 28
+	turret -12 20
+	turret 0 36 "Warder Anti-Missile"
 	leak "leak" 35 45
 	leak "flame" 60 95
 	leak "big leak" 50 45
@@ -1513,8 +1513,8 @@ ship "Emperor Beetle"
 	explode "huge explosion" 22
 	"final explode" "final explosion large"
 	description "Emperor Beetle is a Heavy Warship of the Barylian, and the Barylian have been flying it for longer than the Union has been keeping records."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 
 
@@ -1562,20 +1562,20 @@ ship "Solifuge"
 		`"Bondir" Atomic Thruster`
 		"Hyperdrive"
 		
-	engine -28 135.5
-	engine 28 135.5
-	gun 0 -140 "Hai Tracker Pod"
-	gun -11.5 -138.5 "Ion Cannon"
-	gun 11.5 -138.5 "Ion Cannon"
-	gun -9.5 -101 "Ion Cannon"
-	gun 9.5 -101 "Ion Cannon"
-	turret 0 -109.5 "Chameleon Anti-Missile"
-	turret 54.5 -48.5 "Bullfrog Anti-Missile"
-	turret -54.5 -48.5 "Bullfrog Anti-Missile"
-	turret 55 1 "Pulse Turret"
-	turret -55 1 "Pulse Turret"
-	turret 54.5 50.5 "Bullfrog Anti-Missile"
-	turret -54.5 50.5 "Bullfrog Anti-Missile"
+	engine -6 31
+	engine 6 31
+	gun 0 -38 "Hai Tracker Pod"
+	gun -1 -38 "Ion Cannon"
+	gun 1 -38 "Ion Cannon"
+	gun -1 -37 "Ion Cannon"
+	gun 0 -37 "Ion Cannon"
+	turret 1 -37 "Chameleon Anti-Missile"
+	turret 6 -24 "Bullfrog Anti-Missile"
+	turret -7 -18 "Bullfrog Anti-Missile"
+	turret 19 4 "Pulse Turret"
+	turret -18 0 "Pulse Turret"
+	turret 25 25 "Bullfrog Anti-Missile"
+	turret -27.25 25.25 "Bullfrog Anti-Missile"
 	bay "Fighter" -51.5 -71 under
 		"launch effect" "hai launch"
 	bay "Fighter" 51.5 -71 under
@@ -1731,15 +1731,15 @@ ship "Violin Spider"
 		`"Basrem" Atomic Steering`
 		`"Basrem" Atomic Thruster`
 
-	engine -15 30
-	engine 15 30
+	engine -16 108
+	engine 14 120
 	gun 0 -31 "Hai Tracker Pod"
 	turret 0 5
 	leak "leak" 60 50
 	explode "tiny explosion" 15
 	explode "small explosion" 5
 	description "Violin Spider is a Fighter of the Barylian, and the Barylian have been flying it for longer than the Union has been keeping records."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 ship "Violin Spider" "Violin Spider (Pulse)"
 	outfits
@@ -1793,13 +1793,13 @@ ship "Water Bug"
 		`"Benga" Atomic Thruster`
 		`"Benga" Atomic Steering`
 		"Hyperdrive"
-	engine -50 33
-	engine 50 33
-	gun -24 -53 "Hai Tracker Pod"
-	gun 24 -53 "Hai Tracker Pod"
+	engine -14 15
+	engine 14 14
+	gun -12 -26.5 "Hai Tracker Pod"
+	gun 12 -26.5 "Hai Tracker Pod"
 	turret 0 -10 "Pulse Turret"
-	turret -17 17 "Chameleon Anti-Missile"
-	turret 17 17 "Chameleon Anti-Missile"
+	turret -8.5 8.5 "Chameleon Anti-Missile"
+	turret 8.5 8.5 "Chameleon Anti-Missile"
 	leak "leak" 60 50
 	leak "flame" 40 50
 	leak "big leak" 40 30

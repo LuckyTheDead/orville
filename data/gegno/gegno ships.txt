@@ -46,7 +46,7 @@ ship "Shale"
 		"RG15 Torch Thruster"
 		"RG15 Torch Steering"
 		"Hyperdrive"
-	engine 0 40
+	engine 0 45
 	leak "leak" 50 60
 	explode "small explosion" 5
 	explode "tiny explosion" 10
@@ -85,8 +85,8 @@ ship "Dolomite"
 		"RG15 Torch Thruster"
 		"RG15 Torch Steering" 2
 		"Hyperdrive"
-	engine -22.5 158
-	engine 22.5 158
+	engine -4 29
+	engine 4 29
 	leak "leak" 60 50
 	leak "flame" 60 80
 	explode "large explosion" 14
@@ -132,10 +132,10 @@ ship "Conglomerate"
 		"RG18 Torch Steering"
 		"RG15 Torch Steering"
 		"Hyperdrive"
-	engine -34.5 220
-	engine 34.5 220
-	engine 15 210 0.75
-	engine -15 210 0.75
+	engine -4 30
+	engine 4 29
+	engine 2 30 0.75
+	engine -2 32 0.75
 	leak "leak" 30 40
 	leak "flame" 80 20
 	explode "huge explosion" 10
@@ -178,8 +178,8 @@ ship "Granofel"
 		"RG18 Torch Thruster" 2
 		"RG18 Torch Steering"
 		"Hyperdrive"
-	engine -36 114
-	engine 36 114
+	engine -7 22
+	engine 9 30
 	"steering engine" 94 -6 0.75
 		left
 	"steering engine" -94 -6 0.75
@@ -231,8 +231,8 @@ ship "Gypsum"
 		"RG15 Torch Steering"
 		"RG18 Torch Steering"
 		"Hyperdrive"
-	engine 0 124
-	gun 0 -117 Excavator
+	engine 0 27
+	gun 0 -36 Excavator
 	leak "leak" 60 50
 	leak "flame" 60 80
 	explode "large explosion" 14
@@ -241,7 +241,7 @@ ship "Gypsum"
 	explode "tiny explosion" 10
 	"final explode" "final explosion medium"
 	description "Gypsum is a Light Freighter of the Meridian, and the Meridian have been flying it for longer than the Union has been keeping records."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 ship "Corundum"
 	sprite "ship/gegno corundum"
@@ -280,16 +280,16 @@ ship "Corundum"
 		"RG18 Torch Thruster"
 		"RG18 Torch Steering" 2
 		"Hyperdrive"
-	engine 58 -58
-	engine -58 -58
+	engine 22 5
+	engine -20 28
 	"steering engine" 58 -58
 		left
 	"steering engine" -58 -58
 		right
-	gun 9 -132
+	gun -13 -36
 		parallel
 		over
-	gun -9 -132
+	gun -14 -35
 		parallel
 		over
 	leak "leak" 50 60
@@ -300,7 +300,7 @@ ship "Corundum"
 	explode "tiny explosion" 12
 	"final explode" "final explosion medium"
 	description "Corundum is a Light Freighter of the Meridian, and the Meridian have been flying it for longer than the Union has been keeping records."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 ship "Corundum" "Corundum (Torch)"
 	outfits
@@ -356,10 +356,10 @@ ship "Protolith"
 	"steering engine" -97 214 0.5
 		angle 90
 		left
-	engine 76 365
-	engine -76 365
-	engine 46 366
-	engine -46 366
+	engine 12 62
+	engine -14 62
+	engine 8 64
+	engine -8 64
 	leak "leak" 40 50
 	leak "flame" 40 70
 	leak "big leak" 60 40
@@ -408,14 +408,14 @@ ship "Dunite"
 
 		"RG15 Torch Thruster"
 		"RG15 Torch Steering"
-	engine 0 40
+	engine 0 56
 	gun -3 -80 "Savagery Bludgeon"
 	gun 4.5 -60 "Irate Cannon"
 	leak "leak" 40 20
 	explode "small explosion" 4
 	explode "tiny explosion" 8
 	description "Dunite is a Interceptor of the Meridian, and the Meridian have been flying it for longer than the Union has been keeping records."
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 
 ship "Augen"
 	sprite "ship/gegno augen"
@@ -459,10 +459,10 @@ ship "Augen"
 		"RG3 Torch Thruster" 4
 		"RG3 Torch Steering" 2
 		"Hyperdrive"
-	engine 94 302
-	engine 60 372
-	engine -80 206
-	engine -40 268
+	engine 14 48
+	engine 8 54
+	engine -18 44
+	engine -8 54
 	"steering engine" 94 302
 		left
 	"steering engine" 60 372
@@ -551,7 +551,7 @@ ship "Augen"
 	explode "tiny explosion" 60
 	"final explode" "final explosion large"
 	description "Augen is a Superheavy of the Meridian, and the Meridian have been flying it for longer than the Union has been keeping records."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 ship "Slate"
 	sprite "ship/gegno slate"
@@ -587,7 +587,7 @@ ship "Slate"
 		"RG15 Torch Thruster"
 		"RG15 Torch Steering"
 		"Hyperdrive"
-	engine 0 40
+	engine 0 94
 	leak "leak" 60 50
 	explode "small explosion" 5
 	explode "tiny explosion" 10
@@ -631,22 +631,22 @@ ship "Schist"
 		"RG18 Torch Thruster"
 		"RG18 Torch Steering"
 		"Hyperdrive"
-	engine 0 153.5
-	gun -16.5 -181.5 "Irate Cannon"
-	gun 16.5 -181.5 "Irate Cannon"
-	gun 44.5 -81 "Irate Cannon"
+	engine 0 68
+	gun -8.25 -90.75 "Irate Cannon"
+	gun 8.25 -90.75 "Irate Cannon"
+	gun 22.25 -40.5 "Irate Cannon"
 		parallel
 		angle 80
-	gun -44.5 -81 "Irate Cannon"
+	gun -22.25 -40.5 "Irate Cannon"
 		parallel
 		angle -80
-	gun 56.5 30.5 "Irate Cannon"
+	gun 28.25 15.25 "Irate Cannon"
 		parallel
 		angle 112
-	gun -56.5 30.5 "Irate Cannon"
+	gun -28.25 15.25 "Irate Cannon"
 		parallel
 		angle -112
-	turret 0 -139.5 "Irate Cannon Turret"
+	turret 0 -69.75 "Irate Cannon Turret"
 	leak "leak" 60 50
 	leak "flame" 60 80
 	explode "large explosion" 10
@@ -655,10 +655,11 @@ ship "Schist"
 	explode "tiny explosion" 10
 	"final explode" "final explosion medium"
 	description "Schist is a Heavy Freighter of the Meridian, and the Meridian have been flying it for longer than the Union has been keeping records."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 
 ship "Schist" "Schist (Light Load)"
 	sprite "ship/gegno schist b"
+	engine 0 70
 	thumbnail "thumbnail/gegno schist b"
 	add attributes
 		"mass" 33
@@ -667,6 +668,7 @@ ship "Schist" "Schist (Light Load)"
 
 ship "Schist" "Schist (Heavy Load)"
 	sprite "ship/gegno schist c"
+	engine 0 89
 	thumbnail "thumbnail/gegno schist c"
 	add attributes
 		"bunks" -12
@@ -710,12 +712,12 @@ ship "Rhyolite"
 		"RG18 Torch Thruster"
 		"RG18 Torch Steering"
 		"Hyperdrive"
-	engine -28.5 61.5
-	engine 28.5 61.5
-	gun -43.5 -15 "Irate Cannon"
-	gun 43.5 -15 "Irate Cannon"
-	gun -52 -11 "Irate Cannon"
-	gun 52 -11 "Irate Cannon"
+	engine -11 27
+	engine 11 27
+	gun -21.75 -7.5 "Irate Cannon"
+	gun 21.75 -7.5 "Irate Cannon"
+	gun -26 -5.5 "Irate Cannon"
+	gun 26 -5.5 "Irate Cannon"
 	leak "leak" 50 40
 	leak "flame" 40 70
 	explode "medium explosion" 10
@@ -761,8 +763,8 @@ ship "Eclogite"
 		"RG18 Torch Thruster"
 		"RG18 Torch Steering"
 		"Hyperdrive"
-	engine 0 82
-	gun 0 -98 "Choleric Cannon"
+	engine 0 84
+	gun 0 -49 "Choleric Cannon"
 	gun -11.5 -53 "Irate Cannon"
 	gun 11.5 -53 "Irate Cannon"
 	gun -11.5 -29 "Irate Cannon"
@@ -813,15 +815,15 @@ ship "Diorite"
 		"RG18 Torch Thruster"
 		"RG3 Torch Steering"
 		"Hyperdrive"
-	engine -19.5 132
-	engine 0 137
-	engine 19.5 132
-	gun -6 -160 "Choleric Cannon"
-	gun 6 -160 "Choleric Cannon"
-	gun 0 116 "Choleric Cannon"
+	engine -4 29
+	engine 0 30
+	engine 4 29
+	gun -1 -30 "Choleric Cannon"
+	gun 1 -30 "Choleric Cannon"
+	gun 0 30 "Choleric Cannon"
 		angle 180
-	turret -19.5 -63 "Choleric Cannon Turret"
-	turret 19.5 -63 "Choleric Cannon Turret"
+	turret -8 -27 "Choleric Cannon Turret"
+	turret 9 -26 "Choleric Cannon Turret"
 	leak "leak" 30 50
 	leak "flame" 50 90
 	explode "large explosion" 9
@@ -881,32 +883,32 @@ ship "Hornfel"
 		"RG18 Torch Thruster"
 		"RG18 Torch Steering"
 		"Hyperdrive"
-	engine -18 193
-	engine 18 193
-	gun 18.5 -220 "Irate Cannon"
-	gun -18.5 -220 "Irate Cannon"
-	gun -24.5 -208 "Irate Cannon"
-	gun 24.5 -208 "Irate Cannon"
-	gun 29 -120 "Irate Cannon"
+	engine -3 33
+	engine 3 35
+	gun 7 -37 "Irate Cannon"
+	gun 5 -37 "Irate Cannon"
+	gun 6 -37 "Irate Cannon"
+	gun 6 -36 "Irate Cannon"
+	gun 7 -36 "Irate Cannon"
 		parallel
 		angle 60
-	gun -29 -107.5 "Irate Cannon"
+	gun 4 -36 "Irate Cannon"
 		parallel
 		angle -60
-	gun -38 -1.5 "Irate Cannon"
+	gun -19 -0.75 "Irate Cannon"
 		parallel
 		angle -90
-	gun 40.5 30 "Irate Cannon"
+	gun 20.25 15 "Irate Cannon"
 		parallel
 		angle 90
-	gun -29 141.5 "Irate Cannon"
+	gun 0 36 "Irate Cannon"
 		parallel
 		angle -135
-	gun 29 120.5 "Irate Cannon"
+	gun 5 35 "Irate Cannon"
 		parallel
 		angle 135
-	turret 0 -111 "Choleric Cannon Turret"
-	turret 0 -42 "Choleric Cannon Turret"
+	turret 5 -36 "Choleric Cannon Turret"
+	turret 0 -21 "Choleric Cannon Turret"
 	leak "leak" 60 50
 	leak "flame" 60 80
 	explode "large explosion" 10
@@ -918,6 +920,8 @@ ship "Hornfel"
 
 ship "Hornfel" "Hornfel (Light Load)"
 	sprite "ship/gegno hornfel b"
+	engine -3 78
+	engine 3 77
 	thumbnail "thumbnail/gegno hornfel b"
 	add attributes
 		"mass" 64
@@ -926,6 +930,8 @@ ship "Hornfel" "Hornfel (Light Load)"
 
 ship "Hornfel" "Hornfel (Heavy Load)"
 	sprite "ship/gegno hornfel c"
+	engine -3 39
+	engine 3 40
 	thumbnail "thumbnail/gegno hornfel c"
 	add attributes
 		"mass" 112
@@ -934,6 +940,8 @@ ship "Hornfel" "Hornfel (Heavy Load)"
 
 ship "Hornfel" "Hornfel (Heavy Weapons)"
 	sprite "ship/gegno hornfel d"
+	engine -3 72
+	engine 3 74
 	thumbnail "thumbnail/gegno hornfel d"
 	add attributes
 		"mass" 108
@@ -953,31 +961,31 @@ ship "Hornfel" "Hornfel (Heavy Weapons)"
 		"RG18 Torch Thruster"
 		"RG18 Torch Steering"
 		"Hyperdrive"
-	gun 18.5 -220 "Choleric Cannon"
-	gun -18.5 -220 "Choleric Cannon"
-	gun -24.5 -208 "Irate Cannon"
-	gun 24.5 -208 "Irate Cannon"
-	gun 29 -120 "Irate Cannon"
+	gun 17 -75 "Choleric Cannon"
+	gun -15 -75 "Choleric Cannon"
+	gun -16 -75 "Irate Cannon"
+	gun 17 -74 "Irate Cannon"
+	gun 18 -60 "Irate Cannon"
 		parallel
 		angle 60
-	gun -29 -107.5 "Irate Cannon"
+	gun -7.25 -26.875 "Irate Cannon"
 		parallel
 		angle -60
 	gun -38 -1.5 "Irate Cannon"
 		parallel
 		angle -90
-	gun 40.5 30 "Irate Cannon"
+	gun 20.25 15 "Irate Cannon"
 		parallel
 		angle 90
-	gun -29 141.5 "Irate Cannon"
+	gun -5 67 "Irate Cannon"
 		parallel
 		angle -135
-	gun 29 120.5 "Irate Cannon"
+	gun 8 58 "Irate Cannon"
 		parallel
 		angle 135
-	turret 0 -174 "Irate Cannon Turret"
-	turret 0 -111 "Choleric Cannon Turret"
-	turret 0 -42 "Choleric Cannon Turret"
+	turret -16 -74 "Irate Cannon Turret"
+	turret -17 -56 "Choleric Cannon Turret"
+	turret 0 -21 "Choleric Cannon Turret"
 
 ship "Gneiss"
 	plural "Gneiss"
@@ -1018,38 +1026,38 @@ ship "Gneiss"
 		"RG3 Torch Thruster"
 		"RG3 Torch Steering"
 		"Hyperdrive"
-	engine 0 270
-	gun -17 -286 "Irate Cannon"
-	gun 17 -286 "Irate Cannon"
-	gun -23 -270.5 "Irate Cannon"
-	gun 23 -270.5 "Irate Cannon"
-	gun -38.5 -192.5 "Irate Cannon"
+	engine 0 30
+	gun -1 -30 "Irate Cannon"
+	gun 1 -30 "Irate Cannon"
+	gun 0 -30 "Irate Cannon"
+	gun 0 -29 "Irate Cannon"
+	gun -2 -29 "Irate Cannon"
 		parallel
 		angle -60
-	gun 39 -185 "Irate Cannon"
+	gun 1 -29 "Irate Cannon"
 		parallel
 		angle 60
-	gun 46.5 -66.5 "Irate Cannon"
+	gun 13 -23 "Irate Cannon"
 		parallel
 		angle 90
-	gun -58 -14 "Irate Cannon"
+	gun -24 -5 "Irate Cannon"
 		parallel
 		angle -40
-	gun -69.5 5.5 "Irate Cannon"
+	gun -28 6 "Irate Cannon"
 		parallel
 		angle -95
-	gun 65.5 9.5 "Irate Cannon"
+	gun 28 5 "Irate Cannon"
 		parallel
 		angle 45
-	gun 66 87 "Irate Cannon"
+	gun 16 26 "Irate Cannon"
 		parallel
 		angle 135
-	gun -55.5 133.5 "Irate Cannon"
+	gun -14 28 "Irate Cannon"
 		parallel
 		angle -135
-	turret 0 -97.5 "Ballistic Cannon Turret"
+	turret -1 -29 "Ballistic Cannon Turret"
 	turret 0 -23 "Ballistic Cannon Turret"
-	turret 0 46 "Ballistic Cannon Turret"
+	turret 0 23 "Ballistic Cannon Turret"
 	leak "leak" 50 50
 	leak "flame" 80 140
 	explode "huge explosion" 18
@@ -1059,7 +1067,7 @@ ship "Gneiss"
 	explode "tiny explosion" 80
 	"final explode" "final explosion large"
 	description "Gneiss is a Heavy Warship of the Meridian, and the Meridian have been flying it for longer than the Union has been keeping records."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 ship "Granulite"
 	sprite "ship/gegno granulite"
@@ -1102,42 +1110,42 @@ ship "Granulite"
 		"RG3 Torch Steering"
 		"RG15 Torch Steering"
 		"Hyperdrive"
-	engine 0 266
-	engine -48 258
-	engine 48 258
-	engine 28 263 0.5
-	engine -28 263 0.5
-	gun -22.5 -269 "Irate Cannon"
-	gun 22.5 -269 "Irate Cannon"
-	gun 62.5 -186.5 "Irate Cannon"
+	engine 0 55
+	engine -8 43
+	engine 7 42
+	engine 5 47 0.5
+	engine -5 50 0.5
+	gun -1 -55 "Irate Cannon"
+	gun 0 -55 "Irate Cannon"
+	gun -1 -54 "Irate Cannon"
 		parallel
 		angle 45
-	gun -74 -165 "Irate Cannon"
+	gun -4 -52 "Irate Cannon"
 		parallel
 		angle -90
-	gun 93 -27.5 "Irate Cannon"
+	gun 23 -26 "Irate Cannon"
 		parallel
 		angle 100
-	gun -86.5 -60 "Irate Cannon"
+	gun -25 -30 "Irate Cannon"
 		parallel
 		angle -50
-	gun 107 -11.5 "Irate Cannon"
+	gun 21 1 "Irate Cannon"
 		parallel
 		angle 35
-	gun -124.5 103.5 "Irate Cannon"
+	gun -21 25 "Irate Cannon"
 		parallel
 		angle -90
-	gun 105 142 "Irate Cannon"
+	gun 5 47 "Irate Cannon"
 		parallel
 		angle 95
-	gun -101 194.5 "Irate Cannon"
+	gun -3 53 "Irate Cannon"
 		parallel
 		angle -125
-	gun 94.5 211 "Irate Cannon"
+	gun 0 55 "Irate Cannon"
 		parallel
 		angle 150
 	turret 0 21 "Choleric Cannon Turret"
-	turret -69.5 21 "Irate Cannon Turret"
+	turret -22 8 "Irate Cannon Turret"
 	leak "leak" 30 50
 	leak "flame" 30 80
 	leak "big leak" 50 30
@@ -1182,16 +1190,16 @@ ship "Halite"
 		"Plasmasickle"
 		
 		"SC-1 Plasma Engines"
-	engine -11 42
-	engine 11 42
+	engine -6 63
+	engine 5 71
 	gun -18.5 -44.5 "Guile Pulse Laser"
 	gun 18.5 -44.5 "Guile Pulse Laser"
 	leak "leak" 60 50
 	explode "small explosion" 8
 	explode "tiny explosion" 10
 	description "Halite is a Fighter of the Meridian, and the Meridian have been flying it for longer than the Union has been keeping records."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 ship "Mica"
 	sprite "ship/gegno mica"
@@ -1227,7 +1235,7 @@ ship "Mica"
 		"SC-12 Plasma Thruster"
 		"SC-12 Plasma Steering"
 		"Hyperdrive"
-	engine 0 40
+	engine -3 22
 	leak "leak" 30 40
 	explode "small explosion" 4
 	explode "tiny explosion" 12
@@ -1273,10 +1281,10 @@ ship "Coesite"
 		"SC-14 Plasma Steering"
 		"SC-1 Plasma Engines"
 		"Hyperdrive"
-	engine 47 85
-	engine -47 85
-	engine 32 84 0.5
-	engine -32 84 0.5
+	engine 23 54
+	engine -24 52
+	engine 16 93 0.5
+	engine -16 93 0.5
 	turret -25.5 -25.5 "Astuit Battery"
 	turret 25.5 -25.5 "Astuit Battery"
 	leak "leak" 60 50
@@ -1328,11 +1336,11 @@ ship "Tridymite"
 		"SC-14 Plasma Thruster"
 		"SC-14 Plasma Steering"
 		"Hyperdrive"
-	engine 44.5 63
+	engine 24 54
 		zoom 0.9
-	engine -44.5 63
+	engine -24 54
 		zoom 0.9
-	engine 0 60
+	engine 2 56
 	leak "leak" 50 40
 	leak "flame" 40 70
 	explode "medium explosion" 3
@@ -1380,11 +1388,11 @@ ship "Felsic"
 		"SC-14 Plasma Steering"
 		"SC-12 Plasma Steering"
 		"Hyperdrive"
-	engine -18.5 155.5
-	engine 18.5 155.5
-	turret 0 -73.5 "Astuit Battery"
-	turret -41.5 84.5 "Astuit Battery"
-	turret 41.5 84.5 "Astuit Battery"
+	engine -3 72
+	engine 4 73
+	turret 0 -36.75 "Astuit Battery"
+	turret -18 39 "Astuit Battery"
+	turret 10.375 21.125 "Astuit Battery"
 	leak "leak" 60 50
 	leak "flame" 60 80
 	explode "large explosion" 7
@@ -1433,8 +1441,8 @@ ship "Feldspar"
 		"SC-12 Plasma Steering"
 		"SC-14 Plasma Steering"
 		"Hyperdrive"
-	engine 31 194
-	engine -31 194
+	engine 4 29
+	engine -5 29
 	"reverse engine" -36 -186
 		zoom 0.7
 	"reverse engine" 36 -186
@@ -1447,8 +1455,8 @@ ship "Feldspar"
 		zoom 0.7
 		angle 58
 		right
-	turret -74.5 13 "Acuit Artillery"
-	turret 74.5 13 "Acuit Artillery"
+	turret -26 6 "Acuit Artillery"
+	turret 24 6 "Acuit Artillery"
 	bay "Fighter" -73 -173.5
 		"launch effect" "scin launch"
 		over
@@ -1478,7 +1486,7 @@ ship "Feldspar"
 	explode "tiny explosion" 40
 	"final explode" "final explosion large"
 	description "Feldspar is a Heavy Warship of the Meridian, and the Meridian have been flying it for longer than the Union has been keeping records."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 ship "Epidote"
 	sprite "ship/gegno epidote"
@@ -1521,13 +1529,13 @@ ship "Epidote"
 		"SC-15 Plasma Thrusters"
 		"SC-14 Plasma Steering" 2
 		"Hyperdrive"
-	engine 64 188
-	engine -64 188
+	engine 11 31
+	engine -10 31
 	"reverse engine" 66 -155
 	"reverse engine" -66 -155
-	turret 0 -144.5 "Astuit Battery"
+	turret 0 -42 "Astuit Battery"
 	turret 0 -27 "Astuit Battery"
-	turret 0 65 "Acuit Artillery"
+	turret 0 32.5 "Acuit Artillery"
 	bay "Fighter" 0 122
 		"launch effect" "scin launch"
 		angle -180
@@ -1545,7 +1553,7 @@ ship "Epidote"
 	explode "small explosion" 38
 	"final explode" "final explosion large"
 	description "Epidote is a Utility of the Meridian, and the Meridian have been flying it for longer than the Union has been keeping records."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 ship "Kyanite"
 	sprite "ship/gegno kyanite"
@@ -1594,10 +1602,10 @@ ship "Kyanite"
 	"steering engine" 84 -100 0.5
 		angle -58.5
 		left
-	engine -15 140
-	engine 15 140
-	engine -28.5 169
-	engine 28.5 169
+	engine -8 136
+	engine 8 136
+	engine -4 144
+	engine 4 144
 	gun -40 -350
 	gun 40 -350
 	gun 0 -62.5
@@ -1613,7 +1621,7 @@ ship "Kyanite"
 	explode "small explosion" 30
 	"final explode" "final explosion large"
 	description "Kyanite is a Utility of the Meridian, and the Meridian have been flying it for longer than the Union has been keeping records."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 ship "Kyanite" "Kyanite (Guile)"
 	outfits

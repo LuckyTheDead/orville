@@ -42,8 +42,8 @@ ship "Earth Shaper"
 		"Type 1 Radiant Steering"
 		"Hyperdrive"
 		
-	engine -9 30
-	engine 9 30
+	engine -5 41
+	engine 4 40
 	explode "tiny explosion" 20
 	explode "small explosion" 10
 	description "Earth Shaper is a Light Freighter of the Motilali, and the Motilali have been flying it for longer than the Union has been keeping records."
@@ -80,13 +80,13 @@ ship "Flycatcher"
 		"Type 1 Radiant Thruster"
 		"Type 1 Radiant Steering"
 		
-	engine -9 28
-	engine 9 28
+	engine -5 42
+	engine 4 41
 	turret 0 4
 	explode "tiny explosion" 30
 	explode "small explosion" 20
 	description "Flycatcher is a Drone of the Motilali, and the Motilali have been flying it for longer than the Union has been keeping records."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 
 
@@ -129,8 +129,8 @@ ship "Summer Leaf"
 		"Type 3 Radiant Steering"
 		"Hyperdrive"
 		
-	engine -18 64
-	engine 18 64
+	engine -9 49
+	engine 9 51
 	gun -29 -9
 	gun 29 -9
 	explode "tiny explosion" 40
@@ -180,8 +180,8 @@ ship "Autumn Leaf"
 		"Type 4 Radiant Steering"
 		"Hyperdrive"
 		
-	engine -18 64
-	engine 18 64
+	engine -9 36
+	engine 9 79
 	gun -25 -22
 	gun 25 -22
 	turret 0 28
@@ -248,14 +248,14 @@ ship "Strong Wind"
 		"Type 4 Radiant Steering"
 		"Hyperdrive"
 		
-	engine -30 127
-	engine 30 127
-	gun -64 13 "Sunbeam"
-	gun 64 13 "Sunbeam"
+	engine -15 69
+	engine 15 71
+	gun -32 6.5 "Sunbeam"
+	gun 32 6.5 "Sunbeam"
 	gun -57 21 "Sunbeam"
 	gun 57 21 "Sunbeam"
 	gun -32 57 "Thunderhead Launcher"
-	gun 32 57 "Thunderhead Launcher"
+	gun 16 28.5 "Thunderhead Launcher"
 	explode "small explosion" 60
 	explode "medium explosion" 40
 	explode "large explosion" 20
@@ -306,14 +306,14 @@ ship "Heavy Gust"
 		"Type 4 Radiant Steering"
 		"Hyperdrive"
 		
-	engine -35 130
-	engine 35 130
-	gun -66 17 "Sunbeam"
-	gun 66 17 "Sunbeam"
+	engine -18 71
+	engine 17 85
+	gun -33 8.5 "Sunbeam"
+	gun 33 8.5 "Sunbeam"
 	gun -59 23 "Sunbeam"
-	gun 59 23 "Sunbeam"
-	gun -38 54 "Thunderhead Launcher"
-	gun 38 54 "Thunderhead Launcher"
+	gun 29.5 11.5 "Sunbeam"
+	gun -19 27 "Thunderhead Launcher"
+	gun 19 27 "Thunderhead Launcher"
 	turret 0 27 "Wanderer Anti-Missile"
 	explode "small explosion" 70
 	explode "medium explosion" 45
@@ -376,15 +376,15 @@ ship "Tempest"
 		"Type 4 Radiant Steering"
 		"Hyperdrive"
 	
-	engine -22 129
-	engine 22 129
-	gun -16 -100 "Sunbeam"
-	gun 16 -100 "Sunbeam"
-	gun -21 -83 "Thunderhead Launcher"
-	gun 21 -83 "Thunderhead Launcher"
-	turret 0 -37 "Dual Sunbeam Turret"
-	turret -32 87 "Wanderer Anti-Missile"
-	turret 32 87 "Wanderer Anti-Missile"
+	engine -11 31
+	engine 11 31
+	gun -4 -32 "Sunbeam"
+	gun 2 -32 "Sunbeam"
+	gun -9 -31 "Thunderhead Launcher"
+	gun 10 -31 "Thunderhead Launcher"
+	turret 0 -18.5 "Dual Sunbeam Turret"
+	turret -12 31 "Wanderer Anti-Missile"
+	turret 13 31 "Wanderer Anti-Missile"
 	explode "small explosion" 80
 	explode "medium explosion" 50
 	explode "large explosion" 25
@@ -505,16 +505,16 @@ ship "Derecho"
 		"Type 3 Radiant Steering"
 		"Hyperdrive"
 		
-	engine -16 177
-	engine 16 177
-	gun -12 -156 "Sunbeam"
-	gun 12 -156 "Sunbeam"
-	gun -17 -134 "Thunderhead Launcher"
-	gun 17 -134 "Thunderhead Launcher"
-	turret -28 -45 "Dual Sunbeam Turret"
-	turret 28 -45 "Dual Sunbeam Turret"
-	turret -38 95 "Wanderer Anti-Missile"
-	turret 38 95 "Wanderer Anti-Missile"
+	engine -2 25
+	engine 2 21
+	gun -3 -27 "Sunbeam"
+	gun -2 -27 "Sunbeam"
+	gun -4 -26 "Thunderhead Launcher"
+	gun 6 -26 "Thunderhead Launcher"
+	turret -14 -22.5 "Dual Sunbeam Turret"
+	turret 7 -11.25 "Dual Sunbeam Turret"
+	turret -9 24 "Wanderer Anti-Missile"
+	turret 3 25 "Wanderer Anti-Missile"
 	explode "small explosion" 40
 	explode "medium explosion" 70
 	explode "large explosion" 50
@@ -632,19 +632,19 @@ ship "Hurricane"
 		"Type 2 Radiant Steering"
 		"Hyperdrive"
 		
-	engine -23 181
-	engine 23 181
-	gun -68 5
-	gun 68 5
-	gun -85 21
-	gun 85 21
-	gun -62 32
-	gun 62 32
-	turret -27 -80 "Dual Sunbeam Turret"
-	turret 27 -80 "Dual Sunbeam Turret"
+	engine -12 90
+	engine 12 90
+	gun -34 2.5
+	gun 34 2.5
+	gun -42.5 10.5
+	gun 42.5 10.5
+	gun -31 16
+	gun 31 16
+	turret -13.5 -40 "Dual Sunbeam Turret"
+	turret 13.5 -40 "Dual Sunbeam Turret"
 	turret 0 -33
-	turret -39 140 "Wanderer Anti-Missile"
-	turret 39 140 "Wanderer Anti-Missile"
+	turret -19.5 70 "Wanderer Anti-Missile"
+	turret 19.5 70 "Wanderer Anti-Missile"
 	explode "small explosion" 20
 	explode "medium explosion" 80
 	explode "large explosion" 70
@@ -767,8 +767,8 @@ ship "Cool Breeze"
 		"Type 3 Radiant Steering"
 		"Hyperdrive"
 	
-	engine -10 47
-	engine 10 47
+	engine -5 29
+	engine 5 34
 	gun -15 -10
 	gun 15 -10
 	explode "tiny explosion" 30
@@ -828,14 +828,14 @@ ship "Winter Gale"
 		"Type 3 Radiant Steering"
 		"Hyperdrive"
 		
-	engine -13 94
-	engine 13 94
-	gun -15 -55 "Moonbeam"
-	gun 15 -55 "Moonbeam"
-	gun -20 -48 "Moonbeam"
-	gun 20 -48 "Moonbeam"
-	gun -41 -10 "Sunbeam"
-	gun 41 -10 "Sunbeam"
+	engine -1 39
+	engine 0 39
+	gun -7.5 -27.5 "Moonbeam"
+	gun 7.5 -27.5 "Moonbeam"
+	gun -10 -24 "Moonbeam"
+	gun 10 -24 "Moonbeam"
+	gun -20.5 -5 "Sunbeam"
+	gun 20.5 -5 "Sunbeam"
 	turret 0 -28 "Wanderer Anti-Missile"
 	explode "tiny explosion" 20
 	explode "small explosion" 40
@@ -857,8 +857,8 @@ ship "Winter Gale" "Winter Gale (Heavy)"
 		"Type 1 Radiant Steering"
 		"Hyperdrive"
 		
-	engine -13 94
-	engine 13 94
+	engine -1 39
+	engine 0 39
 	gun "Sunbeam"
 	gun "Sunbeam"
 	gun "Sunbeam"
@@ -881,8 +881,8 @@ ship "Winter Gale" "Winter Gale (Missile)"
 		"Type 4 Radiant Steering"
 		"Hyperdrive"
 		
-	engine -13 94
-	engine 13 94
+	engine -1 39
+	engine 0 39
 	gun "Thunderhead Launcher"
 	gun "Thunderhead Launcher"
 	gun "Thunderhead Launcher"
@@ -932,15 +932,15 @@ ship "Deep River"
 		"Type 3 Radiant Steering"
 		"Hyperdrive"
 		
-	engine 53 345 .7
-	engine 0 345
-	engine -53 345 .7
-	gun -56 -217
-	gun 56 -217
-	gun -40 -217
-	gun 40 -217
-	gun -18 -217
-	gun 18 -217
+	engine 1 9 .7
+	engine 0 11
+	engine -4 25 .7
+	gun -13 -36
+	gun -14 -35
+	gun -13 -35
+	gun -12 -35
+	gun -14 -34
+	gun -13 -34
 	explode "small explosion" 80
 	explode "medium explosion" 60
 	explode "large explosion" 30
@@ -950,6 +950,9 @@ ship "Deep River"
 
 ship "Deep River" "Deep River 0"
 	sprite "ship/deep river 0"
+	engine 1 29
+	engine 0 29
+	engine -4 27
 	add attributes
 		"mass" -620
 		"drag" -3.1
@@ -957,6 +960,9 @@ ship "Deep River" "Deep River 0"
 
 ship "Deep River" "Deep River 1"
 	sprite "ship/deep river 1"
+	engine 1 39
+	engine 0 39
+	engine -4 39
 	add attributes
 		"mass" -496
 		"drag" -2.48
@@ -964,6 +970,9 @@ ship "Deep River" "Deep River 1"
 
 ship "Deep River" "Deep River 2"
 	sprite "ship/deep river 2"
+	engine 1 140
+	engine 0 140
+	engine -4 140
 	add attributes
 		"mass" -372
 		"drag" -1.86
@@ -971,6 +980,9 @@ ship "Deep River" "Deep River 2"
 
 ship "Deep River" "Deep River 3"
 	sprite "ship/deep river 3"
+	engine 1 102
+	engine 0 103
+	engine -4 98
 	add attributes
 		"mass" -248
 		"drag" -1.24
@@ -978,6 +990,9 @@ ship "Deep River" "Deep River 3"
 
 ship "Deep River" "Deep River 4"
 	sprite "ship/deep river 4"
+	engine 1 29
+	engine 0 29
+	engine -4 28
 	add attributes
 		"mass" -124
 		"drag" -.62
@@ -1020,13 +1035,13 @@ ship "Deep River Transport"
 		"Type 4 Radiant Steering"
 		"Hyperdrive"
 		
-	engine 53 345 .7
-	engine 0 345
-	engine -53 345 .7
-	turret -36 -205 "Wanderer Anti-Missile"
-	turret 36 -205 "Wanderer Anti-Missile"
-	turret -36 330 "Wanderer Anti-Missile"
-	turret 36 330 "Wanderer Anti-Missile"
+	engine 1 9 .7
+	engine 0 11
+	engine -4 25 .7
+	turret -13 -36 "Wanderer Anti-Missile"
+	turret -14 -35 "Wanderer Anti-Missile"
+	turret -14 35 "Wanderer Anti-Missile"
+	turret -11 35 "Wanderer Anti-Missile"
 	explode "small explosion" 80
 	explode "medium explosion" 60
 	explode "large explosion" 30
@@ -1075,11 +1090,11 @@ ship "Riptide"
 		"Type 4 Radiant Steering"
 		"Type 3 Radiant Steering"
 		"Hyperdrive"
-	engine 30 165
-	engine -30 165
+	engine 6 34
+	engine -2 28
 	turret 0 -28 "Sunbeam Turret"
-	turret 40 110 "Wanderer Anti-Missile"
-	turret -40 110 "Wanderer Anti-Missile"
+	turret 8 34 "Wanderer Anti-Missile"
+	turret -8 34 "Wanderer Anti-Missile"
 	explode "small explosion" 60
 	explode "medium explosion" 40
 	explode "large explosion" 20

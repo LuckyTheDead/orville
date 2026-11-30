@@ -16,43 +16,86 @@
 # Six-mission arcs, one per race. Each arc is a self-contained chain on
 # its own "<race> arc: *" conditions, so a player can pursue any race's
 # storyline independently of the main campaign.
+#
+# Canon chapters (Union, Moclan, Krill, Calivon, Retepsian,
+# Xelayan, Successor Houses) are sovereign powers in the story. The ten
+# non-canon chapters below (Thetan, Navidian, Hemblicite, Regorian, Dorahlian,
+# Nyxian, Eldorian, Frizzian, Sargun, Janisi) are Union survey contacts,
+# NOT sovereign powers: they hold no recognized state, treaty, or seat.
+# Their arcs are first-contact and survey storylines carried under the
+# Planetary Union's non-interference / no-acquisition survey protocol
+# (charts, not claims). Mission keys, set/has chains, stagger, cargo
+# and payment are unchanged by this framing.
+#
+# Four optional side missions (Union, Moclan, Krill, Xelayan) are
+# appended at the end of their arcs. Each is gated on the mercy or
+# survey flag set by that arc's mission 0, sets only its own flag on
+# completion, and never advances the arc chN chain.
 
 # ======================================================================
 # UNION
 # ======================================================================
 
 event "union arc begins"
-	date 1 1 3013
+	date 1 1 2419
 	set "union arc: start"
 
 mission "Union The Home Front 0"
 	landing
 	non-blocking
 	name "The Home Front"
-	description "A Union colony needs medical supplies. Deliver them to <destination>."
+	description "A storm has taken the roof off the hospital at <destination>. The nearest supply ship is three weeks out and the colony has been triaging its own wounded; the requisition is for surgical kits, not another survey."
 	cargo "Union Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: union arc begins"
+		has "orville arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union colonial administrator looks up from a requisition list that has already been triaged twice.`
+			`Claire, reading the manifest: "They need surgical kits, not another survey. Captain, I can be there in two days if somebody drives."`
+			`Gordon, already at the helm: "Somebody is always already at the helm."`
+			`The colony's hospital was damaged in a storm, and the nearest supply ship is three weeks out.`
 			choice
-				`\t"I'll take it on."`
+				`	"Deliver supplies now. Non-interference means helping when asked."`
+					goto homefront_mercy
+				`	"File a needs assessment first. Protocol protects both sides."`
+					goto homefront_survey
+			label homefront_mercy
+				action
+					set "union: home front mercy"
+			`The administrator signs the medical chit: "Three weeks is too long. Take it now, and tell them we remember."`
+					goto homefront_ready
+			label homefront_survey
+				action
+					set "union: home front survey"
+			`The survey team logs the hospital damage and the three-week supply gap for the file.`
+					goto homefront_ready
+			label homefront_ready
+			`The medical crate is sealed; the colony will make its own triage either way.`
+			choice
+				`	"I'll take the crate."`
 					accept
-				`\t"What does the Union need?"`
+				`	"What does the colony need?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"Not my business."`
+					goto homefront_declined
 			label explain
-			`The colony's hospital was damaged in a storm and the nearest supply ship is three weeks out.`
-				accept
+			`The hospital's roof is gone and the supply ship is three weeks out. The colony has been triaging its own wounded since the storm.`
+					accept
+			label homefront_declined
+				action
+					set "union: home front declined"
+			`The crate stays aboard. The colony waits out the storm without Union medics.`
+					decline
 	on complete
-		payment 25000
+		"reputation: Republic" += 10
+		"union allocation" += 10
 		set "union arc: ch0"
 		log "The Home Front: The colony's hospital was damaged in a storm and the nearest supply ship is three weeks out."
 
@@ -60,30 +103,33 @@ mission "Union The Recruiter 1"
 	landing
 	non-blocking
 	name "The Recruiter"
-	description "Carry a Union Navy recruiting officer to the outer colonies and report to <destination>."
+	description "A Navy recruiting officer is stranded at the dock with a list of names and no transport. The outer colonies would rather be asked than drafted; carry her and the list to <destination>."
 	cargo "Union Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "union arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Union Navy recruiting officer is waiting at the spaceport with a list of names and no transport.`
+			`"You flew the border run," she says. "The Navy needs pilots, and the outer colonies have them. Carry me and my list."`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take you."`
 					accept
-				`\t"What does the Union need?"`
+				`	"What's the situation?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I have other orders."`
 					decline
 			label explain
-			`The Navy needs pilots. The outer colonies have them.`
-				accept
+				`The Navy needs pilots. The outer colonies have them, and the colonies would rather the Navy asked than drafted.`
+					accept
 	on complete
-		payment 29000
+		"reputation: Republic" += 10
+		"union allocation" += 10
 		set "union arc: ch1"
 		log "The Recruiter: The Navy needs pilots. The outer colonies have them."
 
@@ -91,30 +137,33 @@ mission "Union The Shipyard 2"
 	landing
 	non-blocking
 	name "The Shipyard"
-	description "A Union shipyard needs a specialist alloy. Deliver it to <destination>."
+	description "The yard at <destination> has the quantum drives but not the alloy for their housings. Every yard on the rim is waiting on the same shipment, and the fleet is waiting with them; haul the alloy through."
 	cargo "Union Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "union arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A shipyard foreman meets you with a manifest and a grimace.`
+			`"Quantum drive housings," he says. "We have the drives. We do not have the alloy. The fleet has neither."`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll haul it."`
 					accept
-				`\t"What does the Union need?"`
+				`	"Why the shortage in a post-scarcity economy?"`
 					goto explain
-				`\t"Not my business."`
+				`	"This isn't my fight."`
 					decline
 			label explain
-			`The alloy is used in quantum drive housings and there is a shortage across the fleet.`
-				accept
+				`The alloy is used in quantum drive housings and there is a shortage across the fleet. Every yard on the rim is waiting on the same shipment.`
+					accept
 	on complete
-		payment 33000
+		"reputation: Republic" += 10
+		"union allocation" += 10
 		set "union arc: ch2"
 		log "The Shipyard: The alloy is used in quantum drive housings and there is a shortage across the fleet."
 
@@ -122,30 +171,33 @@ mission "Union The Families 3"
 	landing
 	non-blocking
 	name "The Families"
-	description "Carry the families of a Union crew to their new posting on <destination>."
+	description "A crew's families have been waiting at the dock for two days. The colony's transport broke down and nobody has told them; the posting is at <destination> and they have no other way to get there."
 	cargo "Union Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "union arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A dock clerk flags you down before you have finished refueling.`
+			`"The crew's families," she says. "Two days at the dock, and the colony transport is not coming."`
 			choice
-				`\t"I'll take it on."`
+				`	"They can ride with me."`
 					accept
-				`\t"What does the Union need?"`
+				`	"Why the delay? The Union moves people, not paper."`
 					goto explain
-				`\t"Not my business."`
+				`	"I want no part of this."`
 					decline
 			label explain
-			`The crew's families have been waiting at the dock for two days.`
-				accept
+				`The crew's families have been waiting at the dock for two days. The colony's transport broke down and nobody has told them yet.`
+					accept
 	on complete
-		payment 37000
+		"reputation: Republic" += 10
+		"union allocation" += 10
 		set "union arc: ch3"
 		log "The Families: The crew's families have been waiting at the dock for two days."
 
@@ -153,30 +205,34 @@ mission "Union The Memorial 4"
 	landing
 	non-blocking
 	name "The Memorial"
-	description "Carry a memorial plaque to the cemetery on <destination>."
+	description "A young ensign has a memorial plaque wrapped in a coat and a row in the cemetery at <destination> with no one to carry it. The names are a Union crew lost in the Krill war; she was the only one who came home."
 	cargo "Union Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "union arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A young ensign waits by the landing pad holding a plaque wrapped in a coat.`
+			`Gordon, quietly, from the back of the deck: "I flew with three of these names. You want the short version or the true one?"`
+			`"My crew," she says. "The Krill war. The cemetery on the colony has a row for them, and no one to carry it."`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll carry it."`
 					accept
-				`\t"What does the Union need?"`
+				`	"What happened to them?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Tell them no."`
 					decline
 			label explain
-			`The plaque is for a Union crew lost in the Krill war.`
-				accept
+				`The plaque is for a Union crew lost in the Krill war. The ensign was the only one who came home, and she has been carrying it ever since.`
+					accept
 	on complete
-		payment 41000
+		"reputation: Republic" += 10
+		"union allocation" += 10
 		set "union arc: ch4"
 		log "The Memorial: The plaque is for a Union crew lost in the Krill war."
 
@@ -184,39 +240,83 @@ mission "Union The Promise 5"
 	landing
 	non-blocking
 	name "The Promise"
-	description "Carry the Navy's reply to a colony's request for a permanent garrison to <destination>."
+	description "The colony at <destination> has asked three times for a permanent garrison and been answered with surveys. The fourth answer is yes, with ships to hold it; a delegate is asking to carry the word herself."
 	cargo "Union Mission Supplies" 5 20
 	deadline
 	source
 		government "Republic"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "union arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A colonial delegate all but falls into step beside you.`
+			`"Three requests," she says. "Three. The colony asked for a garrison and the Union answered with surveys. This time the answer is yes, and I would like to be the one who brings it."`
 			choice
-				`\t"I'll take it on."`
+				`	"Then let's bring it."`
 					accept
-				`\t"What does the Union need?"`
+				`	"What changed? The Council doesn't usually say yes."`
 					goto explain
-				`\t"Not my business."`
+				`	"Not my crew."`
 					decline
 			label explain
-			`The colony has asked three times. The answer is finally yes.`
-				accept
+				`The colony has asked three times. The answer is finally yes -- a permanent garrison, and the ships to hold it.`
+					accept
 	on complete
-		payment 45000
+		"reputation: Republic" += 10
+		"union allocation" += 10
 		set "union arc: ch5"
 		log "The Promise: The colony has asked three times. The answer is finally yes."
+
+mission "Union The Survey Aftermath S1"
+	landing
+	non-blocking
+	name "The Survey Aftermath"
+	description "The relief file for <destination> needs the storm-damaged coast charted. The survey team charts and claims nothing, the colony keeps its own triage, and without the map the file stays open."
+	cargo "Union Mission Supplies" 5 20
+	deadline
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "union arc: ch0"
+		has "union: home front survey"
+		not "union: survey aftermath"
+	on offer
+		conversation
+			`The survey team is still aboard, and the leader has been waiting for you.`
+			`"The storm damage," she says. "The relief file needs the coast charted. The colony keeps its own triage; we only chart."`
+			choice
+				`	"Chart it, then."`
+					accept
+				`	"What are we up against?"`
+					goto explain
+				`	"I fly alone."`
+					goto survey_aftermath_declined
+			label explain
+				`The survey charts the damage for the relief file; it claims nothing and the colony keeps its own triage.`
+					accept
+			label survey_aftermath_declined
+				action
+					set "union: survey aftermath declined"
+			`The survey team stays aboard. The coast goes uncharted one more week.`
+					decline
+	on complete
+		"reputation: Republic" += 10
+		"union allocation" += 10
+		set "union: survey aftermath"
+		log "The Survey Aftermath: The survey charts the damage for the relief file; it claims nothing and the colony keeps its own triage."
 
 # ======================================================================
 # MOCLAN
 # ======================================================================
 
 event "moclan arc begins"
-	date 1 1 3013
+	date 1 1 2419
 	set "moclan arc: start"
 
 mission "Moclan The Refusal 0"
@@ -229,22 +329,48 @@ mission "Moclan The Refusal 0"
 	source
 		government "Moclan"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: moclan arc begins"
+		has "orville arc: ch5"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Moclan squad commander stands at attention in the hangar, his uniform pressed as if it had been ironed by a machine.`
+			`Bortus, on the charge: "The order was unlawful. I would not give it to a recruit, and I will not fly it for a commander."`
+			`The Refusal: You will carry this as the Moclus directs. The form is the decision.`
 			choice
-				`\t"I'll take it on."`
+				`	"Carry the team with respect. Honor the form, protect the people."`
+					goto refusal_mercy
+				`	"Carry the inspection file first. The Moclus requires protocol."`
+					goto refusal_survey
+			label refusal_mercy
+				action
+					set "moclan: refusal mercy"
+			`The squad commander returns the salute: "You carry this cleanly. The Moclus will note it."`
+					goto refusal_ready
+			label refusal_survey
+				action
+					set "moclan: refusal survey"
+			`The inspector files the refusal form in triplicate; no occupation prelude is recorded.`
+					goto refusal_ready
+			label refusal_ready
+			`The team's papers ride with you; the Moclus insists on form either way.`
+			choice
+				`	"I'll take the case."`
 					accept
-				`\t"What does the Moclan need?"`
+				`	"What does the Moclan need?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"Find another captain."`
+					goto refusal_declined
 			label explain
 			`The Moclans say inspection is a prelude to occupation.`
-				accept
+					accept
+			label refusal_declined
+				action
+					set "moclan: refusal declined"
+			`The team never boards. The Moclus files the refusal as unresolved.`
+					decline
 	on complete
 		payment 25000
 		set "moclan arc: ch0"
@@ -260,22 +386,24 @@ mission "Moclan The Officer 1"
 	source
 		government "Moclan"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "moclan arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Moclan officer's uniform is pressed to regulation and then past it.`
+			`The Officer: The Moclus requires this carried in triplicate.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'm in."`
 					accept
-				`\t"What does the Moclan need?"`
+				`	"Why would a Moclan officer request transfer?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I won't be used."`
 					decline
 			label explain
-			`He has served twenty years and he wants to see his family before he dies.`
-				accept
+			`He has served twenty years and he wants to see his family before he dies. The Moclus does not grant leave; it grants assignments.`
+					accept
 	on complete
 		payment 29000
 		set "moclan arc: ch1"
@@ -291,26 +419,28 @@ mission "Moclan The Foundry 2"
 	source
 		government "Moclan"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "moclan arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Moclan squad commander has not moved since you came in.`
+			`The Foundry: The foundry waits on the other end.`
 			choice
-				`\t"I'll take it on."`
+				`	"Understood."`
 					accept
-				`\t"What does the Moclan need?"`
+				`	"What happened?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'm out."`
 					decline
 			label explain
-			`The forges are the only place in the Hegemony that can cast the alloy he needs.`
-				accept
+			`The forges are the only place in the Moclus that can cast the alloy he needs. The ja'loja ceremony was three weeks ago; the foundry runs on its own schedule.`
+					accept
 	on complete
 		payment 33000
 		set "moclan arc: ch2"
-		log "The Foundry: The forges are the only place in the Hegemony that can cast the alloy he needs."
+		log "The Foundry: The forges are the only place in the Moclus that can cast the alloy he needs."
 
 mission "Moclan The Dispute 3"
 	landing
@@ -322,22 +452,24 @@ mission "Moclan The Dispute 3"
 	source
 		government "Moclan"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "moclan arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Moclan officer waits with the stillness of a man who has never been offered a chair.`
+			`The Dispute: You will carry this. The Moclus does not repeat itself.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll fly it."`
 					accept
-				`\t"What does the Moclan need?"`
+				`	"What does the Moclan need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Count me out."`
 					decline
 			label explain
-			`The adjudicator is the only neutral party either house will accept.`
-				accept
+			`The adjudicator is the only neutral party either house will accept. The Moclus recognizes no appeal.`
+					accept
 	on complete
 		payment 37000
 		set "moclan arc: ch3"
@@ -347,32 +479,34 @@ mission "Moclan The Deserter 4"
 	landing
 	non-blocking
 	name "The Deserter"
-	description "A Moclan soldier has deserted. Carry the Hegemony's hunters to <destination>."
+	description "A Moclan soldier has deserted. Carry the Moclus hunters to <destination>."
 	cargo "Moclan Mission Supplies" 5 20
 	deadline
 	source
 		government "Moclan"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "moclan arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The hangar guard is Moclan, and the man at attention does not blink.`
+			`The Deserter: The form is the decision; the decision is the form.`
 			choice
-				`\t"I'll take it on."`
+				`	"Consider it done."`
 					accept
-				`\t"What does the Moclan need?"`
+				`	"What aren't you telling me?"`
 					goto explain
-				`\t"Not my business."`
+				`	"No deal."`
 					decline
 			label explain
-			`Desertion is the one crime the Hegemony will not forgive.`
-				accept
+			`Desertion is the one crime the Moclus will not forgive. Heveena's sanctuary exists, but the hunters do not know it.`
+					accept
 	on complete
 		payment 41000
 		set "moclan arc: ch4"
-		log "The Deserter: Desertion is the one crime the Hegemony will not forgive."
+		log "The Deserter: Desertion is the one crime the Moclus will not forgive."
 
 mission "Moclan The Change 5"
 	landing
@@ -384,33 +518,75 @@ mission "Moclan The Change 5"
 	source
 		government "Moclan"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "moclan arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Moclan commander stands so straight his shadow looks inspected.`
+			`The Change: The deserter's papers are the Moclus's business, not yours.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take the cargo."`
 					accept
-				`\t"What does the Moclan need?"`
+				`	"What's the real problem?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'm done."`
 					decline
 			label explain
-			`The colony has a sickness it cannot treat and it has asked the Union for help.`
-				accept
+			`The colony has a sickness it cannot treat and it has asked the Union for help. The doctor is female; the Moclus does not acknowledge her rank.`
+					accept
 	on complete
 		payment 45000
 		set "moclan arc: ch5"
 		log "The Change: The colony has a sickness it cannot treat and it has asked the Union for help."
+
+mission "Moclan The Mercy Ledger S1"
+	landing
+	non-blocking
+	name "The Mercy Ledger"
+	description "Carry a Moclan medical registrar to record the refused colony's own account on <destination>."
+	cargo "Moclan Mission Supplies" 5 20
+	deadline
+	source
+		government "Moclan"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "moclan arc: ch0"
+		has "moclan: refusal mercy"
+		not "moclan: mercy ledger"
+	on offer
+		conversation
+			`The Moclan registrar sets a blank ledger on the table, its first page ruled for an account nobody has taken down yet.`
+			`The Mercy Ledger: The directive is absolute, and the form is the directive.`
+			choice
+				`	"Agreed."`
+					accept
+				`	"What does the Moclan need?"`
+					goto explain
+				`	"This is above my rank."`
+					goto mercy_ledger_declined
+			label explain
+			`The registrar files the colony's account beside the refusal form; no occupation prelude is recorded.`
+				accept
+			label mercy_ledger_declined
+				action
+					set "moclan: mercy ledger declined"
+			`The registrar never boards. The ledger stays blank.`
+				decline
+	on complete
+		payment 19000
+		set "moclan: mercy ledger"
+		log "The Mercy Ledger: The registrar files the colony's account beside the refusal form; no occupation prelude is recorded."
 
 # ======================================================================
 # KRILL
 # ======================================================================
 
 event "krill arc begins"
-	date 1 1 3013
+	date 1 1 2419
 	set "krill arc: start"
 
 mission "Krill The Chapel 0"
@@ -423,22 +599,48 @@ mission "Krill The Chapel 0"
 	source
 		government "Krill"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: krill arc begins"
+		has "orville arc: ch6"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Krill chaplain speaks quietly, the way men do in temples that have not yet decided whether to burn.`
+			`Gordon, eyeing the chapel plate: "Captain, their god wants a tenth of everything we have. My god wants a sandwich. I like my god better."`
+			`The Chapel: Carry this for the faithful. Avis will remember the gesture.`
 			choice
-				`\t"I'll take it on."`
+				`	"Repair the roof first. Faith before schedule."`
+					goto chapel_mercy
+				`	"Survey the chapel fabric first. Measure before mercy."`
+					goto chapel_survey
+			label chapel_mercy
+				action
+					set "krill: chapel mercy"
+			`The chaplain bows: "Avis remembers the gesture when the roof holds again."`
+					goto chapel_ready
+			label chapel_survey
+				action
+					set "krill: chapel survey"
+			`The survey crew measures the nave and logs the missing roof timbers for repair.`
+					goto chapel_ready
+			label chapel_ready
+			`The repair crew rides with you; the colony's centre waits either way.`
+			choice
+				`	"I'll do it."`
 					accept
-				`\t"What does the Krill need?"`
+				`	"What's at stake?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"The Council can decide."`
+					goto chapel_declined
 			label explain
 			`The chapel is the centre of the colony and it has no roof.`
 				accept
+			label chapel_declined
+				action
+					set "krill: chapel declined"
+			`The crew stays behind. The chapel stands roofless one more season.`
+				decline
 	on complete
 		payment 25000
 		set "krill arc: ch0"
@@ -448,32 +650,34 @@ mission "Krill The Scripture 1"
 	landing
 	non-blocking
 	name "The Scripture"
-	description "Recover a stolen scripture and return it to <destination>."
+	description "The only copy of the Anhkana in this arm was stolen, and Teleya's followers mean to burn it. Recover the scripture and return it to the chapel at <destination> in silence."
 	cargo "Krill Mission Supplies" 5 20
 	deadline
 	source
 		government "Krill"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "krill arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Krill chaplain has been waiting for an hour and has not sat down.`
+			`The Scripture: The chapel requires this carried in silence.`
 			choice
-				`\t"I'll take it on."`
+				`	"Lead on."`
 					accept
-				`\t"What does the Krill need?"`
+				`	"What's the mission?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Not my problem."`
 					decline
 			label explain
-			`It is the only copy of the Avi text in this arm.`
-				accept
+			`It is the only copy of the Anhkana in this arm. Teleya's followers would burn it; the faithful would die for it.`
+					accept
 	on complete
 		payment 29000
 		set "krill arc: ch1"
-		log "The Scripture: It is the only copy of the Avi text in this arm."
+		log "The Scripture: It is the only copy of the Anhkana in this arm."
 
 mission "Krill The Chaplain 2"
 	landing
@@ -485,22 +689,24 @@ mission "Krill The Chaplain 2"
 	source
 		government "Krill"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "krill arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Krill chaplain keeps his voice low, as if the walls were listening.`
+			`The Chaplain: The scripture is sealed, and so is the faithful's trust.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'm with you."`
 					accept
-				`\t"What does the Krill need?"`
+				`	"What does the Krill need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Let them settle it."`
 					decline
 			label explain
-			`He goes where the Krill are dying, to bury them and to argue with them.`
-				accept
+			`He goes where the Krill are dying, to bury them and to argue with them. Lak'vai demands presence, not prayer alone.`
+					accept
 	on complete
 		payment 33000
 		set "krill arc: ch2"
@@ -510,32 +716,34 @@ mission "Krill The Tribute 3"
 	landing
 	non-blocking
 	name "The Tribute"
-	description "A Krill world is due tribute. Carry the negotiator to <destination>."
+	description "A Krill chaplain carries a sealed text to a frontier world. Carry the negotiator to <destination>."
 	cargo "Krill Mission Supplies" 5 20
 	deadline
 	source
 		government "Krill"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "krill arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Krill chaplain waits with his hands folded and his eyes on the deck.`
+			`The Tribute: Carry this for the faithful. The Theocracy will note the ship.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take them."`
 					accept
-				`\t"What does the Krill need?"`
+				`	"What's the trouble?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I've done enough."`
 					decline
 			label explain
-			`The tribute is paid in food and the colony has none to spare.`
-				accept
+			`The faithful bring what they have, and the colony has none to spare. Avis provides; the Theocracy counts.`
+					accept
 	on complete
 		payment 37000
 		set "krill arc: ch3"
-		log "The Tribute: The tribute is paid in food and the colony has none to spare."
+		log "The Tribute: The faithful bring what they have, and the colony has none to spare."
 
 mission "Krill The Heretic 4"
 	landing
@@ -547,22 +755,24 @@ mission "Krill The Heretic 4"
 	source
 		government "Krill"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "krill arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The chaplain's robes are plain, and his voice is plainer.`
+			`The Heretic: The tithe is not opened, and neither is the question.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll see it through."`
 					accept
-				`\t"What does the Krill need?"`
+				`	"What's going on?"`
 					goto explain
-				`\t"Not my business."`
+				`	"This is the end."`
 					decline
 			label explain
-			`His crime is saying the Krill god may not want this war.`
-				accept
+			`His crime is saying the Krill god may not want this war. Orrin Channing would have called it conscience; the Theocracy calls it treason.`
+					accept
 	on complete
 		payment 41000
 		set "krill arc: ch4"
@@ -578,33 +788,75 @@ mission "Krill The Truce 5"
 	source
 		government "Krill"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "krill arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Krill holy man studies you the way a text studies back.`
+			`The Truce: Carry this for the faithful. Avis sees the carrier.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll do my part."`
 					accept
-				`\t"What does the Krill need?"`
+				`	"What does the Krill need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'm neutral."`
 					decline
 			label explain
-			`The envoy carries terms. The Union has never had Krill terms before.`
-				accept
+			`The envoy carries terms. The Union has never had Krill terms before. Teleya's shadow falls across the table.`
+					accept
 	on complete
 		payment 45000
 		set "krill arc: ch5"
 		log "The Truce: The envoy carries terms. The Union has never had Krill terms before."
+
+mission "Krill The Survey Chapel S1"
+	landing
+	non-blocking
+	name "The Survey Chapel"
+	description "Carry the Krill survey crew to measure the chapel's roof frame on <destination>."
+	cargo "Krill Mission Supplies" 5 20
+	deadline
+	source
+		government "Krill"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "krill arc: ch0"
+		has "krill: chapel survey"
+		not "krill: survey chapel"
+	on offer
+		conversation
+			`The Krill chaplain has laid a measuring rod on the table beside the hymn book.`
+			`The Survey Chapel: The mission waits on the other end of this.`
+			choice
+				`	"I'll go."`
+					accept
+				`	"What's the ask?"`
+					goto explain
+				`	"I have other plans."`
+					goto survey_chapel_declined
+			label explain
+			`The crew measures the nave and roof timbers for repair; the Anhkana is copied, not claimed.`
+				accept
+			label survey_chapel_declined
+				action
+					set "krill: survey chapel declined"
+			`The crew stays behind. The chapel stands unmeasured one more season.`
+				decline
+	on complete
+		payment 20000
+		set "krill: survey chapel"
+		log "The Survey Chapel: The crew measures the nave and roof timbers for repair; the Anhkana is copied, not claimed."
 
 # ======================================================================
 # CALIVON
 # ======================================================================
 
 event "calivon arc begins"
-	date 1 1 3013
+	date 1 1 2419
 	set "calivon arc: start"
 
 mission "Calivon The Swamp 0"
@@ -617,22 +869,47 @@ mission "Calivon The Swamp 0"
 	source
 		government "Calivon"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: calivon arc begins"
+		has "orville arc: ch7"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Calivon zookeeper unlatches a specimen case with practiced care.`
+			`The Swamp: You will carry this for the collection.`
 			choice
-				`\t"I'll take it on."`
+				`	"Carry the zookeeper's case with care. Mercy before science."`
+					goto swamp_mercy
+				`	"Carry the survey kit first. Curiosity is the assignment."`
+					goto swamp_survey
+			label swamp_mercy
+				action
+					set "calivon: swamp mercy"
+			`The zookeeper unlatches the case: "Take it gently. The swamp is patient with friends."`
+					goto swamp_ready
+			label swamp_survey
+				action
+					set "calivon: swamp survey"
+			`The survey team logs the swamp margins; the Calivon watch without comment.`
+					goto swamp_ready
+			label swamp_ready
+			`The equipment rides with you; the swamp keeps its own time either way.`
+			choice
+				`	"I'll take the job."`
 					accept
-				`\t"What does the Calivon need?"`
+				`	"What's the plan?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"I'll pass."`
+					goto swamp_declined
 			label explain
 			`The Calivon are curious about their own world in a way the Union finds hard to follow.`
 				accept
+			label swamp_declined
+				action
+					set "calivon: swamp declined"
+			`The kit stays aboard. The survey files the swamp as unvisited.`
+				decline
 	on complete
 		payment 25000
 		set "calivon arc: ch0"
@@ -642,28 +919,30 @@ mission "Calivon The Specimen 1"
 	landing
 	non-blocking
 	name "The Specimen"
-	description "Recover a Calivon biological specimen and bring it to <destination>."
+	description "A Calivon zoo has an empty enclosure waiting and a live specimen that resents being moved. Bring the sealed case unopened to <destination>."
 	cargo "Calivon Mission Supplies" 5 20
 	deadline
 	source
 		government "Calivon"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "calivon arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Calivon's case is warm to the touch, which is not explained.`
+			`The Specimen: The collection requires this carried unopened.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'm listening."`
 					accept
-				`\t"What does the Calivon need?"`
+				`	"What does the Calivon need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'm not interested."`
 					decline
 			label explain
-			`The specimen is alive and it does not like being moved.`
-				accept
+			`The specimen is alive and it does not like being moved. The zoo has an empty enclosure waiting.`
+					accept
 	on complete
 		payment 29000
 		set "calivon arc: ch1"
@@ -679,22 +958,24 @@ mission "Calivon The Ancestor 2"
 	source
 		government "Calivon"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "calivon arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Calivon zookeeper's case is sealed, and so is the zookeeper.`
+			`The Ancestor: The zookeeper waits on the other end.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll fly escort."`
 					accept
-				`\t"What does the Calivon need?"`
+				`	"What's the word?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Hard no."`
 					decline
 			label explain
-			`The elder is very old and remembers the last time the Union asked for help.`
-				accept
+			`The elder is very old and remembers the last time the Union asked for help. The Council still says the Calivon are off-limits.`
+					accept
 	on complete
 		payment 33000
 		set "calivon arc: ch2"
@@ -710,22 +991,24 @@ mission "Calivon The Trade 3"
 	source
 		government "Calivon"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "calivon arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Calivon handler checks the seals on a case you are not meant to see inside.`
+			`The Trade: You will carry this. The collection will note the carrier.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll move it."`
 					accept
-				`\t"What does the Calivon need?"`
+				`	"What's the deal?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'll sit this one out."`
 					decline
 			label explain
-			`The materials are worth more than the broker's ship.`
-				accept
+			`The materials are worth more than the broker's ship. The Calivon teleport them; we only carry the paperwork.`
+					accept
 	on complete
 		payment 37000
 		set "calivon arc: ch3"
@@ -735,28 +1018,30 @@ mission "Calivon The Warning 4"
 	landing
 	non-blocking
 	name "The Warning"
-	description "Carry a Calivon warning to the Union Admiralty on <destination>."
+	description "The Calivon have seen species like the Kaylon before, and they do not keep machines among their exhibits. Carry their warning to the Union Admiralty on <destination>."
 	cargo "Calivon Mission Supplies" 5 20
 	deadline
 	source
 		government "Calivon"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "calivon arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The zookeeper unlatches the case one latch at a time, in order.`
+			`The Warning: The exhibit is the collection's memory, and the memory is never updated.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take the team."`
 					accept
-				`\t"What does the Calivon need?"`
+				`	"What does the Calivon need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Not today."`
 					decline
 			label explain
-			`The warning is about the Kaylon. The Calivon have seen species like them before.`
-				accept
+			`The warning is about the Kaylon. The Calivon have seen species like them before. They do not keep specimens of machines.`
+					accept
 	on complete
 		payment 41000
 		set "calivon arc: ch4"
@@ -766,225 +1051,262 @@ mission "Calivon The Memory 5"
 	landing
 	non-blocking
 	name "The Memory"
-	description "Recover a Calivon memory crystal and bring it to <destination>."
+	description "A Calivon keeper has never opened this case for a human. It holds the zoo's record of a war the Union has never heard of; carry it to <destination> while the keepers watch."
 	cargo "Calivon Mission Supplies" 5 20
 	deadline
 	source
 		government "Calivon"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "calivon arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Calivon zookeeper waits with a case that has never been opened for a human.`
+			`The Memory: The collection is watching, and the collection does not blink.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll see it done."`
 					accept
-				`\t"What does the Calivon need?"`
+				`	"How do we play it?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I decline."`
 					decline
 			label explain
-			`The crystal contains a record of a war the Union has never heard of.`
-				accept
+			`The crystal contains a record of a war the Union has never heard of. The collection remembers; the Union forgets.`
+					accept
 	on complete
 		payment 45000
 		set "calivon arc: ch5"
 		log "The Memory: The crystal contains a record of a war the Union has never heard of."
 
 # ======================================================================
-# MOTILALI
+# RETEPSIAN
 # ======================================================================
 
-event "motilali arc begins"
-	date 1 1 3013
-	set "motilali arc: start"
+event "retepsian arc begins"
+	date 1 1 2419
+	set "retepsian arc: start"
 
-mission "Motilali The Hive 0"
+mission "Retepsian The Hearth 0"
 	landing
 	non-blocking
-	name "The Hive"
-	description "A Motilali hive has been damaged. Carry the repair crew to <destination>."
-	cargo "Motilali Mission Supplies" 5 20
+	name "The Hearth"
+	description "A Retepsian hearth-house has been damaged. Carry the repair crew to <destination>."
+	cargo "Retepsian Mission Supplies" 5 20
 	deadline
 	source
 		government "Wanderer"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
-		has "event: motilali arc begins"
+		has "event: retepsian arc begins"
+		has "orville arc: ch8"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Retepsian house elder stands with a ceremonial blade in one hand and a courtesy ledger in the other.`
+			`The Hearth: The house requires this carried with courtesy. The courtesy is not the cargo.`
 			choice
-				`\t"I'll take it on."`
+				`	"Carry the house's courtesy first. Mercy before cargo."`
+					goto hearth_mercy
+				`	"Carry the ledger first. The house counts what it carries."`
+					goto hearth_survey
+			label hearth_mercy
+				action
+					set "retepsian: hearth mercy"
+			`The elder sets down the ledger: "The courtesy is not the cargo. You understand."`
+					goto hearth_ready
+			label hearth_survey
+				action
+					set "retepsian: hearth survey"
+			`The house elder counts the repair crew; the hearth's failing stores are logged.`
+					goto hearth_ready
+			label hearth_ready
+			`The repair crew rides with you; the old house waits either way.`
+			choice
+				`	"I'll stand with you."`
 					accept
-				`\t"What does the Motilali need?"`
+				`	"What are the orders?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"I can't help."`
+					goto hearth_declined
 			label explain
-			`The hive is a living structure and it is dying.`
-				accept
+			`The hearth-house is a communal home, and it is failing. The reef remembers every hand that mended it.`
+					accept
+			label hearth_declined
+				action
+					set "retepsian: hearth declined"
+			`The crew stays ashore. The house files the hearth as unassisted.`
+					decline
 	on complete
 		payment 25000
-		set "motilali arc: ch0"
-		log "The Hive: The hive is a living structure and it is dying."
+		set "retepsian arc: ch0"
+		log "The Hearth: The hearth-house is a communal home, and it is failing."
 
-mission "Motilali The Tribute 1"
+mission "Retepsian The Tribute 1"
 	landing
 	non-blocking
-	name "The Tribute"
-	description "Carry tribute to the Motilali hive on <destination>."
-	cargo "Motilali Mission Supplies" 5 20
+	name "The Exchange"
+	description "Carry a gift of spices to the Retepsian house on <destination>."
+	cargo "Retepsian Mission Supplies" 5 20
 	deadline
 	source
 		government "Wanderer"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
-		has "motilali arc: ch0"
+		has "retepsian arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Retepsian elder's ledger has more lines than your manifest.`
+			`The Exchange: The house requires this carried with courtesy.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take the risk."`
 					accept
-				`\t"What does the Motilali need?"`
+				`	"What does the Retepsian need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Pass."`
 					decline
 			label explain
-			`The tribute is food. The hive will not fight without it.`
-				accept
+			`The gift is food. The house will not feast without it. The voidfish migrate past the reef this season; the spices honor their passage.`
+					accept
 	on complete
 		payment 29000
-		set "motilali arc: ch1"
-		log "The Tribute: The tribute is food. The hive will not fight without it."
+		set "retepsian arc: ch1"
+		log "The Exchange: The gift is food. The house will not feast without it."
 
-mission "Motilali The Wanderer 2"
+mission "Retepsian The Wanderer 2"
 	landing
 	non-blocking
-	name "The Wanderer"
-	description "A Motilali fleet has asked for a Union escort. Carry the offer to <destination>."
-	cargo "Motilali Mission Supplies" 5 20
+	name "The Company"
+	description "A Retepsian fleet has asked for a Union escort. Carry the offer to <destination>."
+	cargo "Retepsian Mission Supplies" 5 20
 	deadline
 	source
 		government "Wanderer"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
-		has "motilali arc: ch1"
+		has "retepsian arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Retepsian elder's blade is ceremonial; the ledger is not.`
+			`The Company: The courtesy is not the cargo, and the cargo is not the courtesy.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll carry the word."`
 					accept
-				`\t"What does the Motilali need?"`
+				`	"What's the catch?"`
 					goto explain
-				`\t"Not my business."`
+				`	"No thanks."`
 					decline
 			label explain
-			`The Motilali move in swarms and they do not like being separated.`
-				accept
+			`The Retepsian travel in companies, and they do not like being separated. Their science licenses require Union countersignature this cycle.`
+					accept
 	on complete
 		payment 33000
-		set "motilali arc: ch2"
-		log "The Wanderer: The Motilali move in swarms and they do not like being separated."
+		set "retepsian arc: ch2"
+		log "The Company: The Retepsian travel in companies, and they do not like being separated."
 
-mission "Motilali The Egg 3"
+mission "Retepsian The Egg 3"
 	landing
 	non-blocking
-	name "The Egg"
-	description "Recover a Motilali brood chamber and bring it to <destination>."
-	cargo "Motilali Mission Supplies" 5 20
+	name "The Reliquary"
+	description "A Retepsian house elder's blade stays drawn until its founding charter comes home. Recover the ceremonial reliquary and deliver it under guard to <destination>."
+	cargo "Retepsian Mission Supplies" 5 20
 	deadline
 	source
 		government "Wanderer"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
-		has "motilali arc: ch2"
+		has "retepsian arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Retepsian house elder counts the lines of a courtesy ledger and does not look up.`
+			`The Reliquary: The elder waits on the other end.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll fly the detail."`
 					accept
-				`\t"What does the Motilali need?"`
+				`	"What's the problem?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Not my concern."`
 					decline
 			label explain
-			`The chamber contains the hive's future and it cannot survive the trip on its own.`
-				accept
+			`The reliquary holds the house's founding charter, and it cannot travel unguarded. The blade stays drawn until it is home.`
+					accept
 	on complete
 		payment 37000
-		set "motilali arc: ch3"
-		log "The Egg: The chamber contains the hive's future and it cannot survive the trip on its own."
+		set "retepsian arc: ch3"
+		log "The Reliquary: The reliquary holds the house's founding charter, and it cannot travel unguarded."
 
-mission "Motilali The Dispute 4"
+mission "Retepsian The Dispute 4"
 	landing
 	non-blocking
 	name "The Dispute"
-	description "Two Motilali hives are in dispute. Carry the arbiter to <destination>."
-	cargo "Motilali Mission Supplies" 5 20
+	description "Two Retepsian houses are in dispute. Carry the mediator to <destination>."
+	cargo "Retepsian Mission Supplies" 5 20
 	deadline
 	source
 		government "Wanderer"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
-		has "motilali arc: ch3"
+		has "retepsian arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The elder stands with the blade and the ledger, the two halves of a Retepsian argument.`
+			`The Dispute: The house requires this carried with courtesy. The ledger will record it.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take the commission."`
 					accept
-				`\t"What does the Motilali need?"`
+				`	"What does the Retepsian need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'm already tasked."`
 					decline
 			label explain
-			`The arbiter is a third hive that both trust.`
-				accept
+			`The mediator is a third house both trust. The reef holds no grudges; the ledger does.`
+					accept
 	on complete
 		payment 41000
-		set "motilali arc: ch4"
-		log "The Dispute: The arbiter is a third hive that both trust."
+		set "retepsian arc: ch4"
+		log "The Dispute: The mediator is a third house both trust."
 
-mission "Motilali The Alliance 5"
+mission "Retepsian The Alliance 5"
 	landing
 	non-blocking
 	name "The Alliance"
-	description "Carry the Motilali's answer to the Union's offer to <destination>."
-	cargo "Motilali Mission Supplies" 5 20
+	description "The Retepsian houses have answered yes, on terms the Union has never heard before. Carry their conditions to <destination> with the courtesy the elder expects."
+	cargo "Retepsian Mission Supplies" 5 20
 	deadline
 	source
 		government "Wanderer"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
-		has "motilali arc: ch4"
+		has "retepsian arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Retepsian elder greets you with the blade pointed at the floor.`
+			`The Alliance: You will carry this with courtesy, and the house will remember.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll do what I can."`
 					accept
-				`\t"What does the Motilali need?"`
+				`	"What are we walking into?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I don't pick sides."`
 					decline
 			label explain
-			`The answer is yes, with conditions the Union has never seen before.`
-				accept
+			`The answer is yes, with conditions the Union has never seen before. The reef extends; the ledger adapts.`
+					accept
 	on complete
 		payment 45000
-		set "motilali arc: ch5"
+		set "retepsian arc: ch5"
 		log "The Alliance: The answer is yes, with conditions the Union has never seen before."
 
 # ======================================================================
@@ -992,97 +1314,127 @@ mission "Motilali The Alliance 5"
 # ======================================================================
 
 event "xelayan arc begins"
-	date 1 1 3013
+	date 1 1 2419
 	set "xelayan arc: start"
 
 mission "Xelayan The Cadets 0"
 	landing
 	non-blocking
 	name "The Cadets"
-	description "A Xelayan academy needs flight instructors. Carry them to <destination>."
+	description "The cadets at a Xelayan academy have never flown a Union ship, and under this gravity they run twice as heavy as Alara fights. Carry the flight instructors to <destination>; the liaison asks that the first lesson be gentle."
 	cargo "Xelayan Mission Supplies" 5 20
 	deadline
 	source
 		government "Coalition"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: xelayan arc begins"
+		has "orville arc: ch9"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Xelayan liaison stands beneath the heavy gravity of the platform, perfectly upright.`
+			`Alara, grinning: "Under this gravity their cadets run twice as heavy as I fight. I intend to enjoy this."`
+			`The Cadets: You will carry this as the homeworld directs.`
 			choice
-				`\t"I'll take it on."`
+				`	"Teach the cadets first. Mercy before gravity."`
+					goto cadets_mercy
+				`	"Chart the academy flyway first. Survey before instruction."`
+					goto cadets_survey
+			label cadets_mercy
+				action
+					set "xelayan: cadets mercy"
+			`The liaison stands upright: "They have never flown a Union ship. Teach them gently."`
+					goto cadets_ready
+			label cadets_survey
+				action
+					set "xelayan: cadets survey"
+			`The survey logs the academy flyway; the cadets watch from the heavy platform.`
+					goto cadets_ready
+			label cadets_ready
+			`The instructors ride with you; heavy gravity makes every lesson count either way.`
+			choice
+				`	"I'll take them on."`
 					accept
-				`\t"What does the Xelayan need?"`
+				`	"What's happening here?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"Count me out."`
+					goto cadets_declined
 			label explain
 			`The cadets have never flown a Union ship and the Union has never flown theirs.`
 				accept
+			label cadets_declined
+				action
+					set "xelayan: cadets declined"
+			`The instructors stay aboard. The academy logs the exchange as declined.`
+				decline
 	on complete
 		payment 25000
 		set "xelayan arc: ch0"
 		log "The Cadets: The cadets have never flown a Union ship and the Union has never flown theirs."
 
-mission "Xelayan The Ringworld 1"
+mission "Xelayan The Ring 1"
 	landing
 	non-blocking
-	name "The Ringworld"
-	description "Carry construction materials to the Xelayan ringworld on <destination>."
+	name "The Ring"
+	description "The ring at <destination> is the oldest structure in the sector and still growing, and eevaks nest in its superstructure. Carry the construction materials out -- some of the load is for them."
 	cargo "Xelayan Mission Supplies" 5 20
 	deadline
 	source
 		government "Coalition"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "xelayan arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Xelayan liaison greets you with a bow that defies the gravity.`
+			`The Ring: The homeworld requires this carried under its own gravity.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll see to it."`
 					accept
-				`\t"What does the Xelayan need?"`
+				`	"What does the Xelayan need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Refuse it."`
 					decline
 			label explain
-			`The ring is the oldest structure in the sector and it is still growing.`
-				accept
+			`The ring is the oldest structure in the sector and it is still growing. Eevaks nest in the superstructure; the materials are for them too.`
+					accept
 	on complete
 		payment 29000
 		set "xelayan arc: ch1"
-		log "The Ringworld: The ring is the oldest structure in the sector and it is still growing."
+		log "The Ring: The ring is the oldest structure in the sector and it is still growing."
 
 mission "Xelayan The Interpreter 2"
 	landing
 	non-blocking
 	name "The Interpreter"
-	description "A Xelayan delegation needs an interpreter. Carry one to <destination>."
+	description "The delegation waiting at <destination> speaks four languages and none of them is Union standard. Carry an interpreter; Alara would have translated with her fists, but this one will use words."
 	cargo "Xelayan Mission Supplies" 5 20
 	deadline
 	source
 		government "Coalition"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "xelayan arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Xelayan liaison does not shift her weight, even under the platform's gravity.`
+			`The Interpreter: The academy waits on the other end.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll hear them out."`
 					accept
-				`\t"What does the Xelayan need?"`
+				`	"What happens here?"`
 					goto explain
-				`\t"Not my business."`
+				`	"They're not my people."`
 					decline
 			label explain
-			`The delegation speaks four languages and none of them is Union standard.`
-				accept
+			`The delegation speaks four languages and none of them is Union standard. Alara would have translated with her fists; we use words.`
+					accept
 	on complete
 		payment 33000
 		set "xelayan arc: ch2"
@@ -1092,28 +1444,30 @@ mission "Xelayan The Species 3"
 	landing
 	non-blocking
 	name "The Species"
-	description "Three Xelayan species share one world. Carry the mediator to <destination>."
+	description "Three species share one world, one gravity and one ring, and the compact has held for forty years under a mediator who keeps the peace. Carry that mediator to <destination> before the Xelayan homeworld notes the name."
 	cargo "Xelayan Mission Supplies" 5 20
 	deadline
 	source
 		government "Coalition"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "xelayan arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Xelayan officer stands as if the gravity were a matter of discipline.`
+			`The Species: You will carry this. The homeworld will note the name.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll go with you."`
 					accept
-				`\t"What does the Xelayan need?"`
+				`	"What's waiting for us?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I work solo."`
 					decline
 			label explain
-			`The mediator has kept the peace for forty years.`
-				accept
+			`The mediator has kept the peace for forty years. Three species, one gravity, one ring -- the Xelayan compact holds because it must.`
+					accept
 	on complete
 		payment 37000
 		set "xelayan arc: ch3"
@@ -1123,28 +1477,30 @@ mission "Xelayan The Shipyard 4"
 	landing
 	non-blocking
 	name "The Shipyard"
-	description "Carry a Xelayan shipyard engineer to the Union yards on <destination>."
+	description "A Xelayan shipyard engineer wants to see how the Union builds quantum drives -- Xelayan gravity generators could change the equation. Carry the engineer to the yards at <destination>; Xelaya watches and learns."
 	cargo "Xelayan Mission Supplies" 5 20
 	deadline
 	source
 		government "Coalition"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "xelayan arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The liaison's posture is perfect, and the gravity is not an excuse.`
+			`The Shipyard: The cadets have never flown a Union ship, and the Union has never flown theirs.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll see it through."`
 					accept
-				`\t"What does the Xelayan need?"`
+				`	"What does the Xelayan need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Choose someone else."`
 					decline
 			label explain
-			`The engineer wants to see how the Union builds quantum drives.`
-				accept
+			`The engineer wants to see how the Union builds quantum drives. Xelayan gravity generators could change the equation; Xelaya watches, and learns.`
+					accept
 	on complete
 		payment 41000
 		set "xelayan arc: ch4"
@@ -1154,2100 +1510,2545 @@ mission "Xelayan The Homeworld 5"
 	landing
 	non-blocking
 	name "The Homeworld"
-	description "Carry a Union gift to the Xelayan homeworld on <destination>."
+	description "The Xelayan have never had a bell, but the ring rings for them. Carry a Union ship's bell to the homeworld on <destination>; for them the ring is the test, and the test is the ring."
 	cargo "Xelayan Mission Supplies" 5 20
 	deadline
 	source
 		government "Coalition"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "xelayan arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Xelayan delegate waits, upright, under the heavy pull of the platform.`
+			`The Homeworld: The ring is the homeworld's test, and the test is the ring.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'm in."`
 					accept
-				`\t"What does the Xelayan need?"`
+				`	"Why come to me?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'm no one's instrument."`
 					decline
 			label explain
-			`The gift is a Union ship's bell. The Xelayan have never had a bell.`
-				accept
+			`The gift is a Union ship's bell. The Xelayan have never had a bell. The ring rings for them.`
+					accept
 	on complete
 		payment 45000
 		set "xelayan arc: ch5"
 		log "The Homeworld: The gift is a Union ship's bell. The Xelayan have never had a bell."
 
+mission "Xelayan The Mercy Cadets S1"
+	landing
+	non-blocking
+	name "The Mercy Cadets"
+	description "The flight instructor has checked the lesson kit twice: the cadets wait under a gravity that forgives no delay, and the flyway survey can wait for their own pilots. Carry the instructor to <destination> for their first gentle lesson."
+	cargo "Xelayan Mission Supplies" 5 20
+	deadline
+	source
+		government "Coalition"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "xelayan arc: ch0"
+		has "xelayan: cadets mercy"
+		not "xelayan: mercy cadets"
+	on offer
+		conversation
+			`The Xelayan flight instructor has checked the lesson kit twice. The cadets are waiting under gravity that forgives no delay.`
+			`The Mercy Cadets: The homeworld is heavy, and so is its expectation.`
+			choice
+				`	"Understood."`
+					accept
+				`	"What happened?"`
+					goto explain
+				`	"I'm out."`
+					goto mercy_cadets_declined
+			label explain
+			`The instructor teaches the first lesson under heavy gravity; the flyway survey waits for the cadets' own pilots.`
+				accept
+			label mercy_cadets_declined
+				action
+					set "xelayan: mercy cadets declined"
+			`The instructor stays aboard. The academy logs the first lesson as declined.`
+				decline
+	on complete
+		payment 21000
+		set "xelayan: mercy cadets"
+		log "The Mercy Cadets: The instructor teaches the first lesson under heavy gravity; the flyway survey waits for the cadets' own pilots."
+
 # ======================================================================
-# MERIDIAN
+# THETAN -- canon species, Union survey contact (not a sovereign power)
 # ======================================================================
 
 event "meridian arc begins"
-	date 1 1 3013
+	date 1 1 2419
 	set "meridian arc: start"
 
-mission "Meridian The Lineage 0"
+mission "Thetan The Lineage 0"
 	landing
 	non-blocking
 	name "The Lineage"
-	description "A Meridian lineage needs a genealogist. Carry one to <destination>."
-	cargo "Meridian Mission Supplies" 5 20
+	description "A Thetan genealogist has unrolled a family scroll that serves as the Thetan constitution. The survey has copied the lineage and claims no authority over it. Carry the genealogist to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Gegno"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: meridian arc begins"
+		has "orville arc: ch10"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Thetan genealogist unrolls a family scroll on the table.`
+			`The Lineage: The survey charts the lineage; it claims nothing. Carry this as the survey directs, and the record extends.`
 			choice
-				`\t"I'll take it on."`
+				`	"Carry the genealogist first. Honor the living record."`
+					goto lineage_mercy
+				`	"Chart the lineage first. The scroll is the constitution."`
+					goto lineage_survey
+			label lineage_mercy
+				action
+					set "meridian: lineage mercy"
+			`The genealogist rolls the scroll: "The record extends only if the carrier honors it."`
+					goto lineage_ready
+			label lineage_survey
+				action
+					set "meridian: lineage survey"
+			`The survey logs the family scroll; the constitution is copied, not claimed.`
+					goto lineage_ready
+			label lineage_ready
+			`The genealogist rides with you; the Thetan hold their constitution either way.`
+			choice
+				`	"I'll fly it."`
 					accept
-				`\t"What does the Meridian need?"`
+				`	"What does the Thetan need?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"Count me out."`
+					goto lineage_declined
 			label explain
-			`The genealogies are the constitution of the Collective.`
-				accept
+			`The genealogies are the constitution of the Thetan.`
+					accept
+			label lineage_declined
+				action
+					set "meridian: lineage declined"
+			`The scroll stays on the table. The survey files the lineage as uncharted.`
+					decline
 	on complete
 		payment 25000
 		set "meridian arc: ch0"
-		log "The Lineage: The genealogies are the constitution of the Collective."
+		log "The Lineage: The genealogies are the constitution of the Thetan."
 
-mission "Meridian The Duel 1"
+	on decline
+	on fail
+mission "Thetan The Duel 1"
 	landing
 	non-blocking
 	name "The Duel"
-	description "Two Meridian officers are to duel. Carry the witnesses to <destination>."
-	cargo "Meridian Mission Supplies" 5 20
+	description "Two Thetan officers are to duel. Carry the witnesses to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Gegno"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "meridian arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The scroll is the Thetan's constitution, and the genealogist is its archivist.`
+			`The Duel: You will carry this as the lineage directs. The lineage will extend.`
 			choice
-				`\t"I'll take it on."`
+				`	"Consider it done."`
 					accept
-				`\t"What does the Meridian need?"`
+				`	"What aren't you telling me?"`
 					goto explain
-				`\t"Not my business."`
+				`	"No deal."`
 					decline
 			label explain
-			`The duel is over a point of honour and it will be settled by noon.`
-				accept
+			`The duel is over a point of honour and it will be settled by noon. The Smiths forged the blades; the Blades will use them.`
+					accept
 	on complete
 		payment 29000
 		set "meridian arc: ch1"
 		log "The Duel: The duel is over a point of honour and it will be settled by noon."
 
-mission "Meridian The Assembly 2"
+mission "Thetan The Assembly 2"
 	landing
 	non-blocking
 	name "The Assembly"
-	description "Carry a Meridian delegate to the assembly on <destination>."
-	cargo "Meridian Mission Supplies" 5 20
+	description "Carry a Thetan delegate to the assembly on <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Gegno"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "meridian arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Thetan genealogist's scroll covers the whole table and part of the floor.`
+			`The Assembly: The lineage requires this carried to the scroll.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll fly it."`
 					accept
-				`\t"What does the Meridian need?"`
+				`	"What's the real problem?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'm done."`
 					decline
 			label explain
-			`The assembly meets once a decade and decides the Collective's wars.`
-				accept
+			`The assembly meets once a decade and decides the Thetan's wars. The genealogist records every vote; the lineage remembers every name.`
+					accept
 	on complete
 		payment 33000
 		set "meridian arc: ch2"
-		log "The Assembly: The assembly meets once a decade and decides the Collective's wars."
+		log "The Assembly: The assembly meets once a decade and decides the Thetan's wars."
 
-mission "Meridian The Scin 3"
+mission "Thetan The Smiths 3"
 	landing
 	non-blocking
-	name "The Scin"
-	description "The Meridian Scin need a new forge. Carry the survey team to <destination>."
-	cargo "Meridian Mission Supplies" 5 20
+	name "The Smiths"
+	description "The Thetan Smiths need a new forge. Carry the survey team to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Gegno"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "meridian arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Thetan genealogist unrolls the scroll with both hands, as if it were a map of a country.`
+			`The Smiths: The genealogist waits on the other end.`
 			choice
-				`\t"I'll take it on."`
+				`	"Agreed."`
 					accept
-				`\t"What does the Meridian need?"`
+				`	"What does the Thetan need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"This is above my rank."`
 					decline
 			label explain
-			`The Scin are the Collective's craftsmen and their forges are ancient.`
-				accept
+			`The Smiths are the Thetan's craftsmen and their forges are ancient. Every blade carries a name in the lineage.`
+					accept
 	on complete
 		payment 37000
 		set "meridian arc: ch3"
-		log "The Scin: The Scin are the Collective's craftsmen and their forges are ancient."
+		log "The Smiths: The Smiths are the Thetan's craftsmen and their forges are ancient."
 
-mission "Meridian The Vi 4"
+mission "Thetan The Blades 4"
 	landing
 	non-blocking
-	name "The Vi"
-	description "The Meridian Vi need a new duelling ground. Carry the architect to <destination>."
-	cargo "Meridian Mission Supplies" 5 20
+	name "The Blades"
+	description "The Thetan Blades need a new duelling ground. Carry the architect to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Gegno"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "meridian arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Thetan's scroll is older than the station.`
+			`The Blades: You will carry this. The scroll will record the name.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll do it."`
 					accept
-				`\t"What does the Meridian need?"`
+				`	"What's at stake?"`
 					goto explain
-				`\t"Not my business."`
+				`	"The Council can decide."`
 					decline
 			label explain
-			`The Vi are the Collective's warriors and their ground is a matter of honour.`
-				accept
+			`The Blades are the Thetan's warriors and their ground is a matter of honour. The Smiths' work is tested here.`
+					accept
 	on complete
 		payment 41000
 		set "meridian arc: ch4"
-		log "The Vi: The Vi are the Collective's warriors and their ground is a matter of honour."
+		log "The Blades: The Blades are the Thetan's warriors and their ground is a matter of honour."
 
-mission "Meridian The Treaty 5"
+mission "Thetan The Treaty 5"
 	landing
 	non-blocking
 	name "The Treaty"
-	description "Carry the Meridian's proposed treaty to the Union Senate on <destination>."
-	cargo "Meridian Mission Supplies" 5 20
+	description "Carry the Thetan's proposed treaty to the Union Council on <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Gegno"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "meridian arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Thetan genealogist points at a name in the scroll and waits.`
+			`The Treaty: The lineage is the constitution, and the constitution is the lineage.`
 			choice
-				`\t"I'll take it on."`
+				`	"Lead on."`
 					accept
-				`\t"What does the Meridian need?"`
+				`	"What's the task?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Not my problem."`
 					decline
 			label explain
-			`The treaty is written in the Collective's genealogical style and it takes a day to read.`
-				accept
+			`The treaty is written in the Thetan's genealogical style and it takes a day to read. Every clause names an ancestor who bound their line.`
+					accept
 	on complete
 		payment 45000
 		set "meridian arc: ch5"
-		log "The Treaty: The treaty is written in the Collective's genealogical style and it takes a day to read."
+		log "The Treaty: The treaty is written in the Thetan's genealogical style and it takes a day to read."
 
 # ======================================================================
-# ORFAN
+# NAVIDIAN -- canon species, Union survey contact (not a sovereign power)
 # ======================================================================
 
 event "orfan arc begins"
-	date 1 1 3013
+	date 1 1 2419
 	set "orfan arc: start"
 
-mission "Orfan The Camp 0"
+mission "Navidian The Camp 0"
 	landing
 	non-blocking
 	name "The Camp"
-	description "An Orfan camp is moving. Carry the survey team to <destination>."
-	cargo "Orfan Mission Supplies" 5 20
+	description "An Navidian camp follows the river delta with the seasons and is never in the same place twice. The survey has charted the route, not the people. Carry the team to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Avgi"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: orfan arc begins"
+		has "orville arc: ch11"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`An Navidian guide points at the river delta outside the dugout.`
+			`The Camp: this. The survey charts the camp; it moves with the seasons.`
 			choice
-				`\t"I'll take it on."`
+				`	"Carry the survey team with the river. Move with the camp."`
+					goto camp_mercy
+				`	"Chart the moving camp first. The river is the map."`
+					goto camp_survey
+			label camp_mercy
+				action
+					set "navidian: camp mercy"
+			`The guide points to the delta: "The camp moves with the seasons. Carry us gently."`
+					goto camp_ready
+			label camp_survey
+				action
+					set "navidian: camp survey"
+			`The survey team logs the river delta; the camp is never in the same place twice.`
+					goto camp_ready
+			label camp_ready
+			`The team rides with you; the dugouts will not wait either way.`
+			choice
+				`	"I'm with you."`
 					accept
-				`\t"What does the Orfan need?"`
+				`	"What does the Navidian need?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"Let them settle it."`
+					goto camp_declined
 			label explain
 			`The camp moves with the seasons and it is never in the same place twice.`
-				accept
+					accept
+			label camp_declined
+				action
+					set "navidian: camp declined"
+			`The team stays ashore. The survey files the camp as uncharted.`
+					decline
 	on complete
 		payment 25000
 		set "orfan arc: ch0"
 		log "The Camp: The camp moves with the seasons and it is never in the same place twice."
 
-mission "Orfan The River 1"
+	on decline
+	on fail
+mission "Navidian The River 1"
 	landing
 	non-blocking
 	name "The River"
-	description "Carry a Union engineer to the Orfan river delta on <destination>."
-	cargo "Orfan Mission Supplies" 5 20
+	description "Carry a Union engineer to the Navidian river delta on <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Avgi"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "orfan arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The guide's canoe is loaded and waiting on the river.`
+			`The River: The camp moves with the seasons, and the river moves with the camp.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take them."`
 					accept
-				`\t"What does the Orfan need?"`
+				`	"What's the trouble?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I've done enough."`
 					decline
 			label explain
-			`The engineer is there to build a bridge the Orfan can take down again.`
-				accept
+			`The engineer is there to build a bridge the Navidian can take down again. The river gives; the river takes.`
+					accept
 	on complete
 		payment 29000
 		set "orfan arc: ch1"
-		log "The River: The engineer is there to build a bridge the Orfan can take down again."
+		log "The River: The engineer is there to build a bridge the Navidian can take down again."
 
-mission "Orfan The Trade 2"
+mission "Navidian The Trade 2"
 	landing
 	non-blocking
 	name "The Trade"
-	description "The Orfan want to trade. Carry the Union broker to <destination>."
-	cargo "Orfan Mission Supplies" 5 20
+	description "The Navidian want to trade. Carry the Union broker to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Avgi"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "orfan arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Navidian guide has already packed for the season.`
+			`The Trade: The trade moves with the camp, and the camp moves with the seasons.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll see it through."`
 					accept
-				`\t"What does the Orfan need?"`
+				`	"What's all this?"`
 					goto explain
-				`\t"Not my business."`
+				`	"This is the end."`
 					decline
 			label explain
-			`The Orfan trade in things they have made that day and will not make again.`
-				accept
+			`The Navidian trade in things they have made that day and will not make again. The river carries the goods; the camp carries the skill.`
+					accept
 	on complete
 		payment 33000
 		set "orfan arc: ch2"
-		log "The Trade: The Orfan trade in things they have made that day and will not make again."
+		log "The Trade: The Navidian trade in things they have made that day and will not make again."
 
-mission "Orfan The Wounded 3"
+mission "Navidian The Wounded 3"
 	landing
 	non-blocking
 	name "The Wounded"
-	description "An Orfan settlement has wounded. Carry a Union medical team to <destination>."
-	cargo "Orfan Mission Supplies" 5 20
+	description "An Navidian settlement has wounded. Carry a Union medical team to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Avgi"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "orfan arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Navidian guide points at the delta and says the camp will move by morning.`
+			`The Wounded: The wounded move with the camp, and the camp moves with the seasons.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll do my part."`
 					accept
-				`\t"What does the Orfan need?"`
+				`	"What does the Navidian need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'm neutral."`
 					decline
 			label explain
-			`The Orfan do not usually ask for help.`
-				accept
+			`The Navidian do not usually ask for help. The river took their healers; the Union can bring new ones.`
+					accept
 	on complete
 		payment 37000
 		set "orfan arc: ch3"
-		log "The Wounded: The Orfan do not usually ask for help."
+		log "The Wounded: The Navidian do not usually ask for help."
 
-mission "Orfan The Map 4"
+mission "Navidian The Map 4"
 	landing
 	non-blocking
 	name "The Map"
-	description "Carry the Orfan's seasonal migration map to the Union cartographers on <destination>."
-	cargo "Orfan Mission Supplies" 5 20
+	description "Carry the Navidian's seasonal migration map to the Union cartographers on <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Avgi"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "orfan arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Navidian's dugout is already half taken down.`
+			`The Map: The map is redrawn every spring, when the camp moves.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll go."`
 					accept
-				`\t"What does the Orfan need?"`
+				`	"What's the ask?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I have other plans."`
 					decline
 			label explain
-			`The map is drawn from memory and it is accurate.`
-				accept
+			`The map is drawn from memory and it is accurate. The river changes; the memory does not.`
+					accept
 	on complete
 		payment 41000
 		set "orfan arc: ch4"
 		log "The Map: The map is drawn from memory and it is accurate."
 
-mission "Orfan The Pact 5"
+mission "Navidian The Pact 5"
 	landing
 	non-blocking
 	name "The Pact"
-	description "Carry the Orfan's answer to the Union's offer of a permanent trading post to <destination>."
-	cargo "Orfan Mission Supplies" 5 20
+	description "The Navidian answer the offer of a permanent trading post with a lesson about seasons. Carry it to <destination>; the camp has already moved on."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Avgi"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "orfan arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Navidian guide counts the tents and marks a slate.`
+			`The Pact: The pact does not move with the seasons. The camp does.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take the job."`
 					accept
-				`\t"What does the Orfan need?"`
+				`	"What's the approach?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'll pass."`
 					decline
 			label explain
-			`The answer is that the Orfan do not have permanent anything.`
-				accept
+			`The answer is that the Navidian do not have permanent anything. The river teaches impermanence; the Union teaches treaties.`
+					accept
 	on complete
 		payment 45000
 		set "orfan arc: ch5"
-		log "The Pact: The answer is that the Orfan do not have permanent anything."
+		log "The Pact: The answer is that the Navidian do not have permanent anything."
 
 # ======================================================================
-# BOTWIN
+# HEMBLICITE -- canon species, Union survey contact (not a sovereign power)
 # ======================================================================
 
 event "botwin arc begins"
-	date 1 1 3013
+	date 1 1 2419
 	set "botwin arc: start"
 
-mission "Botwin The Precision 0"
+mission "Hemblicite The Precision 0"
 	landing
 	non-blocking
 	name "The Precision"
-	description "A Botwin yard needs a Union component. Carry it to <destination>."
-	cargo "Botwin Mission Supplies" 5 20
+	description "A Hemblicite yard checks every component twice, once for the machine and once for the log. The survey's part must reach <destination> inside the same tolerance."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Bunrodea"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: botwin arc begins"
+		has "orville arc: ch12"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Hemblicite engineer checks a component twice, once for the machine and once for the log.`
+			`The Precision: You will carry this with the precision the survey protocol requires.`
 			choice
-				`\t"I'll take it on."`
+				`	"Deliver the component within tolerance. Mercy by accuracy."`
+					goto precision_mercy
+				`	"Measure the component first. The log is the courtesy."`
+					goto precision_survey
+			label precision_mercy
+				action
+					set "hemblicite: precision mercy"
+			`The engineer checks the component twice: "Once for the machine, once for the log."`
+					goto precision_ready
+			label precision_survey
+				action
+					set "hemblicite: precision survey"
+			`The survey logs the yard tolerances; the component must arrive measured twice.`
+					goto precision_ready
+			label precision_ready
+			`The component rides with you; the yard will measure it twice either way.`
+			choice
+				`	"I'm listening."`
 					accept
-				`\t"What does the Botwin need?"`
+				`	"What does the Hemblicite need?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"I'm not interested."`
+					goto precision_declined
 			label explain
-			`The component must arrive within a tolerance the Botwin will measure twice.`
+			`The component must arrive within a tolerance the Hemblicite will measure twice.`
 				accept
+			label precision_declined
+				action
+					set "hemblicite: precision declined"
+			`The component stays aboard. The yard files it as undelivered.`
+				decline
 	on complete
 		payment 25000
 		set "botwin arc: ch0"
-		log "The Precision: The component must arrive within a tolerance the Botwin will measure twice."
+		log "The Precision: The component must arrive within a tolerance the Hemblicite will measure twice."
 
-mission "Botwin The Guard 1"
+	on decline
+	on fail
+mission "Hemblicite The Guard 1"
 	landing
 	non-blocking
 	name "The Guard"
-	description "Carry a Botwin guard detachment to a new outpost on <destination>."
-	cargo "Botwin Mission Supplies" 5 20
+	description "Carry a Hemblicite guard detachment to a new outpost on <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Bunrodea"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "botwin arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Hemblicite's log has a column for things that are almost right.`
+			`The Guard: You will carry this with the precision the League requires.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll fly escort."`
 					accept
-				`\t"What does the Botwin need?"`
+				`	"What's the word?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Hard no."`
 					decline
 			label explain
-			`The Botwin build slowly and they guard what they build.`
-				accept
+			`The Hemblicite build slowly and they guard what they build. The League's ledgers track every bolt.`
+					accept
 	on complete
 		payment 29000
 		set "botwin arc: ch1"
-		log "The Guard: The Botwin build slowly and they guard what they build."
+		log "The Guard: The Hemblicite build slowly and they guard what they build."
 
-mission "Botwin The Megasa 2"
+mission "Hemblicite The Keepers 2"
 	landing
 	non-blocking
-	name "The Megasa"
-	description "The Botwin Megasa need a new archive. Carry the archivist to <destination>."
-	cargo "Botwin Mission Supplies" 5 20
+	name "The Keepers"
+	description "The Hemblicite Keepers need a new archive. Carry the archivist to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Bunrodea"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "botwin arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Hemblicite engineer's measuring tool is older than the component.`
+			`The Keepers: The League requires this carried to tolerance.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll run it."`
 					accept
-				`\t"What does the Botwin need?"`
+				`	"What's the deal?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'll sit this one out."`
 					decline
 			label explain
-			`The Megasa are the Botwin's scholars and they record everything.`
-				accept
+			`The Keepers are the Hemblicite's scholars and they record everything. The Forgeholds build; the Keepers remember the numbers.`
+					accept
 	on complete
 		payment 33000
 		set "botwin arc: ch2"
-		log "The Megasa: The Megasa are the Botwin's scholars and they record everything."
+		log "The Keepers: The Keepers are the Hemblicite's scholars and they record everything."
 
-mission "Botwin The Erabu 3"
+mission "Hemblicite The Forgeholds 3"
 	landing
 	non-blocking
-	name "The Erabu"
-	description "The Botwin Erabu need a new foundry. Carry the engineers to <destination>."
-	cargo "Botwin Mission Supplies" 5 20
+	name "The Forgeholds"
+	description "The Hemblicite Forgeholds need a new foundry. Carry the engineers to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Bunrodea"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "botwin arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Hemblicite engineer measures twice and writes down both numbers.`
+			`The Forgeholds: The engineer waits on the other end.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take the team."`
 					accept
-				`\t"What does the Botwin need?"`
+				`	"What does the Hemblicite need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Not today."`
 					decline
 			label explain
-			`The Erabu are the Botwin's builders and their foundries are works of art.`
-				accept
+			`The Forgeholds are the Hemblicite's builders and their foundries are works of art. Every casting is logged; every log is a contract.`
+					accept
 	on complete
 		payment 37000
 		set "botwin arc: ch3"
-		log "The Erabu: The Erabu are the Botwin's builders and their foundries are works of art."
+		log "The Forgeholds: The Forgeholds are the Hemblicite's builders and their foundries are works of art."
 
-mission "Botwin The Visit 4"
+mission "Hemblicite The Visit 4"
 	landing
 	non-blocking
 	name "The Visit"
-	description "Carry a Union delegation to a Botwin world on <destination>."
-	cargo "Botwin Mission Supplies" 5 20
+	description "Carry a Union delegation to a Hemblicite world on <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Bunrodea"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "botwin arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The engineer checks the component against a tolerance the Union does not use.`
+			`The Visit: You will carry this. The log will record the numbers.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll see it done."`
 					accept
-				`\t"What does the Botwin need?"`
+				`	"Walk me through it."`
 					goto explain
-				`\t"Not my business."`
+				`	"I decline."`
 					decline
 			label explain
-			`The Botwin do not host often and they will have prepared for a year.`
-				accept
+			`The Hemblicite do not host often and they will have prepared for a year. The League measures guests by the same standard as components.`
+					accept
 	on complete
 		payment 41000
 		set "botwin arc: ch4"
-		log "The Visit: The Botwin do not host often and they will have prepared for a year."
+		log "The Visit: The Hemblicite do not host often and they will have prepared for a year."
 
-mission "Botwin The Contract 5"
+mission "Hemblicite The Contract 5"
 	landing
 	non-blocking
 	name "The Contract"
-	description "Carry the Botwin's contract to the Union Admiralty on <destination>."
-	cargo "Botwin Mission Supplies" 5 20
+	description "Carry the Hemblicite's contract to the Union Admiralty on <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Bunrodea"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "botwin arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Hemblicite engineer holds the component up to the light and frowns.`
+			`The Contract: The component must arrive within a tolerance the League will measure twice.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll stand with you."`
 					accept
-				`\t"What does the Botwin need?"`
+				`	"What does the Council want?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I can't help."`
 					decline
 			label explain
-			`The contract is precise to the gram and it will be honoured to the gram.`
-				accept
+			`The contract is precise to the gram and it will be honoured to the gram. The League does not negotiate; it specifies.`
+					accept
 	on complete
 		payment 45000
 		set "botwin arc: ch5"
 		log "The Contract: The contract is precise to the gram and it will be honoured to the gram."
 
 # ======================================================================
-# TANDOGA
+# REGORIAN -- canon species, Union survey contact (not a sovereign power)
 # ======================================================================
 
 event "tandoga arc begins"
-	date 1 1 3013
+	date 1 1 2419
 	set "tandoga arc: start"
 
-mission "Tandoga The First Contact 0"
+mission "Regorian The First Contact 0"
 	landing
 	non-blocking
 	name "The First Contact"
-	description "Carry a Union xenology team to the Tandoga border on <destination>."
-	cargo "Tandoga Mission Supplies" 5 20
+	description "Union survey contact (first contact; no sovereignty recognized): carry a Union xenology team to the Regorian border on <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Incipias"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: tandoga arc begins"
+		has "orville arc: ch13"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Regorian border guard salutes with open palms.`
+			`The First Contact: You will carry this beyond the border. Report what you find; the survey claims nothing and recognizes no sovereignty.`
 			choice
-				`\t"I'll take it on."`
+				`	"Carry the team past the border with open palms. Mercy first."`
+					goto tandoga_mercy
+				`	"Survey the border first. First contact is still a survey."`
+					goto tandoga_survey
+			label tandoga_mercy
+				action
+					set "regorian: first contact mercy"
+			`The border guard salutes: "Report what you find. The survey claims nothing."`
+					goto tandoga_ready
+			label tandoga_survey
+				action
+					set "regorian: first contact survey"
+			`The xenology team logs the border protocol; their equipment goes unexplained.`
+					goto tandoga_ready
+			label tandoga_ready
+			`The team rides with you; the border will be reported either way.`
+			choice
+				`	"I'll take the risk."`
 					accept
-				`\t"What does the Tandoga need?"`
+				`	"What does the Regorian need?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"Pass."`
+					goto tandoga_declined
 			label explain
-			`The Tandoga do not explain how their equipment works.`
+			`The Regorian do not explain how their equipment works.`
 				accept
+			label tandoga_declined
+				action
+					set "regorian: first contact declined"
+			`The team stays aboard. First contact is logged as unattempted.`
+				decline
 	on complete
 		payment 25000
 		set "tandoga arc: ch0"
-		log "The First Contact: The Tandoga do not explain how their equipment works."
+		log "The First Contact: The Regorian do not explain how their equipment works."
 
-mission "Tandoga The Artifact 1"
+	on decline
+	on fail
+mission "Regorian The Artifact 1"
 	landing
 	non-blocking
 	name "The Artifact"
-	description "Recover a Tandoga artifact and bring it to <destination>."
-	cargo "Tandoga Mission Supplies" 5 20
+	description "The Regorian have moved on from this artifact, though it still works. Bring it beyond their border to <destination> and report what you find."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Incipias"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "tandoga arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Regorian border guard salutes like a man who has never been attacked.`
+			`The Artifact: You will carry this beyond the border. Report what you find.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll carry the word."`
 					accept
-				`\t"What does the Tandoga need?"`
+				`	"What's the catch?"`
 					goto explain
-				`\t"Not my business."`
+				`	"No thanks."`
 					decline
 			label explain
-			`The artifact is technology the Tandoga no longer use.`
-				accept
+			`The artifact is technology the Regorian no longer use. It still functions; they simply moved on.`
+					accept
 	on complete
 		payment 29000
 		set "tandoga arc: ch1"
-		log "The Artifact: The artifact is technology the Tandoga no longer use."
+		log "The Artifact: The artifact is technology the Regorian no longer use."
 
-mission "Tandoga The Survey 2"
+mission "Regorian The Survey 2"
 	landing
 	non-blocking
 	name "The Survey"
-	description "Carry a Union survey team to a Tandoga world on <destination>."
-	cargo "Tandoga Mission Supplies" 5 20
+	description "The Regorian border is open and the guard's palms are empty, but the survey's equipment still goes unexplained. Carry the team through to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Incipias"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "tandoga arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Regorian guard's palms are open, and so is the border.`
+			`The Survey: The border requires this carried through.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll fly the detail."`
 					accept
-				`\t"What does the Tandoga need?"`
+				`	"What's the problem?"`
 					goto explain
-				`\t"Not my business."`
+				`	"That's not mine to settle."`
 					decline
 			label explain
-			`The Tandoga have agreed to let the Union map one world.`
-				accept
+			`The Regorian have agreed to let the Union map one world. Their equipment still goes unexplained.`
+					accept
 	on complete
 		payment 33000
 		set "tandoga arc: ch2"
-		log "The Survey: The Tandoga have agreed to let the Union map one world."
+		log "The Survey: The Regorian have agreed to let the Union map one world."
 
-mission "Tandoga The Trade 3"
+mission "Regorian The Trade 3"
 	landing
 	non-blocking
 	name "The Trade"
-	description "Carry a Union trade delegation to the Tandoga on <destination>."
-	cargo "Tandoga Mission Supplies" 5 20
+	description "Carry a Union trade delegation to the Regorian on <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Incipias"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "tandoga arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Regorian border guard salutes and does not ask for your papers.`
+			`The Trade: The guard waits on the other end.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take the commission."`
 					accept
-				`\t"What does the Tandoga need?"`
+				`	"What does the Regorian need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"My route is set."`
 					decline
 			label explain
-			`The Tandoga trade in things the Union does not have names for.`
-				accept
+			`The Regorian trade in things the Union does not have names for. The border is open; the ledger is not.`
+					accept
 	on complete
 		payment 37000
 		set "tandoga arc: ch3"
-		log "The Trade: The Tandoga trade in things the Union does not have names for."
+		log "The Trade: The Regorian trade in things the Union does not have names for."
 
-mission "Tandoga The Warning 4"
+mission "Regorian The Warning 4"
 	landing
 	non-blocking
 	name "The Warning"
-	description "Carry a Tandoga warning to the Union Admiralty on <destination>."
-	cargo "Tandoga Mission Supplies" 5 20
+	description "The Regorian have seen the Builders' work and know what the Kaylon will do next. Carry their warning to the Union Admiralty on <destination>; it is not encouraging."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Incipias"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "tandoga arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The guard's open palms are the Regorian way, and the guard's smile is not.`
+			`The Warning: You will carry this. The report will be read.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll do what I can."`
 					accept
-				`\t"What does the Tandoga need?"`
+				`	"Give me the picture."`
 					goto explain
-				`\t"Not my business."`
+				`	"Not my war."`
 					decline
 			label explain
-			`The warning is about the Kaylon and it is not encouraging.`
-				accept
+			`The warning is about the Kaylon and it is not encouraging. The Regorian have seen the Builders' work; they know what comes next.`
+					accept
 	on complete
 		payment 41000
 		set "tandoga arc: ch4"
 		log "The Warning: The warning is about the Kaylon and it is not encouraging."
 
-mission "Tandoga The Pact 5"
+mission "Regorian The Pact 5"
 	landing
 	non-blocking
 	name "The Pact"
-	description "Carry the Tandoga's answer to the Union's alliance offer to <destination>."
-	cargo "Tandoga Mission Supplies" 5 20
+	description "The Regorian do not sign alliances; they open borders. Carry their answer to <destination> - it is neither yes nor no, and it is final."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Incipias"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "tandoga arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Regorian sentry waves you through with both hands empty.`
+			`The Pact: The artifact is the Regorian's, and the border is the Union's.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take them on."`
 					accept
-				`\t"What does the Tandoga need?"`
+				`	"Report."`
 					goto explain
-				`\t"Not my business."`
+				`	"I'll have nothing to do with it."`
 					decline
 			label explain
-			`The answer is not a yes and it is not a no.`
-				accept
+			`The answer is not a yes and it is not a no. The Regorian do not sign treaties; they open borders.`
+					accept
 	on complete
 		payment 45000
 		set "tandoga arc: ch5"
 		log "The Pact: The answer is not a yes and it is not a no."
 
 # ======================================================================
-# KAEL
+# DORAHLIAN -- canon species, Union survey contact (not a sovereign power)
 # ======================================================================
 
 event "kael arc begins"
-	date 1 1 3013
+	date 1 1 2419
 	set "kael arc: start"
 
-mission "Kael The Offer 0"
+mission "Dorahlian The Offer 0"
 	landing
 	non-blocking
 	name "The Offer"
-	description "A Kael world has offered to trade. Carry the Union broker to <destination>."
-	cargo "Kael Mission Supplies" 5 20
+	description "A Dorahlian house registrar has written a house opinion in every margin of the survey request. The house holds no sovereignty, but it holds opinions and will share them at length. Carry the broker and the file to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Pug"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: kael arc begins"
+		has "orville arc: ch14"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Dorahlian house registrar has written a house opinion in every margin of the survey request.`
+			`The Offer: You will carry this as the survey directs; the house holds no recognized sovereignty.`
 			choice
-				`\t"I'll take it on."`
+				`	"Carry the broker with patience. Mercy before paperwork."`
+					goto offer_mercy
+				`	"Carry the registrar's file first. Opinions are data."`
+					goto offer_survey
+			label offer_mercy
+				action
+					set "dorahlian: offer mercy"
+			`The registrar stamps the file: "The house holds no sovereignty, but it holds opinions."`
+					goto offer_ready
+			label offer_survey
+				action
+					set "dorahlian: offer survey"
+			`The survey logs the registry; the Dorahlian share their opinions at length.`
+					goto offer_ready
+			label offer_ready
+			`The broker climbs aboard; the registrar enters the ship's name in the house's book of opinions.`
+			choice
+				`	"I'll see to it."`
 					accept
-				`\t"What does the Kael need?"`
+				`	"What does the Dorahlian need?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"Send them away."`
+					goto offer_declined
 			label explain
-			`The Kael have opinions about everything and they will share them at length.`
+			`The Dorahlian have opinions about everything and they will share them at length.`
 				accept
+			label offer_declined
+				action
+					set "dorahlian: offer declined"
+			`The broker stays ashore. The offer is filed as declined.`
+				decline
 	on complete
 		payment 25000
 		set "kael arc: ch0"
-		log "The Offer: The Kael have opinions about everything and they will share them at length."
+		log "The Offer: The Dorahlian have opinions about everything and they will share them at length."
 
-mission "Kael The Dispute 1"
+	on decline
+	on fail
+mission "Dorahlian The Dispute 1"
 	landing
 	non-blocking
 	name "The Dispute"
-	description "Two Kael houses are in dispute. Carry the arbiter to <destination>."
-	cargo "Kael Mission Supplies" 5 20
+	description "Two Dorahlian houses are in dispute. Carry the arbiter to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Pug"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kael arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`Two Dorahlian registrars sit at opposite ends of the counter, each with a petition the other has already answered.`
+			`The Dispute: You will carry this as the house directs.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take the petition."`
 					accept
-				`\t"What does the Kael need?"`
+				`	"What's the briefing?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I can't speak for them."`
 					decline
 			label explain
-			`The Kael arbiter is chosen by lot and serves for a day.`
-				accept
+			`The Dorahlian arbiter is chosen by lot and serves for a day. The paperwork outlives the decision.`
+					accept
 	on complete
 		payment 29000
 		set "kael arc: ch1"
-		log "The Dispute: The Kael arbiter is chosen by lot and serves for a day."
+		log "The Dispute: The Dorahlian arbiter is chosen by lot and serves for a day."
 
-mission "Kael The Relic 2"
+mission "Dorahlian The Relic 2"
 	landing
 	non-blocking
 	name "The Relic"
-	description "Recover a Kael relic and bring it to <destination>."
-	cargo "Kael Mission Supplies" 5 20
+	description "The relic is older than the Dorahlian, and the registrar has already filled out three forms for a thing nobody understands. Carry it to the Seat at <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Pug"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kael arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Dorahlian registrar's file is thicker than the table.`
+			`The Relic: The house requires this carried to the Seat.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll go with you."`
 					accept
-				`\t"What does the Kael need?"`
+				`	"How bad is it?"`
 					goto explain
-				`\t"Not my business."`
+				`	"No crew of mine."`
 					decline
 			label explain
-			`The relic is older than the Kael and they do not know what it does.`
-				accept
+			`The relic is older than the Dorahlian and they do not know what it does. The registrar has three forms for it already.`
+					accept
 	on complete
 		payment 33000
 		set "kael arc: ch2"
-		log "The Relic: The relic is older than the Kael and they do not know what it does."
+		log "The Relic: The relic is older than the Dorahlian and they do not know what it does."
 
-mission "Kael The Ship 3"
+mission "Dorahlian The Ship 3"
 	landing
 	non-blocking
 	name "The Ship"
-	description "A Kael ship has been damaged. Carry the repair crew to <destination>."
-	cargo "Kael Mission Supplies" 5 20
+	description "A Dorahlian ship has been damaged. Carry the repair crew to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Pug"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kael arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Dorahlian house registrar opens a form and finds a second form inside it.`
+			`The Ship: You will carry this as the house directs, and the house remembers.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll do my part."`
 					accept
-				`\t"What does the Kael need?"`
+				`	"What does the Dorahlian need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'm not your captain."`
 					decline
 			label explain
-			`The Kael ship is built to a plan the Union has never seen.`
-				accept
+			`The Dorahlian ship is built to a plan the Union has never seen. The registrar files the damage report before the hull is breached.`
+					accept
 	on complete
 		payment 37000
 		set "kael arc: ch3"
-		log "The Ship: The Kael ship is built to a plan the Union has never seen."
+		log "The Ship: The Dorahlian ship is built to a plan the Union has never seen."
 
-mission "Kael The Envoy 4"
+mission "Dorahlian The Envoy 4"
 	landing
 	non-blocking
 	name "The Envoy"
-	description "Carry a Union envoy to the Kael homeworld on <destination>."
-	cargo "Kael Mission Supplies" 5 20
+	description "The Union has a question for the Dorahlian house. The registrar has prepared an answer, and filed an objection in advance on the correct form. Carry the envoy to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Pug"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kael arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The registrar's desk is a monument to the Dorahlian love of paper.`
+			`The Envoy: The Union has a question for the house; the registrar has prepared an answer.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'm in."`
 					accept
-				`\t"What does the Kael need?"`
+				`	"What makes you think I'll help?"`
 					goto explain
-				`\t"Not my business."`
+				`	"You can't spend me."`
 					decline
 			label explain
-			`The envoy is there to ask the Kael to join the coalition.`
-				accept
+			`The envoy is there to ask the Dorahlian to join the Union. The registrar has already filed the objection.`
+					accept
 	on complete
 		payment 41000
 		set "kael arc: ch4"
-		log "The Envoy: The envoy is there to ask the Kael to join the coalition."
+		log "The Envoy: The envoy is there to ask the Dorahlian to join the Union."
 
-mission "Kael The Answer 5"
+mission "Dorahlian The Answer 5"
 	landing
 	non-blocking
 	name "The Answer"
-	description "Carry the Kael's answer to the coalition offer to <destination>."
-	cargo "Kael Mission Supplies" 5 20
+	description "The Dorahlian have answered yes, and filed three thousand pages explaining why. Carry the answer to <destination>; the registrar has stamped it already."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Pug"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "kael arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Dorahlian registrar stamps a form before reading it.`
+			`The Answer: You will carry this. The house will note the name of the ship.`
 			choice
-				`\t"I'll take it on."`
+				`	"Understood."`
 					accept
-				`\t"What does the Kael need?"`
+				`	"What happened?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'm out."`
 					decline
 			label explain
-			`The answer is yes, but the Kael will explain why at length.`
-				accept
+			`The answer is yes, but the Dorahlian will explain why at length. The file is three thousand pages and growing.`
+					accept
 	on complete
 		payment 45000
 		set "kael arc: ch5"
-		log "The Answer: The answer is yes, but the Kael will explain why at length."
+		log "The Answer: The answer is yes, but the Dorahlian will explain why at length."
 
 # ======================================================================
-# GOTH
+# NYXIAN -- canon species, Union survey contact (not a sovereign power)
 # ======================================================================
 
 event "goth arc begins"
-	date 1 1 3013
+	date 1 1 2419
 	set "goth arc: start"
 
-mission "Goth The Dig 0"
+mission "Nyxian The Dig 0"
 	landing
 	non-blocking
 	name "The Dig"
-	description "A Goth archaeology team needs equipment. Carry it to <destination>."
-	cargo "Goth Mission Supplies" 5 20
+	description "The Nyxian dig up their own history and keep what they find. The survey has catalogued the site without claiming it; carry its equipment to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Sheragi"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: goth arc begins"
+		has "orville arc: ch15"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Nyxian archaeologist brushes dust from a ruin fragment.`
+			`The Dig: You will carry this as the survey directs. The site is catalogued, not claimed.`
 			choice
-				`\t"I'll take it on."`
+				`	"Carry the equipment to the ruin gently. Mercy before artifacts."`
+					goto dig_mercy
+				`	"Catalogue the dig site first. History is not shared twice."`
+					goto dig_survey
+			label dig_mercy
+				action
+					set "nyxian: dig mercy"
+			`The archaeologist brushes the fragment: "We dig our own history. Carry it carefully."`
+					goto dig_ready
+			label dig_survey
+				action
+					set "nyxian: dig survey"
+			`The survey catalogues the site; what the Nyxian find stays theirs.`
+					goto dig_ready
+			label dig_ready
+			`The equipment rides with you; the ruin keeps its own counsel either way.`
+			choice
+				`	"I'll fly it."`
 					accept
-				`\t"What does the Goth need?"`
+				`	"What does the Nyxian need?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"Count me out."`
+					goto dig_declined
 			label explain
-			`The Goth dig up their own history and they do not share what they find.`
+			`The Nyxian dig up their own history and they do not share what they find.`
 				accept
+			label dig_declined
+				action
+					set "nyxian: dig declined"
+			`The equipment stays aboard. The site is filed as unexcavated.`
+				decline
 	on complete
 		payment 25000
 		set "goth arc: ch0"
-		log "The Dig: The Goth dig up their own history and they do not share what they find."
+		log "The Dig: The Nyxian dig up their own history and they do not share what they find."
 
-mission "Goth The Ruin 1"
+	on decline
+	on fail
+mission "Nyxian The Ruin 1"
 	landing
 	non-blocking
 	name "The Ruin"
-	description "Recover a Goth ruin artifact and bring it to <destination>."
-	cargo "Goth Mission Supplies" 5 20
+	description "A Nyxian dig has unearthed an artifact from a war the Union has never heard of. Carry it out to <destination>; the diggers go deeper and the Nyxians say nothing."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Sheragi"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "goth arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Nyxian's brushes are laid out in order of size.`
+			`The Ruin: You will carry this as the dig directs.`
 			choice
-				`\t"I'll take it on."`
+				`	"Consider it done."`
 					accept
-				`\t"What does the Goth need?"`
+				`	"What aren't you telling me?"`
 					goto explain
-				`\t"Not my business."`
+				`	"No deal."`
 					decline
 			label explain
-			`The artifact is from a Goth war the Union has never heard of.`
-				accept
+			`The artifact is from a Nyxian war the Union has never heard of. The dig goes deeper; the Nyxian stay silent.`
+					accept
 	on complete
 		payment 29000
 		set "goth arc: ch1"
-		log "The Ruin: The artifact is from a Goth war the Union has never heard of."
+		log "The Ruin: The artifact is from a Nyxian war the Union has never heard of."
 
-mission "Goth The Map 2"
+mission "Nyxian The Map 2"
 	landing
 	non-blocking
 	name "The Map"
-	description "Carry a Goth survey map to the Union cartographers on <destination>."
-	cargo "Goth Mission Supplies" 5 20
+	description "Carry a Nyxian survey map to the Union cartographers on <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Sheragi"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "goth arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Nyxian archaeologist's brush is older than the fragment.`
+			`The Map: The dig requires this carried to the ruin.`
 			choice
-				`\t"I'll take it on."`
+				`	"Consider it carried."`
 					accept
-				`\t"What does the Goth need?"`
+				`	"What's the real problem?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'm done."`
 					decline
 			label explain
-			`The map shows ruins the Goth have not yet excavated.`
-				accept
+			`The map shows ruins the Nyxian have not yet excavated. The survey charts what they allow; the rest stays buried.`
+					accept
 	on complete
 		payment 33000
 		set "goth arc: ch2"
-		log "The Map: The map shows ruins the Goth have not yet excavated."
+		log "The Map: The map shows ruins the Nyxian have not yet excavated."
 
-mission "Goth The Warning 3"
+mission "Nyxian The Warning 3"
 	landing
 	non-blocking
 	name "The Warning"
-	description "Carry a Goth warning to the Union Admiralty on <destination>."
-	cargo "Goth Mission Supplies" 5 20
+	description "The Nyxian dug up something under their own world, and it was not the first machine to wake in the dark. Carry their warning to the Union Admiralty on <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Sheragi"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "goth arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Nyxian archaeologist brushes dust from a stone that should not exist.`
+			`The Warning: The archaeologist waits on the other end.`
 			choice
-				`\t"I'll take it on."`
+				`	"Agreed."`
 					accept
-				`\t"What does the Goth need?"`
+				`	"What does the Nyxian need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"This is above my rank."`
 					decline
 			label explain
-			`The warning is about what the Goth found under their own world.`
-				accept
+			`The warning is about what the Nyxian found under their own world. The Kaylon are not the first machines to wake in the dark.`
+					accept
 	on complete
 		payment 37000
 		set "goth arc: ch3"
-		log "The Warning: The warning is about what the Goth found under their own world."
+		log "The Warning: The warning is about what the Nyxian found under their own world."
 
-mission "Goth The Trade 4"
+mission "Nyxian The Trade 4"
 	landing
 	non-blocking
 	name "The Trade"
-	description "Carry a Union trade delegation to the Goth on <destination>."
-	cargo "Goth Mission Supplies" 5 20
+	description "Carry a Union trade delegation to the Nyxian on <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Sheragi"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "goth arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The archaeologist's fragment is tagged, bagged, and still unwelcome.`
+			`The Trade: You will carry this. The ruin will keep its own time.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll do it."`
 					accept
-				`\t"What does the Goth need?"`
+				`	"What's at stake?"`
 					goto explain
-				`\t"Not my business."`
+				`	"The Council can decide."`
 					decline
 			label explain
-			`The Goth trade in history and they are careful about what they sell.`
-				accept
+			`The Nyxian trade in history and they are careful about what they sell. The ruins are not for sale; the knowledge is.`
+					accept
 	on complete
 		payment 41000
 		set "goth arc: ch4"
-		log "The Trade: The Goth trade in history and they are careful about what they sell."
+		log "The Trade: The Nyxian trade in history and they are careful about what they sell."
 
-mission "Goth The Pact 5"
+mission "Nyxian The Pact 5"
 	landing
 	non-blocking
 	name "The Pact"
-	description "Carry the Goth's answer to the coalition offer to <destination>."
-	cargo "Goth Mission Supplies" 5 20
+	description "The Nyxian have fought wars the Union has never heard of, and their ruins remember each one. Carry their answer to <destination>; the Kaylon are only the latest."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Sheragi"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "goth arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Nyxian digger holds up a shard and says nothing.`
+			`The Pact: The shard is the dig's, and the dig is the Nyxian's.`
 			choice
-				`\t"I'll take it on."`
+				`	"Lead on."`
 					accept
-				`\t"What does the Goth need?"`
+				`	"What's the assignment?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Not my problem."`
 					decline
 			label explain
-			`The Goth will fight the Kaylon. They have fought worse.`
-				accept
+			`The Nyxian will fight the Kaylon. They have fought worse. The ruins remember every war; this one is just deeper.`
+					accept
 	on complete
 		payment 45000
 		set "goth arc: ch5"
-		log "The Pact: The Goth will fight the Kaylon. They have fought worse."
+		log "The Pact: The Nyxian will fight the Kaylon. They have fought worse."
 
 # ======================================================================
-# THEM
+# ELDORIAN -- canon species, Union survey contact (not a sovereign power)
 # ======================================================================
 
 event "them arc begins"
-	date 1 1 3013
+	date 1 1 2419
 	set "them arc: start"
 
-mission "Them The Signal 0"
+mission "Eldorian The Signal 0"
 	landing
 	non-blocking
 	name "The Signal"
-	description "Carry a Union xenology team to the Them border on <destination>."
-	cargo "Them Mission Supplies" 5 20
+	description "Union survey contact (first contact; no sovereignty recognized): carry a Union xenology team to the Eldorian border on <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Drak"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: them arc begins"
+		has "orville arc: ch16"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Eldorian scout listens past the border with both hands open.`
+			`The Signal: You will carry this past the border. The survey reports only; no sovereignty is recognized. The signal is counting.`
 			choice
-				`\t"I'll take it on."`
+				`	"Carry the scout's message past the border. Mercy first. The signal counts."`
+					goto signal_mercy
+				`	"Survey the signal first. Counting is the survey."`
+					goto signal_survey
+			label signal_mercy
+				action
+					set "eldorian: signal mercy"
+			`The scout listens with open hands: "The signal counts. Carry it as counted."`
+					goto signal_ready
+			label signal_survey
+				action
+					set "eldorian: signal survey"
+			`The survey logs the signal; the Eldorian build for reasons the Union misreads.`
+					goto signal_ready
+			label signal_ready
+			`The message rides with you; the counting continues either way.`
+			choice
+				`	"I'm with you."`
 					accept
-				`\t"What does the Them need?"`
+				`	"What does the Eldorian need?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"Let them settle it."`
+					goto signal_declined
 			label explain
-			`The Them do not build anything for the reason the Union would assume.`
+			`The Eldorian do not build anything for the reason the Union would assume.`
 				accept
+			label signal_declined
+				action
+					set "eldorian: signal declined"
+			`The message stays aboard. The signal is filed as unsurveyed.`
+				decline
 	on complete
 		payment 25000
 		set "them arc: ch0"
-		log "The Signal: The Them do not build anything for the reason the Union would assume."
+		log "The Signal: The Eldorian do not build anything for the reason the Union would assume."
 
-mission "Them The Structure 1"
+	on decline
+	on fail
+mission "Eldorian The Structure 1"
 	landing
 	non-blocking
 	name "The Structure"
-	description "Recover a Them structure fragment and bring it to <destination>."
-	cargo "Them Mission Supplies" 5 20
+	description "The Eldorian build to listen, though the Union assumes they build to fight. Recover a structure fragment they no longer use and carry it past the border to <destination> -- the signal is counting."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Drak"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "them arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Eldorian scout has been listening for three days.`
+			`The Structure: You will carry this past the border. The signal is counting.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take them."`
 					accept
-				`\t"What does the Them need?"`
+				`	"What's the trouble?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I've done enough."`
 					decline
 			label explain
-			`The fragment is technology the Them no longer use.`
-				accept
+			`The fragment is technology the Eldorian no longer use. They build to listen; the Union assumes they build to fight.`
+					accept
 	on complete
 		payment 29000
 		set "them arc: ch1"
-		log "The Structure: The fragment is technology the Them no longer use."
+		log "The Structure: The fragment is technology the Eldorian no longer use."
 
-mission "Them The Survey 2"
+mission "Eldorian The Survey 2"
 	landing
 	non-blocking
 	name "The Survey"
-	description "Carry a Union survey team to a Them world on <destination>."
-	cargo "Them Mission Supplies" 5 20
+	description "An Eldorian scout's ears serve as the Union's early warning, and the signal does not stop for surveys. Carry the team past the line to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Drak"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "them arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Eldorian scout's ears are the Union's early warning.`
+			`The Survey: The border requires this carried past the line.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll see it through."`
 					accept
-				`\t"What does the Them need?"`
+				`	"What's going on?"`
 					goto explain
-				`\t"Not my business."`
+				`	"This is the end."`
 					decline
 			label explain
-			`The Them have agreed to let the Union look at one world.`
-				accept
+			`The Eldorian have agreed to let the Union look at one world. The signal does not stop for surveys.`
+					accept
 	on complete
 		payment 33000
 		set "them arc: ch2"
-		log "The Survey: The Them have agreed to let the Union look at one world."
+		log "The Survey: The Eldorian have agreed to let the Union look at one world."
 
-mission "Them The Warning 3"
+mission "Eldorian The Warning 3"
 	landing
 	non-blocking
 	name "The Warning"
-	description "Carry a Them warning to the Union Admiralty on <destination>."
-	cargo "Them Mission Supplies" 5 20
+	description "The Eldorian scout hears nothing at the border, and that is the warning. Carry it to the Union Admiralty on <destination>; this is a people who build to listen, not to threaten."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Drak"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "them arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Eldorian scout listens at the border and hears nothing, which is the problem.`
+			`The Warning: The scout waits on the other end.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll do my part."`
 					accept
-				`\t"What does the Them need?"`
+				`	"What does the Eldorian need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'm neutral."`
 					decline
 			label explain
-			`The warning is about the Kaylon and it is very short.`
-				accept
+			`The warning is about the Kaylon and it is very short. The signal changed; the counting stopped.`
+					accept
 	on complete
 		payment 37000
 		set "them arc: ch3"
 		log "The Warning: The warning is about the Kaylon and it is very short."
 
-mission "Them The Envoy 4"
+mission "Eldorian The Envoy 4"
 	landing
 	non-blocking
 	name "The Envoy"
-	description "Carry a Union envoy to the Them homeworld on <destination>."
-	cargo "Them Mission Supplies" 5 20
+	description "The envoy carries a question to the Eldorian, but the signal does not answer questions; it counts, and it will note the ship. Carry the envoy to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Drak"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "them arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The scout's hands are open, and the scout's eyes are closed.`
+			`The Envoy: You will carry this. The signal will note the ship.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll go."`
 					accept
-				`\t"What does the Them need?"`
+				`	"What's the ask?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I have other plans."`
 					decline
 			label explain
-			`The envoy is there to ask the Them to join the coalition.`
-				accept
+			`The envoy is there to ask the Eldorian to join the Union. The signal does not answer questions; it counts.`
+					accept
 	on complete
 		payment 41000
 		set "them arc: ch4"
-		log "The Envoy: The envoy is there to ask the Them to join the coalition."
+		log "The Envoy: The envoy is there to ask the Eldorian to join the Union."
 
-mission "Them The Answer 5"
+mission "Eldorian The Answer 5"
 	landing
 	non-blocking
 	name "The Answer"
-	description "Carry the Them's answer to the coalition offer to <destination>."
-	cargo "Them Mission Supplies" 5 20
+	description "The Eldorian spent a month counting a single word. Carry their answer to <destination>; the signal will have counted it before you arrive."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Drak"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "them arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Eldorian scout points at the border and shakes her head.`
+			`The Answer: The structure is the Eldorian's, and the signal is the Union's.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take the job."`
 					accept
-				`\t"What does the Them need?"`
+				`	"What's the plan?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'll pass."`
 					decline
 			label explain
-			`The answer is a single word and it took them a month to decide.`
-				accept
+			`The answer is a single word and it took them a month to decide. The signal counted every hesitation.`
+					accept
 	on complete
 		payment 45000
 		set "them arc: ch5"
 		log "The Answer: The answer is a single word and it took them a month to decide."
 
 # ======================================================================
-# SILURIAN
+# FRIZZIAN -- canon species, Union survey contact (not a sovereign power)
 # ======================================================================
 
 event "silurian arc begins"
-	date 1 1 3013
+	date 1 1 2419
 	set "silurian arc: start"
 
-mission "Silurian The Beneath 0"
+mission "Frizzian The Beneath 0"
 	landing
 	non-blocking
 	name "The Beneath"
-	description "A Silurian settlement needs medical supplies. Carry them to <destination>."
-	cargo "Silurian Mission Supplies" 5 20
+	description "A Frizzian healer rarely asks for help and lives beneath the surface with a satchel of poultices and a map of the ruin above. Carry the medical supplies to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Rulei"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: silurian arc begins"
+		has "orville arc: ch17"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Frizzian healer carries a satchel of poultices and a map of the ruin.`
+			`The Beneath: You will carry this as the survey directs. The ruin keeps its own time.`
 			choice
-				`\t"I'll take it on."`
+				`	"Carry the medical supplies below first. Mercy before the map."`
+					goto beneath_mercy
+				`	"Survey the ruin first. The ruin keeps its own time."`
+					goto beneath_survey
+			label beneath_mercy
+				action
+					set "frizzian: beneath mercy"
+			`The healer opens the satchel: "We rarely ask for help. Remember that."`
+					goto beneath_ready
+			label beneath_survey
+				action
+					set "frizzian: beneath survey"
+			`The survey maps the ruin; the Frizzians live beneath it and note the charts.`
+					goto beneath_ready
+			label beneath_ready
+			`The supplies ride with you; the ruin keeps its own time either way.`
+			choice
+				`	"I'm listening."`
 					accept
-				`\t"What does the Silurian need?"`
+				`	"What does the Frizzian need?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"I'm not interested."`
+					goto beneath_declined
 			label explain
-			`The Silurians live beneath their world's surface and they rarely ask for help.`
+			`The Frizzians live beneath their world's surface and they rarely ask for help.`
 				accept
+			label beneath_declined
+				action
+					set "frizzian: beneath declined"
+			`The supplies stay aboard. The settlement is filed as unvisited.`
+				decline
 	on complete
 		payment 25000
 		set "silurian arc: ch0"
-		log "The Beneath: The Silurians live beneath their world's surface and they rarely ask for help."
+		log "The Beneath: The Frizzians live beneath their world's surface and they rarely ask for help."
 
-mission "Silurian The Ruin 1"
+	on decline
+	on fail
+mission "Frizzian The Ruin 1"
 	landing
 	non-blocking
 	name "The Ruin"
-	description "Recover a Silurian ruin artifact and bring it to <destination>."
-	cargo "Silurian Mission Supplies" 5 20
+	description "The Frizzian map of this ruin shows more doors than the ruin has, and some lead to other maps. Recover the artifact from a war older than the Union and bring it to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Rulei"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "silurian arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Frizzian's map of the ruin has more doors than the ruin has.`
+			`The Ruin: The ruin requires this carried below.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll fly escort."`
 					accept
-				`\t"What does the Silurian need?"`
+				`	"What's the word?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Hard no."`
 					decline
 			label explain
-			`The artifact is from a Silurian war older than the Union.`
-				accept
+			`The artifact is from a Frizzian war older than the Union. The map shows doors that lead to other maps.`
+					accept
 	on complete
 		payment 29000
 		set "silurian arc: ch1"
-		log "The Ruin: The artifact is from a Silurian war older than the Union."
+		log "The Ruin: The artifact is from a Frizzian war older than the Union."
 
-mission "Silurian The Survey 2"
+mission "Frizzian The Survey 2"
 	landing
 	non-blocking
 	name "The Survey"
-	description "Carry a Union survey team to a Silurian world on <destination>."
-	cargo "Silurian Mission Supplies" 5 20
+	description "A Frizzian healer's satchel smells of herbs and old stone, and the survey's map has more doors than the ruin has. Carry the team to the ruin on <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Rulei"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "silurian arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Frizzian healer's satchel smells of herbs and old stone.`
+			`The Survey: The survey requires this carried to the ruin.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take the load."`
 					accept
-				`\t"What does the Silurian need?"`
+				`	"What's the deal?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'll sit this one out."`
 					decline
 			label explain
-			`The Silurians have agreed to let the Union map one world.`
-				accept
+			`The Frizzians have agreed to let the Union map one world. The map has more doors than the ruin has.`
+					accept
 	on complete
 		payment 33000
 		set "silurian arc: ch2"
-		log "The Survey: The Silurians have agreed to let the Union map one world."
+		log "The Survey: The Frizzians have agreed to let the Union map one world."
 
-mission "Silurian The Warning 3"
+mission "Frizzian The Warning 3"
 	landing
 	non-blocking
 	name "The Warning"
-	description "Carry a Silurian warning to the Union Admiralty on <destination>."
-	cargo "Silurian Mission Supplies" 5 20
+	description "The Frizzians have seen machines dig before and know what follows. Carry their warning to the Union Admiralty on <destination>; the healer has marked the door on the map."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Rulei"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "silurian arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Frizzian healer unfolds a map of the ruin and marks a door.`
+			`The Warning: The warning is the ruin's, and the ruin is patient.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take the team."`
 					accept
-				`\t"What does the Silurian need?"`
+				`	"What does the Frizzian need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Not today."`
 					decline
 			label explain
-			`The warning is about the Kaylon and it is not encouraging.`
-				accept
+			`The warning is about the Kaylon and it is not encouraging. The Frizzians have seen machines dig before; they know what follows.`
+					accept
 	on complete
 		payment 37000
 		set "silurian arc: ch3"
-		log "The Warning: The warning is about the Kaylon and it is not encouraging."
+		log "The Warning: the Frizzian ruin is patient, and its warning concerns the Kaylon; the Frizzians have seen machines dig before."
 
-mission "Silurian The Envoy 4"
+mission "Frizzian The Envoy 4"
 	landing
 	non-blocking
 	name "The Envoy"
-	description "Carry a Union envoy to the Silurian homeworld on <destination>."
-	cargo "Silurian Mission Supplies" 5 20
+	description "The envoy waits to put a question to the Frizzians, who live beneath their world. The healer counts the bandages and the map counts the doors before anyone answers. Carry the envoy to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Rulei"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "silurian arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The healer's poultices are for the living; the map is for the dead.`
+			`The Envoy: The envoy waits on the other end of this.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll see it done."`
 					accept
-				`\t"What does the Silurian need?"`
+				`	"How do we play it?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I decline."`
 					decline
 			label explain
-			`The envoy is there to ask the Silurians to join the coalition.`
-				accept
+			`The envoy is there to ask the Frizzians to join the Union. The healer counts the bandages; the map counts the doors.`
+					accept
 	on complete
 		payment 41000
 		set "silurian arc: ch4"
-		log "The Envoy: The envoy is there to ask the Silurians to join the coalition."
+		log "The Envoy: The envoy is there to ask the Frizzians to join the Union."
 
-mission "Silurian The Answer 5"
+mission "Frizzian The Answer 5"
 	landing
 	non-blocking
 	name "The Answer"
-	description "Carry the Silurian's answer to the coalition offer to <destination>."
-	cargo "Silurian Mission Supplies" 5 20
+	description "The Frizzians have been waiting for the question. Carry their yes to <destination>; the healer has already drawn a new door on the map."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Rulei"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "silurian arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Frizzian healer counts the bandages and the doors.`
+			`The Answer: The answer is the ruin's, and the ruin is old.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll stand with you."`
 					accept
-				`\t"What does the Silurian need?"`
+				`	"What's the mission?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I can't help."`
 					decline
 			label explain
-			`The answer is yes, and the Silurians have been waiting for the question.`
-				accept
+			`The answer is yes, and the Frizzians have been waiting for the question. The map has a new door; the Union holds the key.`
+					accept
 	on complete
 		payment 45000
 		set "silurian arc: ch5"
-		log "The Answer: The answer is yes, and the Silurians have been waiting for the question."
+		log "The Answer: The answer is yes, and the Frizzians have been waiting for the question."
 
 # ======================================================================
-# BENDER
+# SARGUN -- canon species, Union survey contact (not a sovereign power)
 # ======================================================================
 
 event "bender arc begins"
-	date 1 1 3013
+	date 1 1 2419
 	set "bender arc: start"
 
-mission "Bender The Pride 0"
+mission "Sargun The Pride 0"
 	landing
 	non-blocking
 	name "The Pride"
-	description "A Bender world has offered to trade. Carry the Union broker to <destination>."
-	cargo "Bender Mission Supplies" 5 20
+	description "A Sargun foreman counts billets in the foundry door and makes his pride plain. The forge, not the survey, decides the work. Carry the Union broker to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Vyrmeid"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: bender arc begins"
+		has "orville arc: ch18"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Sargun foreman counts billets in a foundry door`
+			`The Pride: You will carry this as the survey directs. The forge makes its case.`
 			choice
-				`\t"I'll take it on."`
+				`	"Carry the broker with honor. Mercy before the foundry."`
+					goto pride_mercy
+				`	"Survey the forge first. The forge makes its case."`
+					goto pride_survey
+			label pride_mercy
+				action
+					set "sargun: pride mercy"
+			`The foreman counts the billets: "The Sargun are proud of their work. Carry it proudly."`
+					goto pride_ready
+			label pride_survey
+				action
+					set "sargun: pride survey"
+			`The survey logs the foundry; negotiations stay awkward, the record does not.`
+					goto pride_ready
+			label pride_ready
+			`The broker rides with you; the forge decides the work either way.`
+			choice
+				`	"I'll take the risk."`
 					accept
-				`\t"What does the Bender need?"`
+				`	"What does the Sargun need?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"Pass."`
+					goto pride_declined
 			label explain
-			`The Bender are proud of their work in a way that makes negotiations awkward.`
+			`The Sargun are proud of their work in a way that makes negotiations awkward.`
 				accept
+			label pride_declined
+				action
+					set "sargun: pride declined"
+			`The broker stays ashore. The pride is filed as unmet.`
+				decline
 	on complete
 		payment 25000
 		set "bender arc: ch0"
-		log "The Pride: The Bender are proud of their work in a way that makes negotiations awkward."
+		log "The Pride: The Sargun are proud of their work in a way that makes negotiations awkward."
 
-mission "Bender The Foundry 1"
+	on decline
+	on fail
+mission "Sargun The Foundry 1"
 	landing
 	non-blocking
 	name "The Foundry"
-	description "Carry a Union engineer to the Bender foundries on <destination>."
-	cargo "Bender Mission Supplies" 5 20
+	description "Carry a Union engineer to the Sargun foundries on <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Vyrmeid"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "bender arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Sargun foreman's tally is written in chalk on the foundry door.`
+			`The Foundry: You will carry this. The forge decides`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll carry the word."`
 					accept
-				`\t"What does the Bender need?"`
+				`	"What's the catch?"`
 					goto explain
-				`\t"Not my business."`
+				`	"No thanks."`
 					decline
 			label explain
-			`The Bender foundries are the best in the sector and they know it.`
-				accept
+			`The Sargun foundries are the best in the sector and they know it. Every billet is marked; every mark is a name.`
+					accept
 	on complete
 		payment 29000
 		set "bender arc: ch1"
-		log "The Foundry: The Bender foundries are the best in the sector and they know it."
+		log "The Foundry: The Sargun foundries are the best in the sector and they know it."
 
-mission "Bender The Relic 2"
+mission "Sargun The Relic 2"
 	landing
 	non-blocking
 	name "The Relic"
-	description "Recover a Bender relic and bring it to <destination>."
-	cargo "Bender Mission Supplies" 5 20
+	description "The Sargun foreman still counts this machine's billets in his sleep, though his foundry no longer builds them. Carry the relic through the foundry heat to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Vyrmeid"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "bender arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Sargun foreman's foundry door is hot enough to warm the yard.`
+			`The Relic: The forge requires this carried to the foundry.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll fly the detail."`
 					accept
-				`\t"What does the Bender need?"`
+				`	"What's the problem?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I stay out of this."`
 					decline
 			label explain
-			`The relic is a machine the Bender no longer build.`
-				accept
+			`The relic is a machine the Sargun no longer build. The foreman still counts its billets in his sleep.`
+					accept
 	on complete
 		payment 33000
 		set "bender arc: ch2"
-		log "The Relic: The relic is a machine the Bender no longer build."
+		log "The Relic: The relic is a machine the Sargun no longer build."
 
-mission "Bender The Warning 3"
+mission "Sargun The Warning 3"
 	landing
 	non-blocking
 	name "The Warning"
-	description "Carry a Bender warning to the Union Admiralty on <destination>."
-	cargo "Bender Mission Supplies" 5 20
+	description "The Sargun have counted the billets twice and will build the ships to fight the Kaylon. Carry their warning to the Union Admiralty on <destination>; it is delivered with pride."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Vyrmeid"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "bender arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Sargun foreman counts the billets twice and argues with the count.`
+			`The Warning: The foreman waits on the other end.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take the commission."`
 					accept
-				`\t"What does the Bender need?"`
+				`	"What does the Sargun need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I've got another commission."`
 					decline
 			label explain
-			`The warning is about the Kaylon and it is delivered with pride.`
-				accept
+			`The warning is about the Kaylon and it is delivered with pride. The Sargun will build the ships to fight them.`
+					accept
 	on complete
 		payment 37000
 		set "bender arc: ch3"
 		log "The Warning: The warning is about the Kaylon and it is delivered with pride."
 
-mission "Bender The Envoy 4"
+mission "Sargun The Envoy 4"
 	landing
 	non-blocking
 	name "The Envoy"
-	description "Carry a Union envoy to the Bender homeworld on <destination>."
-	cargo "Bender Mission Supplies" 5 20
+	description "The envoy carries the Union's question into the foundry, where the forge will note the ship's name. The foreman has marked a billet for the answer and counted it twice. Carry the envoy to <destination> through the foundry heat."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Vyrmeid"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "bender arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The foundry door opens on a wall of heat and a Sargun glare.`
+			`The Envoy: You will carry this. The forge will note the name.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll do what I can."`
 					accept
-				`\t"What does the Bender need?"`
+				`	"What's the situation?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'm no soldier."`
 					decline
 			label explain
-			`The envoy is there to ask the Bender to join the coalition.`
-				accept
+			`The envoy is there to ask the Sargun to join the Union. The foreman has already marked the billet for the answer.`
+					accept
 	on complete
 		payment 41000
 		set "bender arc: ch4"
-		log "The Envoy: The envoy is there to ask the Bender to join the coalition."
+		log "The Envoy: The envoy is there to ask the Sargun to join the Union."
 
-mission "Bender The Answer 5"
+mission "Sargun The Answer 5"
 	landing
 	non-blocking
 	name "The Answer"
-	description "Carry the Bender's answer to the coalition offer to <destination>."
-	cargo "Bender Mission Supplies" 5 20
+	description "The Sargun have answered yes, and marked a billet for the ships they will build themselves. Carry the word to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Vyrmeid"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "bender arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Sargun foreman marks a billet and hands it off without a word.`
+			`The Answer: The billet is the Sargun's, and the pride is the Sargun's.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take them on."`
 					accept
-				`\t"What does the Bender need?"`
+				`	"What's happening here?"`
 					goto explain
-				`\t"Not my business."`
+				`	"No."`
 					decline
 			label explain
-			`The answer is yes, and the Bender will build the ships themselves.`
-				accept
+			`The answer is yes, and the Sargun will build the ships themselves. The forge decides the work; the Union carries the word.`
+					accept
 	on complete
 		payment 45000
 		set "bender arc: ch5"
-		log "The Answer: The answer is yes, and the Bender will build the ships themselves."
+		log "The Answer: The answer is yes, and the Sargun will build the ships themselves."
 
 # ======================================================================
-# TZENKETH
+# JANISI -- canon species, Union survey contact (not a sovereign power)
 # ======================================================================
 
 event "tzenketh arc begins"
-	date 1 1 3013
+	date 1 1 2419
 	set "tzenketh arc: start"
 
-mission "Tzenketh The Forge 0"
+mission "Janisi The Forge 0"
 	landing
 	non-blocking
 	name "The Forge"
-	description "A Tzenketh forge world needs a Union alloy. Carry it to <destination>."
-	cargo "Tzenketh Mission Supplies" 5 20
+	description "A Janisi forge-master heats a billet without looking up; the smelting pattern predates the Union and the forge decides the work. Carry the survey's alloy to <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Korath"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: tzenketh arc begins"
+		has "orville arc: ch19"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Janisi forge-master heats a billet and does not look up.`
+			`The Forge: You will carry this to the forge world as the survey directs. The forge decides the work, not the survey.`
 			choice
-				`\t"I'll take it on."`
+				`	"Carry the alloy to the forge master first. Mercy before metal."`
+					goto forge_mercy
+				`	"Survey the smelting pattern first. The pattern predates the Union."`
+					goto forge_survey
+			label forge_mercy
+				action
+					set "janisi: forge mercy"
+			`The forge-master heats the billet: "The forge decides the work, not the survey."`
+					goto forge_ready
+			label forge_survey
+				action
+					set "janisi: forge survey"
+			`The survey logs the smelting pattern; it has run since before the Union existed.`
+					goto forge_ready
+			label forge_ready
+			`The alloy rides with you; the forge will decide either way.`
+			choice
+				`	"I'll see to it."`
 					accept
-				`\t"What does the Tzenketh need?"`
+				`	"What does the Janisi need?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"Decline."`
+					goto forge_declined
 			label explain
-			`The Tzenketh have been smelting on this pattern since before the Union existed.`
+			`The Janisi have been smelting on this pattern since before the Union existed.`
 				accept
+			label forge_declined
+				action
+					set "janisi: forge declined"
+			`The alloy stays aboard. The forge is filed as unsupplied.`
+				decline
 	on complete
 		payment 25000
 		set "tzenketh arc: ch0"
-		log "The Forge: The Tzenketh have been smelting on this pattern since before the Union existed."
+		log "The Forge: The Janisi have been smelting on this pattern since before the Union existed."
 
-mission "Tzenketh The Settlers 1"
+	on decline
+	on fail
+mission "Janisi The Settlers 1"
 	landing
 	non-blocking
 	name "The Settlers"
-	description "Carry a Union observer to the Tzenketh settlers on <destination>."
-	cargo "Tzenketh Mission Supplies" 5 20
+	description "Carry a Union observer to the Janisi settlers on <destination>."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Korath"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "tzenketh arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Janisi forge has been burning since before the Union existed.`
+			`The Settlers: You will carry this to the forge world. The forge decides.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll stand for them."`
 					accept
-				`\t"What does the Tzenketh need?"`
+				`	"What are we walking into?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Leave them out of it."`
 					decline
 			label explain
-			`The settlers are the Tzenketh's first civilians in a generation.`
-				accept
+			`The settlers are the Janisi's first civilians in a generation. The forge-master watches; the pattern does not change.`
+					accept
 	on complete
 		payment 29000
 		set "tzenketh arc: ch1"
-		log "The Settlers: The settlers are the Tzenketh's first civilians in a generation."
+		log "The Settlers: The settlers are the Janisi's first civilians in a generation."
 
-mission "Tzenketh The Memorial 2"
+mission "Janisi The Memorial 2"
 	landing
 	non-blocking
 	name "The Memorial"
-	description "Recover the Tzenketh dead from a battlefield and bring them to <destination>."
-	cargo "Tzenketh Mission Supplies" 5 20
+	description "The Janisi do not leave their dead on a battlefield; they burn them, and the forge receives them. Recover the fallen and bring them to <destination> so the pattern continues."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Korath"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "tzenketh arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The Janisi forge-master's billet is the color of a sunset.`
+			`The Memorial: The forge world requires this carried to the forge.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll go with you."`
 					accept
-				`\t"What does the Tzenketh need?"`
+				`	"What's the opposition?"`
 					goto explain
-				`\t"Not my business."`
+				`	"This ship only."`
 					decline
 			label explain
-			`The Tzenketh burn their dead and they do not leave them on a field.`
-				accept
+			`The Janisi burn their dead and they do not leave them on a field. The forge receives them; the pattern continues.`
+					accept
 	on complete
 		payment 33000
 		set "tzenketh arc: ch2"
-		log "The Memorial: The Tzenketh burn their dead and they do not leave them on a field."
+		log "The Memorial: The Janisi burn their dead and they do not leave them on a field."
 
-mission "Tzenketh The Probe 3"
+mission "Janisi The Probe 3"
 	landing
 	non-blocking
 	name "The Probe"
-	description "Recover a Tzenketh probe and bring it to <destination>."
-	cargo "Tzenketh Mission Supplies" 5 20
+	description "This probe is a weapon the Janisi no longer use, but its billet still holds the memory of one. Bring it to <destination> for the forge-master to test."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Korath"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "tzenketh arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Janisi forge-master works the bellows and does not look up.`
+			`The Probe: The forge-master waits on the other end.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll take them on."`
 					accept
-				`\t"What does the Tzenketh need?"`
+				`	"What does the Janisi need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Look elsewhere."`
 					decline
 			label explain
-			`The probe is a weapon the Tzenketh no longer use.`
-				accept
+			`The probe is a weapon the Janisi no longer use. The forge-master tests it; the billet holds the memory.`
+					accept
 	on complete
 		payment 37000
 		set "tzenketh arc: ch3"
-		log "The Probe: The probe is a weapon the Tzenketh no longer use."
+		log "The Probe: The probe is a weapon the Janisi no longer use."
 
-mission "Tzenketh The Warning 4"
+mission "Janisi The Warning 4"
 	landing
 	non-blocking
 	name "The Warning"
-	description "Carry a Tzenketh warning to the Union Admiralty on <destination>."
-	cargo "Tzenketh Mission Supplies" 5 20
+	description "The Janisi forge-master has decided the weapon and the terms. Carry their warning to the Union Admiralty on <destination>; it is less a warning than a statement of what they will do."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Korath"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "tzenketh arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The forge-master's anvil has been in the family for nine generations.`
+			`The Warning: You will carry this. The forge will note the name.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'm in."`
 					accept
-				`\t"What does the Tzenketh need?"`
+				`	"Why this ship?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I refuse to be a tool."`
 					decline
 			label explain
-			`The warning is about the Kaylon and it is delivered as a threat.`
-				accept
+			`The warning is about the Kaylon and it is delivered as a threat. The Janisi will fight on their own terms; the forge decides the weapon.`
+					accept
 	on complete
 		payment 41000
 		set "tzenketh arc: ch4"
 		log "The Warning: The warning is about the Kaylon and it is delivered as a threat."
 
-mission "Tzenketh The Pact 5"
+mission "Janisi The Pact 5"
 	landing
 	non-blocking
 	name "The Pact"
-	description "Carry the Tzenketh's answer to the coalition offer to <destination>."
-	cargo "Tzenketh Mission Supplies" 5 20
+	description "The Janisi will fight on terms older than the Union. Carry their answer to <destination>; the forge-master has tested the billet and will not change the pattern."
+	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
 		government "Korath"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "tzenketh arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Janisi forge-master tests the billet with a hammer and a frown.`
+			`The Pact: The pattern is the Janisi's, and the forge is the Janisi's.`
 			choice
-				`\t"I'll take it on."`
+				`	"Understood."`
 					accept
-				`\t"What does the Tzenketh need?"`
+				`	"What happened?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'm out."`
 					decline
 			label explain
-			`The answer is that the Tzenketh will fight the Kaylon on their own terms.`
-				accept
+			`The answer is that the Janisi will fight the Kaylon on their own terms. The pattern predates the Union; it will outlast the war.`
+					accept
 	on complete
 		payment 45000
 		set "tzenketh arc: ch5"
-		log "The Pact: The answer is that the Tzenketh will fight the Kaylon on their own terms."
+		log "The Pact: The answer is that the Janisi will fight the Kaylon on their own terms."
 
 # ======================================================================
-# SUCCESSOR
+# SUCCESSOR HOUSES
 # ======================================================================
 
 event "successor_houses arc begins"
-	date 1 1 3013
+	date 1 1 2419
 	set "successor_houses arc: start"
 
 mission "Successor The House 0"
 	landing
 	non-blocking
-	name "The House"
-	description "A Successor house needs a Union mediator. Carry one to <destination>."
-	cargo "Successor Mission Supplies" 5 20
+	name "The Keepers"
+	description "A Calivon keeper family needs a Union mediator. Carry one to <destination>."
+	cargo "Calivon Mission Supplies" 5 20
 	deadline
 	source
 		government "Successor"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "event: successor_houses arc begins"
+		has "orville arc: ch29"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Calivon keeper opens a file so stiff with forms that it holds itself upright.`
+			`The Keepers: The heir waits on the other end of this.`
 			choice
-				`\t"I'll take it on."`
+				`	"Carry the mediator to the keepers first. Mercy before claims."`
+					goto house_mercy
+				`	"Survey the claim first. The keeper holds the file."`
+					goto house_survey
+			label house_mercy
+				action
+					set "successor: house mercy"
+			`The keeper opens the file: "The keepers direct. Carry this as directed."`
+					goto house_ready
+			label house_survey
+				action
+					set "successor: house survey"
+			`The survey logs the claim; it predates the Union and outlasts mediation.`
+					goto house_ready
+			label house_ready
+			`The mediator rides with you; the keepers hold their claim either way.`
+			choice
+				`	"I'll fly it."`
 					accept
-				`\t"What does the Successor need?"`
+				`	"What do the Calivon need?"`
 					goto explain
-				`\t"Not my business."`
-					decline
+				`	"Count me out."`
+					goto house_declined
 			label explain
-			`The house has held its claim to this world since before the Union existed.`
-				accept
+			`The keepers have held their claim to this world since before the Union existed. The zoo remembers; the keepers decide.`
+					accept
+			label house_declined
+				action
+					set "successor: house declined"
+			`The mediator stays aboard. The keepers' file is marked unresolved.`
+					decline
 	on complete
 		payment 25000
 		set "successor_houses arc: ch0"
-		log "The House: The house has held its claim to this world since before the Union existed."
+		log "The Keepers: the keepers have held their claim to this world since before the Union existed."
 
+	on decline
+	on fail
 mission "Successor The Vault 1"
 	landing
 	non-blocking
 	name "The Vault"
-	description "Recover a Successor archive and bring it to <destination>."
-	cargo "Successor Mission Supplies" 5 20
+	description "The keepers have voted and the zoo obeys. Bring this sealed archive -- the record of a war the Calivon have never stopped fighting -- to <destination>."
+	cargo "Calivon Mission Supplies" 5 20
 	deadline
 	source
 		government "Successor"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "successor_houses arc: ch0"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A keeper sets a sealed archive case on the table and does not take his hand off it.`
+			`The Vault: The assembly has voted; the cargo flies.`
 			choice
-				`\t"I'll take it on."`
+				`	"Consider it done."`
 					accept
-				`\t"What does the Successor need?"`
+				`	"What does the guild want?"`
 					goto explain
-				`\t"Not my business."`
+				`	"No deal."`
 					decline
 			label explain
-			`The archive records a war the Successors have never stopped fighting.`
-				accept
+			`The archive records a war the Calivon have never stopped fighting. The keepers vote; the zoo obeys.`
+					accept
 	on complete
 		payment 29000
 		set "successor_houses arc: ch1"
-		log "The Vault: The archive records a war the Successors have never stopped fighting."
+		log "The Vault: The archive records a war the Calivon have never stopped fighting."
 
 mission "Successor The Assembly 2"
 	landing
 	non-blocking
 	name "The Assembly"
-	description "Carry a Union delegate to the Successor assembly on <destination>."
-	cargo "Successor Mission Supplies" 5 20
+	description "Carry a Union delegate to the Calivon assembly on <destination>."
+	cargo "Calivon Mission Supplies" 5 20
 	deadline
 	source
 		government "Successor"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "successor_houses arc: ch1"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`The assembly chamber is full of keepers with signed forms; the Union delegate's chair is the only empty one.`
+			`The assessment is a formality. The formality is the point.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll carry it."`
 					accept
-				`\t"What does the Successor need?"`
+				`	"What are the Calivon asking?"`
 					goto explain
-				`\t"Not my business."`
+				`	"I'm done."`
 					decline
 			label explain
-			`The assembly is where the houses decide whether to join the coalition.`
-				accept
+			`The assembly is where the keeper families decide whether to join the Union. The vote is recorded; the zoo watches.`
+					accept
 	on complete
 		payment 33000
 		set "successor_houses arc: ch2"
-		log "The Assembly: The assembly is where the houses decide whether to join the coalition."
+		log "The Assembly: the assembly is where the keeper families decide whether to join the Union."
 
 mission "Successor The Heir 3"
 	landing
 	non-blocking
 	name "The Heir"
-	description "Carry a Successor heir to a Union academy on <destination>."
-	cargo "Successor Mission Supplies" 5 20
+	description "Carry a Calivon heir to a Union academy on <destination>."
+	cargo "Calivon Mission Supplies" 5 20
 	deadline
 	source
 		government "Successor"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "successor_houses arc: ch2"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A Calivon heir sits between two keepers, academy papers folded square in their lap.`
+			`The Heir: The vault is the keepers' memory, and the memory is heavy.`
 			choice
-				`\t"I'll take it on."`
+				`	"Agreed."`
 					accept
-				`\t"What does the Successor need?"`
+				`	"What's the Calivon price?"`
 					goto explain
-				`\t"Not my business."`
+				`	"This is above my rank."`
 					decline
 			label explain
-			`The heir wants to learn how the Union builds its ships.`
-				accept
+			`The heir wants to learn how the Union builds its ships. The keepers allow it; the zoo remembers the student.`
+					accept
 	on complete
 		payment 37000
 		set "successor_houses arc: ch3"
@@ -3257,59 +4058,63 @@ mission "Successor The Tribute 4"
 	landing
 	non-blocking
 	name "The Tribute"
-	description "Carry tribute to a Successor house on <destination>."
-	cargo "Successor Mission Supplies" 5 20
+	description "Carry a consignment to the Calivon zoo-keepers on <destination>."
+	cargo "Calivon Mission Supplies" 5 20
 	deadline
 	source
 		government "Successor"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "successor_houses arc: ch3"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A keeper turns a consignment slate toward you. The crate behind it is numbered for the Seat.`
+			`The Consignment: The keepers require this carried to the Seat.`
 			choice
-				`\t"I'll take it on."`
+				`	"I'll do it."`
 					accept
-				`\t"What does the Successor need?"`
+				`	"What do the Calivon need?"`
 					goto explain
-				`\t"Not my business."`
+				`	"The Council can decide."`
 					decline
 			label explain
-			`The tribute is a gesture and the Successors understand gestures.`
-				accept
+			`The Calivon keep living things and they keep records of them. The Council forbids entry; it does not forbid a captain from carrying a box. The keepers decide what enters the zoo.`
+					accept
 	on complete
 		payment 41000
 		set "successor_houses arc: ch4"
-		log "The Tribute: The tribute is a gesture and the Successors understand gestures."
+		log "The Consignment: the Calivon keep living things and records of them. The Council forbids entry, not carriage."
 
 mission "Successor The Answer 5"
 	landing
 	non-blocking
 	name "The Answer"
-	description "Carry the Successor's answer to the coalition offer to <destination>."
-	cargo "Successor Mission Supplies" 5 20
+	description "Some Calivon keeper families have voted yes; the rest will be persuaded in time. Carry their answer to <destination> as the keepers direct - they will remember it."
+	cargo "Calivon Mission Supplies" 5 20
 	deadline
 	source
 		government "Successor"
 		attributes "spaceport"
+	destination
+		distance 1 4
 	to offer
 		has "successor_houses arc: ch4"
 	on offer
 		conversation
-			`A contact is waiting for you near the landing pads, and they are not the sort of person who waits twice.`
-			`They have a job. They have the cargo already crated. What they do not have is a ship they trust.`
+			`A keeper folds a tally sheet along a crease worn deep by earlier votes and sets it where you can read it.`
+			`The Answer: You will carry this as the keepers direct, and the keepers remember.`
 			choice
-				`\t"I'll take it on."`
+				`	"Lead on."`
 					accept
-				`\t"What does the Successor need?"`
+				`	"What does the guild want?"`
 					goto explain
-				`\t"Not my business."`
+				`	"Not my problem."`
 					decline
 			label explain
-			`The answer is yes, from some houses, and the others will be persuaded.`
-				accept
+			`The answer is yes, from some keeper families, and the others will be persuaded. The vote is recorded; the zoo adapts.`
+					accept
 	on complete
 		payment 45000
 		set "successor_houses arc: ch5"

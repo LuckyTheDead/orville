@@ -1,0 +1,294 @@
+# Early-game life: varied commissions offered the moment the first contract is
+# resolved.
+#
+# The main campaign (data/orville/orville campaign.txt) is a chain of cargo
+# runs; the race arcs are cargo runs too. That is a lot of manifest-moving and
+# not much world. These commissions are offered at any Union (Republic)
+# spaceport with a job board once "first contract resolved" is set, so the
+# hours after the intro have passengers, escorts, patrols and choices in them
+# instead of only freight.
+#
+# Syntax notes: `passengers N M` carries people, `npc` + `fleet` puts hostiles
+# in the destination system, `deadline` makes a run urgent. Everything here
+# uses stock condition names and existing commodities only.
+
+# ---- REPEATABLE, ALWAYS ON THE BOARD --------------------------------------
+
+mission "Union Crew Rotation"
+	name "The Relief Watch"
+	description "A Union station on <destination> has a full complement and a crew long past rotation. Carry the relief watch out and bring the off-duty crew home; the Council pays in standing, not credits."
+	job
+	repeat
+	passengers 2 6
+	to offer
+		has "first contract resolved"
+		random < 55
+		"reputation: Republic" >= 5
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 2 5
+	on visit
+		dialog `The off-duty crew deals cards in the mess. "Latchkum rules," the chief says. "Loser takes the first watch. Winner gets the chair by the viewport." Nobody has managed to explain the scoring yet, but the game has made it across three decks.`
+	on complete
+		"reputation: Republic" += 6
+		"union allocation" += 4
+		dialog "The relief watch files out of your hold still arguing about the card game they started in the corridor. The station's duty officer signs your manifest without looking up. 'Every rotation arrives like this,' she says. 'Sign here. The record does not need to know who won.'"
+
+mission "Union Clinic Run"
+	name "Last Crate, Fast"
+	description "A frontier clinic on <destination> is down to its last crate of surgical supplies. The Health Directorate wants it moved fast and does not argue about who carries it."
+	job
+	repeat
+	cargo "Medical Supplies" 6 18
+	deadline
+	to offer
+		has "first contract resolved"
+		random < 50
+		"reputation: Republic" >= 5
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 2 5
+	on visit
+		dialog `The clinic coordinator checks the temperature log line by line, then looks up from the manifest. "Every case on that manifest, and the chain unbroken from your hold to my ward," she says. "We're down to our last crate of surgical stock. If the chain breaks, the medicine arrives and nobody can say whether it still works."`
+	on complete
+		"reputation: Republic" += 7
+		"union allocation" += 5
+		dialog "A clinic technician counts the crates twice, then stops and looks up at you. 'You got the last crate here before the ward ran out,' she says. 'The lead surgeon wants your name for the supply log.'"
+
+mission "Union Survey Detail"
+	name "Holding Station"
+	description "The Survey Corps needs a ship to hold station over a stellar anomaly while its team runs a long scan. It is quiet work, and the Union keeps a list of captains who come back from quiet work."
+	job
+	repeat
+	cargo "Union Expedition Supplies" 8 20
+	deadline
+	to offer
+		has "first contract resolved"
+		random < 45
+		"reputation: Republic" >= 5
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 2 6
+	on visit
+		dialog `The survey team loads the kits with the care of people who know one bad seal ruins a season. "Everything goes in twice," the lead says. "Once in the case, once in the log. If the log and the case disagree, the case is wrong."`
+	on complete
+		"reputation: Republic" += 6
+		"union allocation" += 6
+		dialog "The survey team leader hands you a data crystal and a handwritten note. 'The anomaly is not on any chart,' she says. 'Now it is. Because of you. The note is for the cartographers — they like to know who was stubborn enough to stay.'"
+
+mission "Union Convoy Watch"
+	name "The Watch, Not the Hunt"
+	description "Union transports are moving through the border systems with a Krill squadron in the neighbourhood. The Council commissions captains to fly the watch, not to hunt: fly the route, keep the convoy together, come home."
+	job
+	repeat
+	passengers 1 3
+	to offer
+		has "first contract resolved"
+		random < 40
+		"reputation: Republic" >= 10
+	source
+		system "Ekos" "Velos" "Frontier Zone" "Deep Space" "Anhkana"
+		attributes "spaceport"
+	destination
+		system "Midgard System" "Deep Region" "Union Point"
+		attributes "spaceport"
+		distance 2 5
+	npc
+		government "Krill"
+		personality nemesis staying
+		system destination
+		fleet "Krill Raider"
+	on visit
+		dialog `The convoy master counts her people off your ship one at a time, then counts them again, the way you do when the number matters.`
+	on complete
+		"reputation: Republic" += 9
+		"union allocation" += 8
+		dialog "The convoy master signals her thanks as the last transport docks. Nobody fired a shot, which is the whole point, and the Council notes it anyway."
+
+mission "Union Colonist Lift"
+	name "Housing Built, Nobody In It"
+	description "A colony on <destination> has housing built and no people in it. The Union moves colonists the way it moves everything else -- by commission, and by a captain who answers."
+	job
+	repeat
+	passengers 6 15
+	to offer
+		has "first contract resolved"
+		random < 40
+		"reputation: Republic" >= 5
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 3 6
+	on visit
+		dialog `A colonist presses her hand to the viewport above the empty housing. "It looks colder than the brochure," she says. "Someone has old Earth music playing in the mess, which is more than the brochure promised."`
+	on complete
+		"reputation: Republic" += 8
+		"union allocation" += 8
+		dialog "The colonists spend the last day of the run pressing their faces to the view port. The landing beacon is the first thing any of them has owned outright. The port officer asks for your log entry twice: once for the manifest, once for the people in it."
+
+mission "Union Border Intercept"
+	name "Drive Them Off"
+	description "Krill raiders have been hitting unescorted traffic on the border. The Union does not commission bounty hunters; it commissions captains. Drive the raiders off and come back in one piece."
+	job
+	repeat
+	to offer
+		has "first contract resolved"
+		random < 35
+		"reputation: Republic" >= 10
+		"combat rating" > 30
+	source
+		system "Ekos" "Frontier Zone" "Anhkana" "Lak'vai"
+		attributes "spaceport"
+	destination
+		system "Ekos" "Frontier Zone" "Anhkana" "Lak'vai"
+		attributes "spaceport"
+		distance 1 3
+	npc
+		government "Krill"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Krill Raider"
+
+mission "Union Relay Run"
+	name "Three Systems From Help"
+	description "A deep-space relay on <destination> has gone quiet and the ships that should fix it are three systems away. The Council would rather commission a captain it already trusts."
+	job
+	repeat
+	cargo "Drive Components" 5 15
+	deadline
+	to offer
+		has "first contract resolved"
+		random < 40
+		"reputation: Republic" >= 5
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 2 5
+	on visit
+		dialog `The relay technician has the drive components laid out on the bench and checks them one by one. "The tender that was meant to bring these is still three systems out," he says. "That's why the Council put them on your ship rather than waiting."`
+	on complete
+		"reputation: Republic" += 6
+		"union allocation" += 5
+		dialog "The relay technician bolts the last coil in place and the array comes back on with a sound like a held breath released. 'You just restored a lane,' the technician says. 'The next convoy will never know it went dark.'"
+
+# ---- ONE-OFF STORY COMMISSIONS ------------------------------------------
+
+mission "Union: The Defector"
+	name "The Defector"
+	description "A Krill officer has asked for passage off the border under Union protection. The Theocracy calls it heresy. The Union calls it a person."
+	landing
+	non-blocking
+	passengers 1 1
+	to offer
+		has "first contract resolved"
+		not "union: defector"
+	source
+		system "Ekos" "Anhkana" "Frontier Zone"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 2 6
+	on offer
+		conversation
+			`A Krill in a plain grey coat waits at the far end of the pad, alone, with one sealed case and no escort.`
+			`"I am not a soldier any more," she says. "I have read the Anhkana to the end. It does not say what they say it says. I want to live where that is allowed."`
+			choice
+				`	"Take the case. You fly with me."`
+					accept
+				`	"The Union doesn't take passengers from the Theocracy."`
+					goto refuse
+				`	"What's in the case?"`
+					goto case
+			label case
+			`"Copies," she says. "Every copy of the Anhkana the Theocracy burned, and the names of the people who burned them."`
+				accept
+			label refuse
+			`She nods once, the way someone does when they expected the answer. "Then I will walk north until the cold finishes it."`
+				decline
+	on complete
+		"reputation: Republic" += 12
+		"union allocation" += 15
+		set "union: defector"
+		log "Carried a Krill defector and her archive of burned copies of the Anhkana off the border."
+		dialog `The defector stands in the spaceport crowd for a long moment before she believes no one is stopping her. "You did not ask what I believed," she says. "Only where I wanted to go."`
+
+mission "Union: The Quiet Freighter"
+	name "The Quiet Freighter"
+	description "A Union freighter stopped answering hails outside a border system. The Council wants a captain to look, and to bring back whoever is still aboard."
+	landing
+	non-blocking
+	to offer
+		has "first contract resolved"
+		not "union: quiet freighter done"
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		system "Ekos" "Deep Space" "Frontier Zone" "Velos"
+		attributes "spaceport"
+		distance 2 6
+	npc
+		government "Pirate"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Small Northern Pirates"
+	on complete
+		"reputation: Republic" += 12
+		"union allocation" += 15
+		set "union: quiet freighter done"
+		log "Found the quiet freighter and drove off the raiders stripping her."
+		dialog "The freighter's master has been awake for two days holding the air inside with a wrench and a prayer. She does not shake your hand. She just points at the cargo and says, 'It is all there.'"
+
+mission "Union: Diplomatic Pouch"
+	name "The Diplomatic Pouch"
+	description "Union Intelligence wants a sealed pouch carried to a border governor. It is not a weapon and it is not a letter. It is a question, and the Council would like an answer."
+	landing
+	non-blocking
+	cargo "Union Diplomatic Pouch" 1 1
+	to offer
+		has "first contract resolved"
+		not "union: diplomatic pouch done"
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		system "Ekos" "Anhkana" "Xelaya" "Calivon"
+		attributes "spaceport"
+		distance 2 6
+	on offer
+		conversation
+			`The intelligence officer hands you the pouch yourself, which is already more trust than the job usually gets.`
+			`"Do not open it. Do not scan it. Do not let anyone scan you. The governor will ask you one question, and you will answer it honestly."`
+			choice
+				`	"What is the question?"`
+					goto question
+				`	"I'll carry it."`
+					accept
+			label question
+			`"Whether the Union is still a place a person can leave," she says. "Answer honestly. That is the whole mission."`
+				accept
+	on complete
+		"reputation: Republic" += 12
+		"union allocation" += 15
+		set "union: diplomatic pouch done"
+		log "Carried the sealed pouch to the border governor and answered the Union's question honestly."
+		dialog "The governor reads the answer twice, then laughs once, without much humour in it. 'Tell them yes,' she says. 'Tell them it is still possible. It is not comfortable, but it is possible.'"

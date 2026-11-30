@@ -16,6 +16,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
 #pragma once
 
 #include "ExclusiveItem.h"
+#include "Economy.h"
 #include "LocationFilter.h"
 #include "RaidFleet.h"
 #include "Swizzle.h"
@@ -84,6 +85,9 @@ public:
 	const std::string &DisplayName() const;
 	// Set / Get the true name used for this government in the data files.
 	void SetTrueName(const std::string &trueName);
+	// Stable index of this government within the game data. Used by tooling
+	// and tests; nothing in normal play needs it.
+	unsigned GetId() const { return id; }
 	const std::string &TrueName() const;
 	// Get the color swizzle to use for ships of this government.
 	const Swizzle *GetSwizzle() const;
@@ -93,6 +97,10 @@ public:
 	// Get the government's initial disposition toward other governments or
 	// toward the player.
 	double AttitudeToward(const Government *other) const;
+	// Permanently adjust this government's attitude toward another, clamped to
+	// [-1, 1]. The galaxy simulation writes through here; nothing else should.
+	void AddAttitudeToward(const Government *other, double delta);
+	void SetAttitudeToward(const Government *other, double value);
 	double InitialPlayerReputation() const;
 	// Get the amount that your reputation changes for the given offense against the given government.
 	// The given value should be a combination of one or more ShipEvent values.
@@ -186,6 +194,9 @@ public:
 	void AddReputation(double value) const;
 	void SetReputation(double value) const;
 
+	// Get this government's economic policy (MARKET by default).
+	const EconomyPolicy &Economy() const { return economy; }
+
 	// Get the government's crew attack/defense values
 	double CrewAttack() const;
 	double CrewDefense() const;
@@ -202,6 +213,7 @@ private:
 	std::string trueName;
 	std::string displayName;
 	bool isDefined = false;
+	EconomyPolicy economy;
 	const Swizzle *swizzle = Swizzle::None();
 	ExclusiveItem<Color> color;
 

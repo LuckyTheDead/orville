@@ -65,8 +65,8 @@ ship "Aberrant Latte"
 	gun -12 -31 "Ka'het Ravager Beam"
 	gun 12 -31 "Ka'het Ravager Beam"
 
-	engine -18 35.5
-	engine 18 35.5
+	engine -18 44
+	engine 18 50
 
 	explode "tiny explosion" 8
 	explode "small explosion" 14
@@ -75,7 +75,7 @@ ship "Aberrant Latte"
 	"final explode" "nuke explosion"
 	"final explode" "nuke residue fast" 50
 	description "Aberrant Latte is a Interceptor of the Kaylon, and the Kaylon have been flying it for longer than the Union has been keeping records."
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
 
 
 ship "Aberrant Latte" "Aberrant Latte (Disable-able)"
@@ -143,8 +143,8 @@ ship "Aberrant Chomper"
 	gun -28 -19.5 "Ka'het Ravager Beam"
 	gun 28 -19.5 "Ka'het Ravager Beam"
 
-	engine -18 50.5
-	engine 18 50.5
+	engine -18 88
+	engine 18 88
 
 	explode "tiny explosion" 8
 	explode "small explosion" 14
@@ -153,7 +153,7 @@ ship "Aberrant Chomper"
 	"final explode" "nuke explosion"
 	"final explode" "nuke residue fast" 50
 	description "Aberrant Chomper is a Light Warship of the Kaylon, and the Kaylon have been flying it for longer than the Union has been keeping records."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 
 ship "Aberrant Chomper" "Aberrant Chomper (Disable-able)"
@@ -215,8 +215,8 @@ ship "Aberrant Pileup"
 	gun -11 -40.5
 	gun 11 -40.5
 
-	engine -19 57
-	engine 19 57
+	engine -20 78
+	engine 18 74
 
 	explode "tiny explosion" 8
 	explode "small explosion" 14
@@ -225,7 +225,7 @@ ship "Aberrant Pileup"
 	"final explode" "nuke explosion"
 	"final explode" "nuke residue fast" 50
 	description "Aberrant Pileup is a Interceptor of the Kaylon, and the Kaylon have been flying it for longer than the Union has been keeping records."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 
 ship "Aberrant Pileup" "Aberrant Pileup (Disable-able)"
@@ -289,8 +289,8 @@ ship "Aberrant Hugger"
 	gun -13 -3.5 "Ka'het Ravager Beam"
 	gun 13 -3.5 "Ka'het Ravager Beam"
 
-	engine -11.5 85.5
-	engine 11.5 85.5
+	engine -8 78
+	engine 6 78
 
 	explode "tiny explosion" 8
 	explode "small explosion" 14
@@ -299,7 +299,7 @@ ship "Aberrant Hugger"
 	"final explode" "nuke explosion"
 	"final explode" "nuke residue fast" 50
 	description "Aberrant Hugger is a Light Warship of the Kaylon, and the Kaylon have been flying it for longer than the Union has been keeping records."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 
 ship "Aberrant Hugger" "Aberrant Hugger (Disable-able)"
@@ -363,13 +363,13 @@ ship "Aberrant Longfellow"
 	turret -11.5 -21.5
 	turret 11.5 -21.5
 
-	engine -14 37.5
+	engine -14 52
 		zoom 1.5
-	engine 14 37.5
+	engine 14 54
 		zoom 1.5
-	engine -6.5 39.5
+	engine -6 58
 		zoom 1.5
-	engine 6.5 39.5
+	engine 6 60
 		zoom 1.5
 
 	explode "tiny explosion" 8
@@ -379,7 +379,7 @@ ship "Aberrant Longfellow"
 	"final explode" "nuke explosion"
 	"final explode" "nuke residue fast" 50
 	description "Aberrant Longfellow is a Light Warship of the Kaylon, and the Kaylon have been flying it for longer than the Union has been keeping records."
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 
 
 ship "Aberrant Longfellow" "Aberrant Longfellow (Disable-able)"
@@ -447,8 +447,8 @@ ship "Aberrant Dancer"
 	turret 33.5 -9.5 "Telescopic Antimissile"
 	turret 0 -2.5
 
-	engine -3.5 43.5
-	engine 3.5 43.5
+	engine -4 56
+	engine 4 56
 
 	explode "tiny explosion" 8
 	explode "small explosion" 14
@@ -457,7 +457,7 @@ ship "Aberrant Dancer"
 	"final explode" "nuke explosion"
 	"final explode" "nuke residue fast" 50
 	description "Aberrant Dancer is a Light Warship of the Kaylon, and the Kaylon have been flying it for longer than the Union has been keeping records."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 
 ship "Aberrant Dancer" "Aberrant Dancer (Disable-able)"
@@ -522,8 +522,8 @@ ship "Aberrant Junior"
 		angle -90
 	gun 25 21 "Aberrant Spiker"
 		angle 90
-	engine -14.5 41
-	engine 14.5 41
+	engine -14 178
+	engine 14 174
 
 	explode "tiny explosion" 8
 	explode "small explosion" 14
@@ -532,7 +532,7 @@ ship "Aberrant Junior"
 	"final explode" "nuke explosion"
 	"final explode" "nuke residue fast" 50
 	description "Aberrant Junior is a Interceptor of the Kaylon, and the Kaylon have been flying it for longer than the Union has been keeping records."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 
 
 ship "Aberrant Junior" "Aberrant Junior (Disable-able)"
@@ -598,8 +598,8 @@ ship "Aberrant Icebreaker"
 		angle -90
 	gun 24 30 "Aberrant Spiker"
 		angle 90
-	engine -12 51
-	engine 12 51
+	engine -12 278
+	engine 12 268
 
 	explode "tiny explosion" 8
 	explode "small explosion" 14
@@ -608,7 +608,7 @@ ship "Aberrant Icebreaker"
 	"final explode" "nuke explosion"
 	"final explode" "nuke residue fast" 50
 	description "Aberrant Icebreaker is a Interceptor of the Kaylon, and the Kaylon have been flying it for longer than the Union has been keeping records."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 
 ship "Aberrant Icebreaker" "Aberrant Icebreaker (Disable-able)"
@@ -673,8 +673,8 @@ ship "Aberrant Pike"
 		angle -90
 	gun 23 7 "Aberrant Spiker"
 		angle 90
-	engine -12.5 54
-	engine 12.5 54
+	engine -12 68
+	engine 12 66
 
 	explode "tiny explosion" 8
 	explode "small explosion" 14
@@ -683,7 +683,7 @@ ship "Aberrant Pike"
 	"final explode" "nuke explosion"
 	"final explode" "nuke residue fast" 50
 	description "Aberrant Pike is a Interceptor of the Kaylon, and the Kaylon have been flying it for longer than the Union has been keeping records."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 
 ship "Aberrant Pike" "Aberrant Pike (Disable-able)"
@@ -750,8 +750,8 @@ ship "Aberrant Mole"
 		angle -90
 	gun 25 21 "Aberrant Spiker"
 		angle 90
-	engine -11.5 42.5
-	engine 11.5 42.5
+	engine -8 46
+	engine 10 44
 
 	explode "tiny explosion" 8
 	explode "small explosion" 14
@@ -760,7 +760,7 @@ ship "Aberrant Mole"
 	"final explode" "nuke explosion"
 	"final explode" "nuke residue fast" 50
 	description "Aberrant Mole is a Light Warship of the Kaylon, and the Kaylon have been flying it for longer than the Union has been keeping records."
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
 
 
 ship "Aberrant Mole" "Aberrant Mole (Disable-able)"
@@ -820,8 +820,8 @@ ship "Aberrant Whiskers"
 
 	gun -9 -46.5 "Ka'het Ravager Beam"
 	gun 9 -46.5 "Ka'het Ravager Beam"
-	engine -12.5 27
-	engine 12.5 27
+	engine -12 166
+	engine 12 160
 
 	explode "tiny explosion" 8
 	explode "small explosion" 14
@@ -830,7 +830,7 @@ ship "Aberrant Whiskers"
 	"final explode" "nuke explosion"
 	"final explode" "nuke residue fast" 50
 	description "Aberrant Whiskers is a Interceptor of the Kaylon, and the Kaylon have been flying it for longer than the Union has been keeping records."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 
 ship "Aberrant Whiskers" "Aberrant Whiskers (Disable-able)"
@@ -901,10 +901,10 @@ ship "Aberrant Trip"
 	turret 8.5 -21
 	turret -5 -3.5
 
-	engine -19 37.5
-	engine 23.5 43
-	engine 18 45
-	engine -1.5 52.5
+	engine -20 144
+	engine 24 104
+	engine 18 144
+	engine -2 162
 
 	explode "tiny explosion" 8
 	explode "small explosion" 14
@@ -913,7 +913,7 @@ ship "Aberrant Trip"
 	"final explode" "nuke explosion"
 	"final explode" "nuke residue fast" 50
 	description "Aberrant Trip is a Medium Warship of the Kaylon, and the Kaylon have been flying it for longer than the Union has been keeping records."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 ship "Aberrant Trip" "Aberrant Trip (Disable-able)"
 	"display name" `K-IIF "Trip"`
@@ -987,10 +987,10 @@ ship "Aberrant Triplet"
 	turret -13 -3
 	turret 13 -3
 
-	engine -29 38
-	engine 29 38
-	engine -8 57
-	engine 8 57
+	engine -30 186
+	engine 28 186
+	engine -8 168
+	engine 8 168
 
 
 	explode "tiny explosion" 8
@@ -1000,7 +1000,7 @@ ship "Aberrant Triplet"
 	"final explode" "nuke explosion"
 	"final explode" "nuke residue fast" 50
 	description "Aberrant Triplet is a Medium Warship of the Kaylon, and the Kaylon have been flying it for longer than the Union has been keeping records."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 
 ship "Aberrant Triplet" "Aberrant Triplet (Disable-able)"

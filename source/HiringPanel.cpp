@@ -89,6 +89,9 @@ void HiringPanel::Draw()
 	static const int DAILY_SALARY = 100;
 	int salary = DAILY_SALARY * (fleetRequired - (flagship ? 1 : 0));
 	int extraSalary = DAILY_SALARY * flagshipExtra;
+	// A post-scarcity posting (e.g. a Union commission) pays no crew salary.
+	if(player.Salaries() == 0)
+		salary = extraSalary = 0;
 	info.SetString("salary required", to_string(salary));
 	info.SetString("salary extra", to_string(extraSalary));
 

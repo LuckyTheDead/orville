@@ -68,7 +68,7 @@ ship "Tace Mesa"
 		"Strange Ray"
 		"Internal Plasma Exhaust"
 	gun 0 -64 "Strange Ray"
-	engine 0 0
+	engine 0 168
 	explode "huge explosion" 10
 	explode "large explosion" 40
 	explode "medium explosion" 50

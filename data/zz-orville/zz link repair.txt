@@ -1,0 +1,161 @@
+# Hyperspace link repair -- reciprocal routes without replacing existing links.
+#
+# A `link` child under a `system` block is directed. More importantly, the first
+# plain `link` in a later system definition clears that system's earlier link
+# list (System::Load). Supplemental definitions must use `add link`, and every
+# route needs a reverse edge in the destination system.
+#
+# This file loads after the core and expansion system definitions, when all
+# endpoints already have positions. The later `zzzz route cleanup.txt` removes
+# only the three redundant links that exceed the 100-unit jump-drive range.
+# No stock file is touched.
+
+system "Algol"
+	add link "Alibar"
+	add link "Silurians"
+
+system "Alibar"
+	add link "Jintann Gate"
+	add link "Kastra Reach"
+
+system "Almach"
+	"display name" "Draane"
+	add link "Successor Houses"
+	add link "Velos"
+
+system "Alpha Hydri"
+	add link "Midgard System"
+
+system "Alpheratz"
+	add link "Deep Region"
+	add link "Otranta"
+
+system "Anhkana"
+	add link "Orville Space"
+
+system "Ankaa"
+	add link "Goth"
+
+system "Coluber"
+	"display name" "Caelal"
+	add link "Kaylon"
+
+system "Deep Region"
+	add link "Jintann Gate"
+
+system "Deep Space"
+	add link "Tarazed Reach"
+
+system "Durax"
+	"display name" "Lethax"
+	add link "Calivon"
+
+system "Eneva Katta"
+	"display name" "Hesuun"
+	add link "Them"
+
+system "Epsilon Reach"
+	add link "Midgard System"
+
+system "Fasitopfar"
+	"display name" "Darnivar"
+	add link "Calivon Reach"
+
+system "Frontier Zone"
+	add link "Jintann Gate"
+
+system "Gendel 3"
+	add link "Midgard System"
+
+system "Goth"
+	add link "Jintann Gate"
+
+system "Jintann Gate"
+	add link "Alibar"
+	add link "Goth"
+
+system "Kael"
+	add link "Lak'vai"
+
+system "Kasikfar"
+	"display name" "Shaik"
+	add link "Xelaya"
+
+system "Kastra Reach"
+	add link "Midgard System"
+
+system "Kor Ak'Mari"
+	"display name" "Umiane"
+	add link "Gendel 3"
+
+system "Kor En'lakfar"
+	"display name" "Selik"
+	add link "Epsilon Reach"
+	add link "Jintann Prime"
+	add link "Kastra Reach"
+
+system "Kor Fel'tar"
+	"display name" "Kaelara"
+	add link "Ekos"
+	add link "Orville Space"
+
+system "Kor Men"
+	"display name" "Merek"
+	add link "Epsilon Reach"
+
+system "Kor Tar'bei"
+	"display name" "Fenea"
+	add link "Deep Space"
+	add link "Gendel 3"
+
+system "Menkar"
+	add link "Dakeel"
+	add link "Orfan Tribes"
+
+system "Midgard System"
+	add link "Epsilon Reach"
+	add link "Gendel 3"
+	add link "Jintann Gate"
+	add link "Jintann Prime"
+	add link "Kastra Reach"
+	add link "Union Point"
+
+system "Mirach"
+	add link "Tzenketh"
+
+system "Misam"
+	"display name" "Nolovar"
+	add link "Retepsia"
+
+system "Oblate"
+	"display name" "Zaren"
+	add link "Meridian Collective"
+
+system "Orville Space"
+	add link "Anhkana"
+
+system "Parca"
+	"display name" "Loril"
+	add link "Botwin League"
+	add link "Kael"
+
+system "Polaris"
+	add link "Sanctuary"
+
+system "Ruchbah"
+	add link "Frontier Zone"
+
+system "Sanctuary"
+	add link "Tarazed Reach"
+	add link "Union Point"
+
+system "Schedar"
+	add link "Kamalid"
+	add link "Tandoga"
+
+system "Segesta"
+	"display name" "Lethut"
+	add link "Bender"
+
+system "Them"
+	add link "Lak'vai"

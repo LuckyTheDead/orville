@@ -38,7 +38,7 @@ outfit "Plasma Discharger"
 		"hull damage" 39
 		"minable damage" 90
 	description "This is Tandoga equipment, and the Tandoga do not explain how it works."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 outfit "plasma particle"
 	weapon
@@ -83,8 +83,8 @@ outfit "Stagnation Beam"
 		"hit force" -40
 		"slowing damage" 0.1
 	description "This is Tandoga equipment, and the Tandoga do not explain how it works."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 effect "stagnation beam impact"
 	sprite "effect/stagnation beam impact"
@@ -131,8 +131,8 @@ outfit "Star Tail"
 		ammo "Star Tail Cell"
 		"submunition" "Star Tail Projectile" 1
 	description "This is Tandoga equipment, and the Tandoga do not explain how it works."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -187,7 +187,7 @@ outfit "Star Tail Storage"
 	licenses
 		"Hicemus Conflict"
 	description "This is Tandoga equipment, and the Tandoga do not explain how it works."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 outfitter "Star Tail Cell Restock"
 	to sell

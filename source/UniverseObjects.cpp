@@ -701,6 +701,14 @@ void UniverseObjects::LoadFile(const filesystem::path &path, const PlayerInfo &p
 				*gamerules = Gamerules();
 			gamerules->Load(node);
 		}
+		else if(key == "politics" && hasValue && node.HasChildren())
+		{
+			GalaxyPolitics *preset = galaxyPresets.Get(node.Token(1));
+			if(overwrite)
+				*preset = GalaxyPolitics();
+			preset->SetTrueName(node.Token(1));
+			preset->Load(node);
+		}
 		else if(key == "message category")
 		{
 			Message::Category *category = messageCategories.Get(node.Token(1));

@@ -51,14 +51,14 @@ ship "Koryfi"
 		"Magnetoplasma Drive" 3
 		"Hyperdrive"
 
-	engine -101.5 -11
-	engine 101.5 -11
-	engine -94.5 -11
-	engine 94.5 -11
-	engine -88.5 -11
-	engine 88.5 -11
-	engine -83 -11
-	engine 83 -11
+	engine -102 40
+	engine 102 42
+	engine -94 44
+	engine 94 46
+	engine -88 48
+	engine 88 50
+	engine -84 48
+	engine 82 52
 	"reverse engine" -101.5 -23
 	"reverse engine" 101.5 -23
 	"reverse engine" -94.5 -23
@@ -118,8 +118,8 @@ ship "Koryfi"
 	"final explode" "final explosion medium"
 
 	description "Koryfi is a Transport of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 
 ship "Melodikos"
@@ -163,18 +163,18 @@ ship "Melodikos"
 		"Magnetoplasma Drive" 2
 		"Hyperdrive"
 
-	engine -92 1.5
-	engine 92 1.5
-	engine -88 1.5
-	engine 88 1.5
-	engine -84 1.5
-	engine 84 1.5
-	engine -80 1.5
-	engine 80 1.5
-	engine -76 1.5
-	engine 76 1.5
-	engine -72 1.5
-	engine 72 1.5
+	engine -44 6
+	engine 40 8
+	engine -44 6
+	engine 40 8
+	engine -44 6
+	engine 40 8
+	engine -44 6
+	engine 40 8
+	engine -44 6
+	engine 40 8
+	engine -44 6
+	engine 40 8
 	"reverse engine" -92 -7
 	"reverse engine" 92 -7
 	"reverse engine" -88 -7
@@ -264,8 +264,8 @@ ship "Melodikos"
 	"final explode" "final explosion large"
 
 	description "Melodikos is a Space Liner of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 
 # Freighters
@@ -306,14 +306,14 @@ ship "Avlaki"
 		"Magnetoplasma Drive" 3
 		"Hyperdrive"
 
-	engine -101.5 -11
-	engine 101.5 -11
-	engine -94.5 -11
-	engine 94.5 -11
-	engine -88.5 -11
-	engine 88.5 -11
-	engine -83 -11
-	engine 83 -11
+	engine -42 10
+	engine 38 12
+	engine -42 10
+	engine 38 12
+	engine -42 10
+	engine 38 12
+	engine -44 6
+	engine 38 12
 	"reverse engine" -101.5 -23
 	"reverse engine" 101.5 -23
 	"reverse engine" -94.5 -23
@@ -373,8 +373,8 @@ ship "Avlaki"
 	"final explode" "final explosion medium"
 
 	description "Avlaki is a Light Freighter of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 
 ship "Harmonikos"
@@ -417,18 +417,18 @@ ship "Harmonikos"
 		"Magnetoplasma Drive" 2
 		"Hyperdrive"
 
-	engine -92 1.5
-	engine 92 1.5
-	engine -88 1.5
-	engine 88 1.5
-	engine -84 1.5
-	engine 84 1.5
-	engine -80 1.5
-	engine 80 1.5
-	engine -76 1.5
-	engine 76 1.5
-	engine -72 1.5
-	engine 72 1.5
+	engine -30 38
+	engine 28 40
+	engine -30 38
+	engine 28 40
+	engine -30 38
+	engine 28 40
+	engine -30 38
+	engine 28 40
+	engine -38 24
+	engine 38 22
+	engine -38 24
+	engine 38 22
 	"reverse engine" -92 -7
 	"reverse engine" 92 -7
 	"reverse engine" -88 -7
@@ -518,8 +518,8 @@ ship "Harmonikos"
 	"final explode" "final explosion large"
 
 	description "Harmonikos is a Heavy Freighter of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 ship "Phononos"
@@ -552,9 +552,9 @@ ship "Phononos"
 		"Magnetoplasma Drive" 2
 		"Hyperdrive"
 
-	engine -9 -19
+	engine -10 66
 		angle 15
-	engine 9 -19
+	engine 8 66
 		angle -19
 	"reverse engine" -9 -19
 		angle -15
@@ -583,7 +583,7 @@ ship "Phononos"
 	explode "tiny explosion" 12
 
 	description "Phononos is a Light Freighter of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 
 ship "Frequentia"
@@ -626,7 +626,7 @@ ship "Frequentia"
 		"R-180 RCS Thrusters"
 		"Hyperdrive"
 
-	engine 0 75
+	engine -14 62
 		gimbal 6
 		zoom 0.6
 	"reverse engine" -3 75
@@ -708,7 +708,7 @@ ship "Polari"
 		"R-180 RCS Thrusters"
 		"Hyperdrive"
 
-	engine 0 69
+	engine 0 56
 		gimbal 6
 		zoom 0.6
 	"reverse engine" -6 66
@@ -743,7 +743,7 @@ ship "Polari"
 	"final explode" "final explosion medium"
 
 	description "Polari is a Utility of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 ship "Entasi"
@@ -786,21 +786,21 @@ ship "Entasi"
 		"Magnetoplasma Drive" 3
 		"Hyperdrive"
 
-	engine -45 45
+	engine -34 30
 		zoom 0.9
-	engine 45 45
+	engine 34 30
 		zoom 0.9
-	engine -39 45
+	engine -34 30
 		zoom 0.9
-	engine 39 45
+	engine 34 30
 		zoom 0.9
-	engine -33 45
+	engine -34 30
 		zoom 0.9
-	engine 33 45
+	engine 34 30
 		zoom 0.9
-	engine -30 45
+	engine -32 30
 		zoom 0.9
-	engine 30 45
+	engine 34 30
 		zoom 0.9
 	"reverse engine" -21 51
 		zoom 0.7
@@ -882,7 +882,7 @@ ship "Entasi"
 	"final explode" "final explosion large"
 
 	description "Entasi is a Utility of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 
 ship "Undsyni"
@@ -933,7 +933,7 @@ ship "Undsyni"
 		"R-360 RCS Thrusters"
 		"Hyperdrive"
 
-	engine 0 239
+	engine 0 90
 		gimbal 6
 	"reverse engine" -6 240
 		angle -30
@@ -988,8 +988,8 @@ ship "Undsyni"
 	"final explode" "final explosion large"
 
 	description "Undsyni is a Utility of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 
 ship "Undsyni" "Undsyni (Tanker)"
@@ -1106,16 +1106,16 @@ ship "Modified Tachytia"
 		"Inductive Extractor" 6
 		"Hyperdrive"
 
-	engine -204 -456
+	engine -20 54
 		angle 12
 		zoom 2
-	engine 204 -456
+	engine 20 54
 		angle -12
 		zoom 2
-	engine -177 -426
+	engine -20 54
 		angle 9
 		zoom 2
-	engine 177 -426
+	engine 18 54
 		angle -9
 		zoom 2
 	"steering engine" -6 450
@@ -1185,7 +1185,7 @@ ship "Modified Tachytia"
 	"final explode" "nuke residue fast" 90
 
 	description "Modified Tachytia is a Utility of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 
 
 # Interceptors
@@ -1230,7 +1230,7 @@ ship "Tremoros"
 		"R-180 RCS Thrusters"
 		"Hyperdrive"
 
-	engine 0 51
+	engine 0 96
 		gimbal 6
 		zoom 0.75
 	"reverse engine" -3 -33
@@ -1261,7 +1261,7 @@ ship "Tremoros"
 	"final explode" "final explosion small"
 
 	description "Tremoros is a Interceptor of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 
 # Light Warships
@@ -1316,7 +1316,7 @@ ship "Prismaios"
 		"R-360 RCS Thrusters"
 		"Hyperdrive"
 
-	engine 0 108
+	engine 0 148
 		gimbal 6
 	"reverse engine" -6 99
 		angle -45
@@ -1454,7 +1454,7 @@ ship "Interferos"
 		"R-180 RCS Thrusters"
 		"Hyperdrive"
 
-	engine 0 99
+	engine 0 178
 		gimbal 6
 	"reverse engine" -6 99
 		angle -30
@@ -1597,7 +1597,7 @@ ship "Diaspersi"
 		"R-360 RCS Thrusters"
 		"Hyperdrive"
 
-	engine 0 144
+	engine 0 58
 		gimbal 6
 	"reverse engine" -3 141
 		angle -35
@@ -1777,7 +1777,7 @@ ship "Refraktos"
 		"R-360 RCS Thrusters"
 		"Hyperdrive"
 
-	engine 0 150
+	engine 0 44
 		gimbal 6
 	"reverse engine" -9 162
 		angle -30
@@ -1828,8 +1828,8 @@ ship "Refraktos"
 	"final explode" "final explosion medium"
 
 	description "Refraktos is a Medium Warship of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 
 ship "Refraktos" "Refraktos (UREB)"
@@ -1943,7 +1943,7 @@ ship "Difraktos"
 		"R-360 RCS Thrusters"
 		"Hyperdrive"
 
-	engine 0 141
+	engine 0 70
 		gimbal 6
 	"reverse engine" -9 138
 		angle -35
@@ -2191,7 +2191,7 @@ ship "Atenuatia"
 		"R-720 RCS Thrusters"
 		"Hyperdrive"
 
-	engine 0 250
+	engine 0 70
 		gimbal 6
 	"reverse engine" -9 264
 		angle -30
@@ -2391,8 +2391,8 @@ ship "Akoustiki"
 		
 		"Magnetoplasma Drive" 2
 
-	engine -12 18
-	engine 12 18
+	engine -12 92
+	engine 12 92
 	"reverse engine" -9 -15
 		angle -30
 		zoom 0.5
@@ -2422,7 +2422,7 @@ ship "Akoustiki"
 	explode "tiny explosion" 9
 
 	description "Akoustiki is a Fighter of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 
 ship "Photikon"
@@ -2462,9 +2462,9 @@ ship "Photikon"
 		
 		"Magnetoplasma Drive"
 
-	engine -9 -15
+	engine -10 58
 		angle 15
-	engine 9 -15
+	engine 8 76
 		angle -15
 	"reverse engine" -9 -15
 		angle -15
@@ -2498,8 +2498,8 @@ ship "Photikon"
 	"final explode" "final explosion small"
 
 	description "Photikon is a Fighter of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 
 ship "Photikon" "Photikon (KKV)"
@@ -2564,7 +2564,7 @@ ship "Vibratia"
 	
 		"Magnetoplasma Drive"
 
-	engine 0 27
+	engine 0 58
 	"reverse engine" -5 -12
 		zoom 0.5
 	"reverse engine" 5 -12
@@ -2591,7 +2591,7 @@ ship "Vibratia"
 	explode "tiny explosion" 9
 
 	description "Vibratia is a Drone of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 
 
@@ -2630,10 +2630,10 @@ ship "Undulon"
 
 		"Magnetoplasma Drive"
 
-	engine -15 3
+	engine -16 172
 		angle 15
 		zoom 0.5
-	engine 15 3
+	engine 14 174
 		angle -15
 		zoom 0.5
 	"reverse engine" -15 -18
@@ -2663,8 +2663,8 @@ ship "Undulon"
 	explode "tiny explosion" 12
 
 	description "Undulon is a Drone of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 
 ship "Optikon"
@@ -2703,7 +2703,7 @@ ship "Optikon"
 
 		"Magnetoplasma Drive"
 
-	engine 0 21
+	engine 0 96
 	"steering engine" -6 12
 		angle 90
 		left
@@ -2714,7 +2714,7 @@ ship "Optikon"
 	explode "tiny explosion" 6
 
 	description "Optikon is a Drone of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 
 ship "Sonikis"
@@ -2747,8 +2747,8 @@ ship "Sonikis"
 
 		"Magnetoplasma Drive"
 
-	engine -39 -6
-	engine 39 -6
+	engine -40 36
+	engine 38 38
 	"reverse engine" -39 -6
 	"reverse engine" 39 -6
 	"steering engine" -39 -6
@@ -2767,7 +2767,7 @@ ship "Sonikis"
 	explode "tiny explosion" 9
 
 	description "Sonikis is a Drone of the Orfan, and the Orfan have been flying it for longer than the Union has been keeping records."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 
 ship "Sonikis" "Sonikis (Armed)"

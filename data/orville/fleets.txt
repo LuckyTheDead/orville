@@ -171,9 +171,9 @@ fleet "Large Krill"
 		"Arrow" 2
 		"Boxwing" 2
 
-# ---- MOTILALI ------------------------------------------------------------
+# ---- RETEPSIAN ------------------------------------------------------------
 
-fleet "Small Motilali"
+fleet "Small Retepsian"
 	government "Wanderer"
 	names "union small"
 	cargo 0
@@ -191,7 +191,7 @@ fleet "Small Motilali"
 	variant 6
 		"Aphid"
 
-fleet "Large Motilali"
+fleet "Large Retepsian"
 	government "Wanderer"
 	names "union capital"
 	cargo 0

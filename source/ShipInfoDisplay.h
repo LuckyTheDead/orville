@@ -37,7 +37,7 @@ public:
 
 	// Call this every time the ship changes.
 	void Update(const Ship &ship, const PlayerInfo &player, bool hasFleetCapacity = false,
-		bool descriptionCollapsed = true, bool scrollingPanel = false);
+		bool descriptionCollapsed = true, bool scrollingPanel = false, bool showCost = true);
 
 	// Provided by ItemInfoDisplay:
 	// int PanelWidth();
@@ -56,7 +56,7 @@ public:
 
 private:
 	void UpdateAttributes(const Ship &ship, const PlayerInfo &player, bool hasFleetCapacity, bool descriptionCollapsed,
-		bool scrollingPanel);
+		bool scrollingPanel, bool showCost = true);
 	void UpdateOutfits(const Ship &ship, const PlayerInfo &player, const Depreciation &depreciation);
 
 

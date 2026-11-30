@@ -63,9 +63,9 @@ ship "Albatross"
 		"Smelter-Class Steering"
 		"Scram Drive"
 
-	engine -28 155 .8
-	engine 28 155 .8
-	engine 0 184 .9
+	engine -10 54 .8
+	engine 10 52 .8
+	engine 0 58 .9
 	gun 0 -190
 	gun -9 -177 "Inhibitor Cannon"
 	gun 9 -177 "Inhibitor Cannon"
@@ -273,6 +273,9 @@ ship "Albatross" "Albatross (Sniper II)"
 ship "Modified Dromedary"
 	plural "Modified Dromedaries"
 	sprite "ship/modified dromedary"
+	engine 7 46
+	engine 1 47
+	engine -6 46
 	thumbnail "thumbnail/modified dromedary"
 	"administrative cost" 7
 	attributes
@@ -319,9 +322,9 @@ ship "Modified Dromedary"
 		"Hyperdrive"
 		"Scram Drive"
 
-	engine 32.5 207
-	engine 3 207
-	engine -27.5 207
+	engine 14 92
+	engine 2 94
+	engine -12 92
 	gun 65 -111
 		angle 40
 	gun -72 -97.5
@@ -348,12 +351,15 @@ ship "Modified Dromedary"
 	explode "huge explosion" 30
 	"final explode" "final explosion large"
 	description "Modified Dromedary is a Utility of the Kaylon (Reformed), and the Kaylon (Reformed) have been flying it for longer than the Union has been keeping records."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 
 ship "Modified Dromedary" "Modified Dromedary Ghost"
 	sprite "ship/modified dromedary ghost"
+	engine 7 87
+	engine 1 102
+	engine -6 92
 	thumbnail "thumbnail/modified dromedary wreck"
 	"uncapturable"
 	"never disabled"
@@ -394,6 +400,9 @@ ship "Modified Dromedary" "Modified Dromedary Ghost"
 
 ship "Modified Dromedary" "Modified Dromedary Specter"
 	sprite "ship/modified dromedary specter"
+	engine 5 28
+	engine 1 29
+	engine -4 28
 	thumbnail "thumbnail/modified dromedary wreck"
 	"uncapturable"
 	"never disabled"
@@ -434,6 +443,9 @@ ship "Modified Dromedary" "Modified Dromedary Specter"
 
 ship "Modified Dromedary" "Modified Dromedary Wreck"
 	sprite "ship/modified dromedary wreck"
+	engine 5 29
+	engine 1 30
+	engine -4 29
 	thumbnail "thumbnail/modified dromedary wreck"
 	"uncapturable"
 	"never disabled"
@@ -472,7 +484,7 @@ ship "Modified Dromedary" "Modified Dromedary Wreck"
 	turret "Laser Turret"
 	turret "Anti-Missile Turret"
 	description "Modified Dromedary is a ship of the Kaylon (Reformed), and the Kaylon (Reformed) have been flying it for longer than the Union has been keeping records."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 
 
@@ -531,9 +543,9 @@ ship "Gull"
 		"Forge-Class Steering"
 		"Hyperdrive"
 
-	engine -12 70 0.7
-	engine 12 70 0.7
-	engine 0 78 1
+	engine -12 80 0.7
+	engine 12 82 0.7
+	engine 0 94 1
 	gun 0 -96 "Inhibitor Cannon"
 	gun -7 -94
 	gun 7 -94
@@ -545,8 +557,8 @@ ship "Gull"
 	explode "medium explosion" 10
 	"final explode" "final explosion small" 1
 	description "Gull is a Light Freighter of the Kaylon (Reformed), and the Kaylon (Reformed) have been flying it for longer than the Union has been keeping records."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 ship "Gull" "Gull (Sniper)"
 	outfits
@@ -707,13 +719,13 @@ ship "Heron"
 		"Jump Drive"
 		"Scram Drive"
 		
-	engine -111 307.5
-	engine 112 307.5
-	engine -86 289 1.5
-	engine 86 289 1.5
-	engine -52 274 1.5
-	engine 52 274 1.5
-	engine 0 328 1.5
+	engine -24 48
+	engine 22 52
+	engine -24 48 1.5
+	engine 22 52 1.5
+	engine -24 48 1.5
+	engine 22 52 1.5
+	engine 0 70 1.5
 	gun 0 -325 "Ember Tear"
 	gun -23.5 -302.5
 	gun 23.5 -302.5
@@ -804,7 +816,7 @@ ship "Heron"
 	explode "huge explosion" 5
 	"final explode" "final explosion large"
 	description "Heron is a Superheavy of the Kaylon (Reformed), and the Kaylon (Reformed) have been flying it for longer than the Union has been keeping records."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 
 
@@ -873,13 +885,13 @@ ship "Ibis"
 		"launch effect" "remnant external"
 	bay "Fighter" 25 10 under
 		"launch effect" "remnant external"
-	engine -16.5 120 0.7
-	engine 0 116.5 1
-	engine 16.5 120 0.7
-	gun 0 -135.5 "Inhibitor Cannon"
-	gun 15.5 -102 "Inhibitor Cannon"
-	gun -15.5 -102 "Inhibitor Cannon"
-	turret 0 -62
+	engine -8 86 0.7
+	engine 0 89 1
+	engine 8 88 0.7
+	gun -5 -68 "Inhibitor Cannon"
+	gun 7.75 -51 "Inhibitor Cannon"
+	gun -7.75 -51 "Inhibitor Cannon"
+	turret 1 -28
 	turret 0 -20.5 "Point Defense Turret"
 	turret 0 58.5 "Thrasher Turret"
 	leak "remnant leak" 20 7
@@ -890,7 +902,7 @@ ship "Ibis"
 	explode "large explosion" 10
 	"final explode" "final explosion medium"
 	description "Ibis is a Medium Warship of the Kaylon (Reformed), and the Kaylon (Reformed) have been flying it for longer than the Union has been keeping records."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 
 
@@ -973,13 +985,13 @@ ship "Merganser"
 	gun -6 -41 "Inhibitor Cannon"
 	gun 6 -41 "Inhibitor Cannon"
 	turret 0 0
-	engine 0 45
-	engine -10 49
-	engine 10 49
+	engine 0 48
+	engine -5 46
+	engine 5 45
 	explode "tiny explosion" 30
 	explode "small explosion" 20
 	description "Merganser is a Interceptor of the Kaylon (Reformed), and the Kaylon (Reformed) have been flying it for longer than the Union has been keeping records."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 
 ship "Merganser" "Merganser (II)"
@@ -1054,9 +1066,9 @@ ship "Pelican"
 		"Smelter-Class Steering"
 		"Scram Drive"
 
-	engine 22 92 0.7
-	engine -22 92 0.7
-	engine 0 114 1.1
+	engine 22 182 0.7
+	engine -22 132 0.7
+	engine 0 198 1.1
 	gun 8 -135
 	gun -8 -135
 	turret 0 -67 "Thrasher Turret"
@@ -1166,7 +1178,7 @@ ship "Penguin"
 		"Crucible-Class Steering"
 		"Hyperdrive"
 	
-	engine 0 30
+	engine -4 26
 	"reverse engine" -11 -17
 		zoom 0.25
 		angle 350
@@ -1193,13 +1205,13 @@ ship "Penguin"
 		"angle" 270
 		under
 		right
-	gun 0 -33
+	gun 0 -16.5
 	turret 0 5.5
 	leak "remnant leak sparkle" 30 2
 	explode "tiny explosion" 8
 	explode "small explosion" 7
 	description "Penguin is a Transport of the Kaylon (Reformed), and the Kaylon (Reformed) have been flying it for longer than the Union has been keeping records."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 	
 	
 	
@@ -1268,16 +1280,16 @@ ship "Peregrine"
 		"Smelter-Class Steering"
 		"Scram Drive"
 		
-	gun 0 -133.5 "EMP Torpedo Bay"
-	gun -12.5 -105 "Thrasher Cannon"
-	gun 12.5 -105 "Thrasher Cannon"
-	gun -17.5 -83 "Thrasher Cannon"
-	gun 17.5 -83 "Thrasher Cannon"
-	turret 0 -44 "Point Defense Turret"
+	gun 0 -31 "EMP Torpedo Bay"
+	gun -1 -31 "Thrasher Cannon"
+	gun -1 -30 "Thrasher Cannon"
+	gun -2 -30 "Thrasher Cannon"
+	gun 0 -30 "Thrasher Cannon"
+	turret 0 -22 "Point Defense Turret"
 	turret 0 21 "Thrasher Turret"
-	engine 0 120.5 1.5
-	engine -26 126 1.1
-	engine 25 123.5 1.1
+	engine 0 32 1.5
+	engine -6 29 1.1
+	engine 6 28 1.1
 	leak "leak" 50 50
 	leak "flame" 50 80
 	leak "big leak" 90 30
@@ -1287,8 +1299,8 @@ ship "Peregrine"
 	explode "large explosion" 10
 	"final explode" "final explosion medium"
 	description "Peregrine is a Medium Warship of the Kaylon (Reformed), and the Kaylon (Reformed) have been flying it for longer than the Union has been keeping records."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 	
 ship "Peregrine" "Peregrine (II)"
 	outfits
@@ -1311,12 +1323,12 @@ ship "Peregrine" "Peregrine (II)"
 		"Smelter-Class Steering"
 		"Scram Drive"
 		
-	gun 0 -133.5 "Teciimach Bay"
-	gun -12.5 -105 "Thrasher Cannon"
-	gun 12.5 -105 "Thrasher Cannon"
-	gun -17.5 -83 "Thrasher Cannon"
-	gun 17.5 -83 "Thrasher Cannon"
-	turret 0 -44 "Point Defense Turret"
+	gun 0 -31 "Teciimach Bay"
+	gun -1 -31 "Thrasher Cannon"
+	gun -1 -30 "Thrasher Cannon"
+	gun -2 -30 "Thrasher Cannon"
+	gun 0 -30 "Thrasher Cannon"
+	turret 0 -22 "Point Defense Turret"
 	turret 0 21 "Thrasher Turret"
 
 
@@ -1371,13 +1383,13 @@ ship "Petrel"
 	gun -10.5 -24 "Inhibitor Cannon"
 	gun 10.5 -24 "Inhibitor Cannon"
 	turret 0 2.5
-	engine 0 41.5
+	engine 0 39
 	leak "remnant leak sparkle" 20 3
 	explode "tiny explosion" 30
 	explode "small explosion" 20
 	description "Petrel is a Fighter of the Kaylon (Reformed), and the Kaylon (Reformed) have been flying it for longer than the Union has been keeping records."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 
 
@@ -1427,7 +1439,7 @@ ship "Puffin"
 		"Anvil-Class Engine"
 		"Hyperdrive"
 		
-	engine 0 30
+	engine 0 29
 	leak "remnant leak sparkle" 20 2
 	explode "tiny explosion" 8
 	explode "small explosion" 7
@@ -1480,14 +1492,14 @@ ship "Smew"
 		
 		"Anvil-Class Engine"
 
-	engine 0 48.5
+	engine 0 162
 	gun 0 -47.5
 	leak "remnant leak sparkle" 22 3
 	explode "tiny explosion" 35
 	explode "small explosion" 24
 	description "Smew is a Fighter of the Kaylon (Reformed), and the Kaylon (Reformed) have been flying it for longer than the Union has been keeping records."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 
 ship "Smew" "Smew (Miner)"
 	outfits
@@ -1576,9 +1588,9 @@ ship "Starling"
 		"Crucible-Class Steering"
 		"Hyperdrive"
 
-	engine -16 82 0.7
-	engine 16 82 0.7
-	engine 0 90 1
+	engine -16 144 0.7
+	engine 16 142 0.7
+	engine 0 154 1
 	gun 0 -99 "Inhibitor Cannon"
 	gun -12 -72 "Inhibitor Cannon"
 	gun 12 -72 "Inhibitor Cannon"
@@ -1592,7 +1604,7 @@ ship "Starling"
 	explode "medium explosion" 10
 	"final explode" "final explosion small" 1
 	description "Starling is a Light Warship of the Kaylon (Reformed), and the Kaylon (Reformed) have been flying it for longer than the Union has been keeping records."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 ship "Starling" "Starling (Heavy)"
 	outfits
@@ -1737,9 +1749,9 @@ ship "Swan"
 		"Smelter-Class Thruster"
 		"Smelter-Class Steering"
 
-	engine 0 190 1
-	engine -27 181.5 0.7
-	engine 27 181.5 0.7
+	engine 0 148 1
+	engine 0 148 0.7
+	engine 0 148 0.7
 	gun 0 -195 "Teciimach Bay"
 	gun -12 -178 "Inhibitor Cannon"
 	gun 12 -178 "Inhibitor Cannon"
@@ -1764,7 +1776,7 @@ ship "Swan"
 	explode "huge explosion" 15
 	"final explode" "final explosion large" 1
 	description "Swan is a Utility of the Kaylon (Reformed), and the Kaylon (Reformed) have been flying it for longer than the Union has been keeping records."
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
 
 
 
@@ -1816,11 +1828,11 @@ ship "Tern"
 		"Anvil-Class Engine"
 		
 	gun 0 -22 "Inhibitor Cannon"
-	engine -5 20.5
-	engine 5 20.5
+	engine -3 39
+	engine 2 39
 	leak "remnant leak sparkle" 30 2
 	explode "tiny explosion" 30
 	explode "small explosion" 20
 	description "Tern is a Drone of the Kaylon (Reformed), and the Kaylon (Reformed) have been flying it for longer than the Union has been keeping records."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."

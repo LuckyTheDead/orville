@@ -65,12 +65,512 @@
 
 
 
+government "Builder"
+	"display name" "Kaylon Builders"
+
+# ---- THE PLAYER'S OWN GOVERNMENT -------------------------------------------
+# Stock Endless Sky gives the player's ships the "Escort" government key: it is
+# the government every escort and the flagship fly under, and GameData sets it
+# as PlayerGovernment. Nothing in the conversion renamed it, so the HUD, hail
+# headers and map labels all read "Escort" -- a stock word that survives into
+# the player's own status readout. It is the Union fleet the captain serves, so
+# it takes the Union display name and the Union navy hails. The key itself is
+# untouched: renaming it would break every save and every mission that refers
+# to the player government.
+
+government "Escort"
+	"display name" "Planetary Union"
+	"player reputation" 0
+	"friendly hail" "friendly union navy"
+	"hostile hail" "hostile union navy"
+	"friendly disabled hail" "friendly union disabled"
+	"hostile disabled hail" "hostile union disabled"
+
+
+
 # ---- HUMAN BLOCS ----------------------------------------------------------
 # Republic IS the human Navy in this game; there is no separate "Navy"
 # government. Both Republic blocks therefore become the Planetary Union.
 
 government "Republic"
 	"display name" "Planetary Union"
+	# A Union captain begins with no standing: reputation is earned by service
+	# and grows slowly through the campaign. Standing is shown as raw points
+	# on the HUD (0-200 ladder, matching the Union ranks below), never as a
+	# percentage; stock Republic set this to 2.0 (= 200%), which read as a
+	# 200% -> 400% jump after the first commission.
+	"player reputation" 0
+	# Post-scarcity Council economy: free necessities/repairs/fuel, paid
+	# commissions. Nothing here is sold and no bribe can buy it; allocation
+	# is by Union Council requisition. The Union has no prisons -- misconduct
+	# is referred to the Council for rehabilitation, not fines or detention.
+	economy "post-scarcity"
+		necessities free
+		repairs free
+		fuel free
+		crew salaries free
+		mission payments paid
+		# Post-scarcity: no consumer market, no resale, no ship or outfit
+		# sales. Everything a captain flies is issued by Council requisition
+		# against earned allocation -- the quartermaster's office is the
+		# only "shop" in Union space.
+		consumer market disabled
+		sales disabled
+		ship acquisition allocation
+		outfit acquisition allocation
+		allocation name "union allocation"
+		requisition
+			ship "Argosy"
+				description "Heavy survey transport for deep-space charting commissions. Issued by Union Council requisition to captains taking survey and survey-adjacent orders."
+				justification "Quartermaster's note: a charting hull for survey commissions where range and cargo matter more than speed."
+				category "Survey"
+				allocation 20
+				limit 1
+				delay 2
+				requires
+					has "license: Pilot's"
+			ship "Aerie"
+				description "Escort and patrol frigate for border commissions. Issued by Union Council requisition after the opening border emergency is resolved."
+				justification "Quartermaster's note: an escort frigate, released once the border emergency has settled and the Council trusts the patrol record."
+				category "Escort"
+				allocation 30
+				limit 1
+				delay 2
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch1"
+			ship "Arrow"
+				description "Fast interceptor for border patrol and convoy escort. Issued by Union Council requisition once the border emergency is behind you and the Union trusts your patrol record."
+				justification "Quartermaster's note: a fast interceptor, reserved for convoy escort and border patrol with a proven service record."
+				category "Patrol"
+				allocation 45
+				limit 1
+				delay 2
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch2"
+					"union rank" >= 1
+				reputation 20
+				limit 1
+			ship "Clipper"
+				description "Light union transport for courier and passenger commissions. Issued by Union Council requisition for captains who carry people as carefully as cargo."
+				justification "Quartermaster's note: a light transport, allocated for courier and passenger work where schedule matters more than tonnage."
+				category "Transport"
+				allocation 25
+				limit 1
+				delay 2
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch3"
+					"union rank" >= 1
+			ship "Container Transport"
+				description "Union heavy freighter for long-haul logistics. Issued by Union Council requisition to keep the outer colonies supplied."
+				justification "Quartermaster's note: a heavy freighter, allocated for long-haul logistics where the colony's patience is the schedule."
+				category "Transport"
+				allocation 35
+				limit 1
+				delay 3
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch4"
+					"union rank" >= 1
+			ship "Auxiliary"
+				description "Union auxiliary survey vessel for extended charting details. Issued by Union Council requisition after the first deep surveys."
+				justification "Quartermaster's note: an auxiliary survey hull, allocated for extended charting details away from the fleet."
+				category "Survey"
+				allocation 22
+				limit 1
+				delay 2
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch5"
+					"union rank" >= 1
+			ship "Blackbird"
+				description "Union survey scout for high-risk charting. Issued by Union Council requisition after the Xelayan accords."
+				justification "Quartermaster's note: a survey scout, allocated for high-risk charting where the charts come back changed."
+				category "Survey"
+				allocation 26
+				limit 1
+				delay 2
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch6"
+					"union rank" >= 1
+			ship "Falcon"
+				description "Union falcon scout for quick reconnaissance. Issued by Union Council requisition for captains who look first and shoot second."
+				justification "Quartermaster's note: a falcon scout, allocated for reconnaissance where speed is the weapon."
+				category "Survey"
+				allocation 24
+				limit 1
+				delay 2
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch6"
+					"union rank" >= 1
+			ship "Corvette"
+				description "Union corvette for escort and rapid response. Issued by Union Council requisition after the Draconis aftermath."
+				justification "Quartermaster's note: a corvette, allocated for escort and rapid response with a proven record."
+				category "Escort"
+				allocation 34
+				limit 1
+				delay 3
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch7"
+					"union rank" >= 2
+			ship "Enforcer"
+				description "Union enforcer for patrol and interdiction. Issued by Union Council requisition for the border lanes."
+				justification "Quartermaster's note: an enforcer, allocated for patrol and interdiction where the law travels with you."
+				category "Patrol"
+				allocation 38
+				limit 1
+				delay 3
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch9"
+					"union rank" >= 2
+			ship "Frigate"
+				description "Union frigate for fleet escort commissions. Issued by Union Council requisition to captains holding a Union commission."
+				justification "Quartermaster's note: a frigate, allocated for fleet escort commissions under a Union commission."
+				category "Escort"
+				allocation 48
+				limit 1
+				delay 3
+				requires
+					has "license: Navy"
+					has "orville arc: ch8"
+					"union rank" >= 3
+					"reputation: Republic" >= 30
+			ship "Bulk Freighter"
+				description "Union heavy cruiser for blockade and line commissions. Issued by Union Council requisition to captains holding a cruiser commission."
+				justification "Quartermaster's note: a heavy cruiser, allocated for blockade and line commissions under the Council's highest standing."
+				category "Cruiser"
+				allocation 70
+				limit 1
+				delay 4
+				requires
+					has "license: Navy Cruiser"
+					has "orville arc: ch8"
+					"union rank" >= 4
+					# Rank 4 (Commander) is itself gated on 150 standing, so a
+					# 120 requirement here could never be met. The cruiser is a
+					# Commander's hull; the rank check is the gate, and standing
+					# is already proven by holding the rank.
+					"reputation: Republic" >= 150
+			ship "Cruiser"
+				description "Union cruiser for independent patrol commissions. Issued by Union Council requisition deep into the campaign."
+				justification "Quartermaster's note: a cruiser, allocated for independent patrol commissions once the Union trusts your command."
+				category "Cruiser"
+				allocation 62
+				limit 1
+				delay 4
+				requires
+					has "license: Navy Cruiser"
+					has "orville arc: ch10"
+					"union rank" >= 4
+					# Same unreachable-gate bug as the other cruiser: rank 4
+					# already requires 150 standing.
+					"reputation: Republic" >= 150
+			ship "Firebird"
+				description "Union carrier escort for auxiliary wings. Issued by Union Council requisition to captains holding an auxiliary commission."
+				justification "Quartermaster's note: a carrier escort, allocated for auxiliary wings under an auxiliary commission."
+				category "Escort"
+				allocation 46
+				limit 1
+				delay 3
+				requires
+					has "license: Navy Auxiliary"
+					has "orville arc: ch11"
+					"union rank" >= 4
+					"reputation: Republic" >= 60
+			ship "Carrier"
+				description "Union carrier for wing command. Issued by Union Council requisition to captains holding a carrier commission."
+				justification "Quartermaster's note: a carrier, allocated for wing command under a carrier commission. The Union registers captains, not ships."
+				category "Carrier"
+				allocation 80
+				limit 1
+				delay 5
+				requires
+					has "license: Navy Carrier"
+					has "orville arc: ch12"
+					"union rank" >= 5
+					"reputation: Republic" >= 90
+			outfit "Hyperdrive"
+				description "Quantum steering drive for survey work beyond mapped space. Issued by Union Council requisition after the first Deep survey commissions."
+				justification "Quartermaster's note: quantum steering for work beyond mapped space; issued with the first deep survey commissions."
+				category "Drive"
+				allocation 15
+				limit 1
+				delay 2
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch3"
+			outfit "X1050 Ion Engines"
+				description "Union X1050 ion engines, issued as a matched pair for hulls that need more thrust without a refit. Union Council requisition for commissioned captains."
+				justification "Quartermaster's note: a matched ion engine set, drawn against the Council's production like any other Union issue."
+				category "Drive"
+				allocation 14
+				limit 1
+				delay 1
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch3"
+			outfit "Fusion Reactor"
+				description "High-output reactor for long deployments. Issued by Union Council requisition after the archive survey begins."
+				justification "Quartermaster's note: a high-output reactor for long deployments away from Union supply."
+				category "Power"
+				allocation 12
+				limit 2
+				delay 2
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch4"
+					"union rank" >= 2
+			outfit "Liquid Helium Cooler"
+				description "Quantum cooling unit for extended weapons duty. Issued by Union Council requisition for survey ships running hot."
+				justification "Quartermaster's note: a quantum cooling unit, allocated for extended weapons duty on survey hulls."
+				category "Cooling"
+				allocation 10
+				limit 2
+				delay 1
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch3"
+			outfit "Afterburner"
+				description "Union impulse afterburner for pursuit and evasion. Issued by Union Council requisition for patrol commissions."
+				justification "Quartermaster's note: an impulse afterburner, allocated for pursuit and evasion on patrol commissions."
+				category "Drive"
+				allocation 14
+				limit 1
+				delay 1
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch4"
+					"union rank" >= 2
+			outfit "Cargo Expansion"
+				description "Union cargo bay expansion for logistics commissions. Issued by Union Council requisition for supply runs."
+				justification "Quartermaster's note: a cargo bay expansion, allocated for logistics commissions where the hold is the mission."
+				category "Transport"
+				allocation 8
+				limit 2
+				delay 1
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch2"
+			outfit "Ramscoop"
+				description "Union quantum intake scoop for self-sufficient deployments. Issued by Union Council requisition for deep survey work."
+				justification "Quartermaster's note: a quantum intake scoop, allocated for deep survey work where the fuel dock is a rumor."
+				category "Drive"
+				allocation 10
+				limit 1
+				delay 1
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch3"
+			outfit "Fuel Pod"
+				description "Union Dysonium tank for extended range. Issued by Union Council requisition for long patrols."
+				justification "Quartermaster's note: a Dysonium tank, allocated for long patrols beyond the supply lanes."
+				category "Power"
+				allocation 8
+				limit 2
+				delay 1
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch2"
+			outfit "D14-RN Shield Generator"
+				description "Union deflector shield (light) for escort and survey hulls. Issued by Union Council requisition after the border emergency."
+				justification "Quartermaster's note: a light deflector shield, allocated for escort and survey hulls that must survive the first hit."
+				category "Shields"
+				allocation 12
+				limit 2
+				delay 1
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch4"
+					"union rank" >= 1
+			outfit "S-270 Regenerator"
+				description "Union regenerator (compact) for sustained engagements. Issued by Union Council requisition for patrol commanders."
+				justification "Quartermaster's note: a compact regenerator, allocated for sustained engagements on patrol commissions."
+				category "Shields"
+				allocation 10
+				limit 2
+				delay 2
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch5"
+					"union rank" >= 2
+			outfit "Beam Laser"
+				description "Union plasma cannon for ship-to-ship commissions. Issued by Union Council requisition for armed patrol work."
+				justification "Quartermaster's note: a plasma cannon, allocated for armed patrol work where the warning shot is the argument."
+				category "Weapons"
+				allocation 14
+				limit 4
+				delay 1
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch6"
+					"union rank" >= 2
+			outfit "Anti-Missile Turret"
+				description "Union point-defense turret for convoy escort. Issued by Union Council requisition for escort commissions."
+				justification "Quartermaster's note: a point-defense turret, allocated for convoy escort where the merchant's life is the mission."
+				category "Defenses"
+				allocation 12
+				limit 4
+				delay 1
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch6"
+			outfit "Local Map"
+				description "Union stellar chart of the local sector. Issued by Union Council requisition with the first courier commissions."
+				justification "Quartermaster's note: a stellar chart, allocated with the first courier commissions."
+				category "Sensors"
+				allocation 6
+				limit 1
+				delay 1
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch1"
+			outfit "Cargo Scanner"
+				description "Union long-range sensor scanner for survey and customs work. Issued by Union Council requisition for charting details."
+				justification "Quartermaster's note: a long-range sensor scanner, allocated for survey and customs work."
+				category "Sensors"
+				allocation 8
+				limit 1
+				delay 1
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch2"
+			outfit "Asteroid Scanner"
+				description "Union planetary survey scanner for resource charting. Issued by Union Council requisition for survey commissions."
+				justification "Quartermaster's note: a planetary survey scanner, allocated for resource charting on survey commissions."
+				category "Sensors"
+				allocation 10
+				limit 1
+				delay 1
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch5"
+			outfit "Brig"
+				description "Union rehabilitation facility for detained crews. Issued by Union Council requisition."
+				justification "Quartermaster's note: a rehabilitation facility, allocated for detained crews. "
+				category "Transport"
+				allocation 8
+				limit 2
+				delay 2
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch4"
+			outfit "Bunk Room"
+				description "Union crew quarters for long deployments. Issued by Union Council requisition for ships with a full complement."
+				justification "Quartermaster's note: crew quarters, allocated for long deployments with a full complement."
+				category "Transport"
+				allocation 6
+				limit 4
+				delay 1
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch3"
+			outfit "Navy License"
+				description "Union commission, carried in the ship's registry and checked by the dockyard. Issued by Union Council requisition after the border emergency."
+				justification "Quartermaster's note: a Union commission, issued by requisition after the border emergency. The Council registers captains, not ships."
+				category "Commission"
+				allocation 25
+				limit 1
+				delay 2
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch2"
+					"union rank" >= 2
+			outfit "Navy Auxiliary License"
+				description "Union auxiliary commission for support hulls. Issued by Union Council requisition with the first auxiliary commissions."
+				justification "Quartermaster's note: an auxiliary commission, issued with the first auxiliary commissions."
+				category "Commission"
+				allocation 20
+				limit 1
+				delay 3
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch3"
+					"union rank" >= 3
+			outfit "Navy Cruiser License"
+				description "Union cruiser commission for heavy hulls. Issued by Union Council requisition after the Draconis aftermath."
+				justification "Quartermaster's note: a cruiser commission, issued after the Draconis aftermath. Heavy hulls answer to the Council."
+				category "Commission"
+				allocation 40
+				limit 1
+				delay 4
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch8"
+					"union rank" >= 4
+			outfit "Navy Carrier License"
+				description "Union carrier commission for wing command. Issued by Union Council requisition deep into the campaign."
+				justification "Quartermaster's note: a carrier commission, issued deep into the campaign. Command is a responsibility."
+				category "Commission"
+				allocation 60
+				limit 1
+				delay 5
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch10"
+					"union rank" >= 5
+			supplies "Union Crystals" 10
+				description "Resonance crystals for survey instruments and drive tuning. Allocated by the Union Council to commissioned captains on long deployments."
+				justification "Quartermaster's note: resonance crystals, allocated to commissioned captains on long deployments."
+				category "Stores"
+				allocation 2
+				requires
+					has "license: Pilot's"
+			supplies "Drive Components" 15
+				description "Quantum drive components for the Union shipyards. Allocated by the Union Council to keep the fleet flying."
+				justification "Quartermaster's note: quantum drive components, allocated for the Union shipyards."
+				category "Stores"
+				allocation 4
+				requires
+					has "license: Pilot's"
+					has "orville arc: ch3"
+			# Discovery-gated issues: the quartermaster releases these only to
+			# captains who have brought a survey home (data/zz-orville/investigations.txt).
+			outfit "Outfit Scanner"
+				description "Union long-range outfit scanner, released only to a captain who has swept a deep-space derelict field and brought the readings home."
+				justification "Quartermaster's note: released on the strength of the Retepsia derelict survey."
+				category "Sensors"
+				allocation 15
+				limit 1
+				delay 2
+				requires
+					has "license: Pilot's"
+					has "discovery: derelict drift"
+			outfit "Tactical Scanner"
+				description "Union tactical scanner, released only to a captain who has observed a live anomaly without provoking it."
+				justification "Quartermaster's note: released on the strength of the Kaylon anomaly observation."
+				category "Sensors"
+				allocation 18
+				limit 1
+				delay 2
+				requires
+					has "license: Pilot's"
+					has "discovery: kaylon anomaly"
+			outfit "Asteroid Scanner"
+				description "Union planetary survey scanner, released only to a captain whose field survey has been analysed by the Union Point lab."
+				justification "Quartermaster's note: released on the strength of the Ekos rift field survey."
+				category "Survey Array"
+				allocation 10
+				limit 1
+				delay 2
+				requires
+					has "license: Pilot's"
+					has "discovery: ekos rift"
+			ship "Scout"
+				description "Union survey scout, released only to a captain who has boarded a wrecked warship and brought her recorder home."
+				justification "Quartermaster's note: released on the strength of the Sanctuary wreck recovery."
+				category "Survey"
+				allocation 30
+				limit 1
+				delay 2
+				requires
+					has "license: Pilot's"
+					has "discovery: sanctuary wreck"
 	"friendly hail" "friendly union navy"
 	"friendly disabled hail" "friendly union disabled"
 	"hostile hail" "hostile union navy"
@@ -88,7 +588,7 @@ government "Republic (Friendly)"
 	"planet bribe rejection hail" "union planet bribe rejection"
 
 government "Navy Intelligence"
-	"display name" "Union Intelligence"
+	"display name" "Planetary Union Intelligence"
 	"friendly hail" "friendly intelligence navy"
 	"hostile hail" "hostile intelligence navy"
 	"ship bribe rejection hail" "union ship bribe rejection"
@@ -96,7 +596,7 @@ government "Navy Intelligence"
 	"hostile disabled hail" "hostile union disabled"
 
 government "Navy (Oathkeeper)"
-	"display name" "Union Loyalists"
+	"display name" "Planetary Union Fleet"
 	"friendly hail" "friendly loyalist navy"
 	"hostile hail" "hostile loyalist navy"
 	"ship bribe rejection hail" "union ship bribe rejection"
@@ -106,7 +606,7 @@ government "Navy (Oathkeeper)"
 # Free Worlds is the human breakaway faction; the Moclans are the secessionist,
 # conservative, status-obsessed power in The Orville.
 government "Free Worlds"
-	"display name" "Moclan Hegemony"
+	"display name" "Moclus"
 	"friendly hail" "friendly moclan navy"
 	"hostile hail" "hostile moclan navy"
 	"friendly disabled hail" "friendly moclan disabled"
@@ -117,17 +617,17 @@ government "Free Worlds"
 
 # The FW militia that fights alongside Free Worlds.
 government "Militia"
-	"display name" "Moclan Militia"
+	"display name" "Moclus Militia"
 	"friendly hail" "friendly moclan militia"
 	"hostile hail" "hostile moclan militia"
 	"friendly disabled hail" "friendly moclan disabled"
 	"hostile disabled hail" "hostile moclan disabled"
 	"planet bribe rejection hail" "moclan planet bribe rejection"
 
-# Planetary Union Corporate is the corporate bloc; the Krill Imperium is the
+# Planetary Union Corporate is the corporate bloc; the Krill Theocracy is the
 # crusading theocracy that replaces it as the human-space antagonist.
 government "Planetary Union Corporate"
-	"display name" "Krill Imperium"
+	"display name" "Krill Theocracy"
 	"friendly hail" "friendly krill navy"
 	"friendly disabled hail" "krill mercy"
 	"hostile hail" "hostile krill navy"
@@ -136,7 +636,7 @@ government "Planetary Union Corporate"
 	"planet bribe rejection hail" "krill planet bribe rejection"
 
 government "Planetary Union Corporate (Extremist)"
-	"display name" "Krill Imperium"
+	"display name" "Krill Theocracy"
 	"friendly disabled hail" "friendly krill disabled"
 	"hostile hail" "hostile krill navy"
 	"hostile disabled hail" "hostile krill disabled"
@@ -160,45 +660,44 @@ government "Merchant (Hostile)"
 	"hostile disabled hail" "hostile merchant disabled"
 	"ship bribe rejection hail" "merchant ship bribe rejection"
 
-# Smugglers and raiders. The Malidora are The Orville's canonical pirate
-# culture ("Invisible Hand"), so this is a direct lift rather than an
-# invention.
+# Smugglers and raiders. The Raiders prey on unguarded lanes
+# beyond the Union's patrol routes; they are crews, not a navy.
 government "Pirate"
-	"display name" "Malidora"
+	"display name" "Raiders"
 	"friendly hail" "friendly pirate navy"
 	"hostile hail" "hostile pirate navy"
-	"hostile disabled hail" "hostile malidora disabled"
-	"friendly disabled hail" "friendly malidora disabled"
-	"ship bribe acceptance hail" "malidora ship bribe acceptance"
-	"ship bribe rejection hail" "malidora ship bribe rejection"
+	"hostile disabled hail" "hostile raider disabled"
+	"friendly disabled hail" "friendly raider disabled"
+	"ship bribe acceptance hail" "raider ship bribe acceptance"
+	"ship bribe rejection hail" "raider ship bribe rejection"
 
 government "Pirate (Rival)"
-	"display name" "Malidora"
+	"display name" "Rival Raider Band"
 	"friendly hail" "friendly pirate navy"
 	"hostile hail" "hostile pirate navy"
-	"hostile disabled hail" "hostile malidora disabled"
-	"friendly disabled hail" "friendly malidora disabled"
-	"ship bribe acceptance hail" "malidora ship bribe acceptance"
-	"ship bribe rejection hail" "malidora ship bribe rejection"
+	"hostile disabled hail" "hostile raider disabled"
+	"friendly disabled hail" "friendly raider disabled"
+	"ship bribe acceptance hail" "raider ship bribe acceptance"
+	"ship bribe rejection hail" "raider ship bribe rejection"
 
 government "Marauder"
-	"display name" "Malidora Marauders"
+	"display name" "Marauder Fleet"
 	"friendly hail" "friendly pirate navy"
 	"hostile hail" "hostile pirate navy"
-	"hostile disabled hail" "hostile malidora disabled"
-	"ship bribe rejection hail" "malidora ship bribe rejection"
-	"friendly disabled hail" "friendly malidora disabled"
+	"hostile disabled hail" "hostile raider disabled"
+	"ship bribe rejection hail" "raider ship bribe rejection"
+	"friendly disabled hail" "friendly raider disabled"
 
 government "Scar's Legion"
-	"display name" "Malidora Marauders"
+	"display name" "Unregistered Raiders"
 	"hostile hail" "hostile pirate navy"
-	"hostile disabled hail" "hostile malidora disabled"
-	"ship bribe rejection hail" "malidora ship bribe rejection"
+	"hostile disabled hail" "hostile raider disabled"
+	"ship bribe rejection hail" "raider ship bribe rejection"
 
 government "Scar's Legion (Killable)"
-	"display name" "Malidora Marauders"
+	"display name" "Unregistered Raiders"
 	"hostile hail" "hostile pirate navy"
-	"hostile disabled hail" "hostile malidora disabled"
+	"hostile disabled hail" "hostile raider disabled"
 
 government "Bounty"
 	"display name" "Independent Contractors"
@@ -290,15 +789,15 @@ government "Quarg (Kor Efret)"
 	"hostile disabled hail" "hostile calivon disabled"
 
 # Wanderer (singular key, not "Wanderers") is the honour-bound warrior race
-# that extracts tribute from the Hai: the Motilali, Bortus's people.
+# that holds the Hai to account for old debts: the Retepsians, Darulio's people.
 government "Wanderer"
-	"display name" "Motilali"
-	"friendly hail" "friendly motilali navy"
-	"hostile hail" "hostile motilali navy"
-	"friendly disabled hail" "friendly motilali disabled"
-	"hostile disabled hail" "hostile motilali disabled"
-	"ship bribe rejection hail" "motilali ship bribe rejection"
-	"planet bribe rejection hail" "motilali planet bribe rejection"
+	"display name" "Retepsian"
+	"friendly hail" "friendly retepsian navy"
+	"hostile hail" "hostile retepsian navy"
+	"friendly disabled hail" "friendly retepsian disabled"
+	"hostile disabled hail" "hostile retepsian disabled"
+	"ship bribe rejection hail" "retepsian ship bribe rejection"
+	"planet bribe rejection hail" "retepsian planet bribe rejection"
 
 # Ka'het are the synthetics who warred with and displaced their creators.
 # That is the Kaylon, precisely -- no adaptation needed.
@@ -323,7 +822,7 @@ government "Ka'het (Infighting)"
 # the galaxy's benevolent caretakers: the reformed Kaylon, i.e. Isaac's
 # people.
 government "Remnant"
-	"display name" "Kaylon (Reformed)"
+	"display name" "Kaylon (Dissident)"
 	"friendly hail" "friendly kaylon dissident navy"
 	"hostile hail" "hostile kaylon dissident navy"
 	"friendly disabled hail" "friendly kaylon disabled"
@@ -331,7 +830,7 @@ government "Remnant"
 	"ship bribe rejection hail" "kaylon ship bribe rejection"
 
 government "Remnant (Research)"
-	"display name" "Kaylon (Reformed)"
+	"display name" "Kaylon (Dissident)"
 	"friendly hail" "friendly kaylon dissident navy"
 	"hostile hail" "hostile kaylon dissident navy"
 	"ship bribe rejection hail" "kaylon ship bribe rejection"
@@ -339,17 +838,18 @@ government "Remnant (Research)"
 	"hostile disabled hail" "hostile kaylon disabled"
 
 government "Remnant (Postverta)"
-	"display name" "Kaylon (Reformed)"
+	"display name" "Kaylon (Dissident)"
 	"friendly hail" "friendly kaylon dissident navy"
 	"hostile hail" "hostile kaylon dissident navy"
 	"ship bribe rejection hail" "kaylon ship bribe rejection"
 	"friendly disabled hail" "friendly kaylon disabled"
 	"hostile disabled hail" "hostile kaylon disabled"
 
-# Hicemus are the insectoid slaving raiders of human space. The Alcorians are
-# The Orville's slaving species. Direct structural match.
+# Hicemus are the slaver clans of human space. The Alibaran are
+# The Orville's slaving species. Direct structural match. Their polity is
+# distinct from the homeworld's name so the map never reads "Alibar / Alibar".
 government "Hicemus"
-	"display name" "Alcorian"
+	"display name" "Alibar Republic"
 	"friendly hail" "friendly alcorian navy"
 	"hostile hail" "hostile alcorian navy"
 	"friendly disabled hail" "friendly alcorian disabled"
@@ -370,7 +870,7 @@ government "Kor Efret"
 
 # The Korath machine sects are Kaylon subtypes.
 government "Kor Mereti"
-	"display name" "Kaylon (Mereti)"
+	"display name" "Kaylon (Primary)"
 	"friendly hail" "friendly kaylon navy"
 	"hostile hail" "hostile kaylon navy"
 	"friendly disabled hail" "friendly kaylon disabled"
@@ -378,12 +878,12 @@ government "Kor Mereti"
 	"ship bribe rejection hail" "kaylon ship bribe rejection"
 
 government "Kor Mereti (Hostile)"
-	"display name" "Kaylon (Mereti)"
+	"display name" "Kaylon (Primary)"
 	"hostile hail" "hostile kaylon navy"
 	"hostile disabled hail" "hostile kaylon disabled"
 
 government "Kor Sestor"
-	"display name" "Kaylon (Sestor)"
+	"display name" "Kaylon (Secondary)"
 	"friendly hail" "friendly kaylon navy"
 	"hostile hail" "hostile kaylon navy"
 	"friendly disabled hail" "friendly kaylon disabled"
@@ -391,20 +891,20 @@ government "Kor Sestor"
 	"ship bribe rejection hail" "kaylon ship bribe rejection"
 
 government "Ka'sei"
-	"display name" "Kaylon (Ka'sei)"
+	"display name" "Kaylon (Tertiary)"
 	"friendly hail" "friendly kaylon navy"
 	"hostile hail" "hostile kaylon navy"
 	"hostile disabled hail" "hostile kaylon disabled"
 
 government "Ka'sei (12.2)"
-	"display name" "Kaylon (Ka'sei)"
+	"display name" "Kaylon (Tertiary)"
 	"friendly hail" "friendly kaylon navy"
 	"hostile hail" "hostile kaylon navy"
 	"hostile disabled hail" "hostile kaylon disabled"
 	"friendly disabled hail" "friendly kaylon disabled"
 
 government "Ka'sei (Patir 18)"
-	"display name" "Kaylon (Ka'sei)"
+	"display name" "Kaylon (Tertiary)"
 	"friendly hail" "friendly kaylon navy"
 	"hostile hail" "hostile kaylon navy"
 	"hostile disabled hail" "hostile kaylon disabled"
@@ -414,7 +914,11 @@ government "Ka'sei (Patir 18)"
 # Creating new government keys is fine -- they will spawn fleets, outfits, etc. per map data.
 
 government "Krill"
-	"display name" "Krill Imperium"
+	"display name" "Krill Theocracy"
+	# The Krill treat every Union ship as unclean on sight, from the moment
+	# the campaign starts. (The border stance logic eases this once the
+	# Krill contact arc begins and the Lak'vai pact holds.)
+	"player reputation" -1
 	"friendly hail" "friendly krill"
 	"hostile hail" "hostile krill"
 	"friendly disabled hail" "friendly krill disabled"
@@ -422,7 +926,7 @@ government "Krill"
 	"ship bribe rejection hail" "krill ship bribe rejection"
 
 government "Moclan"
-	"display name" "Moclan Hegemony"
+	"display name" "Moclus"
 	"friendly hail" "friendly moclan"
 	"hostile hail" "hostile moclan"
 	"friendly disabled hail" "friendly moclan disabled"
@@ -431,11 +935,16 @@ government "Moclan"
 
 government "Kaylon"
 	"display name" "Kaylon"
+	economy "central-allocation"
+		allocation name "kaylon allocation"
 	"friendly hail" "friendly kaylon navy"
 	"hostile hail" "hostile kaylon navy"
 	"friendly disabled hail" "friendly kaylon disabled"
 	"hostile disabled hail" "hostile kaylon disabled"
 	"ship bribe rejection hail" "kaylon ship bribe rejection"
+
+government "Calivon"
+	economy "market"
 
 government "Calivon"
 	"display name" "Calivon"
@@ -446,7 +955,7 @@ government "Calivon"
 	"ship bribe rejection hail" "calivon ship bribe rejection"
 
 government "Crildari"
-	"display name" "Crildari"
+	"display name" "Kamalid"
 	"friendly hail" "friendly crildari"
 	"hostile hail" "hostile crildari"
 	"friendly disabled hail" "friendly crildari disabled"
@@ -459,199 +968,245 @@ government "Crildari"
 # Lifeform, Magic Asteroid, Wormhole Alpha, ...) keep their stock display names.
 
 government "Avgi"
-	"display name" "Orfan Tribes"
+	economy "market"
+
+government "Avgi"
+	"display name" "Dakeeli"
 
 government "Avgi (Consonance)"
-	"display name" "Orfan Tribes"
+	"display name" "Dakeeli"
 
 government "Avgi (Dissonance Angry)"
-	"display name" "Orfan Tribes"
+	"display name" "Dakeeli"
 
 government "Avgi (Dissonance)"
-	"display name" "Orfan Tribes"
+	"display name" "Dakeeli"
 
 government "Avgi (Twilight Guard)"
-	"display name" "Orfan Tribes"
+	"display name" "Dakeeli"
 
 government "Avgi (Wandering Fleet)"
-	"display name" "Orfan Tribes"
+	"display name" "Dakeeli"
 
 government "Bunrodea"
-	"display name" "Botwin League"
+	economy "market"
+
+government "Bunrodea"
+	"display name" "Hemblicite"
 
 government "Bunrodea (Erabu)"
-	"display name" "Botwin League"
+	"display name" "Hemblicite Forgeholds"
 
 government "Bunrodea (Guard)"
-	"display name" "Botwin League"
+	"display name" "Hemblicite Guard"
 
 government "Bunrodea (Megasa)"
-	"display name" "Botwin League"
+	"display name" "Hemblicite Keepers"
 
 government "Coalition"
-	"display name" "Xelayan Union"
+	# Xelaya is a Planetary Union member under the Union Council: same
+	# post-scarcity model as the Republic/Union -- free necessities, repairs
+	# and fuel, no bribes, no prisons; misconduct goes to Council
+	# rehabilitation, not detention.
+	economy "post-scarcity"
+		necessities free
+		repairs free
+		fuel free
+
+government "Coalition"
+	"display name" "Xelaya"
 
 government "Conlatio"
-	"display name" "Tandoga"
+	"display name" "Olix"
 
 government "Deep"
-	"display name" "Union Deep Space Command"
+	"display name" "Planetary Union Fleet Command"
 
 government "Deep Security"
-	"display name" "Union Security"
+	"display name" "Planetary Union Security"
 
 government "Drak"
-	"display name" "Them"
+	economy "state-controlled"
+		price multiplier 1.5
+
+government "Drak"
+	"display name" "Bruidian"
 
 government "Drak (Hostile)"
-	"display name" "Them"
+	"display name" "Bruidian"
 
 government "Drak (Incipias)"
-	"display name" "Them"
+	"display name" "Bruidian"
 
 government "Ember Waste"
-	"display name" "Moclan Ember Fleet"
+	"display name" "Moclus Ember Fleet"
 
 government "Gegno"
-	"display name" "Meridian Collective"
+	economy "market"
+
+government "Gegno"
+	"display name" "Retepsian Science"
 
 government "Gegno Scin"
-	"display name" "Meridian Collective"
+	"display name" "Retepsian Science"
 
 government "Gegno Scin (Combative)"
-	"display name" "Meridian Collective"
+	"display name" "Retepsian Science"
 
 government "Gegno Scin (Neutral)"
-	"display name" "Meridian Collective"
+	"display name" "Retepsian Science"
 
 government "Gegno Vi"
-	"display name" "Meridian Collective"
+	"display name" "Retepsian Science"
 
 government "Gegno Vi (Combative)"
-	"display name" "Meridian Collective"
+	"display name" "Retepsian Science"
 
 government "Gegno Vi (Duelist A)"
-	"display name" "Meridian Collective"
+	"display name" "Retepsian Science"
 
 government "Gegno Vi (Duelist B)"
-	"display name" "Meridian Collective"
+	"display name" "Retepsian Science"
 
 government "Gegno Vi (Neutral)"
-	"display name" "Meridian Collective"
+	"display name" "Retepsian Science"
 
 government "Hai"
-	"display name" "Barylian Conglomerate"
+	"display name" "Bruidian Conglomerate"
 
 government "Hai (Unfettered Challenger)"
-	"display name" "Barylian Corsairs"
+	"display name" "Bruidian Expeditionaries"
 
 government "Hai (Unfettered Civilians)"
-	"display name" "Barylian Corsairs"
+	"display name" "Bruidian Expeditionaries"
 
 government "Hai (Unfettered Wanderer Tribute)"
-	"display name" "Barylian Corsairs"
+	"display name" "Bruidian Expeditionaries"
 
 government "Hai (Unfettered)"
-	"display name" "Barylian Corsairs"
+	"display name" "Bruidian Expeditionaries"
 
 government "Hai (Wormhole Access)"
-	"display name" "Barylian Conglomerate"
+	"display name" "Bruidian Conglomerate"
 
 government "Hai Merchant"
-	"display name" "Barylian Merchants"
+	"display name" "Bruidian Traders"
 
 government "Hai Merchant (Human)"
-	"display name" "Barylian Merchants"
+	"display name" "Bruidian Traders"
 
 government "Hai Merchant (Sympathizers)"
-	"display name" "Barylian Merchants"
+	"display name" "Bruidian Traders"
 
 government "Heliarch"
-	"display name" "Heliarch Interregnum"
+	"display name" "Bruidian Interregnum"
 
 government "Heliarch Test Dummy"
-	"display name" "Heliarch Interregnum"
+	"display name" "Bruidian Interregnum"
 
 government "High Houses (Unknown)"
-	"display name" "Successor Houses"
+	"display name" "Calivon (Off-Limits)"
 
 government "House Aqrabe"
-	"display name" "House Aqrabe (Successor)"
+	"display name" "Calivon Zoo Pavilion Aqrabe (Calivon, off-limits)"
 
 government "House Chydiyi"
-	"display name" "House Chydiyi (Successor)"
+	"display name" "Calivon Zoo Pavilion Chydiyi (Calivon, off-limits)"
 
 government "House Kaatrij"
-	"display name" "House Kaatrij (Successor)"
+	"display name" "Calivon Zoo Pavilion Kaatrij (Calivon, off-limits)"
 
 government "House Myurej"
-	"display name" "House Myurej (Successor)"
+	"display name" "Calivon Zoo Pavilion Myurej (Calivon, off-limits)"
 
 government "House Seineq"
-	"display name" "House Seineq (Successor)"
+	"display name" "Calivon Zoo Pavilion Seineq (Calivon, off-limits)"
 
 government "House Sioeora"
-	"display name" "House Sioeora (Successor)"
+	"display name" "Calivon Zoo Pavilion Sioeora (Calivon, off-limits)"
 
 government "Incipias Civilian"
-	"display name" "Tandoga"
+	"display name" "Olix"
 
 government "Korath"
-	"display name" "Tzenketh"
+	economy "state-controlled"
+		price multiplier 1.3
+
+government "Korath"
+	"display name" "Janisi"
 
 government "Korath (Civilian)"
-	"display name" "Tzenketh Civilian"
+	"display name" "Janisi Civilian"
 
 government "Korath Nanobots"
-	"display name" "Tzenketh Nanobots"
+	"display name" "Janisi Nanobots"
 
-government "Lunarium"
-	"display name" "Lunarium"
+government "Olix"
+	"display name" "Olix"
 
 government "Lunarium (Hidden)"
-	"display name" "Lunarium"
+	"display name" "Olix"
 
 government "New Houses"
-	"display name" "Successor Houses"
+	"display name" "Calivon (Off-Limits)"
 
 government "Old Houses"
-	"display name" "Successor Houses"
+	"display name" "Calivon (Off-Limits)"
 
 government "People's Houses"
-	"display name" "Successor Houses"
+	"display name" "Calivon (Off-Limits)"
 
 government "People's Houses (Hostile)"
-	"display name" "Successor Houses (Hostile)"
+	"display name" "Calivon (Off-Limits, Hostile)"
 
 government "Predecessor"
-	"display name" "Successor Houses"
+	"display name" "Calivon (Off-Limits)"
 
 government "Pug"
-	"display name" "Kael"
+	economy "market"
+
+government "Pug"
+	"display name" "Olix Traders"
 
 government "Pug (Wanderer)"
-	"display name" "Kael"
+	"display name" "Olix Traders"
 
 government "Rulei"
-	"display name" "Silurians"
+	economy "market"
+
+government "Rulei"
+	"display name" "Dakeeli"
 
 government "Sheragi"
-	"display name" "Goth"
+	economy "market"
 
-government "Silent Ones"
-	"display name" "Silent Ones"
+government "Sheragi"
+	"display name" "Chak'tal"
+	"friendly hail" "friendly chak'tal navy"
+	"hostile hail" "hostile chak'tal navy"
+
 
 government "Successor"
-	"display name" "Successor Houses"
+	economy "market"
+
+government "Successor"
+	"display name" "Calivon (Off-Limits)"
 
 government "Syndicate"
-	"display name" "Orion Syndicate"
+	"display name" "Raider Clans"
 
 government "Syndicate (Extremist)"
-	"display name" "Orion Syndicate"
+	"display name" "Raider Clans (Extremists)"
 
 government "Incipias"
-	"display name" "Tandoga"
+	economy "market"
+
+government "Incipias"
+	"display name" "Olix"
 
 government "Vyrmeid"
-	"display name" "Bender"
+	economy "state-controlled"
+		price multiplier 1.2
+
+government "Vyrmeid"
+	"display name" "Bruidian Engineers"

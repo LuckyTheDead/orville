@@ -56,16 +56,16 @@ ship "Rano'erek"
 		"Scram Drive"
 		"Jump Drive"
 		
-	turret 0 -153 "Grab-Strike Turret"
-	turret -37.5 -152.5 "Digger Mining Turret"
-	turret 37.5 -152.5 "Grab-Strike Turret"
+	turret 0 -76.5 "Grab-Strike Turret"
+	turret -18.75 -76.25 "Digger Mining Turret"
+	turret 18.75 -76.25 "Grab-Strike Turret"
 	turret -45 -27.5 "Warder Anti-Missile"
 	turret 45 -27.5 "Digger Mining Turret"
-	turret -85.5 128 "Digger Mining Turret"
-	turret 85.5 128 "Banisher Grav-Turret"
-	engine 0 179
-	engine -32 164 .7
-	engine 32 164 .7
+	turret -39 59 "Digger Mining Turret"
+	turret 48 62 "Banisher Grav-Turret"
+	engine 0 140
+	engine -16 111 .7
+	engine 16 115 .7
 	"reverse engine" -116 -68
 		zoom 0.6
 	"reverse engine" 116 -68
@@ -93,7 +93,7 @@ ship "Rano'erek"
 	explode "huge explosion" 15
 	"final explode" "final explosion large"
 	description "Rano'erek is a Utility of the Tzenketh, and the Tzenketh have been flying it for longer than the Union has been keeping records."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 ship "Palavret"
@@ -141,8 +141,8 @@ ship "Palavret"
 		"Bow Drive (Meteor Class)"
 		"Jump Drive"
 	
-	engine -20 127
-	engine 20 127
+	engine -5 35
+	engine 5 34
 	"reverse engine" -9 -154
 		zoom 0.7
 	"reverse engine" 9 -154
@@ -151,12 +151,12 @@ ship "Palavret"
 		angle 60
 	gun -32.5 -1 "Firelight Missile Bank"
 		angle 300
-	turret -10 -143 "Grab-Strike Turret"
-	turret 10 -143 "Grab-Strike Turret"
-	turret -36 -141 "Grab-Strike Turret"
-	turret 36 -141 "Grab-Strike Turret"
-	turret 0 41 "Banisher Grav-Turret"
-	turret 0 94 "Warder Anti-Missile"
+	turret -1 -39 "Grab-Strike Turret"
+	turret 1 -39 "Grab-Strike Turret"
+	turret 0 -39 "Grab-Strike Turret"
+	turret 0 -38 "Grab-Strike Turret"
+	turret 0 20.5 "Banisher Grav-Turret"
+	turret 0 39 "Warder Anti-Missile"
 	bay "Fighter" -80 151 back
 		"launch effect" "korath internal"
 	bay "Fighter" 80 151 back
@@ -168,7 +168,7 @@ ship "Palavret"
 	explode "huge explosion" 10
 	"final explode" "final explosion large"
 	description "Palavret is a Utility of the Tzenketh, and the Tzenketh have been flying it for longer than the Union has been keeping records."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 
 ship "Tubfalet"
@@ -217,11 +217,11 @@ ship "Tubfalet"
 		"Steering (Planetary Class)"
 		"Jump Drive"
 	
-	engine -20 132
+	engine 0 56
 		over
-	engine 20 132
+	engine 1 56
 		over
-	engine 0 142
+	engine 0 56
 		over
 	"reverse engine" -9 -154
 		zoom 0.7
@@ -259,17 +259,17 @@ ship "Tubfalet"
 		zoom 0.3
 		angle -38
 		left
-	gun -45 -150 "Fire-Lance"
-	gun 32.5 -1 "Firelight Missile Bank"
+	gun -1 -56 "Fire-Lance"
+	gun 16.25 -0.5 "Firelight Missile Bank"
 		angle 60
-	gun -32.5 -1 "Firelight Missile Bank"
+	gun -16.25 -0.5 "Firelight Missile Bank"
 		angle 300
-	turret -10 -143 "Grab-Strike Turret"
-	turret 10 -143 "Grab-Strike Turret"
-	turret -36 -141 "Grab-Strike Turret"
-	turret 36 -141 "Grab-Strike Turret"
+	turret 1 -57 "Grab-Strike Turret"
+	turret 0 -56 "Grab-Strike Turret"
+	turret -1 -55 "Grab-Strike Turret"
+	turret 1 -56 "Grab-Strike Turret"
 	turret 0 41 "Banisher Grav-Turret"
-	turret 0 94 "Warder Anti-Missile"
+	turret 0 47 "Warder Anti-Missile"
 	bay "Fighter" -80 151 back
 		"launch effect" "korath internal"
 	bay "Fighter" 80 151 back
@@ -283,7 +283,7 @@ ship "Tubfalet"
 	explode "huge explosion" 10
 	"final explode" "final explosion large"
 	description "Tubfalet is a Utility of the Tzenketh, and the Tzenketh have been flying it for longer than the Union has been keeping records."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 
 
 ship "'nra'ret"
@@ -330,9 +330,9 @@ ship "'nra'ret"
 		"Thruster (Planetary Class)"
 		"Jump Drive"
 
-	engine -29 96
-	engine 29 96
-	engine 0 90 0.9
+	engine -24 62
+	engine 26 62
+	engine -20 62 0.9
 	gun -28 -133.5 "Fire-Lance"
 	gun 28 -133.5 "Fire-Lance"
 	gun -48.5 -85.5 "Firelight Missile Bank"
@@ -357,7 +357,7 @@ ship "'nra'ret"
 	explode "huge explosion" 15
 	"final explode" "final explosion large"
 	description "'nra'ret is a Heavy Warship of the Tzenketh, and the Tzenketh have been flying it for longer than the Union has been keeping records."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 
 ship "'olofez"
@@ -393,12 +393,12 @@ ship "'olofez"
 		"Thruster (Asteroid Class)"
 		"Steering (Asteroid Class)"
 	
-	engine -13 23
-	engine 13 23
+	engine -7 13
+	engine 6 19
 	gun 0 -28 "Fire-Lance"
 	explode "tiny explosion" 20
 	description "'olofez is a Fighter of the Tzenketh, and the Tzenketh have been flying it for longer than the Union has been keeping records."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 
 ship "Kas'ik Tek 7"
@@ -434,13 +434,13 @@ ship "Kas'ik Tek 7"
 		"Generator (Candle Class)"
 		"Small Heat Shunt"
 		"Engine (Meteor Class)"
-	engine 0 22.5
-	engine -8.5 25
-	engine 8.5 25
+	engine 0 35
+	engine -4 36
+	engine 4 35
 	explode "tiny explosion" 9
 	explode "small explosion" 6
 	description "Kas'ik Tek 7 is a Drone of the Tzenketh, and the Tzenketh have been flying it for longer than the Union has been keeping records."
-	description "\tThe previous owner left it behind, which is the sort of testimony that should tell you something."
+	description "	The previous owner left it behind, which is the sort of testimony that should tell you something."
 
 
 ship "Rai'alorej"
@@ -494,14 +494,14 @@ ship "Rai'alorej"
 		zoom 0.8
 	"reverse engine" 79 -186
 		zoom 0.8
-	engine -101 196
+	engine -14 28
 		zoom 0.9
-	engine 101 196
+	engine 12 26
 		zoom 0.9
-	engine -60 190 0.8
-	engine 60 190 0.8
-	engine -29 212
-	engine 29 212
+	engine -12 36 0.8
+	engine 10 38 0.8
+	engine -6 50
+	engine 6 50
 	gun -81.5 58 "Firelight Missile Bank"
 		angle 270
 	turret -96.5 -129.5 "Langrage Hyper-Heaver"
@@ -522,7 +522,7 @@ ship "Rai'alorej"
 	explode "huge explosion" 50
 	"final explode" "final explosion large"
 	description "Rai'alorej is a Utility of the Tzenketh, and the Tzenketh have been flying it for longer than the Union has been keeping records."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 ship "Ikatila'ej"
@@ -573,15 +573,15 @@ ship "Ikatila'ej"
 		zoom 0.8
 	"reverse engine" 105 -190.5
 		zoom 0.8
-	engine -84 231.5
+	engine -14 46
 		zoom 0.8
-	engine 84 231.5
+	engine 14 40
 		zoom 0.8
-	engine -61 262.5
-	engine 61 262.5
-	engine -27 249.5
+	engine -12 52
+	engine 12 48
+	engine -6 66
 		zoom 0.8
-	engine 27 249.5
+	engine 6 62
 		zoom 0.8
 	gun 0 -190 "Microbot Grinder"
 	turret 89 -168 "Grab-Strike Turret"
@@ -599,7 +599,7 @@ ship "Ikatila'ej"
 	explode "huge explosion" 25
 	"final explode" "final explosion large"
 	description "Ikatila'ej is a Superheavy of the Tzenketh, and the Tzenketh have been flying it for longer than the Union has been keeping records."
-	description "\tThe rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
+	description "	The rating plate is in a language the dockyard does not read, and nobody has offered to translate it."
 
 
 ship "Lor'kas Ik 577"
@@ -645,25 +645,25 @@ ship "Lor'kas Ik 577"
 		"Steering (Planetary Class)"
 		"Scram Drive"
 	
-	engine -37 333 .8
-	engine 0 333 .8
-	engine 37 333 .8
+	engine -5 46 .8
+	engine 0 48 .8
+	engine 5 45 .8
 	"reverse engine" -19 -303 0.5
 		over
 	"reverse engine" 0 -303 0.5
 		over
 	"reverse engine" 19 -303 0.5
 		over
-	gun -47 -244 "Expeller Grav-Ray"
-	gun 47 -244 "Expeller Grav-Ray"
-	turret -73 -159 "Warder Anti-Missile"
-	turret 73 -159 "Grab-Strike Turret"
-	turret -56 -137 "Warder Anti-Missile"
-	turret 56 -137 "Warder Anti-Missile"
-	turret -58 -6 "Banisher Grav-Turret"
-	turret 58 -6 "Banisher Grav-Turret"
-	turret -58 25 "Grab-Strike Turret"
-	turret 58 25 "Warder Anti-Missile"
+	gun -1 -48 "Expeller Grav-Ray"
+	gun 0 -48 "Expeller Grav-Ray"
+	turret -1 -47 "Warder Anti-Missile"
+	turret 2 -46 "Grab-Strike Turret"
+	turret 0 -47 "Warder Anti-Missile"
+	turret 1 -47 "Warder Anti-Missile"
+	turret -20 -3 "Banisher Grav-Turret"
+	turret 20 -3 "Banisher Grav-Turret"
+	turret -20 9 "Grab-Strike Turret"
+	turret 19 12 "Warder Anti-Missile"
 	bay "Fighter" -72 294 back
 		"launch effect" "korath internal"
 	bay "Fighter" 0 294 back
@@ -728,34 +728,34 @@ ship "Ra'gru Ik 618"
 		"Steering (Stellar Class)"
 		"Jump Drive"
 	
-	engine -37 333 .7
-	engine 0 333 .7
-	engine 37 333 .7
-	engine -55 323 .4
-	engine 55 323 .4
+	engine -14 124 .7
+	engine 0 140 .7
+	engine 12 106 .7
+	engine -20 115 .4
+	engine 19 113 .4
 	"reverse engine" -19 -303 0.5
 		over
 	"reverse engine" 0 -303 0.5
 		over
 	"reverse engine" 19 -303 0.5
 		over
-	gun -75 -112 "Fire-Lance"
-	gun 75 -112 "Fire-Lance"
+	gun -37.5 -56 "Fire-Lance"
+	gun 37.5 -56 "Fire-Lance"
 	gun 0 -112 "Fire-Lance"
-	gun 42 90 "Firelight Missile Bank"
+	gun 21 45 "Firelight Missile Bank"
 		angle 110
-	gun -42 90 "Firelight Missile Bank"
+	gun -21 45 "Firelight Missile Bank"
 		angle 250
-	turret -56 -254 "Warder Anti-Missile"
-	turret 56 -254 "Banisher Grav-Turret"
-	turret -73.5 -221 "Korath Inferno"
-	turret 73.5 -221 "Korath Inferno"
-	turret -56 -186.5 "Grab-Strike Turret"
-	turret 56 -186.5 "Grab-Strike Turret"
-	turret -83 163.5 "Blaze-Pike Turret"
-	turret 83 163.5 "Blaze-Pike Turret"
-	turret -68 195 "Banisher Grav-Turret"
-	turret 68 195 "Warder Anti-Missile"
+	turret -16 -121 "Warder Anti-Missile"
+	turret 14 -122 "Banisher Grav-Turret"
+	turret -51 -111 "Korath Inferno"
+	turret 50 -113 "Korath Inferno"
+	turret -22 -93 "Grab-Strike Turret"
+	turret 21 -90 "Grab-Strike Turret"
+	turret -33 80 "Blaze-Pike Turret"
+	turret 47 81 "Blaze-Pike Turret"
+	turret -28 97 "Banisher Grav-Turret"
+	turret 25 97 "Warder Anti-Missile"
 	explode "tiny explosion" 30
 	explode "small explosion" 45
 	explode "medium explosion" 50
@@ -807,9 +807,9 @@ ship "Kas'lor Ik 582"
 		"Steering (Planetary Class)"
 		"Scram Drive"
 	
-	engine -37 333 .8
-	engine 0 333 .8
-	engine 37 333 .8
+	engine -3 31 .8
+	engine 0 32 .8
+	engine 3 29 .8
 	"reverse engine" -19 -303 0.5
 		over
 	"reverse engine" 0 -303 0.5
@@ -822,14 +822,14 @@ ship "Kas'lor Ik 582"
 		"launch effect" "korath internal"
 	bay "Fighter" 70 51 back
 		"launch effect" "korath internal"
-	turret -52.5 -80.5 "Banisher Grav-Turret"
-	turret 52.5 -80.5 "Warder Anti-Missile"
-	turret -57 -50.5 "Warder Anti-Missile"
-	turret 57.5 -50.5 "Banisher Grav-Turret"
-	turret -56.5 55 "Langrage Hyper-Heaver"
-	turret 56.5 55 "Langrage Hyper-Heaver"
-	turret -80 283 "Banisher Grav-Turret"
-	turret 80 283 "Warder Anti-Missile"
+	turret -15 -21 "Banisher Grav-Turret"
+	turret 12 -21 "Warder Anti-Missile"
+	turret -20 -17 "Warder Anti-Missile"
+	turret 18 -17 "Banisher Grav-Turret"
+	turret -19 18 "Langrage Hyper-Heaver"
+	turret 19 16 "Langrage Hyper-Heaver"
+	turret -3 32 "Banisher Grav-Turret"
+	turret 3 32 "Warder Anti-Missile"
 	explode "tiny explosion" 30
 	explode "small explosion" 45
 	explode "medium explosion" 50
@@ -884,9 +884,9 @@ ship "Lor'nag Ik 590"
 		"Steering (Planetary Class)"
 		"Scram Drive"
 	
-	engine -37 333 .8
-	engine 0 333 .8
-	engine 37 333 .8
+	engine -3 29 .8
+	engine 0 30 .8
+	engine 3 30 .8
 	"reverse engine" -19 -303 0.5
 		over
 	"reverse engine" 0 -303 0.5
@@ -899,14 +899,14 @@ ship "Lor'nag Ik 590"
 		"launch effect" "korath internal"
 	bay "Fighter" 90 160 back
 		"launch effect" "korath internal"
-	gun -45 -253 "Digger Mining Beam"
-	gun 45 -253 "Digger Mining Beam"
-	turret -77 -116.5 "Grab-Strike Turret"
-	turret 77 -116.5 "Warder Anti-Missile"
-	turret -87 -83 "Banisher Grav-Turret"
-	turret 87 -83 "Banisher Grav-Turret"
-	turret -51 276.5 "Warder Anti-Missile"
-	turret 51 276.5 "Banisher Grav-Turret"
+	gun -1 -30 "Digger Mining Beam"
+	gun 1 -30 "Digger Mining Beam"
+	turret -8 -27 "Grab-Strike Turret"
+	turret 11 -25 "Warder Anti-Missile"
+	turret -16 -19 "Banisher Grav-Turret"
+	turret 13 -23 "Banisher Grav-Turret"
+	turret -2 30 "Warder Anti-Missile"
+	turret 3 30 "Banisher Grav-Turret"
 	explode "tiny explosion" 30
 	explode "small explosion" 45
 	explode "medium explosion" 50
@@ -960,12 +960,12 @@ ship "Ra'at Ik 621"
 		"Steering (Stellar Class)"
 		"Jump Drive"
 	
-	engine -42 343 .6
-	engine -22 343 .6
-	engine -22 343 .6
-	engine 22 343 .6
-	engine 22 343 .6
-	engine 42 343 .6
+	engine -4 32 .6
+	engine -2 34 .6
+	engine -2 34 .6
+	engine 2 35 .6
+	engine 2 35 .6
+	engine 4 35 .6
 	"reverse engine" -16 -336 0.9
 	"reverse engine" 16 -336 0.9
 	bay "Fighter" -100 -169
@@ -986,16 +986,16 @@ ship "Ra'at Ik 621"
 		"launch effect" "korath internal"
 	bay "Fighter" 50 303 back
 		"launch effect" "korath internal"
-	gun -71 -209 "Fire-Lance"
-	gun 0 -209 "Fire-Lance"
-	gun 71 -209 "Fire-Lance"
-	turret -52 -295 "Grab-Strike Turret"
-	turret 52 -295 "Warder Anti-Missile"
-	turret -104 -13 "Banisher Grav-Turret"
+	gun 5 -37 "Fire-Lance"
+	gun 6 -37 "Fire-Lance"
+	gun 7 -37 "Fire-Lance"
+	turret 4 -36 "Grab-Strike Turret"
+	turret 6 -36 "Warder Anti-Missile"
+	turret -24 -7 "Banisher Grav-Turret"
 	turret 0 -13 "Grab-Strike Turret"
-	turret 104 -13 "Grab-Strike Turret"
-	turret -80.5 191.5 "Warder Anti-Missile"
-	turret 80.5 191.5 "Banisher Grav-Turret"
+	turret 24 -5 "Grab-Strike Turret"
+	turret 0 36 "Warder Anti-Missile"
+	turret 5 35 "Banisher Grav-Turret"
 	explode "tiny explosion" 30
 	explode "small explosion" 45
 	explode "medium explosion" 50
@@ -1051,19 +1051,19 @@ ship "Kasichara A'awoj"
 		"Steering (Planetary Class)"
 		"Scram Drive"
 	
-	engine -37 343 .8
-	engine 0 343 .8
-	engine 37 343 .8
+	engine -10 88 .8
+	engine 0 94 .8
+	engine 9 86 .8
 	"reverse engine" -16 -336 0.9
 	"reverse engine" 16 -336 0.9
-	turret -78 -233.5 "Banisher Grav-Turret"
-	turret 78 -233.5 "Warder Anti-Missile"
-	turret -78 9.5 "Grab-Strike Turret"
-	turret 78 9.5 "Grab-Strike Turret"
-	turret -73.5 41 "Banisher Grav-Turret"
-	turret 73.5 41 "Warder Anti-Missile"
-	turret -78 231.5 "Warder Anti-Missile"
-	turret 78 231.5 "Banisher Grav-Turret"
+	turret -32 -92 "Banisher Grav-Turret"
+	turret 31 -92 "Warder Anti-Missile"
+	turret -41 8 "Grab-Strike Turret"
+	turret 41 8 "Grab-Strike Turret"
+	turret -36.75 20.5 "Banisher Grav-Turret"
+	turret 36.75 20.5 "Warder Anti-Missile"
+	turret -8 91 "Warder Anti-Missile"
+	turret 7 90 "Banisher Grav-Turret"
 	explode "tiny explosion" 30
 	explode "small explosion" 45
 	explode "medium explosion" 50
@@ -1071,7 +1071,7 @@ ship "Kasichara A'awoj"
 	explode "huge explosion" 50
 	"final explode" "final explosion large"
 	description "Kasichara A'awoj is a Space Liner of the Tzenketh, and the Tzenketh have been flying it for longer than the Union has been keeping records."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 
 ship "Korsmanath A'awoj"
@@ -1169,23 +1169,23 @@ ship "Korsmanath A'awoj"
 	"steering engine" 135.5 444
 		zoom 1.2
 		left
-	engine 0 481.5
+	engine 0 44
 		zoom 1.7
-	engine -135.5 444
+	engine -12 44
 		zoom 1.6
-	engine 135.5 444
+	engine 12 44
 		zoom 1.6
-	engine -88.5 430.5
+	engine -10 46
 		zoom 0.7
-	engine 88.5 430.5
+	engine 10 46
 		zoom 0.7
-	engine -77 436
+	engine -8 50
 		zoom 0.7
-	engine 77 436
+	engine 8 48
 		zoom 0.7
-	engine -46 454.5
+	engine -6 50
 		zoom 0.8
-	engine 46 454.5
+	engine 6 50
 		zoom 0.8
 	turret -19.5 -438.5 "Banisher Grav-Turret"
 	turret 19.5 -438.5 "Warder Anti-Missile"
@@ -1308,7 +1308,7 @@ ship "Korsmanath A'awoj"
 	explode "huge explosion" 50
 	"final explode" "final explosion large"
 	description "Korsmanath A'awoj is a Superheavy of the Tzenketh, and the Tzenketh have been flying it for longer than the Union has been keeping records."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 
 
@@ -1355,8 +1355,8 @@ ship "Echo-Galleon"
 
 	"reverse engine" -31 -290
 	"reverse engine" 31 -290
-	engine -69 230
-	engine 69 230
+	engine -18 60
+	engine 16 58
 	turret 0 -166 "Grab-Strike Turret"
 	turret -41 -69 "Grab-Strike Turret"
 	turret 41 -69 "Warder Anti-Missile"
@@ -1419,10 +1419,10 @@ ship "Arch-Carrack"
 		"Gaktem GP Hybrid Steering"
 		"Scram Drive"
 
-	engine 19.5 189.5
-	engine -19.5 189.5
-	engine 46 170 0.7
-	engine -46 170 0.7
+	engine 12 62
+	engine -10 64
+	engine 22 52 0.7
+	engine -20 54 0.7
 	"reverse engine" 14.5 -187.5
 	"reverse engine" -14.5 -187.5
 	turret 0 -119.5 "Warder Anti-Missile"
@@ -1482,8 +1482,8 @@ ship "Charm-Shallop"
 		"Gaktem GP Hybrid Steering"
 		"Scram Drive"
 
-	engine -17.5 139.5
-	engine 17.5 139.5
+	engine -18 148
+	engine 18 144
 	turret 0 -35 "Warder Anti-Missile"
 	turret 0 97 "Banisher Grav-Turret"
 	gun 0 -118 "Digger Mining Beam"
@@ -1544,20 +1544,20 @@ ship "Kar Ik Vot 349"
 		"Steering (Stellar Class)"
 		Hyperdrive
 	
-	engine -24 237
-	engine 24 237
-	gun -8 -212 "Korath Detainer"
-	gun 8 -212 "Korath Detainer"
-	gun -16 -158 "Piercer Missile Launcher"
-	gun 16 -158 "Piercer Missile Launcher"
-	turret -37 -150 "Thermal Repeater Turret"
-	turret 37 -150 "Thermal Repeater Turret"
-	turret -38 -132 "Thermal Repeater Turret"
-	turret 38 -132 "Thermal Repeater Turret"
-	turret -40 -111 "Thermal Repeater Turret"
-	turret 40 -111 "Thermal Repeater Turret"
-	turret -102 188 "Warder Anti-Missile"
-	turret 102 188 "Warder Anti-Missile"
+	engine -8 81
+	engine 8 76
+	gun -4 -91 "Korath Detainer"
+	gun 1 -91 "Korath Detainer"
+	gun -8 -79 "Piercer Missile Launcher"
+	gun 8 -79 "Piercer Missile Launcher"
+	turret -16 -75 "Thermal Repeater Turret"
+	turret 13 -75 "Thermal Repeater Turret"
+	turret -19 -66 "Thermal Repeater Turret"
+	turret 15 -64 "Thermal Repeater Turret"
+	turret -20 -55.5 "Thermal Repeater Turret"
+	turret 15 -56 "Thermal Repeater Turret"
+	turret -28 86 "Warder Anti-Missile"
+	turret 25 86 "Warder Anti-Missile"
 	explode "tiny explosion" 120
 	explode "small explosion" 60
 	explode "medium explosion" 70
@@ -1610,15 +1610,15 @@ ship "Tek Far 71 - Lek"
 		"Steering (Lunar Class)"
 		"Hyperdrive"
 	
-	engine -9 219
-	engine 9 219
-	gun 10 -180 "Korath Detainer"
-	gun 10 -180 "Piercer Missile Launcher"
-	gun 10 -180 "Piercer Missile Launcher"
-	turret -10 -85 "Warder Anti-Missile"
+	engine -3 99
+	engine 3 99
+	gun 16 -90 "Korath Detainer"
+	gun 17 -91 "Piercer Missile Launcher"
+	gun 17 -90 "Piercer Missile Launcher"
+	turret -5 -42.5 "Warder Anti-Missile"
 	turret -13 -61
 	turret -14 -38 "Banisher Grav-Turret"
-	turret 14 177 "Warder Anti-Missile"
+	turret 7 88.5 "Warder Anti-Missile"
 	bay "Drone" 20.5 -65 over
 		"launch effect" "korath external"
 	bay "Drone" 44.5 -40 over
@@ -1691,17 +1691,17 @@ ship "Tek Far 78 - Osk"
 		"Steering (Planetary Class)"
 		Hyperdrive
 	
-	engine -9 245
-	engine 9 245
-	gun 0 -239 "Korath Detainer"
-	gun 0 -239 "Piercer Missile Launcher"
-	gun -9 -220 "Piercer Missile Launcher"
-	gun -9 -220 "Piercer Missile Launcher"
-	turret 17 -133 "Warder Anti-Missile"
-	turret 19 -110
-	turret 21 -87
+	engine -2 48
+	engine 2 60
+	gun 5 -79 "Korath Detainer"
+	gun 4 -78 "Piercer Missile Launcher"
+	gun 5 -78 "Piercer Missile Launcher"
+	gun 6 -78 "Piercer Missile Launcher"
+	turret 16 -68 "Warder Anti-Missile"
+	turret 8 -46
+	turret 10.5 -43.5
 	turret 23 -64 "Banisher Grav-Turret"
-	turret 38 145 "Warder Anti-Missile"
+	turret 12 72 "Warder Anti-Missile"
 	bay "Fighter" -18.5 -163 over
 		"launch effect" "korath external"
 	bay "Fighter" -43.5 -103.5 over
@@ -1770,13 +1770,13 @@ ship "Tek Far 109"
 		"Steering (Planetary Class)"
 		Hyperdrive
 	
-	engine -9 205
-	engine 9 205
-	gun 0 -214 "Korath Detainer"
-	gun -14 -206 "Piercer Missile Launcher"
-	gun 14 -206 "Piercer Missile Launcher"
-	turret -89 32
-	turret 89 32
+	engine -21 98
+	engine 21 98
+	gun 0 -99 "Korath Detainer"
+	gun -6 -99 "Piercer Missile Launcher"
+	gun 4 -99 "Piercer Missile Launcher"
+	turret -44.5 16
+	turret 44.5 16
 	bay "Drone" 38.5 -115.5 over
 		"launch effect" "korath external"
 	bay "Drone" 25 -50.5 over
@@ -1858,13 +1858,13 @@ ship "Met Par Tek 53"
 		"Steering (Planetary Class)"
 		"Hyperdrive"
 	
-	engine -24 132
-	engine 24 132
+	engine -12 69
+	engine 12 68
 	gun 0 -92 "Thermal Repeater"
 	gun -10 -65 "Thermal Repeater"
 	gun 10 -65 "Thermal Repeater"
-	turret -36 -45 "Thermal Repeater Turret"
-	turret 36 -45 "Thermal Repeater Turret"
+	turret -18 -22.5 "Thermal Repeater Turret"
+	turret 18 -22.5 "Thermal Repeater Turret"
 	turret -38 -28 "Thermal Repeater Turret"
 	turret 38 -28 "Thermal Repeater Turret"
 	turret -40 -8 "Thermal Repeater Turret"
@@ -1910,13 +1910,13 @@ ship "Far Lek 14"
 		"Thruster (Asteroid Class)"
 		"Steering (Asteroid Class)"
 		
-	engine -2 28
-	engine 8 28
+	engine -1 39
+	engine 4 35
 	gun 0 -30
 	explode "tiny explosion" 20
 	explode "small explosion" 10
 	description "Far Lek 14 is a Drone of the Tzenketh, and the Tzenketh have been flying it for longer than the Union has been keeping records."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
 
 
 ship "Far Osk 27"
@@ -1951,14 +1951,14 @@ ship "Far Osk 27"
 		"Thruster (Asteroid Class)"
 		"Steering (Asteroid Class)"
 		
-	engine -4 37
-	engine 4 37
+	engine -2 81
+	engine 2 81
 	gun 7 -15
 	gun 13 -8
 	explode "tiny explosion" 25
 	explode "small explosion" 15
 	description "Far Osk 27 is a Fighter of the Tzenketh, and the Tzenketh have been flying it for longer than the Union has been keeping records."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 
 
 
@@ -2000,9 +2000,9 @@ ship "Model 8"
 		"Steering (Lunar Class)"
 		Hyperdrive
 	
-	engine -11 49
-	engine 11 49
-	gun 9 -36 "Husk-Slice"
+	engine -6 36
+	engine 5 34
+	gun 4.5 -18 "Husk-Slice"
 	gun -11 -15
 	explode "tiny explosion" 30
 	explode "small explosion" 10
@@ -2052,11 +2052,11 @@ ship "Model 16"
 		"Steering (Lunar Class)"
 		Hyperdrive
 	
-	engine -10 99
-	engine 10 99
-	gun 0 -99 "Cluster Mine Layer"
+	engine -5 64
+	engine 5 65
+	gun 0 -49.5 "Cluster Mine Layer"
 	turret -18 -31 "Shield Disruptor Turret"
-	turret 19 49 "Husk-Slice Turret"
+	turret 9.5 24.5 "Husk-Slice Turret"
 	explode "tiny explosion" 60
 	explode "small explosion" 40
 	explode "medium explosion" 30
@@ -2107,8 +2107,8 @@ ship "Model 32"
 		"Steering (Lunar Class)"
 		Hyperdrive
 
-	engine -10 128
-	engine 10 128
+	engine 0 96
+	engine 0 96
 	gun 0 -129 "Cluster Mine Layer"
 	turret 32 -24 "Shield Disruptor Turret"
 	turret -31 -9 "Husk-Slice Turret"
@@ -2164,13 +2164,13 @@ ship "Model 64"
 		"Steering (Planetary Class)"
 		Hyperdrive
 	
-	engine -19 159
-	engine 19 159
-	gun 0 -159 "Cluster Mine Layer"
-	turret 20 -74 "Husk-Slice Turret"
-	turret -35 -69 "Shield Disruptor Turret"
-	turret -29 71 "Husk-Slice Turret"
-	turret 34 77 "Shield Disruptor Turret"
+	engine -3 25
+	engine 3 25
+	gun -2 -27 "Cluster Mine Layer"
+	turret 6 -26 "Husk-Slice Turret"
+	turret -13 -24 "Shield Disruptor Turret"
+	turret -9 24 "Husk-Slice Turret"
+	turret 3 25 "Shield Disruptor Turret"
 	explode "tiny explosion" 100
 	explode "small explosion" 70
 	explode "medium explosion" 50
@@ -2221,8 +2221,8 @@ ship "Model 128"
 		"Steering (Asteroid Class)"
 		Hyperdrive
 
-	engine -14 178
-	engine 14 178
+	engine -6 66
+	engine 4 64
 	gun -11 -166 "Cluster Mine Layer"
 	gun 11 -166 "Cluster Mine Layer"
 	turret 29 -83 "Husk-Slice Turret"
@@ -2281,8 +2281,8 @@ ship "Model 256"
 		"Steering (Comet Class)"
 		Hyperdrive
 
-	engine -60 147
-	engine 60 147
+	engine -54 138
+	engine 52 136
 	gun -22 -148 "Cluster Mine Layer"
 	gun 22 -148 "Cluster Mine Layer"
 	turret 36 -85 "Shield Disruptor Turret"
@@ -2344,8 +2344,8 @@ ship "Model 512"
 		"Steering (Planetary Class)"
 		Hyperdrive
 
-	engine -145 97
-	engine 145 97
+	engine -20 48
+	engine 104 78
 	gun -22 -143 "Cluster Mine Layer"
 	gun 22 -143 "Cluster Mine Layer"
 	turret -23 -134 "Husk-Slice Turret"

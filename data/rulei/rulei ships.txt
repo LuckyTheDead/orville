@@ -70,14 +70,14 @@ ship "vyu-Ir"
 		"Abyssal Composer"
 		"Fate Sealer" 2
 		"Fate Divider" 2
-	engine 0 200
+	engine 0 39
 	"steering engine" 0 200
 	"reverse engine" 0 200
-	gun -73 -9 "Fate Sealer"
-	gun 73 -9 "Fate Sealer"
-	gun -102 -76 "Fate Divider"
-	gun 102 -76 "Fate Divider"
-	gun 0 -90 "Abyssal Composer"
+	gun -24 -2 "Fate Sealer"
+	gun 25 -3 "Fate Sealer"
+	gun -17 -20 "Fate Divider"
+	gun 19 -17 "Fate Divider"
+	gun 0 -40 "Abyssal Composer"
 	explode "huge explosion" 15
 	explode "large explosion" 50
 	explode "medium explosion" 70

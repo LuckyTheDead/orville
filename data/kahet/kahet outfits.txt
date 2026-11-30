@@ -282,7 +282,7 @@ outfit "Ka'het EMP Deployer"
 		"hit force" 135
 		"missile strength" 80
 	description "This is Kaylon equipment, built by the Kaylon for a purpose the Union has not yet been told."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -397,7 +397,7 @@ outfit "Ka'het Grand Restorer"
 	"energy consumption" 10.62
 	"depleted shield delay" 350
 	description "This is Kaylon equipment, built by the Kaylon for a purpose the Union has not yet been told."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 # Power:
 

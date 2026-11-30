@@ -122,7 +122,7 @@ outfit "Finisher Pod"
 		"missile strength" 50
 		"submunition" "Active Finisher" 1
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -166,7 +166,7 @@ outfit "Finisher Maegrolain"
 		"missile strength" 50
 		"submunition" "Active Finisher" 1
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tIt is heavier than the specification claims, and everyone involved has agreed not to mention it."
+	description "	It is heavier than the specification claims, and everyone involved has agreed not to mention it."
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -215,7 +215,7 @@ outfit "Finisher Torpedo"
 	"mass" .5
 	"finisher capacity" -1
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
 
 effect "finisher sparks"
 	sprite "effect/finisher sparks"
@@ -475,7 +475,7 @@ outfit "MCS Extractor"
 		"minable damage" 8.2
 		"prospecting" 9
 	description "This is Xelayan equipment, built for the high gravity of a Xelayan homeworld and heavier than it looks."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 effect "drilling"
 	sprite effect/smoke

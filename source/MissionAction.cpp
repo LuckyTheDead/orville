@@ -225,8 +225,10 @@ bool MissionAction::CanBeDone(const PlayerInfo &player, bool isFailed,
 {
 	if(isFailed && !runsWhenFailed && trigger != "fail")
 		return false;
-	if(player.Accounts().Credits() < -Payment())
-		return false;
+	// A negative payment is settled by GameAction::Do against the issuing
+	// government's exchange resource; it no longer blocks the action here,
+	// because the exchange balance is not a credit balance and a shortfall
+	// simply means the charge is not collected.
 
 	const Ship *flagship = player.Flagship();
 	for(auto &&it : action.Outfits())
@@ -256,7 +258,7 @@ bool MissionAction::CanBeDone(const PlayerInfo &player, bool isFailed,
 	{
 		// Maps are not normal outfits; they represent the player's spatial awareness.
 		int mapSize = it.first->Get("map");
-		if(mapSize > 0)
+		if(mapSize != 0)
 		{
 			bool needsUnmapped = it.second == 0;
 			// This action can't be done if it requires an unmapped region, but the region is

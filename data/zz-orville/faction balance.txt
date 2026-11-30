@@ -1,0 +1,434 @@
+# Orville Endless Sky Mod - faction balance pass
+#
+# Per-faction power tiers. Ship blocks merge individual attributes over the
+# stock hulls; weapon blocks merge individual weapon fields over the stock
+# outfits.
+#
+# LOAD ORDER: this file lives in data/zz-orville/ so that it sorts after
+# every stock data directory (data/wanderer, data/successors, ...). Later
+# definitions win per key, so the tiers below override the hull/shields
+# values that data/wanderer/wanderer ships.txt sets for the Retepsian line.
+#
+# Tiers (hull x / shields x), as shown on screen:
+#   Calivon    2.4   / 2.2   -- the only power that out-classes the Union;
+#                              their stewards cull inferior species as stock
+#                              and their hulls carry that arrogance.
+#   Kaylon     2.1   / 2.3   -- a tier above every organic power; the
+#                              Builders' logic, expressed as armour.
+#   Krill      1.0   / 1.05  -- peer of the Union, not its superior. Krill
+#                              doctrine is zeal and numbers, not hull.
+#   Union      1.0   / 1.0   -- the baseline every other tier is read against.
+#   Moclan     0.9   / 0.9   -- fierce but few; Moclus fields a small,
+#                              aggressive corps rather than a line navy.
+#   Crildari   0.85  / 0.8   -- a merchant power that buys its hulls.
+#   Retepsian  0.8   / 0.75  -- the weakest line in the sector, and content
+#                              to be, so long as the Union stands beside it.
+#
+# The Union is the reference: the Krill are its match, the Moclan its
+# brawler, the Kaylon its superior, and the Calivon the thing it is not
+# allowed to fight. Retepsia and Crildari are the clients it protects.
+
+# ======================================================================
+# SHIP STATS BY FACTION
+# ======================================================================
+# ---- Kaylon -------------------------------------------------------
+ship "Behemoth"
+	attributes
+		"hull" 13230
+		"shields" 17480
+		weapon
+			"shield damage" 2240
+			"hull damage" 1120
+
+ship "Berserker"
+	attributes
+		"hull" 1890
+		"shields" 5520
+		weapon
+			"shield damage" 480
+			"hull damage" 240
+
+ship "Skein"
+	attributes
+		"hull" 14070
+		"shields" 7590
+		weapon
+			"shield damage" 1600
+			"hull damage" 800
+
+ship "Splinter"
+	attributes
+		"hull" 3570
+		"shields" 11960
+		weapon
+			"shield damage" 960
+			"hull damage" 480
+
+ship "Surveillance Drone"
+	attributes
+		"hull" 630
+		weapon
+			"shield damage" 48
+			"hull damage" 24
+
+# ---- Union -------------------------------------------------------
+# ---- Krill -------------------------------------------------------
+ship "Arrow"
+	attributes
+		"hull" 400
+		"shields" 2835
+
+ship "Barb"
+	attributes
+		"hull" 200
+		"shields" 1134
+
+ship "Boxwing"
+	attributes
+		"hull" 800
+		"shields" 567
+
+ship "Corvette"
+	attributes
+		"hull" 800
+		"shields" 9639
+
+ship "Cutthroat"
+	attributes
+		"hull" 1000
+		"shields" 4253
+
+ship "Nighthawk"
+	attributes
+		"hull" 1100
+		"shields" 5670
+
+# ---- Moclan -------------------------------------------------------
+ship "Bactrian"
+	attributes
+		"hull" 7740
+		"shields" 15750
+
+ship "Bulwark"
+	attributes
+		"hull" 5850
+		"shields" 7200
+
+ship "Sunder"
+	attributes
+		"hull" 1440
+		"shields" 1080
+
+ship "Valkyrie"
+	attributes
+		"hull" 2520
+		"shields" 4320
+
+# ---- Retepsian -------------------------------------------------------
+ship "Aphid"
+	attributes
+		"hull" 896
+		"shields" 956
+		weapon
+			"shield damage" 255
+			"hull damage" 127.5
+
+ship "Autumn Leaf"
+	attributes
+		"hull" 4736
+		"shields" 10518
+		weapon
+			"shield damage" 680
+			"hull damage" 340
+
+ship "Centipede"
+	attributes
+		"hull" 1536
+		"shields" 3712
+		weapon
+			"shield damage" 510
+			"hull damage" 255
+
+ship "Deep River"
+	attributes
+		"hull" 30400
+		"shields" 9900
+		weapon
+			"shield damage" 2380
+			"hull damage" 1190
+
+ship "Earth Shaper"
+	attributes
+		"hull" 2112
+		weapon
+			"shield damage" 85
+			"hull damage" 127.5
+
+ship "Flycatcher"
+	attributes
+		"hull" 3008
+		weapon
+			"shield damage" 85
+			"hull damage" 127.5
+
+ship "Grasshopper"
+	attributes
+		"hull" 384
+		"shields" 1856
+		weapon
+			"shield damage" 153
+			"hull damage" 306
+
+ship "Strong Wind"
+	attributes
+		"hull" 12544
+		"shields" 16031
+		weapon
+			"shield damage" 1700
+			"hull damage" 850
+
+ship "Summer Leaf"
+	attributes
+		"hull" 4288
+		"shields" 8100
+		weapon
+			"shield damage" 595
+			"hull damage" 297.5
+
+ship "Tempest"
+	attributes
+		"hull" 16576
+		"shields" 23681
+		weapon
+			"shield damage" 2380
+			"hull damage" 1190
+
+# ---- Calivon -------------------------------------------------------
+ship "Leviathan"
+	attributes
+		"hull" 12000
+		"shields" 31680
+		weapon
+			"shield damage" 680
+			"hull damage" 340
+
+ship "Mammoth"
+	attributes
+		"hull" 17760
+		"shields" 13640
+		weapon
+			"shield damage" 1156
+			"hull damage" 578
+
+ship "Manta"
+	attributes
+		"hull" 3600
+		"shields" 12980
+		weapon
+			"shield damage" 680
+			"hull damage" 340
+
+# ---- Crildari -------------------------------------------------------
+ship "Freighter"
+	attributes
+		"hull" 1800
+		"shields" 1700
+		weapon
+			"shield damage" 340
+			"hull damage" 170
+
+ship "Hauler"
+	attributes
+		"hull" 3330
+		"shields" 2125
+		weapon
+			"shield damage" 510
+			"hull damage" 255
+
+ship "Mule"
+	attributes
+		"hull" 3960
+		"shields" 4590
+		weapon
+			"shield damage" 850
+			"hull damage" 425
+
+ship "Scout"
+	attributes
+		"hull" 360
+		"shields" 1700
+		weapon
+			"shield damage" 136
+			"hull damage" 68
+
+ship "Shuttle"
+	attributes
+		"hull" 540
+		"shields" 425
+		weapon
+			"shield damage" 102
+			"hull damage" 51
+
+ship "Star Barge"
+	attributes
+		"hull" 900
+		"shields" 510
+		weapon
+			"shield damage" 136
+			"hull damage" 68
+
+# ======================================================================
+# KAYLON WEAPON REFITS
+# The Kaylon line flies the Korath-pattern arsenal (renamed Kaylon in
+# data/orville/outfits.txt): grav-turrets, fire-lances, repeaters and
+# piercer missiles. Armament and outfit lists replace the inherited ones;
+# fighter bays are untouched.
+# ======================================================================
+ship "Skein"
+	attributes
+		"hull" 14070
+		"shields" 7590
+		"outfit space" 590
+		"weapon capacity" 240
+	gun -14.5 -136 "Fire-Lance"
+	gun 14.5 -136 "Fire-Lance"
+	turret -21.5 -122 "Blaze-Pike Turret"
+	turret 21.5 -122 "Warder Anti-Missile"
+	turret -18.5 136 "Warder Anti-Missile"
+	turret 18.5 136 "Blaze-Pike Turret"
+	outfits
+		"Blaze-Pike Turret" 2
+		"Capybara Reverse Thruster"
+		"D67-TM Shield Generator" 4
+		"Fire-Lance" 2
+		"Greyhound Plasma Thruster"
+		"Hyperdrive"
+		"Impala Plasma Steering"
+		"LP072a Battery Pack"
+		"Laser Rifle" 4
+		"S3 Thermionic"
+		"Tactical Scanner"
+		"Warder Anti-Missile" 2
+
+ship "Berserker"
+	attributes
+		"hull" 1890
+		"shields" 5520
+		"outfit space" 240
+		"weapon capacity" 70
+	gun -20 12 "Thermal Repeater"
+	gun 20 12 "Thermal Repeater"
+	gun -22 5 "Piercer Missile Launcher"
+	gun 22 5 "Piercer Missile Launcher"
+	outfits
+		"D23-QP Shield Generator"
+		"Hyperdrive"
+		"LP072a Battery Pack"
+		"Piercer Missile" 40
+		"Piercer Missile Launcher" 2
+		"Thermal Repeater" 2
+		"X2700 Ion Thruster"
+		"X3200 Ion Steering"
+		"nGVF-CC Fuel Cell"
+
+ship "Splinter"
+	attributes
+		"hull" 3570
+		"shields" 11960
+	gun -6 -46.5 "Fire-Lance"
+	gun 6 -46.5 "Fire-Lance"
+	turret -13 42 "Thermal Repeater Turret"
+	turret 0 9 "Warder Anti-Missile"
+	turret 13 42 "Thermal Repeater Turret"
+	outfits
+		"D67-TM Shield Generator"
+		"Fire-Lance" 2
+		"Hyperdrive"
+		"LP144a Battery Pack"
+		"Laser Rifle"
+		"RT-I Radiothermal"
+		"Small Radar Jammer" 2
+		"Thermal Repeater Turret" 2
+		"Warder Anti-Missile"
+		"Water Coolant System"
+		"X3200 Ion Steering"
+		"X3700 Ion Thruster"
+
+ship "Behemoth"
+	attributes
+		"hull" 13230
+		"shields" 17480
+		"outfit space" 570
+		"weapon capacity" 315
+	gun -23.75 -28.75
+	gun 23.75 -28.75
+	turret -15.5 -25 "Blaze-Pike Turret"
+	turret 15.5 -25 "Warder Anti-Missile"
+	turret -23.75 16.75 "Blaze-Pike Turret"
+	turret 23.75 16.75 "Blaze-Pike Turret"
+	turret -11 33.25 "Warder Anti-Missile"
+	turret 11 33.25 "Blaze-Pike Turret"
+	outfits
+		"Blaze-Pike Turret" 4
+		"D41-HY Shield Generator"
+		"LP144a Battery Pack"
+		"Laser Rifle" 3
+		"NT-200 Nucleovoltaic"
+		"Scram Drive"
+		"Small Radar Jammer"
+		"Warder Anti-Missile" 2
+		"X1100 Ion Reverse Thruster" 2
+		"X3200 Ion Steering"
+		"X3700 Ion Thruster"
+
+# ======================================================================
+# WEAPON DAMAGE BY FACTION
+# Minor-faction arsenals are scaled down; the Union/Krill/Moclan share
+# the human-pattern weapons at stock strength, keeping the three peer
+# powers comparable. Kaylon fires the Korath-pattern set above.
+# ======================================================================
+# ---- Retepsian (x0.8) ----------------------------------------------
+outfit "Sunbeam"
+	weapon
+		"shield damage" 6.12
+		"hull damage" 2.55
+		"heat damage" 10.29
+
+outfit "Dual Sunbeam Turret"
+	weapon
+		"shield damage" 12.24
+		"hull damage" 5.1
+		"heat damage" 20.57
+
+outfit "Sunbeam Turret"
+	weapon
+		"shield damage" 6.12
+		"hull damage" 2.55
+		"heat damage" 10.29
+
+outfit "Thunderhead"
+	weapon
+		"shield damage" 93.5
+		"hull damage" 68
+
+outfit "Pulse Cannon"
+	weapon
+		"shield damage" 38.25
+		"hull damage" 28.9
+
+outfit "Hai Tracker Pod"
+	weapon
+		"shield damage" 170
+		"hull damage" 136
+
+# ---- Calivon (x2.4 apex) ------------------------------------------
+outfit "Proton Fragment"
+	weapon
+		"shield damage" 24.24
+		"hull damage" 20.16
+
+outfit "Torpedo Pod"
+	weapon
+		"shield damage" 1968
+		"hull damage" 1968
+

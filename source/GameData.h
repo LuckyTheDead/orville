@@ -43,6 +43,7 @@ class FormationPattern;
 class Galaxy;
 class GameEvent;
 class Gamerules;
+class GalaxyPolitics;
 class Government;
 class Hazard;
 class ImageSet;
@@ -135,6 +136,10 @@ public:
 	static const Set<FormationPattern> &Formations();
 	static const Set<Galaxy> &Galaxies();
 	static const Set<Government> &Governments();
+	// Mutable access is reserved for the galaxy simulation, which adjusts
+	// inter-faction attitudes at runtime. Everything else should stay const.
+	// (Named separately because static members cannot overload on return type.)
+	static Set<Government> &MutableGovernments();
 	static const Set<Hazard> &Hazards();
 	static const Set<Interface> &Interfaces();
 	static const Set<Message::Category> &MessageCategories();
@@ -147,14 +152,27 @@ public:
 	static const Set<Person> &Persons();
 	static const Set<Phrase> &Phrases();
 	static const Set<Planet> &Planets();
+	// Mutable access, reserved for tooling and tests that need to create or
+	// adjust a planet at runtime.
+	static Set<Planet> &MutablePlanets();
 	static const Set<Shader> &Shaders();
 	static const Set<Ship> &Ships();
 	static const Set<Shop<Ship>> &Shipyards();
 	static const Set<System> &Systems();
+	// Mutable access, used by the daily galaxy simulation when it drifts faction
+	// supply baselines. Everything else should stay const.
+	static Set<System> &MutableSystems();
 	static const Set<Test> &Tests();
 	static const Set<TestData> &TestDataSets();
 	static const Set<Wormhole> &Wormholes();
 	static const Set<Gamerules> &GamerulesPresets();
+	// The galaxy simulation: faction relationships, conflicts and stability.
+	// The preset is the pristine definition from data; GetGalaxy() returns the
+	// live copy that play mutates and that is saved with the player's game.
+	static const Set<GalaxyPolitics> &GalaxyPresets();
+	static GalaxyPolitics &GetGalaxy();
+	// Restore the live simulation to its data-defined state (new game, revert).
+	static void ResetGalaxy();
 
 	static const std::set<std::string> &UniverseWormholeRequirements();
 

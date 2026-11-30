@@ -5,1052 +5,1579 @@
 # and all attributes are inherited unchanged.
 
 ship "Anomalocaris"
-	"display name" "Barylian Anomalocaris"
-	plural "Barylian Anomalocarises"
-
-ship "Aphid"
-	"display name" "Barylian Aphid"
-	plural "Barylian Aphids"
-
-ship "Centipede"
-	"display name" "Barylian Centipede"
-	plural "Barylian Centipedes"
+	"display name" "Planetary Union Survey Darner"
+	engine -22 8
+	engine 21 6
+	plural "Planetary Union Survey Darners"
 
 ship "Cicada"
-	"display name" "Barylian Cicada"
-	plural "Barylian Cicadas"
+	"display name" "Planetary Union Survey Skimmer"
+	engine -3 36
+	engine 3 36
+	plural "Planetary Union Survey Skimmers"
 
 ship "Flea"
-	"display name" "Barylian Flea"
-	plural "Barylian Fleas"
+	"display name" "Planetary Union Survey Whirlygig"
+	engine 0 81 1.4
+	plural "Planetary Union Survey Whirlygigs"
 
 ship "Geocoris"
-	"display name" "Barylian Geocoris"
-	plural "Barylian Geocorises"
-
-ship "Grasshopper"
-	"display name" "Barylian Grasshopper"
-	plural "Barylian Grasshoppers"
+	"display name" "Planetary Union Survey Backswimmer"
+	engine 40 18
+	engine -40 17
+	plural "Planetary Union Survey Backswimmers"
 
 ship "Lightning Bug"
-	"display name" "Barylian Lightning Bug"
-	plural "Barylian Lightning Bugs"
+	"display name" "Planetary Union Survey Toe-Biter"
+	engine -19 16
+	engine 19 12
+	plural "Planetary Union Survey Toe-Biters"
 
 ship "Ladybug"
-	"display name" "Barylian Ladybug"
-	plural "Barylian Ladybugs"
+	"display name" "Planetary Union Survey Water Strider"
+	engine -19 34 0.8
+	engine 18 34 0.8
+	plural "Planetary Union Survey Water Striders"
 
 ship "Pond Strider"
-	"display name" "Barylian Pond Strider"
-	plural "Barylian Pond Striders"
+	"display name" "Planetary Union Survey Diving Beetle"
+	engine -12 51
+	engine 11 57
+	plural "Planetary Union Survey Diving Beetles"
 
 ship "Sea Scorpion"
-	"display name" "Barylian Sea Scorpion"
-	plural "Barylian Sea Scorpions"
+	"display name" "Planetary Union Survey Caddisfly"
+	engine -12 90
+	engine 12 90
+	plural "Planetary Union Survey Caddisflies"
 
 ship "Scarab"
-	"display name" "Barylian Scarab"
-	plural "Barylian Scarabs"
+	"display name" "Planetary Union Survey Stonefly"
+	engine -15 23
+	engine 14 26
+	plural "Planetary Union Survey Stoneflies"
 
 ship "Shield Beetle"
-	"display name" "Barylian Shield Beetle"
-	plural "Barylian Shield Beetles"
+	"display name" "Planetary Union Survey Mayfly"
+	engine -3 53
+	engine 2 53
+	plural "Planetary Union Survey Mayflies"
 
 ship "Emperor Beetle"
-	"display name" "Barylian Emperor Beetle"
-	plural "Barylian Emperor Beetles"
+	"display name" "Planetary Union Survey Dobsonfly"
+	engine -7 22
+	engine 9 30
+	engine 0 36
+	plural "Planetary Union Survey Dobsonflies"
 
 ship "Solifuge"
-	"display name" "Barylian Solifuge"
-	plural "Barylian Solifuges"
+	"display name" "Planetary Union Survey Fishfly"
+	engine -6 31
+	engine 6 31
+	plural "Planetary Union Survey Fishflies"
 
 ship "Violin Spider"
-	"display name" "Barylian Violin Spider"
-	plural "Barylian Violin Spiders"
+	"display name" "Planetary Union Survey Alderfly"
+	engine -8 54
+	engine 7 60
+	plural "Planetary Union Survey Alderflies"
 
 ship "Water Bug"
-	"display name" "Barylian Water Bug"
-	plural "Barylian Water Bugs"
+	"display name" "Planetary Union Survey Snakefly"
+	engine -14 15
+	engine 14 14
+	plural "Planetary Union Survey Snakeflies"
 
 ship "Arach Courier"
-	"display name" "Xelayan Arach Courier"
-	plural "Xelayan Arach Couriers"
+	"display name" "Xelayan Explorer"
+	engine -14 31 .6
+	engine -8 40 .8
+	engine 7 41 .8
+	engine 13 30 .6
+	plural "Xelayan Explorers"
 
 ship "Arach Freighter"
-	"display name" "Xelayan Arach Freighter"
-	plural "Xelayan Arach Freighters"
+	"display name" "Xelayan Freighter"
+	engine -4 26 .7
+	engine 0 11 1
+	engine 1 9 .7
+	plural "Xelayan Freighters"
 
 ship "Arach Hulk"
-	"display name" "Xelayan Arach Hulk"
-	plural "Xelayan Arach Hulks"
+	"display name" "Xelayan Hulk"
+	engine -9 30 .7
+	engine -8 28 1
+	engine 10 31 .7
+	plural "Xelayan Hulks"
 
 ship "Arach Spindle"
-	"display name" "Xelayan Arach Spindle"
-	plural "Xelayan Arach Spindles"
+	"display name" "Xelayan Tender"
+	engine -2 28 .7
+	engine 0 29 1
+	engine 2 28 .7
+	plural "Xelayan Tenders"
 
 ship "Arach Transport"
-	"display name" "Xelayan Arach Transport"
-	plural "Xelayan Arach Transports"
+	"display name" "Xelayan Transport"
+	engine -4 32 .4
+	engine -2 28 .9
+	engine 2 29 .9
+	engine 4 33 .4
+	plural "Xelayan Transports"
 
 ship "Heliarch Breacher"
-	"display name" "Xelayan Heliarch Breacher"
-	plural "Xelayan Heliarch Breachers"
+	"display name" "Xelayan Breacher"
+	engine 0 29 .9
+	engine -4 28 .7
+	engine 5 28 .7
+	plural "Xelayan Breachers"
 
 ship "Heliarch Hunter"
-	"display name" "Xelayan Heliarch Hunter"
-	plural "Xelayan Heliarch Hunters"
+	"display name" "Xelayan Hunter"
+	engine -3 78 .1
+	engine 3 77 .1
+	engine -13 61 .8
+	engine 12 61 .8
+	plural "Xelayan Hunters"
 
 ship "Heliarch Interdictor"
-	"display name" "Xelayan Heliarch Interdictor"
-	plural "Xelayan Heliarch Interdictors"
+	"display name" "Xelayan Interdictor"
+	engine -15 90 .5
+	engine -10 90 .85
+	engine 10 93 .85
+	engine 15 88 .5
+	plural "Xelayan Interdictors"
 
 ship "Heliarch Judicator"
-	"display name" "Xelayan Heliarch Judicator"
-	plural "Xelayan Heliarch Judicators"
+	"display name" "Xelayan Judicator"
+	engine -3 46 .5
+	engine 6 77 .7
+	engine 8 79 .7
+	engine 15 55 .5
+	plural "Xelayan Judicators"
 
 ship "Heliarch Neutralizer"
-	"display name" "Xelayan Heliarch Neutralizer"
-	plural "Xelayan Heliarch Neutralizers"
+	"display name" "Xelayan Neutralizer"
+	engine -2 30 .7
+	engine 0 30 1
+	engine 3 30 .7
+	plural "Xelayan Neutralizers"
 
 ship "Heliarch Punisher"
-	"display name" "Xelayan Heliarch Punisher"
-	plural "Xelayan Heliarch Punishers"
+	"display name" "Xelayan Punisher"
+	engine -22 88 .6
+	engine -22 88 1.1
+	engine 23 87 .6
+	plural "Xelayan Punishers"
 
 ship "Heliarch Pursuer"
-	"display name" "Xelayan Heliarch Pursuer"
-	plural "Xelayan Heliarch Pursuers"
+	"display name" "Xelayan Pursuer"
+	engine 0 48
+	engine 3 46
+	engine -4 44
+	plural "Xelayan Pursuers"
 
 ship "Heliarch Rover"
-	"display name" "Xelayan Heliarch Rover"
-	plural "Xelayan Heliarch Rovers"
+	"display name" "Xelayan Rover"
+	engine 3 39
+	engine -4 39
+	plural "Xelayan Rovers"
 
 ship "Heliarch Stalker"
-	"display name" "Xelayan Heliarch Stalker"
-	plural "Xelayan Heliarch Stalkers"
+	"display name" "Xelayan Stalker"
+	engine 0 103 .8
+	plural "Xelayan Stalkers"
 
 ship "Kimek Briar"
-	"display name" "Xelayan Kimek Briar"
-	plural "Xelayan Kimek Briars"
+	"display name" "Xelayan Briar"
+	engine -6 61 .5
+	engine 0 74 1.2
+	engine 6 63 .5
+	plural "Xelayan Briars"
 
 ship "Kimek Spire"
-	"display name" "Xelayan Kimek Spire"
-	plural "Xelayan Kimek Spires"
+	"display name" "Xelayan Spire"
+	engine -2 22 .6
+	engine -2 22 .8
+	engine 0 11 .8
+	engine 1 9 .6
+	plural "Xelayan Spires"
 
 ship "Kimek Thistle"
-	"display name" "Xelayan Kimek Thistle"
-	plural "Xelayan Kimek Thistles"
+	"display name" "Xelayan Thistle"
+	engine -2 54 .7
+	engine 0 56 1
+	engine 2 55 .7
+	plural "Xelayan Thistles"
 
 ship "Kimek Thorn"
-	"display name" "Xelayan Kimek Thorn"
-	plural "Xelayan Kimek Thorns"
+	"display name" "Xelayan Thorn"
+	engine -4 43 .7
+	engine 0 47 1
+	engine 4 40 .7
+	plural "Xelayan Thorns"
 
 ship "Saryd Runabout"
-	"display name" "Xelayan Saryd Runabout"
-	plural "Xelayan Saryd Runabouts"
+	"display name" "Xelayan Runabout"
+	engine -7 34 1
+	engine 7 33 1
+	plural "Xelayan Runabouts"
 
 ship "Saryd Sojourner"
-	"display name" "Xelayan Saryd Sojourner"
-	plural "Xelayan Saryd Sojourners"
+	"display name" "Xelayan Sojourner"
+	engine -5 80 .6
+	engine -2 81 .8
+	engine 2 81 .8
+	engine 4 80 .6
+	plural "Xelayan Sojourners"
 
 ship "Saryd Traveler"
-	"display name" "Xelayan Saryd Traveler"
-	plural "Xelayan Saryd Travelers"
+	"display name" "Xelayan Traveler"
+	engine -6 35 .7
+	engine -5 36 .7
+	engine 3 36 .7
+	engine 6 33 .7
+	plural "Xelayan Travelers"
 
 ship "Saryd Visitor"
-	"display name" "Xelayan Saryd Visitor"
-	plural "Xelayan Saryd Visitors"
+	"display name" "Xelayan Visitor"
+	engine -6 35 .6
+	engine -5 36 .8
+	engine 3 36 .8
+	engine 6 33 .6
+	plural "Xelayan Visitors"
 
 ship "Rano'erek"
-	"display name" "Tzenketh Rano'erek"
-	plural "Tzenketh Rano'ereks"
+	"display name" "Planetary Union Survey Lacewing"
+	engine 0 140
+	engine -16 111 .7
+	engine 16 115 .7
+	plural "Planetary Union Survey Lacewings"
 
 ship "Palavret"
-	"display name" "Tzenketh Palavret"
-	plural "Tzenketh Palavrets"
+	"display name" "Planetary Union Survey Antlion"
+	engine -5 35
+	engine 5 34
+	plural "Planetary Union Survey Antlions"
 
 ship "Tubfalet"
-	"display name" "Tzenketh Tubfalet"
-	plural "Tzenketh Tubfalets"
+	"display name" "Planetary Union Survey Owlfly"
+	engine 0 56
+	engine 1 56
+	engine 0 56
+	plural "Planetary Union Survey Owlflies"
 
 ship "'nra'ret"
-	"display name" "Tzenketh 'nra'ret"
-	plural "Tzenketh 'nra'rets"
+	"display name" "Planetary Union Survey Mantisfly"
+	engine -12 31
+	engine 13 31
+	engine -10 31 0.9
+	plural "Planetary Union Survey Mantisflies"
 
 ship "'olofez"
-	"display name" "Tzenketh 'olofez"
-	plural "Tzenketh 'olofezes"
+	"display name" "Planetary Union Survey Basalt"
+	engine -7 13
+	engine 6 19
+	plural "Planetary Union Survey Basalts"
 
 ship "Kas'ik Tek 7"
-	"display name" "Tzenketh Kas'ik Tek 7"
-	plural "Tzenketh Kas'ik Tek 7s"
+	"display name" "Planetary Union Survey Kas'ik Tek 7"
+	engine 0 35
+	engine -4 36
+	engine 4 35
+	plural "Planetary Union Survey Kas'ik Tek 7s"
 
 ship "Rai'alorej"
-	"display name" "Tzenketh Rai'alorej"
-	plural "Tzenketh Rai'alorejs"
+	"display name" "Planetary Union Survey Rai'alorej"
+	engine -7 14
+	engine 6 13
+	engine -6 18 0.8
+	engine 5 19 0.8
+	engine -3 25
+	engine 3 25
+	plural "Planetary Union Survey Rai'alorejs"
 
 ship "Ikatila'ej"
-	"display name" "Tzenketh Ikatila'ej"
-	plural "Tzenketh Ikatila'ejs"
+	"display name" "Planetary Union Survey Ikatila'ej"
+	engine -7 23
+	engine 7 20
+	engine -6 26
+	engine 6 24
+	engine -3 33
+	engine 3 31
+	plural "Planetary Union Survey Ikatila'ejs"
 
 ship "Lor'kas Ik 577"
-	"display name" "Tzenketh Lor'kas Ik 577"
-	plural "Tzenketh Lor'kas Ik 577s"
+	"display name" "Planetary Union Survey Lor'kas Ik 577"
+	engine -5 46 .8
+	engine 0 48 .8
+	engine 5 45 .8
+	plural "Planetary Union Survey Lor'kas Ik 577s"
 
 ship "Ra'gru Ik 618"
-	"display name" "Tzenketh Ra'gru Ik 618"
-	plural "Tzenketh Ra'gru Ik 618s"
+	"display name" "Planetary Union Survey Ra'gru Ik 618"
+	engine -14 124 .7
+	engine 0 140 .7
+	engine 12 106 .7
+	engine -20 115 .4
+	engine 19 113 .4
+	plural "Planetary Union Survey Ra'gru Ik 618s"
 
 ship "Kas'lor Ik 582"
-	"display name" "Tzenketh Kas'lor Ik 582"
-	plural "Tzenketh Kas'lor Ik 582s"
+	"display name" "Planetary Union Survey Kas'lor Ik 582"
+	engine -3 31 .8
+	engine 0 32 .8
+	engine 3 29 .8
+	plural "Planetary Union Survey Kas'lor Ik 582s"
 
 ship "Lor'nag Ik 590"
-	"display name" "Tzenketh Lor'nag Ik 590"
-	plural "Tzenketh Lor'nag Ik 590s"
+	"display name" "Planetary Union Survey Lor'nag Ik 590"
+	engine -3 29 .8
+	engine 0 30 .8
+	engine 3 30 .8
+	plural "Planetary Union Survey Lor'nag Ik 590s"
 
 ship "Ra'at Ik 621"
-	"display name" "Tzenketh Ra'at Ik 621"
-	plural "Tzenketh Ra'at Ik 621s"
+	"display name" "Planetary Union Survey Ra'at Ik 621"
+	engine -4 32 .6
+	engine -2 34 .6
+	engine -2 34 .6
+	engine 2 35 .6
+	engine 2 35 .6
+	engine 4 35 .6
+	plural "Planetary Union Survey Ra'at Ik 621s"
 
 ship "Kasichara A'awoj"
-	"display name" "Tzenketh Kasichara A'awoj"
-	plural "Tzenketh Kasichara A'awojs"
+	"display name" "Planetary Union Survey Kasichara A'awoj"
+	engine -10 88 .8
+	engine 0 94 .8
+	engine 9 86 .8
+	plural "Planetary Union Survey Kasichara A'awojs"
 
 ship "Korsmanath A'awoj"
-	"display name" "Tzenketh Korsmanath A'awoj"
-	plural "Tzenketh Korsmanath A'awojs"
+	"display name" "Planetary Union Survey Korsmanath A'awoj"
+	engine 0 22
+	engine -6 22
+	engine 6 22
+	engine -5 23
+	engine 5 23
+	engine -4 25
+	engine 4 24
+	engine -3 25
+	engine 3 25
+	plural "Planetary Union Survey Korsmanath A'awojs"
 
 ship "Echo-Galleon"
-	"display name" "Tzenketh Echo-Galleon"
-	plural "Tzenketh Echo-Galleons"
+	"display name" "Planetary Union Survey Echo-Galleon"
+	engine -9 30
+	engine 8 29
+	plural "Planetary Union Survey Echo-Galleons"
 
 ship "Arch-Carrack"
-	"display name" "Tzenketh Arch-Carrack"
-	plural "Tzenketh Arch-Carracks"
+	"display name" "Planetary Union Survey Arch-Carrack"
+	engine 6 31
+	engine -5 32
+	engine 11 26 0.7
+	engine -10 27 0.7
+	plural "Planetary Union Survey Arch-Carracks"
 
 ship "Charm-Shallop"
-	"display name" "Tzenketh Charm-Shallop"
-	plural "Tzenketh Charm-Shallops"
+	"display name" "Planetary Union Survey Charm-Shallop"
+	engine -9 74
+	engine 9 72
+	plural "Planetary Union Survey Charm-Shallops"
 
 ship "Kar Ik Vot 349"
-	"display name" "Tzenketh Kar Ik Vot 349"
-	plural "Tzenketh Kar Ik Vot 349s"
+	"display name" "Planetary Union Survey Kar Ik Vot 349"
+	engine -8 81
+	engine 8 76
+	plural "Planetary Union Survey Kar Ik Vot 349s"
 
 ship "Tek Far 71 - Lek"
-	"display name" "Tzenketh Tek Far 71 - Lek"
-	plural "Tzenketh Tek Far 71 - Leks"
+	"display name" "Planetary Union Survey Tek Far 71 - Lek"
+	engine -3 99
+	engine 3 99
+	plural "Planetary Union Survey Tek Far 71 - Leks"
 
 ship "Tek Far 78 - Osk"
-	"display name" "Tzenketh Tek Far 78 - Osk"
-	plural "Tzenketh Tek Far 78 - Osks"
+	"display name" "Planetary Union Survey Tek Far 78 - Osk"
+	engine -2 48
+	engine 2 60
+	plural "Planetary Union Survey Tek Far 78 - Osks"
 
 ship "Tek Far 109"
-	"display name" "Tzenketh Tek Far 109"
-	plural "Tzenketh Tek Far 109s"
+	"display name" "Planetary Union Survey Tek Far 109"
+	engine -21 98
+	engine 21 98
+	plural "Planetary Union Survey Tek Far 109s"
 
 ship "Met Par Tek 53"
-	"display name" "Tzenketh Met Par Tek 53"
-	plural "Tzenketh Met Par Tek 53s"
+	"display name" "Planetary Union Survey Met Par Tek 53"
+	engine -12 69
+	engine 12 68
+	plural "Planetary Union Survey Met Par Tek 53s"
 
 ship "Far Lek 14"
-	"display name" "Tzenketh Far Lek 14"
-	plural "Tzenketh Far Lek 14s"
+	"display name" "Planetary Union Survey Far Lek 14"
+	engine -1 39
+	engine 4 35
+	plural "Planetary Union Survey Far Lek 14s"
 
 ship "Far Osk 27"
-	"display name" "Tzenketh Far Osk 27"
-	plural "Tzenketh Far Osk 27s"
+	"display name" "Planetary Union Survey Far Osk 27"
+	engine -2 81
+	engine 2 81
+	plural "Planetary Union Survey Far Osk 27s"
 
 ship "Model 8"
-	"display name" "Tzenketh Model 8"
-	plural "Tzenketh Model 8s"
+	"display name" "Planetary Union Survey Model 8"
+	engine -6 36
+	engine 5 34
+	plural "Planetary Union Survey Model 8s"
 
 ship "Model 16"
-	"display name" "Tzenketh Model 16"
-	plural "Tzenketh Model 16s"
+	"display name" "Planetary Union Survey Model 16"
+	engine -5 64
+	engine 5 65
+	plural "Planetary Union Survey Model 16s"
 
 ship "Model 32"
-	"display name" "Tzenketh Model 32"
-	plural "Tzenketh Model 32s"
+	"display name" "Planetary Union Survey Model 32"
+	engine 0 48
+	engine 0 48
+	plural "Planetary Union Survey Model 32s"
 
 ship "Model 64"
-	"display name" "Tzenketh Model 64"
-	plural "Tzenketh Model 64s"
+	"display name" "Planetary Union Survey Model 64"
+	engine -3 25
+	engine 3 25
+	plural "Planetary Union Survey Model 64s"
 
 ship "Model 128"
-	"display name" "Tzenketh Model 128"
-	plural "Tzenketh Model 128s"
+	"display name" "Planetary Union Survey Model 128"
+	engine -3 33
+	engine 2 32
+	plural "Planetary Union Survey Model 128s"
 
 ship "Model 256"
-	"display name" "Tzenketh Model 256"
-	plural "Tzenketh Model 256s"
+	"display name" "Planetary Union Survey Model 256"
+	engine -27 69
+	engine 26 68
+	plural "Planetary Union Survey Model 256s"
 
 ship "Model 512"
-	"display name" "Tzenketh Model 512"
-	plural "Tzenketh Model 512s"
+	"display name" "Planetary Union Survey Model 512"
+	engine -10 24
+	engine 52 39
+	plural "Planetary Union Survey Model 512s"
 
 ship "Albatross"
-	"display name" "Kaylon Albatross"
-	plural "Kaylon Albatrosses"
+	"display name" "Kaylon KAY-ALB-001"
+	engine -5 27 .8
+	engine 5 26 .8
+	engine 0 29 .9
+	plural "Kaylon KAY-ALB-001 Units"
 
 ship "Modified Dromedary"
-	"display name" "Kaylon Modified Dromedary"
-	plural "Kaylon Modified Dromedaries"
+	"display name" "Kaylon KAY-DRM-MOD"
+	engine 7 46
+	engine 1 47
+	engine -6 46
+	plural "Kaylon KAY-DRM-MOD Units"
 
 ship "Gull"
-	"display name" "Kaylon Gull"
-	plural "Kaylon Gulls"
+	"display name" "Kaylon KAY-GUL-002"
+	engine -6 40 0.7
+	engine 6 41 0.7
+	engine 0 47 1
+	plural "Kaylon KAY-GUL-002 Units"
 
 ship "Heron"
-	"display name" "Kaylon Heron"
-	plural "Kaylon Herons"
+	"display name" "Kaylon KAY-HER-003"
+	engine -12 24
+	engine 11 26
+	engine -12 24 1.5
+	engine 11 26 1.5
+	engine -12 24 1.5
+	engine 11 26 1.5
+	engine 0 35 1.5
+	plural "Kaylon KAY-HER-003 Units"
 
 ship "Ibis"
-	"display name" "Kaylon Ibis"
-	plural "Kaylon Ibises"
+	"display name" "Kaylon KAY-IBS-004"
+	engine -8 86 0.7
+	engine 0 89 1
+	engine 8 88 0.7
+	plural "Kaylon KAY-IBS-004 Units"
 
 ship "Merganser"
-	"display name" "Kaylon Merganser"
-	plural "Kaylon Mergansers"
+	"display name" "Kaylon KAY-MER-005"
+	engine 0 48
+	engine -5 46
+	engine 5 45
+	plural "Kaylon KAY-MER-005 Units"
 
 ship "Pelican"
-	"display name" "Kaylon Pelican"
-	plural "Kaylon Pelicans"
+	"display name" "Kaylon KAY-PEL-006"
+	engine 11 91 0.7
+	engine -11 66 0.7
+	engine 0 99 1.1
+	plural "Kaylon KAY-PEL-006 Units"
 
 ship "Penguin"
-	"display name" "Kaylon Penguin"
-	plural "Kaylon Penguins"
+	"display name" "Kaylon KAY-PEN-007"
+	engine -4 26
+	plural "Kaylon KAY-PEN-007 Units"
 
 ship "Peregrine"
-	"display name" "Kaylon Peregrine"
-	plural "Kaylon Peregrines"
+	"display name" "Kaylon KAY-PER-008"
+	engine 0 32 1.5
+	engine -6 29 1.1
+	engine 6 28 1.1
+	plural "Kaylon KAY-PER-008 Units"
 
 ship "Petrel"
-	"display name" "Kaylon Petrel"
-	plural "Kaylon Petrels"
+	"display name" "Kaylon KAY-PET-009"
+	engine 0 39
+	plural "Kaylon KAY-PET-009 Units"
 
 ship "Puffin"
-	"display name" "Kaylon Puffin"
-	plural "Kaylon Puffins"
+	"display name" "Kaylon KAY-PUF-010"
+	engine 0 29
+	plural "Kaylon KAY-PUF-010 Units"
 
 ship "Smew"
-	"display name" "Kaylon Smew"
-	plural "Kaylon Smews"
+	"display name" "Kaylon KAY-SMW-011"
+	engine 0 81
+	plural "Kaylon KAY-SMW-011 Units"
 
 ship "Starling"
-	"display name" "Kaylon Starling"
-	plural "Kaylon Starlings"
+	"display name" "Kaylon KAY-STA-012"
+	engine -8 72 0.7
+	engine 8 71 0.7
+	engine 0 77 1
+	plural "Kaylon KAY-STA-012 Units"
 
 ship "Swan"
-	"display name" "Kaylon Swan"
-	plural "Kaylon Swans"
+	"display name" "Kaylon KAY-SWN-013"
+	engine 0 74 1
+	engine 0 74 0.7
+	engine 0 74 0.7
+	plural "Kaylon KAY-SWN-013 Units"
 
 ship "Tern"
-	"display name" "Kaylon Tern"
-	plural "Kaylon Terns"
+	"display name" "Kaylon KAY-TRN-014"
+	engine -3 39
+	engine 2 39
+	plural "Kaylon KAY-TRN-014 Units"
 
 ship "Shale"
-	"display name" "Meridian Shale"
-	plural "Meridian Shales"
+	"display name" "Planetary Union Survey Shale"
+	engine 0 45
+	plural "Planetary Union Survey Shales"
 
 ship "Dolomite"
-	"display name" "Meridian Dolomite"
-	plural "Meridian Dolomites"
+	"display name" "Planetary Union Survey Dolomite"
+	engine -4 29
+	engine 4 29
+	plural "Planetary Union Survey Dolomites"
 
 ship "Conglomerate"
-	"display name" "Meridian Conglomerate"
-	plural "Meridian Conglomerates"
+	"display name" "Planetary Union Survey Conglomerate"
+	engine -4 30
+	engine 4 29
+	engine 2 30 0.75
+	engine -2 32 0.75
+	plural "Planetary Union Survey Conglomerates"
 
 ship "Granofel"
-	"display name" "Meridian Granofel"
-	plural "Meridian Granofels"
+	"display name" "Planetary Union Survey Granofel"
+	engine -7 22
+	engine 9 30
+	plural "Planetary Union Survey Granofels"
 
 ship "Gypsum"
-	"display name" "Meridian Gypsum"
-	plural "Meridian Gypsums"
+	"display name" "Planetary Union Survey Gypsum"
+	engine 0 27
+	plural "Planetary Union Survey Gypsums"
 
 ship "Corundum"
-	"display name" "Meridian Corundum"
-	plural "Meridian Corundums"
+	"display name" "Planetary Union Survey Corundum"
+	engine 22 5
+	engine -20 28
+	plural "Planetary Union Survey Corundums"
 
 ship "Protolith"
-	"display name" "Meridian Protolith"
-	plural "Meridian Protoliths"
+	"display name" "Planetary Union Survey Protolith"
+	engine 6 31
+	engine -7 31
+	engine 4 32
+	engine -4 32
+	plural "Planetary Union Survey Protoliths"
 
 ship "Dunite"
-	"display name" "Meridian Dunite"
-	plural "Meridian Dunites"
+	"display name" "Planetary Union Survey Dunite"
+	engine 0 28
+	plural "Planetary Union Survey Dunites"
 
 ship "Augen"
-	"display name" "Meridian Augen"
-	plural "Meridian Augens"
+	"display name" "Planetary Union Survey Augen"
+	engine 7 24
+	engine 4 27
+	engine -9 22
+	engine -4 27
+	plural "Planetary Union Survey Augens"
 
 ship "Slate"
-	"display name" "Meridian Slate"
-	plural "Meridian Slates"
+	"display name" "Planetary Union Survey Slate"
+	engine 0 94
+	plural "Planetary Union Survey Slates"
 
 ship "Schist"
-	"display name" "Meridian Schist"
-	plural "Meridian Schists"
+	"display name" "Planetary Union Survey Schist"
+	engine 0 68
+	plural "Planetary Union Survey Schists"
 
 ship "Rhyolite"
-	"display name" "Meridian Rhyolite"
-	plural "Meridian Rhyolites"
+	"display name" "Planetary Union Survey Rhyolite"
+	engine -11 27
+	engine 11 27
+	plural "Planetary Union Survey Rhyolites"
 
 ship "Eclogite"
-	"display name" "Meridian Eclogite"
-	plural "Meridian Eclogites"
+	"display name" "Planetary Union Survey Eclogite"
+	engine 0 84
+	plural "Planetary Union Survey Eclogites"
 
 ship "Diorite"
-	"display name" "Meridian Diorite"
-	plural "Meridian Diorites"
+	"display name" "Planetary Union Survey Diorite"
+	engine -4 29
+	engine 0 30
+	engine 4 29
+	plural "Planetary Union Survey Diorites"
 
 ship "Hornfel"
-	"display name" "Meridian Hornfel"
-	plural "Meridian Hornfels"
+	"display name" "Planetary Union Survey Hornfel"
+	engine -3 33
+	engine 3 35
+	plural "Planetary Union Survey Hornfels"
 
 ship "Gneiss"
-	"display name" "Meridian Gneiss"
-	plural "Meridian Gneisses"
+	"display name" "Planetary Union Survey Gneiss"
+	engine 0 30
+	plural "Planetary Union Survey Gneisses"
 
 ship "Granulite"
-	"display name" "Meridian Granulite"
-	plural "Meridian Granulites"
+	"display name" "Planetary Union Survey Granulite"
+	engine 0 55
+	engine -8 43
+	engine 7 42
+	engine 5 47 0.5
+	engine -5 50 0.5
+	plural "Planetary Union Survey Granulites"
 
 ship "Halite"
-	"display name" "Meridian Halite"
-	plural "Meridian Halites"
+	"display name" "Planetary Union Survey Halite"
+	engine -6 63
+	engine 5 71
+	plural "Planetary Union Survey Halites"
 
 ship "Mica"
-	"display name" "Meridian Mica"
-	plural "Meridian Micas"
+	"display name" "Planetary Union Survey Mica"
+	engine -3 22
+	plural "Planetary Union Survey Micas"
 
 ship "Coesite"
-	"display name" "Meridian Coesite"
-	plural "Meridian Coesites"
+	"display name" "Planetary Union Survey Coesite"
+	engine 23 54
+	engine -24 52
+	engine 16 93 0.5
+	engine -16 93 0.5
+	plural "Planetary Union Survey Coesites"
 
 ship "Tridymite"
-	"display name" "Meridian Tridymite"
-	plural "Meridian Tridymites"
+	"display name" "Planetary Union Survey Tridymite"
+	engine 12 27
+	engine -12 27
+	engine 1 28
+	plural "Planetary Union Survey Tridymites"
 
 ship "Felsic"
-	"display name" "Meridian Felsic"
-	plural "Meridian Felsics"
+	"display name" "Planetary Union Survey Felsic"
+	engine -3 72
+	engine 4 73
+	plural "Planetary Union Survey Felsics"
 
 ship "Feldspar"
-	"display name" "Meridian Feldspar"
-	plural "Meridian Feldspars"
+	"display name" "Planetary Union Survey Feldspar"
+	engine 4 29
+	engine -5 29
+	plural "Planetary Union Survey Feldspars"
 
 ship "Epidote"
-	"display name" "Meridian Epidote"
-	plural "Meridian Epidotes"
+	"display name" "Planetary Union Survey Epidote"
+	engine 11 31
+	engine -10 31
+	plural "Planetary Union Survey Epidotes"
 
 ship "Kyanite"
-	"display name" "Meridian Kyanite"
-	plural "Meridian Kyanites"
+	"display name" "Planetary Union Survey Kyanite"
+	engine -4 68
+	engine 4 68
+	engine -2 72
+	engine 2 72
+	plural "Planetary Union Survey Kyanites"
 
 ship "Koryfi"
-	"display name" "Orfan Koryfi"
-	plural "Orfan Koryfis"
+	"display name" "Planetary Union Survey Koryfi"
+	engine -51 20
+	engine 51 21
+	engine -47 22
+	engine 47 23
+	engine -44 24
+	engine 44 25
+	engine -42 24
+	engine 41 26
+	plural "Planetary Union Survey Koryfis"
 
 ship "Melodikos"
-	"display name" "Orfan Melodikos"
-	plural "Orfan Melodikoses"
+	"display name" "Planetary Union Survey Melodikos"
+	engine -22 3
+	engine 20 4
+	engine -22 3
+	engine 20 4
+	engine -22 3
+	engine 20 4
+	engine -22 3
+	engine 20 4
+	engine -22 3
+	engine 20 4
+	engine -22 3
+	engine 20 4
+	plural "Planetary Union Survey Melodikoses"
 
 ship "Avlaki"
-	"display name" "Orfan Avlaki"
-	plural "Orfan Avlakis"
+	"display name" "Planetary Union Survey Avlaki"
+	engine -21 5
+	engine 19 6
+	engine -21 5
+	engine 19 6
+	engine -21 5
+	engine 19 6
+	engine -22 3
+	engine 19 6
+	plural "Planetary Union Survey Avlakis"
 
 ship "Harmonikos"
-	"display name" "Orfan Harmonikos"
-	plural "Orfan Harmonikoses"
+	"display name" "Planetary Union Survey Harmonikos"
+	engine -15 19
+	engine 14 20
+	engine -15 19
+	engine 14 20
+	engine -15 19
+	engine 14 20
+	engine -15 19
+	engine 14 20
+	engine -19 12
+	engine 19 11
+	engine -19 12
+	engine 19 11
+	plural "Planetary Union Survey Harmonikoses"
 
 ship "Phononos"
-	"display name" "Orfan Phononos"
-	plural "Orfan Phononoses"
+	"display name" "Planetary Union Survey Phononos"
+	engine -5 33
+	engine 4 33
+	plural "Planetary Union Survey Phononoses"
 
 ship "Frequentia"
-	"display name" "Orfan Frequentia"
-	plural "Orfan Frequentias"
+	"display name" "Planetary Union Survey Frequentia"
+	engine -7 31
+	plural "Planetary Union Survey Frequentias"
 
 ship "Polari"
-	"display name" "Orfan Polari"
-	plural "Orfan Polaris"
+	"display name" "Planetary Union Survey Polari"
+	engine 0 28
+	plural "Planetary Union Survey Polaris"
 
 ship "Entasi"
-	"display name" "Orfan Entasi"
-	plural "Orfan Entasis"
+	"display name" "Planetary Union Survey Entasi"
+	engine -17 15
+	engine 17 15
+	engine -17 15
+	engine 17 15
+	engine -17 15
+	engine 17 15
+	engine -16 15
+	engine 17 15
+	plural "Planetary Union Survey Entasis"
 
 ship "Undsyni"
-	"display name" "Orfan Undsyni"
-	plural "Orfan Undsynis"
+	"display name" "Planetary Union Survey Undsyni"
+	engine 0 45
+	plural "Planetary Union Survey Undsynis"
 
 ship "Modified Tachytia"
-	"display name" "Orfan Modified Tachytia"
-	plural "Orfan Modified Tachytias"
+	"display name" "Planetary Union Survey Modified Tachytia"
+	engine -10 27
+	engine 10 27
+	engine -10 27
+	engine 9 27
+	plural "Planetary Union Survey Modified Tachytias"
 
 ship "Tremoros"
-	"display name" "Orfan Tremoros"
-	plural "Orfan Tremoroses"
+	"display name" "Planetary Union Survey Tremoros"
+	engine 0 48
+	plural "Planetary Union Survey Tremoroses"
 
 ship "Prismaios"
-	"display name" "Orfan Prismaios"
-	plural "Orfan Prismaioses"
+	"display name" "Planetary Union Survey Prismaios"
+	engine 0 74
+	plural "Planetary Union Survey Prismaioses"
 
 ship "Interferos"
-	"display name" "Orfan Interferos"
-	plural "Orfan Interferoses"
+	"display name" "Planetary Union Survey Interferos"
+	engine 0 89
+	plural "Planetary Union Survey Interferoses"
 
 ship "Diaspersi"
-	"display name" "Orfan Diaspersi"
-	plural "Orfan Diaspersis"
+	"display name" "Planetary Union Survey Diaspersi"
+	engine 0 29
+	plural "Planetary Union Survey Diaspersis"
 
 ship "Refraktos"
-	"display name" "Orfan Refraktos"
-	plural "Orfan Refraktoses"
+	"display name" "Planetary Union Survey Refraktos"
+	engine 0 22
+	plural "Planetary Union Survey Refraktoses"
 
 ship "Difraktos"
-	"display name" "Orfan Difraktos"
-	plural "Orfan Difraktoses"
+	"display name" "Planetary Union Survey Difraktos"
+	engine 0 35
+	plural "Planetary Union Survey Difraktoses"
 
 ship "Atenuatia"
-	"display name" "Orfan Atenuatia"
-	plural "Orfan Atenuatias"
+	"display name" "Planetary Union Survey Atenuatia"
+	engine 0 35
+	plural "Planetary Union Survey Atenuatias"
 
 ship "Akoustiki"
-	"display name" "Orfan Akoustiki"
-	plural "Orfan Akoustikis"
+	"display name" "Planetary Union Survey Akoustiki"
+	engine -6 46
+	engine 6 46
+	plural "Planetary Union Survey Akoustikis"
 
 ship "Photikon"
-	"display name" "Orfan Photikon"
-	plural "Orfan Photikons"
+	"display name" "Planetary Union Survey Photikon"
+	engine -5 29
+	engine 4 38
+	plural "Planetary Union Survey Photikons"
 
 ship "Vibratia"
-	"display name" "Orfan Vibratia"
-	plural "Orfan Vibratias"
+	"display name" "Planetary Union Survey Vibratia"
+	engine 0 29
+	plural "Planetary Union Survey Vibratias"
 
 ship "Undulon"
-	"display name" "Orfan Undulon"
-	plural "Orfan Undulons"
+	"display name" "Planetary Union Survey Undulon"
+	engine -8 86
+	engine 7 87
+	plural "Planetary Union Survey Undulons"
 
 ship "Optikon"
-	"display name" "Orfan Optikon"
-	plural "Orfan Optikons"
+	"display name" "Planetary Union Survey Optikon"
+	engine 0 48
+	plural "Planetary Union Survey Optikons"
 
 ship "Sonikis"
-	"display name" "Orfan Sonikis"
-	plural "Orfan Sonikises"
+	"display name" "Planetary Union Survey Sonikis"
+	engine -20 18
+	engine 19 19
+	plural "Planetary Union Survey Sonikises"
 
 ship "Windjammer"
-	"display name" "Orfan Windjammer"
-	plural "Orfan Windjammers"
+	"display name" "Planetary Union Survey Windjammer"
+	plural "Planetary Union Survey Windjammers"
 
 ship "Bluejacket"
-	"display name" "Orfan Bluejacket"
-	plural "Orfan Bluejackets"
+	"display name" "Planetary Union Survey Bluejacket"
+	plural "Planetary Union Survey Bluejackets"
 
 ship "Pollen"
-	"display name" "Orfan Pollen"
-	plural "Orfan Pollens"
+	"display name" "Planetary Union Survey Pollen"
+	plural "Planetary Union Survey Pollens"
 
 ship "Sprout"
-	"display name" "Orfan Sprout"
-	plural "Orfan Sprouts"
+	"display name" "Planetary Union Survey Sprout"
+	plural "Planetary Union Survey Sprouts"
 
 ship "Aaulqra"
-	"display name" "Successor Aaulqra"
-	plural "Successor Aaulqras"
+	"display name" "Calivon Specimen A-001"
+	engine -9 30
+	engine 8 28
+	plural "Calivon Specimens A-001"
 
 ship "Ejniisde"
-	"display name" "Successor Ejniisde"
-	plural "Successor Ejniisdes"
+	"display name" "Calivon Specimen E-002"
+	engine 11 31
+	engine -11 31
+	plural "Calivon Specimens E-002"
 
 ship "Ejniisde-Khora"
-	"display name" "Successor Ejniisde-Khora"
-	plural "Successor Ejniisde-Khoras"
+	"display name" "Calivon Specimen E-002-Khora"
+	engine 12 79
+	engine -13 128
+	plural "Calivon Specimens E-002-Khora"
 
 ship "Kaskhorade"
-	"display name" "Successor Kaskhorade"
-	plural "Successor Kaskhorades"
+	"display name" "Calivon Specimen K-003"
+	engine -4 50
+	engine 4 52
+	plural "Calivon Specimens K-003"
 
 ship "Kvelqde"
-	"display name" "Successor Kvelqde"
-	plural "Successor Kvelqdes"
+	"display name" "Calivon Specimen K-004"
+	engine -4 98
+	engine 4 97
+	plural "Calivon Specimens K-004"
 
 ship "Kvelqde-Khora"
-	"display name" "Successor Kvelqde-Khora"
-	plural "Successor Kvelqde-Khoras"
+	"display name" "Calivon Specimen K-004-Khora"
+	engine -4 68
+	engine 4 68
+	plural "Calivon Specimens K-004-Khora"
 
 ship "Myaede"
-	"display name" "Successor Myaede"
-	plural "Successor Myaedes"
+	"display name" "Calivon Specimen M-005"
+	engine -20 7
+	engine 20 4
+	plural "Calivon Specimens M-005"
 
 ship "Nnaatej"
-	"display name" "Successor Nnaatej"
-	plural "Successor Nnaatejs"
+	"display name" "Calivon Specimen N-006"
+	engine 0 28
+	plural "Calivon Specimens N-006"
 
 ship "Nnesaarau"
-	"display name" "Successor Nnesaarau"
-	plural "Successor Nnesaaraus"
+	"display name" "Calivon Specimen N-007"
+	engine 0 28
+	plural "Calivon Specimens N-007"
 
 ship "Ojde"
-	"display name" "Successor Ojde"
-	plural "Successor Ojdes"
+	"display name" "Calivon Specimen O-008"
+	engine 7 90
+	engine -8 91
+	plural "Calivon Specimens O-008"
 
 ship "Seiitej"
-	"display name" "Successor Seiitej"
-	plural "Successor Seiitejs"
+	"display name" "Calivon Specimen S-009"
+	engine -13 26
+	engine 12 29
+	plural "Calivon Specimens S-009"
 
 ship "Stolsaqra"
-	"display name" "Successor Stolsaqra"
-	plural "Successor Stolsaqras"
+	"display name" "Calivon Specimen S-010"
+	engine -4 23
+	engine 4 24
+	plural "Calivon Specimens S-010"
 
 ship "Veusade"
-	"display name" "Successor Veusade"
-	plural "Successor Veusades"
+	"display name" "Calivon Specimen V-011"
+	engine -6 61
+	engine 5 65
+	plural "Calivon Specimens V-011"
 
 ship "Vujlet"
-	"display name" "Successor Vujlet"
-	plural "Successor Vujlets"
+	"display name" "Calivon Specimen V-012"
+	engine -8 35
+	engine 8 36
+	plural "Calivon Specimens V-012"
 
 ship "Vujlet-Usaqri"
-	"display name" "Successor Vujlet-Usaqri"
-	plural "Successor Vujlet-Usaqris"
+	"display name" "Calivon Specimen V-012-Usaqri"
+	engine -8 132
+	engine 8 132
+	plural "Calivon Specimens V-012-Usaqri"
 
 ship "Resja, of the Nine Eyes"
-	"display name" "Successor Resja, of the Nine Eyes"
-	plural "Successor Resjas, of the Nine Eyes"
+	"display name" "Calivon Subject Resja-NE"
+	engine 0 81
+	plural "Calivon Subjects Resja-NE"
 
 ship "Hasur, Vowsworn"
-	"display name" "Successor Hasur, Vowsworn"
-	plural "Successor Hasurs, Vowsworn"
+	"display name" "Calivon Subject Hasur-VS"
+	engine 0 39
+	plural "Calivon Subjects Hasur-VS"
 
 ship "Queru, Luminous Gaze"
-	"display name" "Successor Queru, Luminous Gaze"
-	plural "Successor Querus, Luminous Gaze"
+	"display name" "Calivon Subject Queru-LG"
+	engine 0 29
+	plural "Calivon Subjects Queru-LG"
 
 ship "Valkkyiara-Khorasaqra"
-	"display name" "Successor Valkkyiara-Khorasaqra"
-	plural "Successor Valkkyiara-Khorasaqras"
+	"display name" "Calivon Subject Valkkyiara-KS"
+	engine -3 89
+	engine 2 89
+	plural "Calivon Subjects Valkkyiara-KS"
 
 ship "Earth Shaper"
-	"display name" "Motilali Earth Shaper"
-	plural "Motilali Earth Shapers"
+	"display name" "Retepsian Earth Shaper"
+	engine -5 41
+	engine 4 40
+	plural "Retepsian Earth Shapers"
 
 ship "Flycatcher"
-	"display name" "Motilali Flycatcher"
-	plural "Motilali Flycatchers"
+	"display name" "Retepsian Flycatcher"
+	engine -5 42
+	engine 4 41
+	plural "Retepsian Flycatchers"
 
 ship "Summer Leaf"
-	"display name" "Motilali Summer Leaf"
-	plural "Motilali Summer Leafs"
+	"display name" "Retepsian Summer Leaf"
+	engine -9 49
+	engine 9 51
+	plural "Retepsian Summer Leaves"
 
 ship "Autumn Leaf"
-	"display name" "Motilali Autumn Leaf"
-	plural "Motilali Autumn Leafs"
+	"display name" "Retepsian Autumn Leaf"
+	engine -9 36
+	engine 9 79
+	plural "Retepsian Autumn Leaves"
 
 ship "Strong Wind"
-	"display name" "Motilali Strong Wind"
-	plural "Motilali Strong Winds"
+	"display name" "Retepsian Strong Wind"
+	engine -15 69
+	engine 15 71
+	plural "Retepsian Strong Winds"
 
 ship "Heavy Gust"
-	"display name" "Motilali Heavy Gust"
-	plural "Motilali Heavy Gusts"
+	"display name" "Retepsian Heavy Gust"
+	engine -18 71
+	engine 17 85
+	plural "Retepsian Heavy Gusts"
 
 ship "Tempest"
-	"display name" "Motilali Tempest"
-	plural "Motilali Tempests"
+	"display name" "Retepsian Tempest"
+	engine -11 31
+	engine 11 31
+	plural "Retepsian Tempests"
 
 ship "Derecho"
-	"display name" "Motilali Derecho"
-	plural "Motilali Derechos"
+	"display name" "Retepsian Derecho"
+	engine -2 25
+	engine 2 21
+	plural "Retepsian Derechos"
 
 ship "Hurricane"
-	"display name" "Motilali Hurricane"
-	plural "Motilali Hurricanes"
+	"display name" "Retepsian Hurricane"
+	engine -12 90
+	engine 12 90
+	plural "Retepsian Hurricanes"
 
 ship "Cool Breeze"
-	"display name" "Motilali Cool Breeze"
-	plural "Motilali Cool Breezes"
+	"display name" "Retepsian Cool Breeze"
+	engine -5 29
+	engine 5 34
+	plural "Retepsian Cool Breezes"
 
 ship "Winter Gale"
-	"display name" "Motilali Winter Gale"
-	plural "Motilali Winter Gales"
+	"display name" "Retepsian Winter Gale"
+	engine -1 39
+	engine 0 39
+	plural "Retepsian Winter Gales"
 
 ship "Deep River"
-	"display name" "Motilali Deep River"
-	plural "Motilali Deep Rivers"
+	"display name" "Retepsian Deep River"
+	engine 2 18 .7
+	engine 0 22
+	engine -4 25 .7
+	plural "Retepsian Deep Rivers"
 
 ship "Deep River Transport"
-	"display name" "Motilali Deep River Transport"
-	plural "Motilali Deep River Transports"
+	"display name" "Retepsian Deep River Transport"
+	engine 1 9 .7
+	engine 0 11
+	engine -4 25 .7
+	plural "Retepsian Deep River Transports"
 
 ship "Riptide"
-	"display name" "Motilali Riptide"
-	plural "Motilali Riptides"
+	"display name" "Retepsian Riptide"
+	engine 6 34
+	engine -2 28
+	plural "Retepsian Riptides"
 
 ship "Kaiken"
-	"display name" "Botwin Kaiken"
-	plural "Botwin Kaikens"
+	"display name" "Planetary Union Survey Kaiken"
+	engine -3 28
+	engine 3 28
+	plural "Planetary Union Survey Kaikens"
 
 ship "Sasumata"
-	"display name" "Botwin Sasumata"
-	plural "Botwin Sasumatas"
+	"display name" "Planetary Union Survey Sasumata"
+	engine -2 40
+	engine 3 40
+	plural "Planetary Union Survey Sasumatas"
 
 ship "Tanto"
-	"display name" "Botwin Tanto"
-	plural "Botwin Tantos"
+	"display name" "Planetary Union Survey Tanto"
+	engine -4 32
+	engine 5 34
+	plural "Planetary Union Survey Tantos"
 
 ship "Ararebo"
-	"display name" "Botwin Ararebo"
-	plural "Botwin Ararebos"
+	"display name" "Planetary Union Survey Ararebo"
+	engine -4 44
+	engine 4 45
+	plural "Planetary Union Survey Ararebos"
 
 ship "Tekkan"
-	"display name" "Botwin Tekkan"
-	plural "Botwin Tekkans"
+	"display name" "Planetary Union Survey Tekkan"
+	engine -6 40
+	engine 6 77
+	plural "Planetary Union Survey Tekkans"
 
 ship "Kunai"
-	"display name" "Botwin Kunai"
-	plural "Botwin Kunais"
+	"display name" "Planetary Union Survey Kunai"
+	engine -4 77
+	engine 4 77
+	plural "Planetary Union Survey Kunais"
 
 ship "Kama"
-	"display name" "Botwin Kama"
-	plural "Botwin Kamas"
+	"display name" "Planetary Union Survey Kama"
+	engine -9 30
+	engine 10 31
+	plural "Planetary Union Survey Kamas"
 
 ship "Chigiriki"
-	"display name" "Botwin Chigiriki"
-	plural "Botwin Chigirikis"
+	"display name" "Planetary Union Survey Chigiriki"
+	engine -8 20
+	engine 8 16
+	engine -4 32
+	engine 4 30
+	plural "Planetary Union Survey Chigirikis"
 
 ship "Quarg Lindwyrm"
-	"display name" "Calivon Lindwyrm"
-	plural "Calivon Lindwyrms"
+	"display name" "Calivon Specimen Q-Lindwyrm"
+	engine 2 60
+	engine 13 68
+	plural "Calivon Specimens Q-Lindwyrm"
 
 ship "Quarg Guivre"
-	"display name" "Calivon Guivre"
-	plural "Calivon Guivres"
+	"display name" "Calivon Specimen Q-Guivre"
+	engine -4 23
+	engine 4 24
+	plural "Calivon Specimens Q-Guivre"
 
 ship "Quarg Drake"
-	"display name" "Calivon Drake"
-	plural "Calivon Drakes"
+	"display name" "Calivon Specimen Q-Saurian"
+	engine -7 138
+	engine 7 133
+	plural "Calivon Specimens Q-Saurian"
 
 ship "Quarg Wardragon"
-	"display name" "Calivon Wardragon"
-	plural "Calivon Wardragons"
+	"display name" "Calivon Specimen Q-Wardragon"
+	engine -9 81
+	engine 8 83
+	plural "Calivon Specimens Q-Wardragon"
 
 ship "Quarg Wyvern"
-	"display name" "Calivon Wyvern"
-	plural "Calivon Wyverns"
+	"display name" "Calivon Specimen Q-Wyvern"
+	engine -6 31
+	engine 6 31
+	plural "Calivon Specimens Q-Wyvern"
 
 ship "Quarg Hydra"
-	"display name" "Calivon Hydra"
-	plural "Calivon Hydras"
+	"display name" "Calivon Specimen Q-Hydra"
+	engine -12 31
+	engine 12 31
+	plural "Calivon Specimens Q-Hydra"
 
 ship "Venta"
-	"display name" "Tandoga Venta"
-	plural "Tandoga Ventas"
+	"display name" "Planetary Union Survey Venta"
+	engine -90.5 42
+	engine 0 42
+	engine 90 42
+	plural "Planetary Union Survey Ventas"
 
 ship "Nimbus"
-	"display name" "Tandoga Nimbus"
-	plural "Tandoga Nimbuses"
+	"display name" "Planetary Union Survey Nimbus"
+	engine 0 120
+	engine 0 120
+	engine -30.5 120
+	engine 30.5 120
+	plural "Planetary Union Survey Nimbuses"
 
 ship "Nimbo Stratus"
-	"display name" "Tandoga Nimbo Stratus"
-	plural "Tandoga Nimbo Stratuses"
+	"display name" "Planetary Union Survey Nimbo Stratus"
+	engine 0 61.5
+	plural "Planetary Union Survey Nimbo Stratuses"
 
 ship "Nimbo Cirrus"
-	"display name" "Tandoga Nimbo Cirrus"
-	plural "Tandoga Nimbo Cirruses"
+	"display name" "Planetary Union Survey Nimbo Cirrus"
+	engine -32 80
+	engine 32 80
+	engine 0 80
+	plural "Planetary Union Survey Nimbo Cirruses"
 
 ship "Gero"
-	"display name" "Tandoga Gero"
-	plural "Tandoga Geros"
+	"display name" "Planetary Union Survey Gero"
+	engine -41 76.5
+	engine 0 76.5
+	engine 41 76.5
+	plural "Planetary Union Survey Geros"
 
 ship "Pug Zibruka"
-	"display name" "Kael Zibruka"
-	plural "Kael Zibrukas"
+	"display name" "Planetary Union Survey Zibruka"
+	engine -4 39
+	engine 4 38
+	plural "Planetary Union Survey Zibrukas"
 
 ship "Pug Enfolta"
-	"display name" "Kael Enfolta"
-	plural "Kael Enfoltas"
+	"display name" "Planetary Union Survey Enfolta"
+	engine -5 50
+	engine 5 47
+	plural "Planetary Union Survey Enfoltas"
 
 ship "Pug Maboro"
-	"display name" "Kael Maboro"
-	plural "Kael Maboros"
+	"display name" "Planetary Union Survey Maboro"
+	engine -11 81
+	engine 10 85
+	plural "Planetary Union Survey Maboros"
 
 ship "Pug Arfecta"
-	"display name" "Kael Arfecta"
-	plural "Kael Arfectas"
+	"display name" "Planetary Union Survey Arfecta"
+	engine -4 32
+	engine 4 35
+	plural "Planetary Union Survey Arfectas"
 
 ship "Emerald Sword"
-	"display name" "Goth Emerald Sword"
-	plural "Goth Emerald Swords"
+	"display name" "Planetary Union Survey Emerald Sword"
+	engine 83 275
+	engine 132 282
+	engine -83 275
+	engine -132 282
+	plural "Planetary Union Survey Emerald Swords"
 
 ship "Black Diamond"
-	"display name" "Goth Black Diamond"
-	plural "Goth Black Diamonds"
+	"display name" "Planetary Union Survey Black Diamond"
+	engine 0 29
+	plural "Planetary Union Survey Black Diamonds"
 
 ship "Archon"
-	"display name" "Them Archon"
-	plural "Them Archons"
+	"display name" "Planetary Union Survey Archon"
+	engine -7 45
+	engine 8 45
+	plural "Planetary Union Survey Archons"
 
 ship "Subsidurial"
-	"display name" "Them Subsidurial"
-	plural "Them Subsidurials"
+	"display name" "Planetary Union Survey Subsidurial"
+	plural "Planetary Union Survey Subsidurials"
 
 ship "Void Sprite"
-	"display name" "Them Void Sprite"
-	plural "Them Void Sprites"
+	"display name" "Planetary Union Survey Void Sprite"
+	plural "Planetary Union Survey Void Sprites"
 
 ship "Ember Waste Node"
-	"display name" "Them Ember Waste Node"
-	plural "Them Ember Waste Nodes"
+	"display name" "Moclan Ember Fleet Node"
+	plural "Moclan Ember Fleet Nodes"
 
 ship "Embershade"
-	"display name" "Them Embershade"
-	plural "Them Embershades"
+	"display name" "Planetary Union Survey Embershade"
+	plural "Planetary Union Survey Embershades"
 
 ship "Embersylph"
-	"display name" "Them Embersylph"
-	plural "Them Embersylphs"
+	"display name" "Planetary Union Survey Embersylph"
+	plural "Planetary Union Survey Embersylphs"
 
 ship "Maeri'het"
-	"display name" "Kaylon Maeri'het"
-	plural "Kaylon Maeri'hets"
+	"display name" "Kaylon KAY-MAE-015"
+	engine -11 34
+	engine 11 76
+	plural "Kaylon KAY-MAE-015 Units"
 
 ship "Telis'het"
-	"display name" "Kaylon Telis'het"
-	plural "Kaylon Telis'hets"
+	"display name" "Kaylon KAY-TEL-016"
+	engine -20 71
+	engine 20 71
+	plural "Kaylon KAY-TEL-016 Units"
 
 ship "Vareti'het"
-	"display name" "Kaylon Vareti'het"
-	plural "Kaylon Vareti'hets"
+	"display name" "Kaylon KAY-VAR-017"
+	engine -50 128
+	engine 50 128
+	engine -23.5 132 0.8
+	engine 23.5 132 0.8
+	plural "Kaylon KAY-VAR-017 Units"
 
 ship "Selii'mar"
-	"display name" "Kaylon Selii'mar"
-	plural "Kaylon Selii'mars"
+	"display name" "Kaylon KAY-SEL-018"
+	engine 0 56 1.5
+	plural "Kaylon KAY-SEL-018 Units"
 
 ship "Faes'mar"
-	"display name" "Kaylon Faes'mar"
-	plural "Kaylon Faes'mars"
+	"display name" "Kaylon KAY-FAE-019"
+	engine -4 24
+	engine 3 25
+	plural "Kaylon KAY-FAE-019 Units"
 
 ship "Fetri'sei"
-	"display name" "Kaylon Fetri'sei"
-	plural "Kaylon Fetri'seis"
+	"display name" "Kaylon KAY-FET-020"
+	engine -10 78
+	engine 10 76
+	plural "Kaylon KAY-FET-020 Units"
 
 ship "Aberrant Latte"
-	"display name" "Kaylon Aberrant Latte"
-	plural "Kaylon Aberrant Lattes"
+	"display name" "Kaylon KAY-ABN-LAT"
+	engine -9 22
+	engine 9 25
+	plural "Kaylon KAY-ABN-LAT Units"
 
 ship "Aberrant Chomper"
-	"display name" "Kaylon Aberrant Chomper"
-	plural "Kaylon Aberrant Chompers"
+	"display name" "Kaylon KAY-ABN-CHM"
+	engine -9 44
+	engine 9 44
+	plural "Kaylon KAY-ABN-CHM Units"
 
 ship "Aberrant Pileup"
-	"display name" "Kaylon Aberrant Pileup"
-	plural "Kaylon Aberrant Pileups"
+	"display name" "Kaylon KAY-ABN-PIL"
+	engine -10 39
+	engine 9 37
+	plural "Kaylon KAY-ABN-PIL Units"
 
 ship "Aberrant Hugger"
-	"display name" "Kaylon Aberrant Hugger"
-	plural "Kaylon Aberrant Huggers"
+	"display name" "Kaylon KAY-ABN-HUG"
+	engine -4 39
+	engine 3 39
+	plural "Kaylon KAY-ABN-HUG Units"
 
 ship "Aberrant Longfellow"
-	"display name" "Kaylon Aberrant Longfellow"
-	plural "Kaylon Aberrant Longfellows"
+	"display name" "Kaylon KAY-ABN-LNG"
+	engine -7 26
+	engine 7 27
+	engine -3 29
+	engine 3 30
+	plural "Kaylon KAY-ABN-LNG Units"
 
 ship "Aberrant Dancer"
-	"display name" "Kaylon Aberrant Dancer"
-	plural "Kaylon Aberrant Dancers"
+	"display name" "Kaylon KAY-ABN-DNC"
+	engine -2 28
+	engine 2 28
+	plural "Kaylon KAY-ABN-DNC Units"
 
 ship "Aberrant Junior"
-	"display name" "Kaylon Aberrant Junior"
-	plural "Kaylon Aberrant Juniors"
+	"display name" "Kaylon KAY-ABN-JNR"
+	engine -7 89
+	engine 7 87
+	plural "Kaylon KAY-ABN-JNR Units"
 
 ship "Aberrant Icebreaker"
-	"display name" "Kaylon Aberrant Icebreaker"
-	plural "Kaylon Aberrant Icebreakers"
+	"display name" "Kaylon KAY-ABN-ICE"
+	engine -6 139
+	engine 6 134
+	plural "Kaylon KAY-ABN-ICE Units"
 
 ship "Aberrant Pike"
-	"display name" "Kaylon Aberrant Pike"
-	plural "Kaylon Aberrant Pikes"
+	"display name" "Kaylon KAY-ABN-PKE"
+	engine -6 34
+	engine 6 33
+	plural "Kaylon KAY-ABN-PKE Units"
 
 ship "Aberrant Mole"
-	"display name" "Kaylon Aberrant Mole"
-	plural "Kaylon Aberrant Moles"
+	"display name" "Kaylon KAY-ABN-MOL"
+	engine -4 23
+	engine 5 22
+	plural "Kaylon KAY-ABN-MOL Units"
 
 ship "Aberrant Whiskers"
-	"display name" "Kaylon Aberrant Whiskers"
-	plural "Kaylon Aberrant Whiskerses"
+	"display name" "Kaylon KAY-ABN-WSK"
+	engine -6 83
+	engine 6 80
+	plural "Kaylon KAY-ABN-WSK Units"
 
 ship "Aberrant Trip"
-	"display name" "Kaylon Aberrant Trip"
-	plural "Kaylon Aberrant Trips"
+	"display name" "Kaylon KAY-ABN-TRP"
+	engine -10 72
+	engine 12 52
+	engine 9 72
+	engine -1 81
+	plural "Kaylon KAY-ABN-TRP Units"
 
 ship "Aberrant Triplet"
-	"display name" "Kaylon Aberrant Triplet"
-	plural "Kaylon Aberrant Triplets"
+	"display name" "Kaylon KAY-ABN-TPL"
+	engine -15 93
+	engine 14 93
+	engine -4 84
+	engine 4 84
+	plural "Kaylon KAY-ABN-TPL Units"
 
 ship "vyu-Ir"
-	"display name" "Silurian vyu-Ir"
-	plural "Silurian vyu-Irs"
+	"display name" "Planetary Union Survey Vyu-Ir"
+	engine 0 39
+	plural "Planetary Union Survey Vyu-Irs"
 
 ship "Vyrmeid"
-	"display name" "Bender"
-	plural "Benders"
+	"display name" "Planetary Union Survey Vyrmeid"
+	plural "Planetary Union Survey Vyrmeids"
 
 ship "Astral Cetacean"
-	"display name" "Bender Astral Cetacean"
-	plural "Bender Astral Cetaceans"
+	"display name" "Planetary Union Survey Astral Cetacean"
+	engine 0 75
+	plural "Planetary Union Survey Astral Cetaceans"
 
 ship "Jje"
 	"display name" "Iiji Jje"
+	engine 0 0
 	plural "Iiji Jjes"
 
 ship "Ayym"
 	"display name" "Iiji Ayym"
+	engine 0 0
 	plural "Iiji Ayyms"
 
 ship "Nanobot"
-	"display name" "Tzenketh Nanobot"
-	plural "Tzenketh Nanobots"
+	"display name" "Planetary Union Survey Nanobot"
+	engine -17 35
+	engine 17 35
+	plural "Planetary Union Survey Nanobots"
 
 outfit "Phantom Pallet"
-	"display name" "Barylian Phantom Pallet"
-	plural "Barylian Phantom Pallets"
+	"display name" "Planetary Union Survey Phantom Pallet"
+	plural "Planetary Union Survey Phantom Pallets"
 
 outfit "Holovid Zone"
-	"display name" "Barylian Holovid Zone"
-	plural "Barylian Holovid Zones"
+	"display name" "Planetary Union Survey Holovid Zone"
+	plural "Planetary Union Survey Holovid Zones"
 
 outfit "Pulse Cannon"
-	"display name" "Barylian Pulse Cannon"
-	plural "Barylian Pulse Cannons"
+	"display name" "Planetary Union Survey Pulse Cannon"
+	plural "Planetary Union Survey Pulse Cannons"
 
 outfit "Pulse Turret"
-	"display name" "Barylian Pulse Turret"
-	plural "Barylian Pulse Turrets"
+	"display name" "Planetary Union Survey Pulse Turret"
+	plural "Planetary Union Survey Pulse Turrets"
 
 outfit "Tripulse Shredder"
-	"display name" "Barylian Tripulse Shredder"
-	plural "Barylian Tripulse Shredders"
+	"display name" "Planetary Union Survey Tripulse Shredder"
+	plural "Planetary Union Survey Tripulse Shredders"
 
 outfit "Ion Cannon"
-	"display name" "Barylian Ion Cannon"
-	plural "Barylian Ion Cannons"
+	"display name" "Planetary Union Survey Ion Cannon"
+	plural "Planetary Union Survey Ion Cannons"
 
 outfit "Ionic Blaster Prototype"
-	"display name" "Barylian Ionic Blaster Prototype"
-	plural "Barylian Ionic Blaster Prototypes"
+	"display name" "Planetary Union Survey Ionic Blaster Prototype"
+	plural "Planetary Union Survey Ionic Blaster Prototypes"
 
 outfit "Ionic Turret Prototype"
-	"display name" "Barylian Ionic Turret Prototype"
-	plural "Barylian Ionic Turret Prototypes"
+	"display name" "Planetary Union Survey Ionic Turret Prototype"
+	plural "Planetary Union Survey Ionic Turret Prototypes"
 
 outfit "Railgun Slug"
-	"display name" "Barylian Railgun Slug"
-	plural "Barylian Railgun Slugs"
+	"display name" "Planetary Union Survey Railgun Slug"
+	plural "Planetary Union Survey Railgun Slugs"
 
 outfit "Railgun Slug Rack"
-	"display name" "Barylian Railgun Slug Rack"
-	plural "Barylian Railgun Slug Racks"
+	"display name" "Planetary Union Survey Railgun Slug Rack"
+	plural "Planetary Union Survey Railgun Slug Racks"
 
 outfit "Railgun"
-	"display name" "Barylian Railgun"
-	plural "Barylian Railguns"
+	"display name" "Planetary Union Survey Railgun"
+	plural "Planetary Union Survey Railguns"
 
 outfit "rslug"
-	"display name" "Barylian rslug"
-	plural "Barylian rslugs"
+	"display name" "Planetary Union Survey Rail Slug"
+	plural "Planetary Union Survey Rail Slugs"
 
 outfit "Hai Tracker"
-	"display name" "Barylian Tracker"
-	plural "Barylian Trackers"
+	"display name" "Planetary Union Survey Tracker"
+	plural "Planetary Union Survey Trackers"
 
 outfit "Tracker Storage Pod"
-	"display name" "Barylian Tracker Storage Pod"
-	plural "Barylian Tracker Storage Pods"
+	"display name" "Planetary Union Survey Tracker Storage Pod"
+	plural "Planetary Union Survey Tracker Storage Pods"
 
 outfit "Hai Tracker Pod"
-	"display name" "Barylian Tracker Pod"
-	plural "Barylian Tracker Pods"
+	"display name" "Planetary Union Survey Tracker Pod"
+	plural "Planetary Union Survey Tracker Pods"
 
 outfit "Bullfrog Anti-Missile"
-	"display name" "Barylian Bullfrog Anti-Missile"
-	plural "Barylian Bullfrog Anti-Missiles"
+	"display name" "Planetary Union Survey Bullfrog Anti-Missile"
+	plural "Planetary Union Survey Bullfrog Anti-Missiles"
 
 outfit "Chameleon Anti-Missile"
-	"display name" "Barylian Chameleon Anti-Missile"
-	plural "Barylian Chameleon Anti-Missiles"
+	"display name" "Planetary Union Survey Chameleon Anti-Missile"
+	plural "Planetary Union Survey Chameleon Anti-Missiles"
 
 outfit "Hai Cuttlefish Jammer"
-	"display name" "Barylian Cuttlefish Jammer"
-	plural "Barylian Cuttlefish Jammers"
+	"display name" "Planetary Union Survey Cuttlefish Jammer"
+	plural "Planetary Union Survey Cuttlefish Jammers"
 
 outfit "Hai Octopus Jammer"
-	"display name" "Barylian Octopus Jammer"
-	plural "Barylian Octopus Jammers"
+	"display name" "Planetary Union Survey Octopus Jammer"
+	plural "Planetary Union Survey Octopus Jammers"
 
 outfit "Hai Corundum Regenerator"
-	"display name" "Barylian Corundum Regenerator"
-	plural "Barylian Corundum Regenerators"
+	"display name" "Planetary Union Survey Corundum Regenerator"
+	plural "Planetary Union Survey Corundum Regenerators"
 
 outfit "Hai Diamond Regenerator"
-	"display name" "Barylian Diamond Regenerator"
-	plural "Barylian Diamond Regenerators"
+	"display name" "Planetary Union Survey Diamond Regenerator"
+	plural "Planetary Union Survey Diamond Regenerators"
 
 outfit "Hai Williwaw Cooling"
-	"display name" "Barylian Williwaw Cooling"
-	plural "Barylian Williwaw Coolings"
+	"display name" "Planetary Union Survey Williwaw Cooling"
+	plural "Planetary Union Survey Williwaw Coolings"
 
 outfit "Quantum Keystone"
-	"display name" "Barylian Quantum Keystone"
-	plural "Barylian Quantum Keystones"
+	"display name" "Planetary Union Survey Quantum Keystone"
+	plural "Planetary Union Survey Quantum Keystones"
 
 outfit "Value Detector"
-	"display name" "Barylian Value Detector"
-	plural "Barylian Value Detectors"
+	"display name" "Planetary Union Survey Value Detector"
+	plural "Planetary Union Survey Value Detectors"
 
 outfit "Hai Chasm Batteries"
-	"display name" "Barylian Chasm Batteries"
-	plural "Barylian Chasm Batterieses"
+	"display name" "Planetary Union Survey Chasm Batteries"
+	plural "Planetary Union Survey Chasm Batteries"
 
 outfit "Hai Fissure Batteries"
-	"display name" "Barylian Fissure Batteries"
-	plural "Barylian Fissure Batterieses"
+	"display name" "Planetary Union Survey Fissure Batteries"
+	plural "Planetary Union Survey Fissure Batteries"
 
 outfit "Hai Gorge Batteries"
-	"display name" "Barylian Gorge Batteries"
-	plural "Barylian Gorge Batterieses"
+	"display name" "Planetary Union Survey Gorge Batteries"
+	plural "Planetary Union Survey Gorge Batteries"
 
 outfit "Hai Ravine Batteries"
-	"display name" "Barylian Ravine Batteries"
-	plural "Barylian Ravine Batterieses"
+	"display name" "Planetary Union Survey Ravine Batteries"
+	plural "Planetary Union Survey Ravine Batteries"
 
 outfit "Hai Valley Batteries"
-	"display name" "Barylian Valley Batteries"
-	plural "Barylian Valley Batterieses"
+	"display name" "Planetary Union Survey Valley Batteries"
+	plural "Planetary Union Survey Valley Batteries"
 
 outfit "Boulder Reactor"
-	"display name" "Barylian Boulder Reactor"
-	plural "Barylian Boulder Reactors"
+	"display name" "Planetary Union Survey Boulder Reactor"
+	plural "Planetary Union Survey Boulder Reactors"
 
 outfit "Geode Reactor"
-	"display name" "Barylian Geode Reactor"
-	plural "Barylian Geode Reactors"
+	"display name" "Planetary Union Survey Geode Reactor"
+	plural "Planetary Union Survey Geode Reactors"
 
 outfit "Pebble Core"
-	"display name" "Barylian Pebble Core"
-	plural "Barylian Pebble Cores"
+	"display name" "Planetary Union Survey Pebble Core"
+	plural "Planetary Union Survey Pebble Cores"
 
 outfit "Sand Cell"
-	"display name" "Barylian Sand Cell"
-	plural "Barylian Sand Cells"
+	"display name" "Planetary Union Survey Sand Cell"
+	plural "Planetary Union Survey Sand Cells"
 
 outfit "Pulse Rifle"
-	"display name" "Barylian Pulse Rifle"
-	plural "Barylian Pulse Rifles"
+	"display name" "Planetary Union Survey Pulse Rifle"
+	plural "Planetary Union Survey Pulse Rifles"
 
 outfit "Shield Beetle Pendant"
-	"display name" "Barylian Shield Beetle Pendant"
-	plural "Barylian Shield Beetle Pendants"
+	"display name" "Planetary Union Survey Shield Beetle Pendant"
+	plural "Planetary Union Survey Shield Beetle Pendants"
 
 outfit "Small Collector Module"
 	"display name" "Xelayan Small Collector Module"
@@ -1185,8 +1712,8 @@ outfit "Coalition License"
 	plural "Xelayan Licenses"
 
 outfit "Heliarch License"
-	"display name" "Xelayan Heliarch License"
-	plural "Xelayan Heliarch Licenses"
+	"display name" "Xelayan Heavy License"
+	plural "Xelayan Heavy Licenses"
 
 outfit "Beyond the Hyperdrive"
 	"display name" "Xelayan Beyond the Hyperdrive"
@@ -1217,24 +1744,24 @@ outfit "Finisher Storage Tube"
 	plural "Xelayan Finisher Storage Tubes"
 
 outfit "Finisher Torpedo"
-	"display name" "Xelayan Finisher Torpedo"
-	plural "Xelayan Finisher Torpedos"
+	"display name" "Xelayan Finisher Warhead"
+	plural "Xelayan Finisher Warheads"
 
 outfit "Heliarch Attractor"
-	"display name" "Xelayan Heliarch Attractor"
-	plural "Xelayan Heliarch Attractors"
+	"display name" "Xelayan Attractor"
+	plural "Xelayan Attractors"
 
 outfit "Heliarch Repulsor"
-	"display name" "Xelayan Heliarch Repulsor"
-	plural "Xelayan Heliarch Repulsors"
+	"display name" "Xelayan Repulsor"
+	plural "Xelayan Repulsors"
 
 outfit "Ion Hail Turret"
-	"display name" "Xelayan Ion Hail Turret"
-	plural "Xelayan Ion Hail Turrets"
+	"display name" "Xelayan Ion Storm Turret"
+	plural "Xelayan Ion Storm Turrets"
 
 outfit "ion hail"
-	"display name" "Xelayan ion hail"
-	plural "Xelayan ion hails"
+	"display name" "Xelayan Ion Storm"
+	plural "Xelayan Ion Storms"
 
 outfit "Ion Rain Gun"
 	"display name" "Xelayan Ion Rain Gun"
@@ -1245,340 +1772,340 @@ outfit "MCS Extractor"
 	plural "Xelayan MCS Extractors"
 
 outfit "Generator (Candle Class)"
-	"display name" "Tzenketh Generator (Candle Class)"
-	plural "Tzenketh Generator (Candle Class)s"
+	"display name" "Planetary Union Survey Generator (Candle Class)"
+	plural "Planetary Union Survey Generators (Candle Class)"
 
 outfit "Generator (Furnace Class)"
-	"display name" "Tzenketh Generator (Furnace Class)"
-	plural "Tzenketh Generator (Furnace Class)s"
+	"display name" "Planetary Union Survey Generator (Furnace Class)"
+	plural "Planetary Union Survey Generators (Furnace Class)"
 
 outfit "Generator (Inferno Class)"
-	"display name" "Tzenketh Generator (Inferno Class)"
-	plural "Tzenketh Generator (Inferno Class)s"
+	"display name" "Planetary Union Survey Generator (Inferno Class)"
+	plural "Planetary Union Survey Generators (Inferno Class)"
 
 outfit "Plasma Core"
-	"display name" "Tzenketh Plasma Core"
-	plural "Tzenketh Plasma Cores"
+	"display name" "Planetary Union Survey Plasma Core"
+	plural "Planetary Union Survey Plasma Cores"
 
 outfit "Double Plasma Core"
-	"display name" "Tzenketh Double Plasma Core"
-	plural "Tzenketh Double Plasma Cores"
+	"display name" "Planetary Union Survey Double Plasma Core"
+	plural "Planetary Union Survey Double Plasma Cores"
 
 outfit "Triple Plasma Core"
-	"display name" "Tzenketh Triple Plasma Core"
-	plural "Tzenketh Triple Plasma Cores"
+	"display name" "Planetary Union Survey Triple Plasma Core"
+	plural "Planetary Union Survey Triple Plasma Cores"
 
 outfit "Small Heat Shunt"
-	"display name" "Tzenketh Small Heat Shunt"
-	plural "Tzenketh Small Heat Shunts"
+	"display name" "Planetary Union Survey Small Heat Shunt"
+	plural "Planetary Union Survey Small Heat Shunts"
 
 outfit "Large Heat Shunt"
-	"display name" "Tzenketh Large Heat Shunt"
-	plural "Tzenketh Large Heat Shunts"
+	"display name" "Planetary Union Survey Large Heat Shunt"
+	plural "Planetary Union Survey Large Heat Shunts"
 
 outfit "Liquid Sodium Cooler"
-	"display name" "Tzenketh Liquid Sodium Cooler"
-	plural "Tzenketh Liquid Sodium Coolers"
+	"display name" "Planetary Union Survey Liquid Sodium Cooler"
+	plural "Planetary Union Survey Liquid Sodium Coolers"
 
 outfit "Systems Core (Tiny)"
-	"display name" "Tzenketh Systems Core (Tiny)"
-	plural "Tzenketh Systems Core (Tiny)s"
+	"display name" "Planetary Union Survey Systems Core (Tiny)"
+	plural "Planetary Union Survey Systems Cores (Tiny)"
 
 outfit "Systems Core (Small)"
-	"display name" "Tzenketh Systems Core (Small)"
-	plural "Tzenketh Systems Core (Small)s"
+	"display name" "Planetary Union Survey Systems Core (Small)"
+	plural "Planetary Union Survey Systems Cores (Small)"
 
 outfit "Systems Core (Medium)"
-	"display name" "Tzenketh Systems Core (Medium)"
-	plural "Tzenketh Systems Core (Medium)s"
+	"display name" "Planetary Union Survey Systems Core (Medium)"
+	plural "Planetary Union Survey Systems Cores (Medium)"
 
 outfit "Systems Core (Large)"
-	"display name" "Tzenketh Systems Core (Large)"
-	plural "Tzenketh Systems Core (Large)s"
+	"display name" "Planetary Union Survey Systems Core (Large)"
+	plural "Planetary Union Survey Systems Cores (Large)"
 
 outfit "Fuel Processor"
-	"display name" "Tzenketh Fuel Processor"
-	plural "Tzenketh Fuel Processors"
+	"display name" "Planetary Union Survey Fuel Processor"
+	plural "Planetary Union Survey Fuel Processors"
 
 outfit "Command Center"
-	"display name" "Tzenketh Command Center"
-	plural "Tzenketh Command Centers"
+	"display name" "Planetary Union Survey Command Center"
+	plural "Planetary Union Survey Command Centers"
 
 outfit "Reasoning Node"
-	"display name" "Tzenketh Reasoning Node"
-	plural "Tzenketh Reasoning Nodes"
+	"display name" "Planetary Union Survey Reasoning Node"
+	plural "Planetary Union Survey Reasoning Nodes"
 
 outfit "Control Transceiver"
-	"display name" "Tzenketh Control Transceiver"
-	plural "Tzenketh Control Transceivers"
+	"display name" "Planetary Union Survey Control Transceiver"
+	plural "Planetary Union Survey Control Transceivers"
 
 outfit "Afterburner (Asteroid Class)"
-	"display name" "Tzenketh Afterburner (Asteroid Class)"
-	plural "Tzenketh Afterburner (Asteroid Class)s"
+	"display name" "Planetary Union Survey Afterburner (Asteroid Class)"
+	plural "Planetary Union Survey Afterburners (Asteroid Class)"
 
 outfit "Afterburner (Comet Class)"
-	"display name" "Tzenketh Afterburner (Comet Class)"
-	plural "Tzenketh Afterburner (Comet Class)s"
+	"display name" "Planetary Union Survey Afterburner (Comet Class)"
+	plural "Planetary Union Survey Afterburners (Comet Class)"
 
 outfit "Afterburner (Lunar Class)"
-	"display name" "Tzenketh Afterburner (Lunar Class)"
-	plural "Tzenketh Afterburner (Lunar Class)s"
+	"display name" "Planetary Union Survey Afterburner (Lunar Class)"
+	plural "Planetary Union Survey Afterburners (Lunar Class)"
 
 outfit "Afterburner (Planetary Class)"
-	"display name" "Tzenketh Afterburner (Planetary Class)"
-	plural "Tzenketh Afterburner (Planetary Class)s"
+	"display name" "Planetary Union Survey Afterburner (Planetary Class)"
+	plural "Planetary Union Survey Afterburners (Planetary Class)"
 
 outfit "Afterburner (Stellar Class)"
-	"display name" "Tzenketh Afterburner (Stellar Class)"
-	plural "Tzenketh Afterburner (Stellar Class)s"
+	"display name" "Planetary Union Survey Afterburner (Stellar Class)"
+	plural "Planetary Union Survey Afterburners (Stellar Class)"
 
 outfit "Engine (Meteor Class)"
-	"display name" "Tzenketh Engine (Meteor Class)"
-	plural "Tzenketh Engine (Meteor Class)s"
+	"display name" "Planetary Union Survey Engine (Starfall Class)"
+	plural "Planetary Union Survey Engines (Starfall Class)"
 
 outfit "Bow Drive (Meteor Class)"
-	"display name" "Tzenketh Bow Drive (Meteor Class)"
-	plural "Tzenketh Bow Drive (Meteor Class)s"
+	"display name" "Planetary Union Survey Bow Drive (Starfall Class)"
+	plural "Planetary Union Survey Bow Drives (Starfall Class)"
 
 outfit "Reverser (Asteroid Class)"
-	"display name" "Tzenketh Reverser (Asteroid Class)"
-	plural "Tzenketh Reverser (Asteroid Class)s"
+	"display name" "Planetary Union Survey Reverser (Asteroid Class)"
+	plural "Planetary Union Survey Reversers (Asteroid Class)"
 
 outfit "Reverser (Comet Class)"
-	"display name" "Tzenketh Reverser (Comet Class)"
-	plural "Tzenketh Reverser (Comet Class)s"
+	"display name" "Planetary Union Survey Reverser (Comet Class)"
+	plural "Planetary Union Survey Reversers (Comet Class)"
 
 outfit "Reverser (Lunar Class)"
-	"display name" "Tzenketh Reverser (Lunar Class)"
-	plural "Tzenketh Reverser (Lunar Class)s"
+	"display name" "Planetary Union Survey Reverser (Lunar Class)"
+	plural "Planetary Union Survey Reversers (Lunar Class)"
 
 outfit "Reverser (Planetary Class)"
-	"display name" "Tzenketh Reverser (Planetary Class)"
-	plural "Tzenketh Reverser (Planetary Class)s"
+	"display name" "Planetary Union Survey Reverser (Planetary Class)"
+	plural "Planetary Union Survey Reversers (Planetary Class)"
 
 outfit "Reverser (Stellar Class)"
-	"display name" "Tzenketh Reverser (Stellar Class)"
-	plural "Tzenketh Reverser (Stellar Class)s"
+	"display name" "Planetary Union Survey Reverser (Stellar Class)"
+	plural "Planetary Union Survey Reversers (Stellar Class)"
 
 outfit "Thruster (Asteroid Class)"
-	"display name" "Tzenketh Thruster (Asteroid Class)"
-	plural "Tzenketh Thruster (Asteroid Class)s"
+	"display name" "Planetary Union Survey Thruster (Asteroid Class)"
+	plural "Planetary Union Survey Thrusters (Asteroid Class)"
 
 outfit "Thruster (Comet Class)"
-	"display name" "Tzenketh Thruster (Comet Class)"
-	plural "Tzenketh Thruster (Comet Class)s"
+	"display name" "Planetary Union Survey Thruster (Comet Class)"
+	plural "Planetary Union Survey Thrusters (Comet Class)"
 
 outfit "Thruster (Lunar Class)"
-	"display name" "Tzenketh Thruster (Lunar Class)"
-	plural "Tzenketh Thruster (Lunar Class)s"
+	"display name" "Planetary Union Survey Thruster (Lunar Class)"
+	plural "Planetary Union Survey Thrusters (Lunar Class)"
 
 outfit "Thruster (Planetary Class)"
-	"display name" "Tzenketh Thruster (Planetary Class)"
-	plural "Tzenketh Thruster (Planetary Class)s"
+	"display name" "Planetary Union Survey Thruster (Planetary Class)"
+	plural "Planetary Union Survey Thrusters (Planetary Class)"
 
 outfit "Thruster (Stellar Class)"
-	"display name" "Tzenketh Thruster (Stellar Class)"
-	plural "Tzenketh Thruster (Stellar Class)s"
+	"display name" "Planetary Union Survey Thruster (Stellar Class)"
+	plural "Planetary Union Survey Thrusters (Stellar Class)"
 
 outfit "Steering (Asteroid Class)"
-	"display name" "Tzenketh Steering (Asteroid Class)"
-	plural "Tzenketh Steering (Asteroid Class)s"
+	"display name" "Planetary Union Survey Steering (Asteroid Class)"
+	plural "Planetary Union Survey Steerings (Asteroid Class)"
 
 outfit "Steering (Comet Class)"
-	"display name" "Tzenketh Steering (Comet Class)"
-	plural "Tzenketh Steering (Comet Class)s"
+	"display name" "Planetary Union Survey Steering (Comet Class)"
+	plural "Planetary Union Survey Steerings (Comet Class)"
 
 outfit "Steering (Lunar Class)"
-	"display name" "Tzenketh Steering (Lunar Class)"
-	plural "Tzenketh Steering (Lunar Class)s"
+	"display name" "Planetary Union Survey Steering (Lunar Class)"
+	plural "Planetary Union Survey Steerings (Lunar Class)"
 
 outfit "Steering (Planetary Class)"
-	"display name" "Tzenketh Steering (Planetary Class)"
-	plural "Tzenketh Steering (Planetary Class)s"
+	"display name" "Planetary Union Survey Steering (Planetary Class)"
+	plural "Planetary Union Survey Steerings (Planetary Class)"
 
 outfit "Steering (Stellar Class)"
-	"display name" "Tzenketh Steering (Stellar Class)"
-	plural "Tzenketh Steering (Stellar Class)s"
+	"display name" "Planetary Union Survey Steering (Stellar Class)"
+	plural "Planetary Union Survey Steerings (Stellar Class)"
 
 outfit "Arkrof GP Hybrid Thruster"
-	"display name" "Tzenketh Arkrof GP Hybrid Thruster"
-	plural "Tzenketh Arkrof GP Hybrid Thrusters"
+	"display name" "Planetary Union Survey Arkrof GP Hybrid Thruster"
+	plural "Planetary Union Survey Arkrof GP Hybrid Thrusters"
 
 outfit "Farves GP Hybrid Thruster"
-	"display name" "Tzenketh Farves GP Hybrid Thruster"
-	plural "Tzenketh Farves GP Hybrid Thrusters"
+	"display name" "Planetary Union Survey Farves GP Hybrid Thruster"
+	plural "Planetary Union Survey Farves GP Hybrid Thrusters"
 
 outfit "Gaktem GP Hybrid Thruster"
-	"display name" "Tzenketh Gaktem GP Hybrid Thruster"
-	plural "Tzenketh Gaktem GP Hybrid Thrusters"
+	"display name" "Planetary Union Survey Gaktem GP Hybrid Thruster"
+	plural "Planetary Union Survey Gaktem GP Hybrid Thrusters"
 
 outfit "Nelmeb GP Hybrid Thruster"
-	"display name" "Tzenketh Nelmeb GP Hybrid Thruster"
-	plural "Tzenketh Nelmeb GP Hybrid Thrusters"
+	"display name" "Planetary Union Survey Nelmeb GP Hybrid Thruster"
+	plural "Planetary Union Survey Nelmeb GP Hybrid Thrusters"
 
 outfit "Arkrof GP Hybrid Steering"
-	"display name" "Tzenketh Arkrof GP Hybrid Steering"
-	plural "Tzenketh Arkrof GP Hybrid Steerings"
+	"display name" "Planetary Union Survey Arkrof GP Hybrid Steering"
+	plural "Planetary Union Survey Arkrof GP Hybrid Steerings"
 
 outfit "Farves GP Hybrid Steering"
-	"display name" "Tzenketh Farves GP Hybrid Steering"
-	plural "Tzenketh Farves GP Hybrid Steerings"
+	"display name" "Planetary Union Survey Farves GP Hybrid Steering"
+	plural "Planetary Union Survey Farves GP Hybrid Steerings"
 
 outfit "Gaktem GP Hybrid Steering"
-	"display name" "Tzenketh Gaktem GP Hybrid Steering"
-	plural "Tzenketh Gaktem GP Hybrid Steerings"
+	"display name" "Planetary Union Survey Gaktem GP Hybrid Steering"
+	plural "Planetary Union Survey Gaktem GP Hybrid Steerings"
 
 outfit "Nelmeb GP Hybrid Steering"
-	"display name" "Tzenketh Nelmeb GP Hybrid Steering"
-	plural "Tzenketh Nelmeb GP Hybrid Steerings"
+	"display name" "Planetary Union Survey Nelmeb GP Hybrid Steering"
+	plural "Planetary Union Survey Nelmeb GP Hybrid Steerings"
 
 outfit "Thermal Repeater Rifle"
-	"display name" "Tzenketh Thermal Repeater Rifle"
-	plural "Tzenketh Thermal Repeater Rifles"
+	"display name" "Planetary Union Survey Thermal Repeater Rifle"
+	plural "Planetary Union Survey Thermal Repeater Rifles"
 
 outfit "Microbot Defense Station"
-	"display name" "Tzenketh Microbot Defense Station"
-	plural "Tzenketh Microbot Defense Stations"
+	"display name" "Planetary Union Survey Microbot Defense Station"
+	plural "Planetary Union Survey Microbot Defense Stations"
 
 outfit "Grab-Strike Turret"
-	"display name" "Tzenketh Grab-Strike Turret"
-	plural "Tzenketh Grab-Strike Turrets"
+	"display name" "Planetary Union Survey Grab-Strike Turret"
+	plural "Planetary Union Survey Grab-Strike Turrets"
 
 outfit "Shunt-Strike Turret"
-	"display name" "Tzenketh Shunt-Strike Turret"
-	plural "Tzenketh Shunt-Strike Turrets"
+	"display name" "Planetary Union Survey Shunt-Strike Turret"
+	plural "Planetary Union Survey Shunt-Strike Turrets"
 
 outfit "Banisher Grav-Turret"
-	"display name" "Tzenketh Banisher Grav-Turret"
-	plural "Tzenketh Banisher Grav-Turrets"
+	"display name" "Planetary Union Survey Banisher Grav-Turret"
+	plural "Planetary Union Survey Banisher Grav-Turrets"
 
 outfit "Expeller Grav-Ray"
-	"display name" "Tzenketh Expeller Grav-Ray"
-	plural "Tzenketh Expeller Grav-Rays"
+	"display name" "Planetary Union Survey Expeller Grav-Ray"
+	plural "Planetary Union Survey Expeller Grav-Rays"
 
 outfit "Warder Anti-Missile"
-	"display name" "Tzenketh Warder Anti-Missile"
-	plural "Tzenketh Warder Anti-Missiles"
+	"display name" "Planetary Union Survey Warder Anti-Missile"
+	plural "Planetary Union Survey Warder Anti-Missiles"
 
 outfit "Fire-Lance"
-	"display name" "Tzenketh Fire-Lance"
-	plural "Tzenketh Fire-Lances"
+	"display name" "Planetary Union Survey Fire-Lance"
+	plural "Planetary Union Survey Fire-Lances"
 
 outfit "Blaze-Pike Turret"
-	"display name" "Tzenketh Blaze-Pike Turret"
-	plural "Tzenketh Blaze-Pike Turrets"
+	"display name" "Planetary Union Survey Blaze-Pike Turret"
+	plural "Planetary Union Survey Blaze-Pike Turrets"
 
 outfit "Korath Inferno"
-	"display name" "Tzenketh Inferno"
-	plural "Tzenketh Infernos"
+	"display name" "Planetary Union Survey Inferno"
+	plural "Planetary Union Survey Infernos"
 
 outfit "Thermal Repeater"
-	"display name" "Tzenketh Thermal Repeater"
-	plural "Tzenketh Thermal Repeaters"
+	"display name" "Planetary Union Survey Thermal Repeater"
+	plural "Planetary Union Survey Thermal Repeaters"
 
 outfit "Thermal Repeater Turret"
-	"display name" "Tzenketh Thermal Repeater Turret"
-	plural "Tzenketh Thermal Repeater Turrets"
+	"display name" "Planetary Union Survey Thermal Repeater Turret"
+	plural "Planetary Union Survey Thermal Repeater Turrets"
 
 outfit "Piercer Missile"
-	"display name" "Tzenketh Piercer Missile"
-	plural "Tzenketh Piercer Missiles"
+	"display name" "Planetary Union Survey Piercer Missile"
+	plural "Planetary Union Survey Piercer Missiles"
 
 outfit "Piercer Missile Rack"
-	"display name" "Tzenketh Piercer Missile Rack"
-	plural "Tzenketh Piercer Missile Racks"
+	"display name" "Planetary Union Survey Piercer Missile Rack"
+	plural "Planetary Union Survey Piercer Missile Racks"
 
 outfit "Piercer Missile Launcher"
-	"display name" "Tzenketh Piercer Missile Launcher"
-	plural "Tzenketh Piercer Missile Launchers"
+	"display name" "Planetary Union Survey Piercer Missile Launcher"
+	plural "Planetary Union Survey Piercer Missile Launchers"
 
 outfit "Korath Detainer"
-	"display name" "Tzenketh Detainer"
-	plural "Tzenketh Detainers"
+	"display name" "Planetary Union Survey Detainer"
+	plural "Planetary Union Survey Detainers"
 
 outfit "Cluster Mine"
-	"display name" "Tzenketh Cluster Mine"
-	plural "Tzenketh Cluster Mines"
+	"display name" "Planetary Union Survey Cluster Mine"
+	plural "Planetary Union Survey Cluster Mines"
 
 outfit "Cluster Mine Rack"
-	"display name" "Tzenketh Cluster Mine Rack"
-	plural "Tzenketh Cluster Mine Racks"
+	"display name" "Planetary Union Survey Cluster Mine Rack"
+	plural "Planetary Union Survey Cluster Mine Racks"
 
 outfit "Cluster Mine Layer"
-	"display name" "Tzenketh Cluster Mine Layer"
-	plural "Tzenketh Cluster Mine Layers"
+	"display name" "Planetary Union Survey Cluster Mine Layer"
+	plural "Planetary Union Survey Cluster Mine Layers"
 
 outfit "Korath Mine Submunition"
-	"display name" "Tzenketh Mine Submunition"
-	plural "Tzenketh Mine Submunitions"
+	"display name" "Planetary Union Survey Mine Submunition"
+	plural "Planetary Union Survey Mine Submunitions"
 
 outfit "Shield Disruptor Turret"
-	"display name" "Tzenketh Shield Disruptor Turret"
-	plural "Tzenketh Shield Disruptor Turrets"
+	"display name" "Planetary Union Survey Shield Disruptor Turret"
+	plural "Planetary Union Survey Shield Disruptor Turrets"
 
 outfit "Husk-Slice"
-	"display name" "Tzenketh Husk-Slice"
-	plural "Tzenketh Husk-Slices"
+	"display name" "Planetary Union Survey Husk-Slice"
+	plural "Planetary Union Survey Husk-Slices"
 
 outfit "Husk-Slice Turret"
-	"display name" "Tzenketh Husk-Slice Turret"
-	plural "Tzenketh Husk-Slice Turrets"
+	"display name" "Planetary Union Survey Husk-Slice Turret"
+	plural "Planetary Union Survey Husk-Slice Turrets"
 
 outfit "Digger Mining Turret"
-	"display name" "Tzenketh Digger Mining Turret"
-	plural "Tzenketh Digger Mining Turrets"
+	"display name" "Planetary Union Survey Digger Extraction Turret"
+	plural "Planetary Union Survey Digger Extraction Turrets"
 
 outfit "Digger Mining Beam"
-	"display name" "Tzenketh Digger Mining Beam"
-	plural "Tzenketh Digger Mining Beams"
+	"display name" "Planetary Union Survey Digger Extraction Beam"
+	plural "Planetary Union Survey Digger Extraction Beams"
 
 outfit "Langrage Hyper-Heaver"
-	"display name" "Tzenketh Langrage Hyper-Heaver"
-	plural "Tzenketh Langrage Hyper-Heavers"
+	"display name" "Planetary Union Survey Langrage Hyper-Heaver"
+	plural "Planetary Union Survey Langrage Hyper-Heavers"
 
 outfit "Heaver Shard"
-	"display name" "Tzenketh Heaver Shard"
-	plural "Tzenketh Heaver Shards"
+	"display name" "Planetary Union Survey Heaver Shard"
+	plural "Planetary Union Survey Heaver Shards"
 
 outfit "Heaver Splinter"
-	"display name" "Tzenketh Heaver Splinter"
-	plural "Tzenketh Heaver Splinters"
+	"display name" "Planetary Union Survey Heaver Splinter"
+	plural "Planetary Union Survey Heaver Splinters"
 
 outfit "Firelight Storage Rack"
-	"display name" "Tzenketh Firelight Storage Rack"
-	plural "Tzenketh Firelight Storage Racks"
+	"display name" "Planetary Union Survey Firelight Storage Rack"
+	plural "Planetary Union Survey Firelight Storage Racks"
 
 outfit "Firelight Missile"
-	"display name" "Tzenketh Firelight Missile"
-	plural "Tzenketh Firelight Missiles"
+	"display name" "Planetary Union Survey Firelight Missile"
+	plural "Planetary Union Survey Firelight Missiles"
 
 outfit "Firelight Missile Bank"
-	"display name" "Tzenketh Firelight Missile Bank"
-	plural "Tzenketh Firelight Missile Banks"
+	"display name" "Planetary Union Survey Firelight Missile Bank"
+	plural "Planetary Union Survey Firelight Missile Banks"
 
 outfit "Firelight Turning"
-	"display name" "Tzenketh Firelight Turning"
-	plural "Tzenketh Firelight Turnings"
+	"display name" "Planetary Union Survey Firelight Turning"
+	plural "Planetary Union Survey Firelight Turnings"
 
 outfit "Firelight Activated"
-	"display name" "Tzenketh Firelight Activated"
-	plural "Tzenketh Firelight Activateds"
+	"display name" "Planetary Union Survey Firelight Activated"
+	plural "Planetary Union Survey Firelight Activateds"
 
 outfit "Microbot Grinder"
-	"display name" "Tzenketh Microbot Grinder"
-	plural "Tzenketh Microbot Grinders"
+	"display name" "Planetary Union Survey Microbot Grinder"
+	plural "Planetary Union Survey Microbot Grinders"
 
 outfit "Firestorm Torpedo"
-	"display name" "Tzenketh Firestorm Torpedo"
-	plural "Tzenketh Firestorm Torpedos"
+	"display name" "Planetary Union Survey Firestorm Warhead"
+	plural "Planetary Union Survey Firestorm Warheads"
 
 outfit "Firestorm Torpedo Rack"
-	"display name" "Tzenketh Firestorm Torpedo Rack"
-	plural "Tzenketh Firestorm Torpedo Racks"
+	"display name" "Planetary Union Survey Firestorm Warhead Rack"
+	plural "Planetary Union Survey Firestorm Warhead Racks"
 
 outfit "Firestorm Battery"
-	"display name" "Tzenketh Firestorm Battery"
-	plural "Tzenketh Firestorm Batteries"
+	"display name" "Planetary Union Survey Firestorm Battery"
+	plural "Planetary Union Survey Firestorm Batteries"
 
 outfit "Inhibitor Cannon"
 	"display name" "Kaylon Inhibitor Cannon"
@@ -1594,31 +2121,31 @@ outfit "Thrasher Cannon"
 
 outfit "Thrasher Turret"
 	"display name" "Kaylon Thrasher Turret"
-	plural "Kaylon Thrasher Turrets"
+	plural "Union Plasma Turrets (Thrasher)"
 
 outfit "Point Defense Turret"
 	"display name" "Kaylon Point Defense Turret"
-	plural "Kaylon Point Defense Turrets"
+	plural "Union Point-Defense Turrets (Close-In)"
 
 outfit "EMP Torpedo"
-	"display name" "Kaylon EMP Torpedo"
-	plural "Kaylon EMP Torpedos"
+	"display name" "Kaylon EMP Warhead"
+	plural "Kaylon EMP Warheads"
 
 outfit "EMP Torpedo Storage Bay"
-	"display name" "Kaylon EMP Torpedo Storage Bay"
-	plural "Kaylon EMP Torpedo Storage Bays"
+	"display name" "Kaylon EMP Warhead Storage Bay"
+	plural "Kaylon EMP Warhead Storage Bays"
 
 outfit "EMP Torpedo Bay"
-	"display name" "Kaylon EMP Torpedo Bay"
-	plural "Kaylon EMP Torpedo Bays"
+	"display name" "Kaylon EMP Warhead Bay"
+	plural "Kaylon EMP Warhead Bays"
 
 outfit "Teciimach Bay"
-	"display name" "Kaylon Teciimach Bay"
-	plural "Kaylon Teciimach Bays"
+	"display name" "Kaylon Drone Bay"
+	plural "Kaylon Drone Bays"
 
 outfit "Teciimach Pod"
-	"display name" "Kaylon Teciimach Pod"
-	plural "Kaylon Teciimach Pods"
+	"display name" "Kaylon Drone Pod"
+	plural "Kaylon Drone Pods"
 
 outfit "Ember Tear"
 	"display name" "Kaylon Ember Tear"
@@ -1626,11 +2153,11 @@ outfit "Ember Tear"
 
 outfit "Crystal Capacitor"
 	"display name" "Kaylon Crystal Capacitor"
-	plural "Kaylon Crystal Capacitors"
+	plural "Union Crystal Capacitors"
 
 outfit "Millennium Cell"
 	"display name" "Kaylon Millennium Cell"
-	plural "Kaylon Millennium Cells"
+	plural "Union Power Cells (Millennium)"
 
 outfit "Epoch Cell"
 	"display name" "Kaylon Epoch Cell"
@@ -1638,15 +2165,15 @@ outfit "Epoch Cell"
 
 outfit "Aeon Cell"
 	"display name" "Kaylon Aeon Cell"
-	plural "Kaylon Aeon Cells"
+	plural "Union Power Cells (Aeon)"
 
 outfit "Thermoelectric Cooler"
 	"display name" "Kaylon Thermoelectric Cooler"
-	plural "Kaylon Thermoelectric Coolers"
+	plural "Union Thermoelectric Coolers"
 
 outfit "Emergency Ramscoop"
 	"display name" "Kaylon Emergency Ramscoop"
-	plural "Kaylon Emergency Ramscoops"
+	plural "Union Emergency Ramscoops"
 
 outfit "NDR-114 Android"
 	"display name" "Kaylon NDR-114 Android"
@@ -1658,47 +2185,47 @@ outfit "Research Laboratory"
 
 outfit "Quantum Key Stone"
 	"display name" "Kaylon Quantum Key Stone"
-	plural "Kaylon Quantum Key Stones"
+	plural "Union Quantum Key Stones"
 
 outfit "Salvage Scanner"
 	"display name" "Kaylon Salvage Scanner"
-	plural "Kaylon Salvage Scanners"
+	plural "Union Salvage Scanners"
 
 outfit "Bellows-Class Afterburner"
-	"display name" "Kaylon Bellows-Class Afterburner"
-	plural "Kaylon Bellows-Class Afterburners"
+	"display name" "Kaylon Bellows-class Afterburner"
+	plural "Kaylon Bellows-class Afterburners"
 
 outfit "Anvil-Class Engine"
-	"display name" "Kaylon Anvil-Class Engine"
-	plural "Kaylon Anvil-Class Engines"
+	"display name" "Kaylon Anvil-class Engine"
+	plural "Kaylon Anvil-class Engines"
 
 outfit "Crucible-Class Thruster"
-	"display name" "Kaylon Crucible-Class Thruster"
-	plural "Kaylon Crucible-Class Thrusters"
+	"display name" "Kaylon Crucible-class Thruster"
+	plural "Kaylon Crucible-class Thrusters"
 
 outfit "Forge-Class Thruster"
-	"display name" "Kaylon Forge-Class Thruster"
-	plural "Kaylon Forge-Class Thrusters"
+	"display name" "Kaylon Forge-class Thruster"
+	plural "Kaylon Forge-class Thrusters"
 
 outfit "Smelter-Class Thruster"
-	"display name" "Kaylon Smelter-Class Thruster"
-	plural "Kaylon Smelter-Class Thrusters"
+	"display name" "Kaylon Smelter-class Thruster"
+	plural "Union Plasma Thrusters (Smelter)"
 
 outfit "Crucible-Class Steering"
-	"display name" "Kaylon Crucible-Class Steering"
-	plural "Kaylon Crucible-Class Steerings"
+	"display name" "Kaylon Crucible-class Steering"
+	plural "Kaylon Crucible-class Steerings"
 
 outfit "Forge-Class Steering"
-	"display name" "Kaylon Forge-Class Steering"
-	plural "Kaylon Forge-Class Steerings"
+	"display name" "Kaylon Forge-class Steering"
+	plural "Kaylon Forge-class Steerings"
 
 outfit "Smelter-Class Steering"
-	"display name" "Kaylon Smelter-Class Steering"
-	plural "Kaylon Smelter-Class Steerings"
+	"display name" "Kaylon Smelter-class Steering"
+	plural "Union Plasma Steerings (Smelter)"
 
 outfit "Tuning Rifle"
 	"display name" "Kaylon Tuning Rifle"
-	plural "Kaylon Tuning Rifles"
+	plural "Union Tuning Rifles"
 
 outfit "Void Rifle"
 	"display name" "Kaylon Void Rifle"
@@ -1706,7 +2233,7 @@ outfit "Void Rifle"
 
 outfit "Void Sprite Parts"
 	"display name" "Kaylon Void Sprite Parts"
-	plural "Kaylon Void Sprite Partses"
+	plural "Kaylon Void Sprite Parts"
 
 outfit "Remnant License"
 	"display name" "Kaylon License"
@@ -1717,780 +2244,780 @@ outfit "Remnant Capital License"
 	plural "Kaylon Capital Licenses"
 
 outfit "R01 Skirmish Battery"
-	"display name" "Meridian R01 Skirmish Battery"
-	plural "Meridian R01 Skirmish Batteries"
+	"display name" "Planetary Union Survey R01 Skirmish Battery"
+	plural "Planetary Union Survey R01 Skirmish Batteries"
 
 outfit "R02 Battlezone Battery"
-	"display name" "Meridian R02 Battlezone Battery"
-	plural "Meridian R02 Battlezone Batteries"
+	"display name" "Planetary Union Survey R02 Battlezone Battery"
+	plural "Planetary Union Survey R02 Battlezone Batteries"
 
 outfit "R03 Warforge Battery"
-	"display name" "Meridian R03 Warforge Battery"
-	plural "Meridian R03 Warforge Batteries"
+	"display name" "Planetary Union Survey R03 Warforge Battery"
+	plural "Planetary Union Survey R03 Warforge Batteries"
 
 outfit "R04 Crusade Battery"
-	"display name" "Meridian R04 Crusade Battery"
-	plural "Meridian R04 Crusade Batteries"
+	"display name" "Planetary Union Survey R04 Crusade Battery"
+	plural "Planetary Union Survey R04 Crusade Batteries"
 
 outfit "C3 Scrap Cell"
-	"display name" "Meridian C3 Scrap Cell"
-	plural "Meridian C3 Scrap Cells"
+	"display name" "Planetary Union Survey C3 Scrap Cell"
+	plural "Planetary Union Survey C3 Scrap Cells"
 
 outfit "C7 Brawl Cell"
-	"display name" "Meridian C7 Brawl Cell"
-	plural "Meridian C7 Brawl Cells"
+	"display name" "Planetary Union Survey C7 Brawl Cell"
+	plural "Planetary Union Survey C7 Brawl Cells"
 
 outfit "C17 Warzone Core"
-	"display name" "Meridian C17 Warzone Core"
-	plural "Meridian C17 Warzone Cores"
+	"display name" "Planetary Union Survey C17 Warzone Core"
+	plural "Planetary Union Survey C17 Warzone Cores"
 
 outfit "C27 Campaign Core"
-	"display name" "Meridian C27 Campaign Core"
-	plural "Meridian C27 Campaign Cores"
+	"display name" "Planetary Union Survey C27 Campaign Core"
+	plural "Planetary Union Survey C27 Campaign Cores"
 
 outfit "I70 Ameliorate Cell"
-	"display name" "Meridian I70 Ameliorate Cell"
-	plural "Meridian I70 Ameliorate Cells"
+	"display name" "Planetary Union Survey I70 Ameliorate Cell"
+	plural "Planetary Union Survey I70 Ameliorate Cells"
 
 outfit "RG15 Torch Thruster"
-	"display name" "Meridian RG15 Torch Thruster"
-	plural "Meridian RG15 Torch Thrusters"
+	"display name" "Planetary Union Survey RG15 Torch Thruster"
+	plural "Planetary Union Survey RG15 Torch Thrusters"
 
 outfit "RG15 Torch Steering"
-	"display name" "Meridian RG15 Torch Steering"
-	plural "Meridian RG15 Torch Steerings"
+	"display name" "Planetary Union Survey RG15 Torch Steering"
+	plural "Planetary Union Survey RG15 Torch Steerings"
 
 outfit "RG18 Torch Thruster"
-	"display name" "Meridian RG18 Torch Thruster"
-	plural "Meridian RG18 Torch Thrusters"
+	"display name" "Planetary Union Survey RG18 Torch Thruster"
+	plural "Planetary Union Survey RG18 Torch Thrusters"
 
 outfit "RG18 Torch Steering"
-	"display name" "Meridian RG18 Torch Steering"
-	plural "Meridian RG18 Torch Steerings"
+	"display name" "Planetary Union Survey RG18 Torch Steering"
+	plural "Planetary Union Survey RG18 Torch Steerings"
 
 outfit "RG3 Torch Thruster"
-	"display name" "Meridian RG3 Torch Thruster"
-	plural "Meridian RG3 Torch Thrusters"
+	"display name" "Planetary Union Survey RG3 Torch Thruster"
+	plural "Planetary Union Survey RG3 Torch Thrusters"
 
 outfit "RG3 Torch Steering"
-	"display name" "Meridian RG3 Torch Steering"
-	plural "Meridian RG3 Torch Steerings"
+	"display name" "Planetary Union Survey RG3 Torch Steering"
+	plural "Planetary Union Survey RG3 Torch Steerings"
 
 outfit "SC-1 Plasma Engines"
-	"display name" "Meridian SC-1 Plasma Engines"
-	plural "Meridian SC-1 Plasma Engineses"
+	"display name" "Planetary Union Survey SC-1 Plasma Engines"
+	plural "Planetary Union Survey SC-1 Plasma Engines"
 
 outfit "SC-12 Plasma Thruster"
-	"display name" "Meridian SC-12 Plasma Thruster"
-	plural "Meridian SC-12 Plasma Thrusters"
+	"display name" "Planetary Union Survey SC-12 Plasma Thruster"
+	plural "Planetary Union Survey SC-12 Plasma Thrusters"
 
 outfit "SC-12 Plasma Steering"
-	"display name" "Meridian SC-12 Plasma Steering"
-	plural "Meridian SC-12 Plasma Steerings"
+	"display name" "Planetary Union Survey SC-12 Plasma Steering"
+	plural "Planetary Union Survey SC-12 Plasma Steerings"
 
 outfit "SC-14 Plasma Thruster"
-	"display name" "Meridian SC-14 Plasma Thruster"
-	plural "Meridian SC-14 Plasma Thrusters"
+	"display name" "Planetary Union Survey SC-14 Plasma Thruster"
+	plural "Planetary Union Survey SC-14 Plasma Thrusters"
 
 outfit "SC-14 Plasma Steering"
-	"display name" "Meridian SC-14 Plasma Steering"
-	plural "Meridian SC-14 Plasma Steerings"
+	"display name" "Planetary Union Survey SC-14 Plasma Steering"
+	plural "Planetary Union Survey SC-14 Plasma Steerings"
 
 outfit "SC-15 Plasma Thrusters"
-	"display name" "Meridian SC-15 Plasma Thrusters"
-	plural "Meridian SC-15 Plasma Thrusterses"
+	"display name" "Planetary Union Survey SC-15 Plasma Thrusters"
+	plural "Planetary Union Survey SC-15 Plasma Thrusters"
 
 outfit "Irate Cannon"
-	"display name" "Meridian Irate Cannon"
-	plural "Meridian Irate Cannons"
+	"display name" "Planetary Union Survey Irate Cannon"
+	plural "Planetary Union Survey Irate Cannons"
 
 outfit "Irate Cannon Turret"
-	"display name" "Meridian Irate Cannon Turret"
-	plural "Meridian Irate Cannon Turrets"
+	"display name" "Planetary Union Survey Irate Cannon Turret"
+	plural "Planetary Union Survey Irate Cannon Turrets"
 
 outfit "Choleric Cannon"
-	"display name" "Meridian Choleric Cannon"
-	plural "Meridian Choleric Cannons"
+	"display name" "Planetary Union Survey Choleric Cannon"
+	plural "Planetary Union Survey Choleric Cannons"
 
 outfit "Choleric Cannon Turret"
-	"display name" "Meridian Choleric Cannon Turret"
-	plural "Meridian Choleric Cannon Turrets"
+	"display name" "Planetary Union Survey Choleric Cannon Turret"
+	plural "Planetary Union Survey Choleric Cannon Turrets"
 
 outfit "Ballistic Cannon"
-	"display name" "Meridian Ballistic Cannon"
-	plural "Meridian Ballistic Cannons"
+	"display name" "Planetary Union Survey Ballistic Cannon"
+	plural "Planetary Union Survey Ballistic Cannons"
 
 outfit "Ballistic Cannon Turret"
-	"display name" "Meridian Ballistic Cannon Turret"
-	plural "Meridian Ballistic Cannon Turrets"
+	"display name" "Planetary Union Survey Ballistic Cannon Turret"
+	plural "Planetary Union Survey Ballistic Cannon Turrets"
 
 outfit "Astuit Battery"
-	"display name" "Meridian Astuit Battery"
-	plural "Meridian Astuit Batteries"
+	"display name" "Planetary Union Survey Astuit Battery"
+	plural "Planetary Union Survey Astuit Batteries"
 
 outfit "Acuit Artillery"
-	"display name" "Meridian Acuit Artillery"
-	plural "Meridian Acuit Artilleries"
+	"display name" "Planetary Union Survey Acuit Artillery"
+	plural "Planetary Union Survey Acuit Artilleries"
 
 outfit "Acumen Bolt Cannon"
-	"display name" "Meridian Acumen Bolt Cannon"
-	plural "Meridian Acumen Bolt Cannons"
+	"display name" "Planetary Union Survey Acumen Bolt Cannon"
+	plural "Planetary Union Survey Acumen Bolt Cannons"
 
 outfit "Guile Pulse Laser"
-	"display name" "Meridian Guile Pulse Laser"
-	plural "Meridian Guile Pulse Lasers"
+	"display name" "Planetary Union Survey Guile Pulse Laser"
+	plural "Planetary Union Survey Guile Pulse Lasers"
 
 outfit "Excavator"
-	"display name" "Meridian Excavator"
-	plural "Meridian Excavators"
+	"display name" "Planetary Union Survey Excavator"
+	plural "Planetary Union Survey Excavators"
 
 outfit "Burrower"
-	"display name" "Meridian Burrower"
-	plural "Meridian Burrowers"
+	"display name" "Planetary Union Survey Burrower"
+	plural "Planetary Union Survey Burrowers"
 
 outfit "Ion Torch"
-	"display name" "Meridian Ion Torch"
-	plural "Meridian Ion Torches"
+	"display name" "Planetary Union Survey Ion Torch"
+	plural "Planetary Union Survey Ion Torches"
 
 outfit "Savagery Bludgeon"
-	"display name" "Meridian Savagery Bludgeon"
-	plural "Meridian Savagery Bludgeons"
+	"display name" "Planetary Union Survey Savagery Bludgeon"
+	plural "Planetary Union Survey Savagery Bludgeons"
 
 outfit "Savagery Pike"
-	"display name" "Meridian Savagery Pike"
-	plural "Meridian Savagery Pikes"
+	"display name" "Planetary Union Survey Savagery Pike"
+	plural "Planetary Union Survey Savagery Pikes"
 
 outfit "Irate Carronade"
-	"display name" "Meridian Irate Carronade"
-	plural "Meridian Irate Carronades"
+	"display name" "Planetary Union Survey Irate Carronade"
+	plural "Planetary Union Survey Irate Carronades"
 
 outfit "Plasmasickle"
-	"display name" "Meridian Plasmasickle"
-	plural "Meridian Plasmasickles"
+	"display name" "Planetary Union Survey Plasmasickle"
+	plural "Planetary Union Survey Plasmasickles"
 
 outfit "Plasma Grenades"
-	"display name" "Meridian Plasma Grenades"
-	plural "Meridian Plasma Grenadeses"
+	"display name" "Planetary Union Survey Plasma Grenades"
+	plural "Planetary Union Survey Plasma Grenades"
 
 outfit "Gegno Civilian License"
-	"display name" "Meridian Civilian License"
-	plural "Meridian Civilian Licenses"
+	"display name" "Planetary Union Survey Civilian License"
+	plural "Planetary Union Survey Civilian Licenses"
 
 outfit "Gegno Driller License"
-	"display name" "Meridian Driller License"
-	plural "Meridian Driller Licenses"
+	"display name" "Planetary Union Survey Driller License"
+	plural "Planetary Union Survey Driller Licenses"
 
-outfit "Vi Lord License"
-	"display name" "Meridian Vi Lord License"
-	plural "Meridian Vi Lord Licenses"
+outfit "Blades Lord License"
+	"display name" "Planetary Union Survey Lord License"
+	plural "Planetary Union Survey Lord Licenses"
 
-outfit "Vi Centurion License"
-	"display name" "Meridian Vi Centurion License"
-	plural "Meridian Vi Centurion Licenses"
+outfit "Blades Centurion License"
+	"display name" "Planetary Union Survey Centurion License"
+	plural "Planetary Union Survey Centurion Licenses"
 
-outfit "Vi Evocati License"
-	"display name" "Meridian Vi Evocati License"
-	plural "Meridian Vi Evocati Licenses"
+outfit "Blades Evocati License"
+	"display name" "Planetary Union Survey Evocati License"
+	plural "Planetary Union Survey Evocati Licenses"
 
-outfit "Scin Hoplologist License"
-	"display name" "Meridian Scin Hoplologist License"
-	plural "Meridian Scin Hoplologist Licenses"
+outfit "Smiths Hoplologist License"
+	"display name" "Planetary Union Survey Hoplologist License"
+	plural "Planetary Union Survey Hoplologist Licenses"
 
-outfit "Scin Architect License"
-	"display name" "Meridian Scin Architect License"
-	plural "Meridian Scin Architect Licenses"
+outfit "Smiths Architect License"
+	"display name" "Planetary Union Survey Architect License"
+	plural "Planetary Union Survey Architect Licenses"
 
-outfit "Scin Adjutant License"
-	"display name" "Meridian Scin Adjutant License"
-	plural "Meridian Scin Adjutant Licenses"
+outfit "Smiths Adjutant License"
+	"display name" "Planetary Union Survey Adjutant License"
+	plural "Planetary Union Survey Adjutant Licenses"
 
 outfit "Radiative Lamina"
-	"display name" "Orfan Radiative Lamina"
-	plural "Orfan Radiative Laminas"
+	"display name" "Planetary Union Survey Radiative Lamina"
+	plural "Union Radiative Laminas"
 
 outfit "Concealment Lamina"
-	"display name" "Orfan Concealment Lamina"
-	plural "Orfan Concealment Laminas"
+	"display name" "Planetary Union Survey Concealment Lamina"
+	plural "Union Stealth Laminas"
 
 outfit "Magnetic Scoop"
-	"display name" "Orfan Magnetic Scoop"
-	plural "Orfan Magnetic Scoops"
+	"display name" "Planetary Union Survey Magnetic Scoop"
+	plural "Union Magnetic Scoops"
 
 outfit "Plasmadyne Scoop"
-	"display name" "Orfan Plasmadyne Scoop"
-	plural "Orfan Plasmadyne Scoops"
+	"display name" "Planetary Union Survey Plasmadyne Scoop"
+	plural "Union Plasma Scoops"
 
 outfit "Deuterium Slush Tank"
-	"display name" "Orfan Deuterium Slush Tank"
-	plural "Orfan Deuterium Slush Tanks"
+	"display name" "Planetary Union Survey Deuterium Slush Tank"
+	plural "Union Deuterium Slush Tanks"
 
 outfit "Cryogenic Deuterium Tank"
-	"display name" "Orfan Cryogenic Deuterium Tank"
-	plural "Orfan Cryogenic Deuterium Tanks"
+	"display name" "Planetary Union Survey Cryogenic Deuterium Tank"
+	plural "Planetary Union Survey Cryogenic Deuterium Tanks"
 
 outfit "Heatsink Partition"
-	"display name" "Orfan Heatsink Partition"
-	plural "Orfan Heatsink Partitions"
+	"display name" "Planetary Union Survey Heatsink Partition"
+	plural "Planetary Union Survey Heatsink Partitions"
 
 outfit "Multispectral Scanner"
-	"display name" "Orfan Multispectral Scanner"
-	plural "Orfan Multispectral Scanners"
+	"display name" "Planetary Union Survey Multispectral Scanner"
+	plural "Union Multispectral Scanners"
 
 outfit "Spectrometer Array"
-	"display name" "Orfan Spectrometer Array"
-	plural "Orfan Spectrometer Arrays"
+	"display name" "Planetary Union Survey Spectrometer Array"
+	plural "Union Spectrometer Arrays"
 
 outfit "Diffuse Deflector"
-	"display name" "Orfan Diffuse Deflector"
-	plural "Orfan Diffuse Deflectors"
+	"display name" "Planetary Union Survey Diffuse Deflector"
+	plural "Union Deflector Shields (Diffuse)"
 
 outfit "Specular Deflector"
-	"display name" "Orfan Specular Deflector"
-	plural "Orfan Specular Deflectors"
+	"display name" "Planetary Union Survey Specular Deflector"
+	plural "Union Deflector Shields (Specular)"
 
 outfit "Concentrating Solar Cell"
-	"display name" "Orfan Concentrating Solar Cell"
-	plural "Orfan Concentrating Solar Cells"
+	"display name" "Planetary Union Survey Concentrating Solar Cell"
+	plural "Planetary Union Survey Concentrating Solar Cells"
 
 outfit "Concentrating Solar Array"
-	"display name" "Orfan Concentrating Solar Array"
-	plural "Orfan Concentrating Solar Arrays"
+	"display name" "Planetary Union Survey Concentrating Solar Array"
+	plural "Planetary Union Survey Concentrating Solar Arrays"
 
 outfit "Photoelectric Lamina"
-	"display name" "Orfan Photoelectric Lamina"
-	plural "Orfan Photoelectric Laminas"
+	"display name" "Planetary Union Survey Photoelectric Lamina"
+	plural "Union Photoelectric Laminas"
 
 outfit "Lantern Fission Core"
-	"display name" "Orfan Lantern Fission Core"
-	plural "Orfan Lantern Fission Cores"
+	"display name" "Planetary Union Survey Lantern Fission Core"
+	plural "Union Fission Cores"
 
 outfit "Ultracapacitor Cell"
-	"display name" "Orfan Ultracapacitor Cell"
-	plural "Orfan Ultracapacitor Cells"
+	"display name" "Planetary Union Survey Ultracapacitor Cell"
+	plural "Planetary Union Survey Ultracapacitor Cells"
 
 outfit "Ultracapacitor Bank"
-	"display name" "Orfan Ultracapacitor Bank"
-	plural "Orfan Ultracapacitor Banks"
+	"display name" "Planetary Union Survey Ultracapacitor Bank"
+	plural "Union Capacitor Banks (High-Density)"
 
 outfit "Magnetoplasma Drive"
-	"display name" "Orfan Magnetoplasma Drive"
-	plural "Orfan Magnetoplasma Drives"
+	"display name" "Planetary Union Survey Magnetoplasma Drive"
+	plural "Planetary Union Survey Magnetoplasma Drives"
 
 outfit "Vapor Nuclear Rocket"
-	"display name" "Orfan Vapor Nuclear Rocket"
-	plural "Orfan Vapor Nuclear Rockets"
+	"display name" "Planetary Union Survey Vapor Nuclear Rocket"
+	plural "Planetary Union Survey Vapor Nuclear Rockets"
 
 outfit "Remass Injector"
-	"display name" "Orfan Remass Injector"
-	plural "Orfan Remass Injectors"
+	"display name" "Planetary Union Survey Remass Injector"
+	plural "Union Remass Injectors"
 
 outfit "Inductive Extractor"
-	"display name" "Orfan Inductive Extractor"
-	plural "Orfan Inductive Extractors"
+	"display name" "Planetary Union Survey Inductive Extractor"
+	plural "Union Inductive Extractors"
 
 outfit "R-180 RCS Thrusters"
-	"display name" "Orfan R-180 RCS Thrusters"
-	plural "Orfan R-180 RCS Thrusterses"
+	"display name" "Planetary Union Survey R-180 RCS Thrusters"
+	plural "Union RCS Thrusters (R-180)"
 
 outfit "R-360 RCS Thrusters"
-	"display name" "Orfan R-360 RCS Thrusters"
-	plural "Orfan R-360 RCS Thrusterses"
+	"display name" "Planetary Union Survey R-360 RCS Thrusters"
+	plural "Union RCS Thrusters (R-360)"
 
 outfit "R-720 RCS Thrusters"
-	"display name" "Orfan R-720 RCS Thrusters"
-	plural "Orfan R-720 RCS Thrusterses"
+	"display name" "Planetary Union Survey R-720 RCS Thrusters"
+	plural "Union RCS Thrusters (R-720)"
 
 outfit "Optical Laser Rifle"
-	"display name" "Orfan Optical Laser Rifle"
-	plural "Orfan Optical Laser Rifles"
+	"display name" "Planetary Union Survey Optical Laser Rifle"
+	plural "Union Plasma Rifles (Optical)"
 
 outfit "Trefoil Board"
-	"display name" "Orfan Trefoil Board"
-	plural "Orfan Trefoil Boards"
+	"display name" "Planetary Union Survey Trefoil Board"
+	plural "Planetary Union Survey Trefoil Boards"
 
 outfit "Damselflyman"
-	"display name" "Orfan Damselflyman"
-	plural "Orfan Damselflymans"
+	"display name" "Planetary Union Survey Damselflyman"
+	plural "Planetary Union Survey Damselflymans"
 
 outfit "Lancet Adamant"
-	"display name" "Orfan Lancet Adamant"
-	plural "Orfan Lancet Adamants"
+	"display name" "Planetary Union Survey Lancet Adamant"
+	plural "Planetary Union Survey Lancet Adamants"
 
 outfit "Twilight Guard License"
-	"display name" "Orfan Twilight Guard License"
-	plural "Orfan Twilight Guard Licenses"
+	"display name" "Planetary Union Survey Twilight Guard License"
+	plural "Planetary Union Survey Twilight Guard Licenses"
 
 outfit "Avgi Torch License"
-	"display name" "Orfan Torch License"
-	plural "Orfan Torch Licenses"
+	"display name" "Planetary Union Survey Torch License"
+	plural "Planetary Union Survey Torch Licenses"
 
 outfit "Avgi Atomics License"
-	"display name" "Orfan Atomics License"
-	plural "Orfan Atomics Licenses"
+	"display name" "Planetary Union Survey Isotope License"
+	plural "Planetary Union Survey Isotope Licenses"
 
 outfit "Speck Round"
-	"display name" "Orfan Speck Round"
-	plural "Orfan Speck Rounds"
+	"display name" "Planetary Union Survey Speck Round"
+	plural "Union Point-Defense Rounds"
 
 outfit "Speck Magazine"
-	"display name" "Orfan Speck Magazine"
-	plural "Orfan Speck Magazines"
+	"display name" "Planetary Union Survey Speck Magazine"
+	plural "Planetary Union Survey Speck Magazines"
 
 outfit "Speckle Coilgun"
-	"display name" "Orfan Speckle Coilgun"
-	plural "Orfan Speckle Coilguns"
+	"display name" "Planetary Union Survey Speckle Coilgun"
+	plural "Planetary Union Survey Speckle Coilguns"
 
 outfit "Speckle Turret"
-	"display name" "Orfan Speckle Turret"
-	plural "Orfan Speckle Turrets"
+	"display name" "Planetary Union Survey Speckle Turret"
+	plural "Union Point-Defense Turrets (Refit)"
 
 outfit "Speck"
-	"display name" "Orfan Speck"
-	plural "Orfan Specks"
+	"display name" "Planetary Union Survey Speck"
+	plural "Planetary Union Survey Specks"
 
 outfit "Optical Lasing Generator"
-	"display name" "Orfan Optical Lasing Generator"
-	plural "Orfan Optical Lasing Generators"
+	"display name" "Planetary Union Survey Optical Lasing Generator"
+	plural "Union Targeting Computers"
 
 outfit "Green Optical Laser"
-	"display name" "Orfan Green Optical Laser"
-	plural "Orfan Green Optical Lasers"
+	"display name" "Planetary Union Survey Green Optical Laser"
+	plural "Union Plasma Cannons (Refit Light)"
 
 outfit "Blue Optical Laser"
-	"display name" "Orfan Blue Optical Laser"
-	plural "Orfan Blue Optical Lasers"
+	"display name" "Planetary Union Survey Blue Optical Laser"
+	plural "Union Plasma Cannons (Refit Medium)"
 
 outfit "Ultraviolet Excimer Laser"
-	"display name" "Orfan Ultraviolet Excimer Laser"
-	plural "Orfan Ultraviolet Excimer Lasers"
+	"display name" "Planetary Union Survey Ultraviolet Excimer Laser"
+	plural "Planetary Union Survey Ultraviolet Excimer Lasers"
 
 outfit "Ultrarelativistic Electron Beam"
-	"display name" "Orfan Ultrarelativistic Electron Beam"
-	plural "Orfan Ultrarelativistic Electron Beams"
+	"display name" "Planetary Union Survey Ultrarelativistic Electron Beam"
+	plural "Planetary Union Survey Ultrarelativistic Electron Beams"
 
 outfit "TeV Electron Bunch"
-	"display name" "Orfan TeV Electron Bunch"
-	plural "Orfan TeV Electron Bunches"
+	"display name" "Planetary Union Survey TeV Electron Bunch"
+	plural "Planetary Union Survey TeV Electron Bunches"
 
 outfit "UREB Turret"
-	"display name" "Orfan UREB Turret"
-	plural "Orfan UREB Turrets"
+	"display name" "Planetary Union Survey UREB Turret"
+	plural "Planetary Union Survey UREB Turrets"
 
 outfit "GeV Electron Bunch"
-	"display name" "Orfan GeV Electron Bunch"
-	plural "Orfan GeV Electron Bunches"
+	"display name" "Planetary Union Survey GeV Electron Bunch"
+	plural "Planetary Union Survey GeV Electron Bunches"
 
 outfit "External Launch Rail"
-	"display name" "Orfan External Launch Rail"
-	plural "Orfan External Launch Rails"
+	"display name" "Planetary Union Survey External Launch Rail"
+	plural "Planetary Union Survey External Launch Rails"
 
 outfit "External Launch Tube"
-	"display name" "Orfan External Launch Tube"
-	plural "Orfan External Launch Tubes"
+	"display name" "Planetary Union Survey External Launch Tube"
+	plural "Planetary Union Survey External Launch Tubes"
 
 outfit "Tiny VLS"
-	"display name" "Orfan Tiny VLS"
-	plural "Orfan Tiny VLSs"
+	"display name" "Planetary Union Survey Tiny VLS"
+	plural "Planetary Union Survey Tiny VLSs"
 
 outfit "Small VLS"
-	"display name" "Orfan Small VLS"
-	plural "Orfan Small VLSs"
+	"display name" "Planetary Union Survey Small VLS"
+	plural "Planetary Union Survey Small VLSs"
 
 outfit "Medium VLS"
-	"display name" "Orfan Medium VLS"
-	plural "Orfan Medium VLSs"
+	"display name" "Planetary Union Survey Medium VLS"
+	plural "Union Vertical Launch Systems (Medium)"
 
 outfit "Nettle Active"
-	"display name" "Orfan Nettle Active"
-	plural "Orfan Nettle Actives"
+	"display name" "Planetary Union Survey Nettle Active"
+	plural "Planetary Union Survey Nettle Actives"
 
 outfit "Nettle Flecks"
-	"display name" "Orfan Nettle Flecks"
-	plural "Orfan Nettle Fleckses"
+	"display name" "Planetary Union Survey Nettle Flecks"
+	plural "Planetary Union Survey Nettle Flecks"
 
 outfit "Orchid Active"
-	"display name" "Orfan Orchid Active"
-	plural "Orfan Orchid Actives"
+	"display name" "Planetary Union Survey Orchid Active"
+	plural "Planetary Union Survey Orchid Actives"
 
 outfit "Orchid Boost"
-	"display name" "Orfan Orchid Boost"
-	plural "Orfan Orchid Boosts"
+	"display name" "Planetary Union Survey Orchid Boost"
+	plural "Planetary Union Survey Orchid Boosts"
 
 outfit "Orchid Coast"
-	"display name" "Orfan Orchid Coast"
-	plural "Orfan Orchid Coasts"
+	"display name" "Planetary Union Survey Orchid Coast"
+	plural "Planetary Union Survey Orchid Coasts"
 
 outfit "Orchid Divert"
-	"display name" "Orfan Orchid Divert"
-	plural "Orfan Orchid Diverts"
+	"display name" "Planetary Union Survey Orchid Divert"
+	plural "Planetary Union Survey Orchid Diverts"
 
 outfit "Orchid Terminal"
-	"display name" "Orfan Orchid Terminal"
-	plural "Orfan Orchid Terminals"
+	"display name" "Planetary Union Survey Orchid Terminal"
+	plural "Planetary Union Survey Orchid Terminals"
 
 outfit "Orchid Boost Stage Expended"
-	"display name" "Orfan Orchid Boost Stage Expended"
-	plural "Orfan Orchid Boost Stage Expendeds"
+	"display name" "Planetary Union Survey Orchid Boost Stage Expended"
+	plural "Planetary Union Survey Orchid Boost Stage Expended"
 
 outfit "Orchid Divert Stage Expended"
-	"display name" "Orfan Orchid Divert Stage Expended"
-	plural "Orfan Orchid Divert Stage Expendeds"
+	"display name" "Planetary Union Survey Orchid Divert Stage Expended"
+	plural "Planetary Union Survey Orchid Divert Stage Expended"
 
 outfit "Ophrys Stockpile"
-	"display name" "Orfan Ophrys Stockpile"
-	plural "Orfan Ophrys Stockpiles"
+	"display name" "Planetary Union Survey Ophrys Stockpile"
+	plural "Planetary Union Survey Ophrys Stockpiles"
 
 outfit "Ophrys Terminal"
-	"display name" "Orfan Ophrys Terminal"
-	plural "Orfan Ophrys Terminals"
+	"display name" "Planetary Union Survey Ophrys Terminal"
+	plural "Planetary Union Survey Ophrys Terminals"
 
 outfit "Successor License"
-	"display name" "Successor License"
-	plural "Successor Licenses"
+	"display name" "Calivon License"
+	plural "Calivon Licenses"
 
 outfit "High Houses License"
-	"display name" "Successor High Houses License"
-	plural "Successor High Houses Licenses"
+	"display name" "Calivon High Houses License"
+	plural "Calivon High Houses Licenses"
 
 outfit "Harmonic Keystone"
-	"display name" "Successor Harmonic Keystone"
-	plural "Successor Harmonic Keystones"
+	"display name" "Calivon Harmonic Keystone"
+	plural "Calivon Harmonic Keystones"
 
 outfit "Shield Cortex Interface"
-	"display name" "Successor Shield Cortex Interface"
-	plural "Successor Shield Cortex Interfaces"
+	"display name" "Calivon Shield Cortex Interface"
+	plural "Calivon Shield Cortex Interfaces"
 
 outfit "Auxiliary Power Reserve"
-	"display name" "Successor Auxiliary Power Reserve"
-	plural "Successor Auxiliary Power Reserves"
+	"display name" "Calivon Auxiliary Power Reserve"
+	plural "Calivon Auxiliary Power Reserves"
 
 outfit "Primary Power Reserve"
-	"display name" "Successor Primary Power Reserve"
-	plural "Successor Primary Power Reserves"
+	"display name" "Calivon Primary Power Reserve"
+	plural "Calivon Primary Power Reserves"
 
 outfit "Successor Cooling"
-	"display name" "Successor Cooling"
-	plural "Successor Coolings"
+	"display name" "Calivon Cooling Unit"
+	plural "Calivon Cooling Units"
 
 outfit "Successor Fuel Sail"
-	"display name" "Successor Fuel Sail"
-	plural "Successor Fuel Sails"
+	"display name" "Calivon Fuel Sail"
+	plural "Calivon Fuel Sails"
 
 outfit "Multimodal Armor: Light"
-	"display name" "Successor Multimodal Armor: Light"
-	plural "Successor Multimodal Armor: Lights"
+	"display name" "Calivon Multimodal Armor: Light"
+	plural "Calivon Multimodal Armor: Lights"
 
 outfit "Multimodal Armor: Heavy"
-	"display name" "Successor Multimodal Armor: Heavy"
-	plural "Successor Multimodal Armor: Heavies"
+	"display name" "Calivon Multimodal Armor: Heavy"
+	plural "Calivon Multimodal Armor: Heavies"
 
 outfit "Multimodal Armor: Regen"
-	"display name" "Successor Multimodal Armor: Regen"
-	plural "Successor Multimodal Armor: Regens"
+	"display name" "Calivon Multimodal Armor: Regen"
+	plural "Calivon Multimodal Armor: Regens"
 
 outfit "Multimodal Armor: Keystone"
-	"display name" "Successor Multimodal Armor: Keystone"
-	plural "Successor Multimodal Armor: Keystones"
+	"display name" "Calivon Multimodal Armor: Keystone"
+	plural "Calivon Multimodal Armor: Keystones"
 
 outfit "Kinetic Rail Rifle"
-	"display name" "Successor Kinetic Rail Rifle"
-	plural "Successor Kinetic Rail Rifles"
+	"display name" "Calivon Kinetic Rail Rifle"
+	plural "Calivon Kinetic Rail Rifles"
 
 outfit "Radiant Shield Shunt"
-	"display name" "Successor Radiant Shield Shunt"
-	plural "Successor Radiant Shield Shunts"
+	"display name" "Calivon Radiant Shield Shunt"
+	plural "Calivon Radiant Shield Shunts"
 
 outfit "Bimodal Coilgun Turret"
-	"display name" "Successor Bimodal Coilgun Turret"
-	plural "Successor Bimodal Coilgun Turrets"
+	"display name" "Calivon Bimodal Coilgun Turret"
+	plural "Calivon Bimodal Coilgun Turrets"
 
 outfit "Bimodal Switch"
-	"display name" "Successor Bimodal Switch"
-	plural "Successor Bimodal Switches"
+	"display name" "Calivon Bimodal Switch"
+	plural "Calivon Bimodal Switches"
 
 outfit "Drag Cannon"
-	"display name" "Successor Drag Cannon"
-	plural "Successor Drag Cannons"
+	"display name" "Calivon Drag Cannon"
+	plural "Calivon Drag Cannons"
 
 outfit "Drag Projectile"
-	"display name" "Successor Drag Projectile"
-	plural "Successor Drag Projectiles"
+	"display name" "Calivon Drag Projectile"
+	plural "Calivon Drag Projectiles"
 
 outfit "Successor Pulse Laser"
-	"display name" "Successor Pulse Laser"
-	plural "Successor Pulse Lasers"
+	"display name" "Calivon Pulse Laser"
+	plural "Calivon Pulse Lasers"
 
 outfit "Pulse Laser Turret"
-	"display name" "Successor Pulse Laser Turret"
-	plural "Successor Pulse Laser Turrets"
+	"display name" "Calivon Pulse Laser Turret"
+	plural "Calivon Pulse Laser Turrets"
 
 outfit "Overcharged Pulse Laser"
-	"display name" "Successor Overcharged Pulse Laser"
-	plural "Successor Overcharged Pulse Lasers"
+	"display name" "Calivon Overcharged Pulse Laser"
+	plural "Calivon Overcharged Pulse Lasers"
 
 outfit "Overcharged Laser Turret"
-	"display name" "Successor Overcharged Laser Turret"
-	plural "Successor Overcharged Laser Turrets"
+	"display name" "Calivon Overcharged Laser Turret"
+	plural "Calivon Overcharged Laser Turrets"
 
 outfit "High-Velocity Spike"
-	"display name" "Successor High-Velocity Spike"
-	plural "Successor High-Velocity Spikes"
+	"display name" "Calivon High-Velocity Spike"
+	plural "Calivon High-Velocity Spikes"
 
 outfit "High-Velocity Spike Rack"
-	"display name" "Successor High-Velocity Spike Rack"
-	plural "Successor High-Velocity Spike Racks"
+	"display name" "Calivon High-Velocity Spike Rack"
+	plural "Calivon High-Velocity Spike Racks"
 
 outfit "Sunbeam"
-	"display name" "Motilali Sunbeam"
-	plural "Motilali Sunbeams"
+	"display name" "Retepsian Sunbeam"
+	plural "Retepsian Sunbeams"
 
 outfit "Sunbeam Turret"
-	"display name" "Motilali Sunbeam Turret"
-	plural "Motilali Sunbeam Turrets"
+	"display name" "Retepsian Sunbeam Turret"
+	plural "Retepsian Sunbeam Turrets"
 
 outfit "Dual Sunbeam Turret"
-	"display name" "Motilali Dual Sunbeam Turret"
-	plural "Motilali Dual Sunbeam Turrets"
+	"display name" "Retepsian Dual Sunbeam Turret"
+	plural "Retepsian Dual Sunbeam Turrets"
 
 outfit "Moonbeam"
-	"display name" "Motilali Moonbeam"
-	plural "Motilali Moonbeams"
+	"display name" "Retepsian Moonbeam"
+	plural "Retepsian Moonbeams"
 
 outfit "Moonbeam Turret"
-	"display name" "Motilali Moonbeam Turret"
-	plural "Motilali Moonbeam Turrets"
+	"display name" "Retepsian Moonbeam Turret"
+	plural "Retepsian Moonbeam Turrets"
 
 outfit "Wanderer Anti-Missile"
-	"display name" "Motilali Anti-Missile"
-	plural "Motilali Anti-Missiles"
+	"display name" "Retepsian Anti-Missile"
+	plural "Retepsian Anti-Missiles"
 
 outfit "Thunderhead Launcher"
-	"display name" "Motilali Thunderhead Launcher"
-	plural "Motilali Thunderhead Launchers"
+	"display name" "Retepsian Thunderhead Launcher"
+	plural "Retepsian Thunderhead Launchers"
 
 outfit "Thunderhead Missile"
-	"display name" "Motilali Thunderhead Missile"
-	plural "Motilali Thunderhead Missiles"
+	"display name" "Retepsian Thunderhead Missile"
+	plural "Retepsian Thunderhead Missiles"
 
 outfit "Thunderhead"
-	"display name" "Motilali Thunderhead"
-	plural "Motilali Thunderheads"
+	"display name" "Retepsian Thunderhead"
+	plural "Retepsian Thunderheads"
 
 outfit "Thunderhead Storage Array"
-	"display name" "Motilali Thunderhead Storage Array"
-	plural "Motilali Thunderhead Storage Arrays"
+	"display name" "Retepsian Thunderhead Storage Array"
+	plural "Retepsian Thunderhead Storage Arrays"
 
 outfit "Small Biochemical Cell"
-	"display name" "Motilali Small Biochemical Cell"
-	plural "Motilali Small Biochemical Cells"
+	"display name" "Retepsian Small Biochemical Cell"
+	plural "Retepsian Small Biochemical Cells"
 
 outfit "Large Biochemical Cell"
-	"display name" "Motilali Large Biochemical Cell"
-	plural "Motilali Large Biochemical Cells"
+	"display name" "Retepsian Large Biochemical Cell"
+	plural "Retepsian Large Biochemical Cells"
 
 outfit "Red Sun Reactor"
-	"display name" "Motilali Red Sun Reactor"
-	plural "Motilali Red Sun Reactors"
+	"display name" "Retepsian Red Sun Reactor"
+	plural "Retepsian Red Sun Reactors"
 
 outfit "Yellow Sun Reactor"
-	"display name" "Motilali Yellow Sun Reactor"
-	plural "Motilali Yellow Sun Reactors"
+	"display name" "Retepsian Yellow Sun Reactor"
+	plural "Retepsian Yellow Sun Reactors"
 
 outfit "White Sun Reactor"
-	"display name" "Motilali White Sun Reactor"
-	plural "Motilali White Sun Reactors"
+	"display name" "Retepsian White Sun Reactor"
+	plural "Retepsian White Sun Reactors"
 
 outfit "Blue Sun Reactor"
-	"display name" "Motilali Blue Sun Reactor"
-	plural "Motilali Blue Sun Reactors"
+	"display name" "Retepsian Blue Sun Reactor"
+	plural "Retepsian Blue Sun Reactors"
 
 outfit "Bright Cloud Shielding"
-	"display name" "Motilali Bright Cloud Shielding"
-	plural "Motilali Bright Cloud Shieldings"
+	"display name" "Retepsian Bright Cloud Shielding"
+	plural "Retepsian Bright Cloud Shieldings"
 
 outfit "Dark Storm Shielding"
-	"display name" "Motilali Dark Storm Shielding"
-	plural "Motilali Dark Storm Shieldings"
+	"display name" "Retepsian Dark Storm Shielding"
+	plural "Retepsian Dark Storm Shieldings"
 
 outfit "Wanderer Ramscoop"
-	"display name" "Motilali Ramscoop"
-	plural "Motilali Ramscoops"
+	"display name" "Retepsian Ramscoop"
+	plural "Retepsian Ramscoops"
 
 outfit "Wanderer Heat Sink"
-	"display name" "Motilali Heat Sink"
-	plural "Motilali Heat Sinks"
+	"display name" "Retepsian Heat Sink"
+	plural "Retepsian Heat Sinks"
 
 outfit "Type 1 Radiant Thruster"
-	"display name" "Motilali Type 1 Radiant Thruster"
-	plural "Motilali Type 1 Radiant Thrusters"
+	"display name" "Retepsian Type 1 Radiant Thruster"
+	plural "Retepsian Type 1 Radiant Thrusters"
 
 outfit "Type 2 Radiant Thruster"
-	"display name" "Motilali Type 2 Radiant Thruster"
-	plural "Motilali Type 2 Radiant Thrusters"
+	"display name" "Retepsian Type 2 Radiant Thruster"
+	plural "Retepsian Type 2 Radiant Thrusters"
 
 outfit "Type 3 Radiant Thruster"
-	"display name" "Motilali Type 3 Radiant Thruster"
-	plural "Motilali Type 3 Radiant Thrusters"
+	"display name" "Retepsian Type 3 Radiant Thruster"
+	plural "Retepsian Type 3 Radiant Thrusters"
 
 outfit "Type 4 Radiant Thruster"
-	"display name" "Motilali Type 4 Radiant Thruster"
-	plural "Motilali Type 4 Radiant Thrusters"
+	"display name" "Retepsian Type 4 Radiant Thruster"
+	plural "Retepsian Type 4 Radiant Thrusters"
 
 outfit "Type 1 Radiant Steering"
-	"display name" "Motilali Type 1 Radiant Steering"
-	plural "Motilali Type 1 Radiant Steerings"
+	"display name" "Retepsian Type 1 Radiant Steering"
+	plural "Retepsian Type 1 Radiant Steerings"
 
 outfit "Type 2 Radiant Steering"
-	"display name" "Motilali Type 2 Radiant Steering"
-	plural "Motilali Type 2 Radiant Steerings"
+	"display name" "Retepsian Type 2 Radiant Steering"
+	plural "Retepsian Type 2 Radiant Steerings"
 
 outfit "Type 3 Radiant Steering"
-	"display name" "Motilali Type 3 Radiant Steering"
-	plural "Motilali Type 3 Radiant Steerings"
+	"display name" "Retepsian Type 3 Radiant Steering"
+	plural "Retepsian Type 3 Radiant Steerings"
 
 outfit "Type 4 Radiant Steering"
-	"display name" "Motilali Type 4 Radiant Steering"
-	plural "Motilali Type 4 Radiant Steerings"
+	"display name" "Retepsian Type 4 Radiant Steering"
+	plural "Retepsian Type 4 Radiant Steerings"
 
 outfit "Wanderer Outfits License"
-	"display name" "Motilali Outfits License"
-	plural "Motilali Outfits Licenses"
+	"display name" "Retepsian Outfits License"
+	plural "Retepsian Outfits Licenses"
 
 outfit "Wanderer License"
-	"display name" "Motilali License"
-	plural "Motilali Licenses"
+	"display name" "Retepsian License"
+	plural "Retepsian Licenses"
 
 outfit "Wanderer Military License"
-	"display name" "Motilali Military License"
-	plural "Motilali Military Licenses"
+	"display name" "Retepsian Military License"
+	plural "Retepsian Military Licenses"
 
 outfit "Shield Relay Booster"
-	"display name" "Botwin Shield Relay Booster"
-	plural "Botwin Shield Relay Boosters"
+	"display name" "Planetary Union Survey Shield Relay Booster"
+	plural "Planetary Union Survey Shield Relay Boosters"
 
 outfit "Shield Relay Limiter"
-	"display name" "Botwin Shield Relay Limiter"
-	plural "Botwin Shield Relay Limiters"
+	"display name" "Planetary Union Survey Shield Relay Limiter"
+	plural "Planetary Union Survey Shield Relay Limiters"
 
 outfit "Small Shield Relay"
-	"display name" "Botwin Small Shield Relay"
-	plural "Botwin Small Shield Relays"
+	"display name" "Planetary Union Survey Small Shield Relay"
+	plural "Planetary Union Survey Small Shield Relays"
 
 outfit "Large Shield Relay"
-	"display name" "Botwin Large Shield Relay"
-	plural "Botwin Large Shield Relays"
+	"display name" "Planetary Union Survey Large Shield Relay"
+	plural "Planetary Union Survey Large Shield Relays"
 
 outfit "Nanite Enhancer"
-	"display name" "Botwin Nanite Enhancer"
-	plural "Botwin Nanite Enhancers"
+	"display name" "Planetary Union Survey Nanite Enhancer"
+	plural "Planetary Union Survey Nanite Enhancers"
 
 outfit "Nanite Limiter"
-	"display name" "Botwin Nanite Limiter"
-	plural "Botwin Nanite Limiters"
+	"display name" "Planetary Union Survey Nanite Limiter"
+	plural "Planetary Union Survey Nanite Limiters"
 
 outfit "Small Nanite Fabricator"
-	"display name" "Botwin Small Nanite Fabricator"
-	plural "Botwin Small Nanite Fabricators"
+	"display name" "Planetary Union Survey Small Nanite Fabricator"
+	plural "Planetary Union Survey Small Nanite Fabricators"
 
 outfit "Large Nanite Fabricator"
-	"display name" "Botwin Large Nanite Fabricator"
-	plural "Botwin Large Nanite Fabricators"
+	"display name" "Planetary Union Survey Large Nanite Fabricator"
+	plural "Planetary Union Survey Large Nanite Fabricators"
 
 outfit "Solar Battery"
-	"display name" "Botwin Solar Battery"
-	plural "Botwin Solar Batteries"
+	"display name" "Planetary Union Survey Solar Battery"
+	plural "Planetary Union Survey Solar Batteries"
 
 outfit "Solar Cell"
-	"display name" "Botwin Solar Cell"
-	plural "Botwin Solar Cells"
+	"display name" "Planetary Union Survey Solar Cell"
+	plural "Planetary Union Survey Solar Cells"
 
 outfit "Reactor Overclocker"
-	"display name" "Botwin Reactor Overclocker"
-	plural "Botwin Reactor Overclockers"
+	"display name" "Planetary Union Survey Reactor Overclocker"
+	plural "Planetary Union Survey Reactor Overclockers"
 
 outfit "Reactor Limiter"
-	"display name" "Botwin Reactor Limiter"
-	plural "Botwin Reactor Limiters"
+	"display name" "Planetary Union Survey Reactor Limiter"
+	plural "Planetary Union Survey Reactor Limiters"
 
 outfit "Quark Reactor"
-	"display name" "Botwin Quark Reactor"
-	plural "Botwin Quark Reactors"
+	"display name" "Planetary Union Survey Quark Reactor"
+	plural "Planetary Union Survey Quark Reactors"
 
 outfit "Electroweak Reactor"
-	"display name" "Botwin Electroweak Reactor"
-	plural "Botwin Electroweak Reactors"
+	"display name" "Planetary Union Survey Electroweak Reactor"
+	plural "Planetary Union Survey Electroweak Reactors"
 
 outfit "Dark Reactor"
-	"display name" "Botwin Dark Reactor"
-	plural "Botwin Dark Reactors"
+	"display name" "Planetary Union Survey Dark Reactor"
+	plural "Planetary Union Survey Dark Reactors"
 
 outfit "Lasher Pistol"
-	"display name" "Botwin Lasher Pistol"
-	plural "Botwin Lasher Pistols"
+	"display name" "Planetary Union Survey Lasher Pistol"
+	plural "Planetary Union Survey Lasher Pistols"
 
 outfit "Chiisana Rift Thruster"
-	"display name" "Botwin Chiisana Rift Thruster"
-	plural "Botwin Chiisana Rift Thrusters"
+	"display name" "Planetary Union Survey Chiisana Rift Thruster"
+	plural "Planetary Union Survey Chiisana Rift Thrusters"
 
 outfit "Nami Rift Thruster"
-	"display name" "Botwin Nami Rift Thruster"
-	plural "Botwin Nami Rift Thrusters"
+	"display name" "Planetary Union Survey Nami Rift Thruster"
+	plural "Planetary Union Survey Nami Rift Thrusters"
 
 outfit "Ookii Rift Thruster"
-	"display name" "Botwin Ookii Rift Thruster"
-	plural "Botwin Ookii Rift Thrusters"
+	"display name" "Planetary Union Survey Ookii Rift Thruster"
+	plural "Planetary Union Survey Ookii Rift Thrusters"
 
 outfit "Subarashii Rift Thruster"
-	"display name" "Botwin Subarashii Rift Thruster"
-	plural "Botwin Subarashii Rift Thrusters"
+	"display name" "Planetary Union Survey Subarashii Rift Thruster"
+	plural "Planetary Union Survey Subarashii Rift Thrusters"
 
 outfit "Chiisana Rift Steering"
-	"display name" "Botwin Chiisana Rift Steering"
-	plural "Botwin Chiisana Rift Steerings"
+	"display name" "Planetary Union Survey Chiisana Rift Steering"
+	plural "Planetary Union Survey Chiisana Rift Steerings"
 
 outfit "Nami Rift Steering"
-	"display name" "Botwin Nami Rift Steering"
-	plural "Botwin Nami Rift Steerings"
+	"display name" "Planetary Union Survey Nami Rift Steering"
+	plural "Planetary Union Survey Nami Rift Steerings"
 
 outfit "Ookii Rift Steering"
-	"display name" "Botwin Ookii Rift Steering"
-	plural "Botwin Ookii Rift Steerings"
+	"display name" "Planetary Union Survey Ookii Rift Steering"
+	plural "Planetary Union Survey Ookii Rift Steerings"
 
 outfit "Subarashii Rift Steering"
-	"display name" "Botwin Subarashii Rift Steering"
-	plural "Botwin Subarashii Rift Steerings"
+	"display name" "Planetary Union Survey Subarashii Rift Steering"
+	plural "Planetary Union Survey Subarashii Rift Steerings"
 
 outfit "Locust Blaster"
-	"display name" "Botwin Locust Blaster"
-	plural "Botwin Locust Blasters"
+	"display name" "Planetary Union Survey Locust Blaster"
+	plural "Planetary Union Survey Locust Blasters"
 
 outfit "Locust Turret"
-	"display name" "Botwin Locust Turret"
-	plural "Botwin Locust Turrets"
+	"display name" "Planetary Union Survey Locust Turret"
+	plural "Planetary Union Survey Locust Turrets"
 
 outfit "Mandible Cannon"
-	"display name" "Botwin Mandible Cannon"
-	plural "Botwin Mandible Cannons"
+	"display name" "Planetary Union Survey Mandible Cannon"
+	plural "Planetary Union Survey Mandible Cannons"
 
 outfit "Thorax Cannon"
-	"display name" "Botwin Thorax Cannon"
-	plural "Botwin Thorax Cannons"
+	"display name" "Planetary Union Survey Thorax Cannon"
+	plural "Planetary Union Survey Thorax Cannons"
 
 outfit "Swarm Clip"
-	"display name" "Botwin Swarm Clip"
-	plural "Botwin Swarm Clips"
+	"display name" "Planetary Union Survey Swarm Clip"
+	plural "Planetary Union Survey Swarm Clips"
 
 outfit "Swarm Missile"
-	"display name" "Botwin Swarm Missile"
-	plural "Botwin Swarm Missiles"
+	"display name" "Planetary Union Survey Swarm Missile"
+	plural "Planetary Union Survey Swarm Missiles"
 
 outfit "Swarm Pod"
-	"display name" "Botwin Swarm Pod"
-	plural "Botwin Swarm Pods"
+	"display name" "Planetary Union Survey Swarm Pod"
+	plural "Planetary Union Survey Swarm Pods"
 
 outfit "Buzzer Anti-Missile"
-	"display name" "Botwin Buzzer Anti-Missile"
-	plural "Botwin Buzzer Anti-Missiles"
+	"display name" "Planetary Union Survey Buzzer Anti-Missile"
+	plural "Planetary Union Survey Buzzer Anti-Missiles"
 
 outfit "Small Graviton Thruster"
 	"display name" "Calivon Small Graviton Thruster"
@@ -2577,12 +3104,12 @@ outfit "Astral Ribault"
 	plural "Calivon Astral Ribaults"
 
 outfit "ribault unguided"
-	"display name" "Calivon ribault unguided"
-	plural "Calivon ribault unguideds"
+	"display name" "Calivon Ribault Unguided"
+	plural "Calivon Ribault Unguideds"
 
 outfit "ribault guided"
-	"display name" "Calivon ribault guided"
-	plural "Calivon ribault guideds"
+	"display name" "Calivon Ribault Guided"
+	plural "Calivon Ribault Guideds"
 
 outfit "Slipstream Projector"
 	"display name" "Calivon Slipstream Projector"
@@ -2593,236 +3120,236 @@ outfit "Phalanx System"
 	plural "Calivon Phalanx Systems"
 
 outfit "Plasma Discharger"
-	"display name" "Tandoga Plasma Discharger"
-	plural "Tandoga Plasma Dischargers"
+	"display name" "Planetary Union Survey Plasma Discharger"
+	plural "Planetary Union Survey Plasma Dischargers"
 
 outfit "plasma particle"
-	"display name" "Tandoga plasma particle"
-	plural "Tandoga plasma particles"
+	"display name" "Planetary Union Survey Plasma Pulse"
+	plural "Planetary Union Survey Plasma Pulses"
 
 outfit "Stagnation Beam"
-	"display name" "Tandoga Stagnation Beam"
-	plural "Tandoga Stagnation Beams"
+	"display name" "Planetary Union Survey Stagnation Beam"
+	plural "Planetary Union Survey Stagnation Beams"
 
 outfit "Star Tail"
-	"display name" "Tandoga Star Tail"
-	plural "Tandoga Star Tails"
+	"display name" "Planetary Union Survey Star Tail"
+	plural "Planetary Union Survey Star Tails"
 
 outfit "Star Tail Projectile"
-	"display name" "Tandoga Star Tail Projectile"
-	plural "Tandoga Star Tail Projectiles"
+	"display name" "Planetary Union Survey Star Tail Projectile"
+	plural "Planetary Union Survey Star Tail Projectiles"
 
 outfit "Star Tail Cell"
-	"display name" "Tandoga Star Tail Cell"
-	plural "Tandoga Star Tail Cells"
+	"display name" "Planetary Union Survey Star Tail Cell"
+	plural "Planetary Union Survey Star Tail Cells"
 
 outfit "Star Tail Storage"
-	"display name" "Tandoga Star Tail Storage"
-	plural "Tandoga Star Tail Storages"
+	"display name" "Planetary Union Survey Star Tail Storage"
+	plural "Planetary Union Survey Star Tail Storages"
 
 outfit "Horizon Grappler"
-	"display name" "Tandoga Horizon Grappler"
-	plural "Tandoga Horizon Grapplers"
+	"display name" "Planetary Union Survey Horizon Grappler"
+	plural "Planetary Union Survey Horizon Grapplers"
 
 outfit "Gas-Class Shield"
-	"display name" "Tandoga Gas-Class Shield"
-	plural "Tandoga Gas-Class Shields"
+	"display name" "Planetary Union Survey Gas-class Shield"
+	plural "Planetary Union Survey Gas-class Shields"
 
 outfit "Liquid-Class Shield"
-	"display name" "Tandoga Liquid-Class Shield"
-	plural "Tandoga Liquid-Class Shields"
+	"display name" "Planetary Union Survey Liquid-class Shield"
+	plural "Planetary Union Survey Liquid-class Shields"
 
 outfit "Metallic Hydrogen Cell"
-	"display name" "Tandoga Metallic Hydrogen Cell"
-	plural "Tandoga Metallic Hydrogen Cells"
+	"display name" "Planetary Union Survey Metallic Hydrogen Cell"
+	plural "Planetary Union Survey Metallic Hydrogen Cells"
 
 outfit "MH Blue-Class Thruster"
-	"display name" "Tandoga MH Blue-Class Thruster"
-	plural "Tandoga MH Blue-Class Thrusters"
+	"display name" "Planetary Union Survey MH Blue-class Thruster"
+	plural "Planetary Union Survey MH Blue-class Thrusters"
 
 outfit "MH Blue-Class Steering"
-	"display name" "Tandoga MH Blue-Class Steering"
-	plural "Tandoga MH Blue-Class Steerings"
+	"display name" "Planetary Union Survey MH Blue-class Steering"
+	plural "Planetary Union Survey MH Blue-class Steerings"
 
 outfit "MH Green-Class Thruster"
-	"display name" "Tandoga MH Green-Class Thruster"
-	plural "Tandoga MH Green-Class Thrusters"
+	"display name" "Planetary Union Survey MH Green-class Thruster"
+	plural "Planetary Union Survey MH Green-class Thrusters"
 
 outfit "MH Green-Class Steering"
-	"display name" "Tandoga MH Green-Class Steering"
-	plural "Tandoga MH Green-Class Steerings"
+	"display name" "Planetary Union Survey MH Green-class Steering"
+	plural "Planetary Union Survey MH Green-class Steerings"
 
 outfit "MH Red-Class Thruster"
-	"display name" "Tandoga MH Red-Class Thruster"
-	plural "Tandoga MH Red-Class Thrusters"
+	"display name" "Planetary Union Survey MH Red-class Thruster"
+	plural "Planetary Union Survey MH Red-class Thrusters"
 
 outfit "MH Red-Class Steering"
-	"display name" "Tandoga MH Red-Class Steering"
-	plural "Tandoga MH Red-Class Steerings"
+	"display name" "Planetary Union Survey MH Red-class Steering"
+	plural "Planetary Union Survey MH Red-class Steerings"
 
 outfit "Cloud Piercer"
-	"display name" "Tandoga Cloud Piercer"
-	plural "Tandoga Cloud Piercers"
+	"display name" "Planetary Union Survey Cloud Piercer"
+	plural "Planetary Union Survey Cloud Piercers"
 
 outfit "Hicemus Conflict License"
-	"display name" "Tandoga Hicemus Conflict License"
-	plural "Tandoga Hicemus Conflict Licenses"
+	"display name" "Union Alibar Conflict License"
+	plural "Union Alibar Conflict Licenses"
 
 outfit "Pug Zapper"
-	"display name" "Kael Zapper"
-	plural "Kael Zappers"
+	"display name" "Planetary Union Survey Zapper"
+	plural "Union Plasma Blasters (Refit)"
 
 outfit "Pug Zapper Turret"
-	"display name" "Kael Zapper Turret"
-	plural "Kael Zapper Turrets"
+	"display name" "Planetary Union Survey Zapper Turret"
+	plural "Union Plasma Turrets (Refit)"
 
 outfit "Pug Seeker"
-	"display name" "Kael Seeker"
-	plural "Kael Seekers"
+	"display name" "Planetary Union Survey Seeker"
+	plural "Union Seeker Missiles (Refit)"
 
 outfit "Pug Anti-Missile"
-	"display name" "Kael Anti-Missile"
-	plural "Kael Anti-Missiles"
+	"display name" "Planetary Union Survey Anti-Missile (Refit)"
+	plural "Planetary Union Survey Anti-Missiles (Refit)"
 
 outfit "Tier 3 Anti-Missile"
-	"display name" "Kael Tier 3 Anti-Missile"
-	plural "Kael Tier 3 Anti-Missiles"
+	"display name" "Planetary Union Survey Tier 3 Anti-Missile"
+	plural "Union Heavy Anti-Missile Turrets (Tier 3)"
 
 outfit "Pug Gridfire Turret"
-	"display name" "Kael Gridfire Turret"
-	plural "Kael Gridfire Turrets"
+	"display name" "Planetary Union Survey Gridfire Turret"
+	plural "Union Gridfire Turrets (Refit)"
 
 outfit "Pug Akfar Thruster"
-	"display name" "Kael Akfar Thruster"
-	plural "Kael Akfar Thrusters"
+	"display name" "Planetary Union Survey Akfar Thruster"
+	plural "Union Plasma Thrusters (Akfar)"
 
 outfit "Pug Akfar Steering"
-	"display name" "Kael Akfar Steering"
-	plural "Kael Akfar Steerings"
+	"display name" "Planetary Union Survey Akfar Steering"
+	plural "Union Plasma Steerings (Akfar)"
 
 outfit "Pug Cormet Thruster"
-	"display name" "Kael Cormet Thruster"
-	plural "Kael Cormet Thrusters"
+	"display name" "Planetary Union Survey Cormet Thruster"
+	plural "Union Plasma Thrusters (Cormet)"
 
 outfit "Pug Cormet Steering"
-	"display name" "Kael Cormet Steering"
-	plural "Kael Cormet Steerings"
+	"display name" "Planetary Union Survey Cormet Steering"
+	plural "Union Plasma Steerings (Cormet)"
 
 outfit "Pug Lohmar Thruster"
-	"display name" "Kael Lohmar Thruster"
-	plural "Kael Lohmar Thrusters"
+	"display name" "Planetary Union Survey Lohmar Thruster"
+	plural "Union Plasma Thrusters (Lohmar)"
 
 outfit "Pug Lohmar Steering"
-	"display name" "Kael Lohmar Steering"
-	plural "Kael Lohmar Steerings"
+	"display name" "Planetary Union Survey Lohmar Steering"
+	plural "Union Plasma Steerings (Lohmar)"
 
 outfit "Pug Biodefenses"
-	"display name" "Kael Biodefenses"
-	plural "Kael Biodefenseses"
+	"display name" "Planetary Union Survey Biodefenses"
+	plural "Union Biodefense Systems (Refit)"
 
 outfit "Pug Peacekeeping Staff"
-	"display name" "Kael Peacekeeping Staff"
-	plural "Kael Peacekeeping Staffs"
+	"display name" "Planetary Union Survey Peacekeeping Staff"
+	plural "Union Peacekeeping Staffs (Refit)"
 
 outfit "Small EM Battery"
-	"display name" "Goth Small EM Battery"
-	plural "Goth Small EM Batteries"
+	"display name" "Planetary Union Survey Small EM Battery"
+	plural "Planetary Union Survey Small EM Batteries"
 
 outfit "Large EM Battery"
-	"display name" "Goth Large EM Battery"
-	plural "Goth Large EM Batteries"
+	"display name" "Planetary Union Survey Large EM Battery"
+	plural "Planetary Union Survey Large EM Batteries"
 
 outfit "Small Hybrid Cooling"
-	"display name" "Goth Small Hybrid Cooling"
-	plural "Goth Small Hybrid Coolings"
+	"display name" "Planetary Union Survey Small Hybrid Cooling"
+	plural "Planetary Union Survey Small Hybrid Coolings"
 
 outfit "Large Hybrid Cooling"
-	"display name" "Goth Large Hybrid Cooling"
-	plural "Goth Large Hybrid Coolings"
+	"display name" "Planetary Union Survey Large Hybrid Cooling"
+	plural "Planetary Union Survey Large Hybrid Coolings"
 
 outfit "Fission Drive"
-	"display name" "Goth Fission Drive"
-	plural "Goth Fission Drives"
+	"display name" "Planetary Union Survey Fission Drive"
+	plural "Planetary Union Survey Fission Drives"
 
 outfit "Fusion Drive"
-	"display name" "Goth Fusion Drive"
-	plural "Goth Fusion Drives"
+	"display name" "Planetary Union Survey Fusion Drive"
+	plural "Planetary Union Survey Fusion Drives"
 
 outfit "Electronic Warfare System"
-	"display name" "Goth Electronic Warfare System"
-	plural "Goth Electronic Warfare Systems"
+	"display name" "Planetary Union Survey Electronic Warfare System"
+	plural "Planetary Union Survey Electronic Warfare Systems"
 
 outfit "Dragonflame Cannon"
-	"display name" "Goth Dragonflame Cannon"
-	plural "Goth Dragonflame Cannons"
+	"display name" "Planetary Union Survey Dragonflame Cannon"
+	plural "Planetary Union Survey Dragonflame Cannons"
 
 outfit "Sheragi Anti-Missile"
-	"display name" "Goth Anti-Missile"
-	plural "Goth Anti-Missiles"
+	"display name" "Planetary Union Survey Anti-Missile (Pattern II)"
+	plural "Planetary Union Survey Anti-Missiles (Pattern II)"
 
 outfit "Particle Waveform Turret"
-	"display name" "Goth Particle Waveform Turret"
-	plural "Goth Particle Waveform Turrets"
+	"display name" "Planetary Union Survey Ion Waveform Turret"
+	plural "Planetary Union Survey Ion Waveform Turrets"
 
 outfit "Shard Fabricator"
-	"display name" "Goth Shard Fabricator"
-	plural "Goth Shard Fabricators"
+	"display name" "Planetary Union Survey Shard Fabricator"
+	plural "Planetary Union Survey Shard Fabricators"
 
 outfit "Shard inactive"
-	"display name" "Goth Shard inactive"
-	plural "Goth Shard inactives"
+	"display name" "Planetary Union Survey Shard inactive"
+	plural "Planetary Union Survey Shard inactives"
 
 outfit "Heavy Ion Cyclotron"
-	"display name" "Goth Heavy Ion Cyclotron"
-	plural "Goth Heavy Ion Cyclotrons"
+	"display name" "Planetary Union Survey Heavy Ion Cyclotron"
+	plural "Planetary Union Survey Heavy Ion Cyclotrons"
 
 outfit "Heavy Ion Fragment"
-	"display name" "Goth Heavy Ion Fragment"
-	plural "Goth Heavy Ion Fragments"
+	"display name" "Planetary Union Survey Heavy Ion Fragment"
+	plural "Planetary Union Survey Heavy Ion Fragments"
 
 outfit "Drak Distancer"
-	"display name" "Them Distancer"
-	plural "Them Distancers"
+	"display name" "Planetary Union Survey Distancer"
+	plural "Planetary Union Survey Distancers"
 
 outfit "Drak Draining Field"
-	"display name" "Them Draining Field"
-	plural "Them Draining Fields"
+	"display name" "Planetary Union Survey Draining Field"
+	plural "Planetary Union Survey Draining Fields"
 
 outfit "Drak Draining Field (Augmented)"
-	"display name" "Them Draining Field (Augmented)"
-	plural "Them Draining Field (Augmented)s"
+	"display name" "Planetary Union Survey Draining Field (Augmented)"
+	plural "Planetary Union Survey Draining Fields (Augmented)"
 
 outfit "Drak Anti-Missile Field"
-	"display name" "Them Anti-Missile Field"
-	plural "Them Anti-Missile Fields"
+	"display name" "Planetary Union Survey Anti-Missile Field"
+	plural "Planetary Union Survey Anti-Missile Fields"
 
 outfit "Drak Anti-Missile Field (Augmented)"
-	"display name" "Them Anti-Missile Field (Augmented)"
-	plural "Them Anti-Missile Field (Augmented)s"
+	"display name" "Planetary Union Survey Anti-Missile Field (Augmented)"
+	plural "Planetary Union Survey Anti-Missile Fields (Augmented)"
 
 outfit "Drak Turret"
-	"display name" "Them Turret"
-	plural "Them Turrets"
+	"display name" "Planetary Union Survey Turret"
+	plural "Planetary Union Survey Turrets"
 
 outfit "Drak Turret (Augmented)"
-	"display name" "Them Turret (Augmented)"
-	plural "Them Turret (Augmented)s"
+	"display name" "Planetary Union Survey Turret (Augmented)"
+	plural "Planetary Union Survey Turrets (Augmented)"
 
 outfit "Drak Antimatter Cannon"
-	"display name" "Them Antimatter Cannon"
-	plural "Them Antimatter Cannons"
+	"display name" "Planetary Union Survey Antimatter Cannon"
+	plural "Planetary Union Survey Antimatter Cannons"
 
 outfit "Drak Antimatter Cannon (Augmented)"
-	"display name" "Them Antimatter Cannon (Augmented)"
-	plural "Them Antimatter Cannon (Augmented)s"
+	"display name" "Planetary Union Survey Antimatter Cannon (Augmented)"
+	plural "Planetary Union Survey Antimatter Cannons (Augmented)"
 
 outfit "Drak Antimatter Fragment"
-	"display name" "Them Antimatter Fragment"
-	plural "Them Antimatter Fragments"
+	"display name" "Planetary Union Survey Antimatter Fragment"
+	plural "Planetary Union Survey Antimatter Fragments"
 
 outfit "Drak Antimatter Fragment (Augmented)"
-	"display name" "Them Antimatter Fragment (Augmented)"
-	plural "Them Antimatter Fragment (Augmented)s"
+	"display name" "Planetary Union Survey Antimatter Fragment (Augmented)"
+	plural "Planetary Union Survey Antimatter Fragments (Augmented)"
 
 outfit "Ka'het Nullifier"
 	"display name" "Kaylon Nullifier"
@@ -2886,15 +3413,15 @@ outfit "Ka'het Ion Trap"
 
 outfit "Maeri Engine Nacelles"
 	"display name" "Kaylon Maeri Engine Nacelles"
-	plural "Kaylon Maeri Engine Nacelleses"
+	plural "Kaylon Maeri Engine Nacelles"
 
 outfit "Ka'het Sustainer Nacelles"
 	"display name" "Kaylon Sustainer Nacelles"
-	plural "Kaylon Sustainer Nacelleses"
+	plural "Kaylon Sustainer Nacelles"
 
 outfit "Telis Engine Nacelles"
 	"display name" "Kaylon Telis Engine Nacelles"
-	plural "Kaylon Telis Engine Nacelleses"
+	plural "Kaylon Telis Engine Nacelles"
 
 outfit "Vareti Engine Block"
 	"display name" "Kaylon Vareti Engine Block"
@@ -2933,37 +3460,37 @@ outfit "Anomalous Mass"
 	plural "Kaylon Anomalous Masses"
 
 outfit "Fate Sealer"
-	"display name" "Silurian Fate Sealer"
-	plural "Silurian Fate Sealers"
+	"display name" "Planetary Union Survey Fate Sealer"
+	plural "Planetary Union Survey Fate Sealers"
 
 outfit "Fate Sealer Activated"
-	"display name" "Silurian Fate Sealer Activated"
-	plural "Silurian Fate Sealer Activateds"
+	"display name" "Planetary Union Survey Fate Sealer Activated"
+	plural "Planetary Union Survey Fate Sealer Activateds"
 
 outfit "Fate Divider"
-	"display name" "Silurian Fate Divider"
-	plural "Silurian Fate Dividers"
+	"display name" "Planetary Union Survey Fate Divider"
+	plural "Planetary Union Survey Fate Dividers"
 
 outfit "Fate Divider Activated"
-	"display name" "Silurian Fate Divider Activated"
-	plural "Silurian Fate Divider Activateds"
+	"display name" "Planetary Union Survey Fate Divider Activated"
+	plural "Planetary Union Survey Fate Divider Activateds"
 
 outfit "Abyssal Composer"
-	"display name" "Silurian Abyssal Composer"
-	plural "Silurian Abyssal Composers"
+	"display name" "Planetary Union Survey Abyssal Composer"
+	plural "Planetary Union Survey Abyssal Composers"
 
 outfit "Plankton Mouth"
-	"display name" "Bender Plankton Mouth"
-	plural "Bender Plankton Mouths"
+	"display name" "Planetary Union Survey Plankton Mouth"
+	plural "Planetary Union Survey Plankton Mouths"
 
 outfit "Boomerang Organ"
-	"display name" "Bender Boomerang Organ"
-	plural "Bender Boomerang Organs"
+	"display name" "Planetary Union Survey Boomerang Organ"
+	plural "Planetary Union Survey Boomerang Organs"
 
 outfit "Astral Mouth"
-	"display name" "Bender Astral Mouth"
-	plural "Bender Astral Mouths"
+	"display name" "Planetary Union Survey Astral Mouth"
+	plural "Planetary Union Survey Astral Mouths"
 
 outfit "Nano Strike"
-	"display name" "Tzenketh Nano Strike"
-	plural "Tzenketh Nano Strikes"
+	"display name" "Planetary Union Survey Nano Strike"
+	plural "Planetary Union Survey Nano Strikes"

@@ -100,6 +100,20 @@ void NPC::Load(const DataNode &node, const ConditionsStore *playerConditions,
 			succeedIf |= ShipEvent::SCAN_CARGO;
 		else if(node.Token(i) == "scan outfits")
 			succeedIf |= ShipEvent::SCAN_OUTFITS;
+		else if(node.Token(i) == "scan" && i + 1 < node.Size())
+		{
+			// Unquoted form: `npc scan cargo`. The quoted form above
+			// (`npc "scan cargo"`) is what stock data uses.
+			if(node.Token(i + 1) == "cargo")
+				succeedIf |= ShipEvent::SCAN_CARGO;
+			else if(node.Token(i + 1) == "outfits")
+				succeedIf |= ShipEvent::SCAN_OUTFITS;
+			else
+				node.PrintTrace("Skipping unrecognized NPC sensor \"scan "
+					+ node.Token(i + 1) + "\":");
+			// Consume the sensor name so it is not read as its own token.
+			++i;
+		}
 		else if(node.Token(i) == "capture")
 			succeedIf |= ShipEvent::CAPTURE;
 		else if(node.Token(i) == "provoke")

@@ -230,7 +230,7 @@ ship "Astral Cetacean"
 			"hit force" 4500
 	outfits
 		"Astral Mouth"
-	engine 0 0
+	engine 0 150
 	"steering engine" 0 0
 	gun 0 -210
 	leak "blood" 60 60

@@ -39,16 +39,16 @@ ship "Subsidurial"
 		"jump speed" .2
 	outfits
 		Mouthparts? 3
-	gun 0 -97 Mouthparts?
-	gun -23 -95 Mouthparts?
-	gun 23 -95 Mouthparts?
+	gun 0 -42 Mouthparts?
+	gun -3 -39 Mouthparts?
+	gun 3 -39 Mouthparts?
 	turret -28 0
 	turret 28 0
 	leak "blood" 30 50
 	explode "blood" 45
 	"final explode" "subsidurial death"
 	description "Subsidurial is a Unclassified of the Them, and the Them have been flying it for longer than the Union has been keeping records."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 effect "subsidurial death"
 	sprite "effect/subsidurial death/subsidurial death"
@@ -91,8 +91,8 @@ ship "Void Sprite"
 	outfits
 		Mouthparts? 2
 		"Void Sprite Parts" 20
-	gun 0 -156
-	gun 0 -156
+	gun 0 -48
+	gun -1 -48
 	leak "blood" 40 40
 	explode "blood" 40
 	"final explode" "void sprite adult death"
@@ -148,7 +148,7 @@ ship "Void Sprite" "Void Sprite (Infant)"
 	outfits
 		Mouthparts?
 		"Void Sprite Parts" 10
-	gun 4 -41
+	gun 2 -20.5
 	leak "blood" 60 50
 	explode "blood" 25
 	"final explode" "void sprite infant death"
@@ -207,16 +207,16 @@ ship "Ember Waste Node"
 		"jump drive" 1
 	outfits
 		Mouthparts? 5
-	gun -9 -104 Mouthparts?
-	gun 9 -104 Mouthparts?
-	gun 0 -84 Mouthparts?
-	gun -3 -83.5 Mouthparts?
-	gun 3 -83.5 Mouthparts?
+	gun -1 -30 Mouthparts?
+	gun 1 -30 Mouthparts?
+	gun 0 -30 Mouthparts?
+	gun -2 -29 Mouthparts?
+	gun 0 -29 Mouthparts?
 	leak "blood" 40 40
 	explode "blood" 40
 	"final explode" "void sprite adult death"
 	description "Ember Waste Node is a Unclassified of the Them, and the Them have been flying it for longer than the Union has been keeping records."
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
 
 
 
@@ -253,8 +253,8 @@ ship "Embershade"
 		"atmosphere scan" 1000
 	outfits
 		Mouthparts? 2
-	gun -6 -107
-	gun 6 -107
+	gun -1 -28
+	gun 1 -28
 	leak "blood" 40 40
 	explode "blood" 40
 	description "Embershade is a Unclassified of the Them, and the Them have been flying it for longer than the Union has been keeping records."

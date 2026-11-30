@@ -65,8 +65,8 @@ outfit "Speckle Coilgun"
 		"firing force" 12
 		"submunition" "Speck"
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 		to display
 			has "gamerule: universal ammo restocking"
 	
@@ -104,8 +104,8 @@ outfit "Speckle Turret"
 		"submunition" "Speck"
 			"offset" 3 0
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -171,7 +171,7 @@ outfit "Optical Lasing Generator"
 	linked "Green Optical Laser"
 	linked "Blue Optical Laser"
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 
 
 outfit "Green Optical Laser"
@@ -200,7 +200,7 @@ outfit "Green Optical Laser"
 		"firing energy" 3
 		"firing heat" 6
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tIt has been repaired with parts from at least three other machines, and the repairs are better done than the original."
+	description "	It has been repaired with parts from at least three other machines, and the repairs are better done than the original."
 
 effect "green laser glare"
 	sprite "effect/green optical laser glare"
@@ -262,7 +262,7 @@ outfit "Blue Optical Laser"
 		"damage dropoff" 0 1500
 		"dropoff modifier" 0
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 effect "blue laser glare"
 	sprite "effect/blue optical laser glare"
@@ -611,8 +611,8 @@ outfit "Tiny VLS"
 		"missile strength" 9
 		"submunition" "Nettle Active"
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
 
 outfit "Small VLS"
 	"display name" "Vertical Launch Array (18)"
@@ -655,8 +655,8 @@ outfit "Small VLS"
 		"missile strength" 9
 		"submunition" "Nettle Active"
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
-	description "\tThe fittings are not Union standard, and the dockyard will charge you extra for the adapter."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The fittings are not Union standard, and the dockyard will charge you extra for the adapter."
 
 outfit "Medium VLS"
 	"display name" "Vertical Launch Array (36)"
@@ -699,8 +699,8 @@ outfit "Medium VLS"
 		"missile strength" 9
 		"submunition" "Nettle Active"
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tIt was captured rather than bought, and the crew who took it are still proud of that fact."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	It was captured rather than bought, and the crew who took it are still proud of that fact."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 		to display
 			has "gamerule: universal ammo restocking"
 
@@ -713,8 +713,8 @@ outfit `"Nettle" KKV`
 	thumbnail "outfit/nettle kkv"
 	"mass" 0.15
 	"nettle capacity" -1
-	description "\tA version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	A version of this is carried by every ship of the faction that built it, which is either a recommendation or a warning."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
 
 
 outfit "Nettle Active"
@@ -799,8 +799,8 @@ outfit `"Orchid" Nuclear Missile`
 	"mass" 9
 	"orchid capacity" -1
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tThe design is old enough that the people who invented it are a matter of archaeology rather than engineering."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The design is old enough that the people who invented it are a matter of archaeology rather than engineering."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 
 outfit "Orchid Active"
@@ -947,8 +947,8 @@ outfit `"Ophrys" Nuclear Torpedo`
 	"mass" 3
 	"ophrys capacity" -1
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
-	description "\tIt is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	It is maintained by people who learned the design from someone who learned it from someone else, and the chain of custody is the only manual there is."
 
 
 outfit "Ophrys Stockpile"
@@ -966,7 +966,7 @@ outfit "Ophrys Stockpile"
 	"ophrys capacity" 12
 	ammo `"Ophrys" Nuclear Torpedo`
 	description "This is Orfan equipment, built to be carried, because the Orfan carry everything they own."
-	description "\tIt runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
+	description "	It runs hot, it runs loud, and it runs, which is more than can be said for most of its competitors."
 
 
 outfit "Ophrys Terminal"

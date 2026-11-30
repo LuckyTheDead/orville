@@ -1,0 +1,170 @@
+# Regulated faction borders.
+#
+# Loads last, so these definitions merge into the stock/mod content without
+# editing any existing file.
+#
+# What lives here:
+#   * border-warning hail phrases for the three governments that can be
+#     opposed to the Union (Krill, Kaylon, Moclus);
+#   * the defense fleets those governments keep above their frontier worlds;
+#   * an Anhkana (Krill) system placed against the Union frontier at Ekos and
+#     Gendel 3, so Krill space actually borders Union space instead of being
+#     a single isolated system far to the north-east.
+
+# ---------------------------------------------------------------------------
+# Border hails. Each is assigned to the intercepting flagship when a Union
+# ship crosses into that government's space.
+# ---------------------------------------------------------------------------
+
+phrase "krill border warning"
+	word
+		"Union vessel. You have entered Anhkana's reach."
+		"Withdraw now, or Avis wills your destruction."
+		"Your presence here is an act of war."
+		"Turn back. The next hail will not be words."
+
+phrase "kaylon border warning"
+	word
+		"Union vessel. This region is under Kaylon administration."
+		"Further approach will be classified as hostile action."
+		"Leave this system. You will not be warned again."
+		"Your continued presence serves no purpose. Depart."
+
+phrase "moclan border warning"
+	word
+		"Union ship. Moclus does not receive you."
+		"You cross a line the Council drew in public."
+		"Withdraw, or we will enforce our border."
+		"The Moclan fleet has already marked your vector."
+
+# ---------------------------------------------------------------------------
+# Border defense fleets. Anchored above the government's principal world by
+# the engine when a Union ship enters their space; also listed as roaming
+# patrols in their home systems.
+# ---------------------------------------------------------------------------
+
+fleet "Krill Border Watch"
+	government "Krill"
+	names "union small"
+	cargo 0
+	personality
+		staying
+		heroic
+	variant 4
+		"Corvette" 2
+		"Nighthawk"
+	variant 2
+		"Cutthroat" 2
+		"Barb" 2
+
+fleet "Kaylon Border Watch"
+	government "Kaylon"
+	names "union capital"
+	cargo 0
+	personality
+		staying
+		heroic
+	variant 3
+		"Splinter" 2
+		"Behemoth"
+	variant 2
+		"Skein" 2
+		"Berserker"
+
+fleet "Moclan Border Watch"
+	government "Moclan"
+	names "union capital"
+	cargo 0
+	personality
+		staying
+		heroic
+	variant 3
+		"Valkyrie" 2
+		"Sunder"
+	variant 2
+		"Bactrian"
+		"Valkyrie" 2
+
+# ---------------------------------------------------------------------------
+# The Krill march: an Anhkana border system pressed against the Union frontier
+# (Ekos / Gendel 3) and tied back into Krill space through Lak'vai.
+# ---------------------------------------------------------------------------
+
+system "Anhkana"
+	government "Krill"
+	pos 67.913 25.555
+	link "Ekos"
+	link "Gendel 3"
+	link "Kor Men"
+	link "Lak'vai"
+	attributes "expansion world"
+	habitable 980
+	asteroids "small rock" 10 2.5
+	minables iron 5 3.6
+	fleet "Krill Border Watch" 200
+	fleet "Large Krill" 900
+	object
+		sprite star/g0
+		period 10
+	object "Anhkana Prime"
+		sprite planet/rock7
+		distance 340
+		period 190
+	object "Anhkana III"
+		sprite planet/desert5
+		distance 620
+		period 300
+	object "Anhkana IV"
+		sprite planet/jupiter
+		distance 1550
+		period 680
+		object "Anhkana IV a"
+			sprite planet/io
+			distance 280
+			period 62
+		object "Anhkana IV b"
+			sprite planet/titan
+			distance 460
+			period 92
+	object "Anhkana V"
+		sprite planet/ice6
+		distance 2500
+		period 1050
+
+planet "Anhkana Prime"
+	landscape land/city5
+	description `Anhkana Prime is the Krill chapel world that guards the march toward the Theocracy's heart, and the border runs through its sky rather than its markets. Pilgrims come in their thousands; the garrison keeps its ships fueled and its patience thin, and every arrival is searched for godless intent.`
+	spaceport `A Krill fortress world facing Union space. The port handles pilgrims and prisoners in equal measure, and the control tower answers hails in the order they arrive.`
+	bribe 0
+	security 0.8
+
+planet "Anhkana IV a"
+	attributes "uninhabited"
+	landscape land/moon0
+	description `A cold inner moon, cracked down its middle like a dropped plate.`
+
+planet "Anhkana IV b"
+	attributes "uninhabited"
+	landscape land/moon0
+	description `A grey outer moon, quiet even by the standards of dead rock.`
+
+planet "Anhkana III"
+	attributes "uninhabited"
+	landscape land/desert3
+	description `Dunes the colour of burnt bread, moving an inch a year.`
+
+planet "Anhkana IV"
+	attributes "uninhabited"
+	landscape land/moon0
+	description `A ringed gas giant whose storms never clear, only change their minds.`
+
+planet "Anhkana V"
+	attributes "uninhabited"
+	landscape land/snow4
+	description `Ice over stone, quiet enough to hear the ship's own hull tick.`
+
+# The frontier worlds gain a direct Krill neighbour. Every lane must be
+# declared on both sides, so these links are added to the defining system
+# blocks themselves rather than to merge-only re-declarations (which the
+# parser ignores without a position).
+

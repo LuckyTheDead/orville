@@ -393,12 +393,6 @@ interface "menu player info"
 		align left
 		width 165
 		truncate back
-	label "credits:"
-		from 250 65
-		align left
-	string "credits"
-		from 315 65
-		align left
 	label "date:"
 		from 250 85
 		align left
@@ -442,18 +436,6 @@ interface "menu start info"
 		align left
 	string "system"
 		from 310 35
-		align left
-	label "credits:"
-		from 250 65
-		align left
-	string "credits"
-		from 310 65
-		align left
-	label "debt:"
-		from 250 85
-		align left
-	string "debt"
-		from 310 85
 		align left
 
 
@@ -1212,7 +1194,7 @@ interface "hud"
 		from -20 45
 		color "medium"
 		align right
-	string "credits"
+	string "reputation"
 		from -20 65
 		color "medium"
 		align right
@@ -1635,7 +1617,7 @@ interface "planet"
 		dimensions 720 360
 	
 	box "content"
-		from -240 80 to 240 320
+		from -240 80 to 240 340
 	
 	visible if "has trade"
 	sprite "ui/planet dialog button"
@@ -1662,16 +1644,6 @@ interface "planet"
 		center -340 200
 	button i "Player _Info"
 		center -340 200
-		dimensions 140 40
-		size 18
-		align left
-		pad 10 0
-	
-	visible if "has bank"
-	sprite "ui/planet dialog button"
-		center -340 255
-	button b "_Bank"
-		center -340 255
 		dimensions 140 40
 		size 18
 		align left
@@ -1712,6 +1684,16 @@ interface "planet"
 		center 340 200
 	button h "_Hire Crew"
 		center 340 200
+		dimensions 140 40
+		size 18
+		align right
+		pad 10 0
+	
+	visible if "has requisition"
+	sprite "ui/planet dialog button"
+		center 340 255
+	button r "_Requisition"
+		center 340 255
 		dimensions 140 40
 		size 18
 		align right
@@ -1740,7 +1722,7 @@ interface "planet (small screen)"
 		dimensions 720 360
 	
 	box "content"
-		from -300 80 to 180 320
+		from -300 80 to 180 340
 	
 	visible if "has trade"
 	sprite "ui/planet dialog button"
@@ -1767,16 +1749,6 @@ interface "planet (small screen)"
 		center -400 200
 	button i "Player _Info"
 		center -400 200
-		dimensions 140 40
-		size 18
-		align left
-		pad 10 0
-	
-	visible if "has bank"
-	sprite "ui/planet dialog button"
-		center -400 255
-	button b "_Bank"
-		center -400 255
 		dimensions 140 40
 		size 18
 		align left
@@ -1822,6 +1794,16 @@ interface "planet (small screen)"
 		align right
 		pad 10 0
 	
+	visible if "has requisition"
+	sprite "ui/planet dialog button"
+		center 280 255
+	button r "_Requisition"
+		center 280 255
+		dimensions 140 40
+		size 18
+		align right
+		pad 10 0
+	
 	visible
 	active if "has ship"
 	sprite "ui/planet dialog button"
@@ -1835,9 +1817,62 @@ interface "planet (small screen)"
 
 
 
+interface "requisition"
+	button l
+		center 0 -140
+		dimensions 720 360
+
+	box "header"
+		from -360 -300 to 360 -262
+
+	box "record"
+		from -360 -258 to 360 -228
+
+	box "tabs"
+		from -360 -224 to 360 -198
+
+	box "list"
+		from -360 -194 to -40 140
+
+	box "details"
+		from -20 -194 to 360 140
+
+	# Column header underline, so the list reads as a table rather than
+	# a wall of text (drawn by RequisitionPanel in the "dim" colour).
+	box "list header"
+		from -360 -174 to -40 -170
+
+	# Divider between the catalog and the detail pane.
+	box "divider"
+		from -42 -194 to -40 140
+
+	# Rule above the quartermaster's status line.
+	box "status rule"
+		from -360 144 to 360 145
+
+	sprite "ui/planet dialog button"
+		center -200 270
+	button q "Requisition"
+		center -200 270
+		dimensions 140 40
+		size 18
+		align left
+		pad 10 0
+
+	sprite "ui/planet dialog button"
+		center 200 270
+	button l "Leave"
+		center 200 270
+		dimensions 140 40
+		size 18
+		align right
+		pad 10 0
+
+
+
 interface "spaceport"
 	box "content"
-		from -240 80 to 240 320
+		from -240 80 to 240 340
 	image "port"
 		center 0 -140
 
@@ -1845,7 +1880,7 @@ interface "spaceport"
 
 interface "spaceport (small screen)"
 	box "content"
-		from -300 80 to 180 320
+		from -300 80 to 180 340
 	image "port"
 		center -60 -140
 
@@ -2027,7 +2062,7 @@ interface "hiring"
 		align right
 	
 	fill
-		center 0 95
+		center 0 68
 		dimensions 480 1
 	
 	label "bunks"
@@ -2124,7 +2159,7 @@ interface "hiring (small screen)"
 		align right
 	
 	fill
-		center -60 95
+		center -60 68
 		dimensions 480 1
 	
 	label "bunks"
@@ -2206,7 +2241,7 @@ interface "hiring (small screen)"
 
 interface "trade"
 	box "content"
-		from -250 80 to 250 355
+		from -250 40 to 250 390
 	value "column: name" 20
 	value "column: price" 140
 	value "column: price level" 180
@@ -2216,47 +2251,47 @@ interface "trade"
 	value "column: in cargo hold" 430
 
 	fill
-		center 0 95
+		center 0 68
 		dimensions 480 1
 
 	label "Commodity"
 		align top left
-		from -230 80
+		from -230 52
 		color bright
 	label "Price"
 		align top left
-		from -110 80
+		from -110 52
 		color bright
 	visible if "has profit"
 	label "Profit"
 		align top left
-		from 10 80
+		from 10 52
 		color bright
 	visible
 	string "multiplier"
 		align top left
-		from 60 80
+		from 60 52
 		color medium
 	string "multiplier"
 		align top left
-		from 120 80
+		from 120 52
 		color medium
 	label "In Hold"
 		align top left
-		from 180 80
+		from 180 52
 		color bright
 
 	string "other cargo"
 		align left
-		from -230 318
+		from -230 340
 		color medium
 	label "free:"
 		align left
-		from 125 318
+		from 125 340
 		color bright
 	string "free cargo space"
 		align left
-		from 180 318
+		from 180 340
 		color bright
 
 	active if "can buy"
@@ -2298,7 +2333,7 @@ interface "trade"
 
 interface "trade (small screen)"
 	box "content"
-		from -310 80 to 190 355
+		from -310 40 to 190 390
 	value "column: name" 20
 	value "column: price" 140
 	value "column: price level" 180
@@ -2308,47 +2343,47 @@ interface "trade (small screen)"
 	value "column: in cargo hold" 430
 
 	fill
-		center -60 95
+		center -60 68
 		dimensions 480 1
 
 	label "Commodity"
 		align top left
-		from -290 80
+		from -290 52
 		color bright
 	label "Price"
 		align top left
-		from -170 80
+		from -170 52
 		color bright
 	visible if "has profit"
 	label "Profit"
 		align top left
-		from -50 80
+		from -50 52
 		color bright
 	visible
 	string "multiplier"
 		align top left
-		from 0 80
+		from 0 52
 		color medium
 	string "multiplier"
 		align top left
-		from 60 80
+		from 60 52
 		color medium
 	label "In Hold"
 		align top left
-		from 120 80
+		from 120 52
 		color bright
 
 	string "other cargo"
 		align left
-		from -290 318
+		from -290 340
 		color medium
 	label "free:"
 		align left
-		from 65 318
+		from 65 340
 		color bright
 	string "free cargo space"
 		align left
-		from 120 318
+		from 120 340
 		color bright
 
 	active if "can buy"
@@ -2393,7 +2428,7 @@ interface "bank"
 		from -250 78 to 250 355
 	
 	fill
-		center 0 95
+		center 0 68
 		dimensions 480 1
 	
 	active if "can pay"
@@ -2410,7 +2445,7 @@ interface "bank (small screen)"
 		from -310 78 to 190 355
 	
 	fill
-		center -60 95
+		center -60 68
 		dimensions 480 1
 	
 	active if "can pay"

@@ -29,8 +29,6 @@ target_sources(EndlessSkyLib PRIVATE
 	Armament.h
 	AsteroidField.cpp
 	AsteroidField.h
-	BankPanel.cpp
-	BankPanel.h
 	Bitset.cpp
 	Bitset.h
 	BoardingPanel.cpp
@@ -74,6 +72,10 @@ target_sources(EndlessSkyLib PRIVATE
 	ConversationPanel.h
 	CoreStartData.cpp
 	CoreStartData.h
+	Crew.cpp
+	Crew.h
+	CrewPanel.cpp
+	CrewPanel.h
 	CustomEvents.cpp
 	CustomEvents.h
 	DamageDealt.h
@@ -113,6 +115,8 @@ target_sources(EndlessSkyLib PRIVATE
 	Effect.h
 	Engine.cpp
 	Engine.h
+	Economy.cpp
+	Economy.h
 	Entity.cpp
 	Entity.h
 	EsUuid.cpp
@@ -157,6 +161,8 @@ target_sources(EndlessSkyLib PRIVATE
 	GameWindow.h
 	Government.cpp
 	Government.h
+	GalaxyPolitics.cpp
+	GalaxyPolitics.h
 	HailPanel.cpp
 	HailPanel.h
 	Hardpoint.cpp
@@ -292,6 +298,8 @@ target_sources(EndlessSkyLib PRIVATE
 	Rectangle.h
 	RenderBuffer.cpp
 	RenderBuffer.h
+	RequisitionPanel.cpp
+	RequisitionPanel.h
 	RouteEdge.cpp
 	RouteEdge.h
 	RoutePlan.cpp
@@ -338,6 +346,8 @@ target_sources(EndlessSkyLib PRIVATE
 	StellarObject.h
 	StellarObjectSpriteData.cpp
 	StellarObjectSpriteData.h
+	OrvilleDynamics.cpp
+	OrvilleDynamics.h
 	StringInterner.cpp
 	StringInterner.h
 	Swizzle.cpp

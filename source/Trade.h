@@ -33,6 +33,9 @@ public:
 		std::string name;
 		int low = 0;
 		int high = 0;
+		// Replicable goods (food, clothing) are produced on demand and are
+		// not offered on the trade panel.
+		bool replicable = false;
 		std::vector<std::string> items;
 	};
 

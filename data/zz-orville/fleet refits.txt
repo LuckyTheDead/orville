@@ -1,0 +1,351 @@
+# Orville Endless Sky Mod - default ship refits.
+#
+# Every ship keeps its own default equipment; this file tops up hulls
+# whose stock loadout is missing a core system, in that hull's faction
+# pattern, and gives the starter USS Orville (ECV-197) her full Union fit.
+# Load order: data/zz-orville/ sorts after every defining file, so these
+# complete `outfits` lists replace the defaults.
+
+ship "Harmonikos"
+	outfits
+		"Green Optical Laser" 2
+		"Ultracapacitor Bank"
+		"Optical Lasing Generator"
+		"Multispectral Scanner"
+		"Optical Laser Rifle" 6
+		"Magnetoplasma Drive" 2
+		"Hyperdrive"
+		"nGVF-BB Fuel Cell"
+		"D41-HY Shield Generator"
+
+ship "Atenuatia"
+	outfits
+		"Speckle Turret"
+		"Speck Round" 2400
+		"Blue Optical Laser" 2
+		"Green Optical Laser" 3
+		"Medium VLS" 2
+		`"Nettle" KKV` 216
+		"Ultracapacitor Bank" 3
+		"Specular Deflector"
+		"Optical Lasing Generator" 3
+		"Multispectral Scanner" 6
+		"Deuterium Slush Tank" 3
+		"Magnetic Scoop"
+		"Optical Laser Rifle" 90
+		`Z-666 "Zap" Fusion Torch`
+		"Inductive Extractor" 3
+		"Remass Injector" 3
+		"R-720 RCS Thrusters"
+		"Hyperdrive"
+		"S-270 Regenerator"
+
+ship "Pug Maboro"
+	outfits
+		"Pug Seeker" 4
+		"Pug Zapper Turret" 2
+		"Pug Anti-Missile"
+		"Pug Biodefenses" 8
+		"Pug Peacekeeping Staff" 54
+		"Pug Lohmar Thruster"
+		"Pug Lohmar Steering"
+		"Jump Drive"
+		"nGVF-BB Fuel Cell"
+		"D41-HY Shield Generator"
+
+ship "Shooting Star"
+	outfits
+		"Crystal Projector"
+		"Crystalline Formation"
+		"Hexagonal Crystal"
+		"Floating Crystal"
+		"Tree Skeleton Key Stone"
+		"nGVF-BB Fuel Cell"
+
+ship "Vareti'het"
+	outfits
+		"Ka'het Nullifier"
+		"Ka'het Annihilator" 4
+		"Ka'het Ravager Beam" 2
+		"Ka'het Annihilator Turret" 2
+		"Ka'het Ravager Turret" 4
+		"Ka'het Grand Restorer" 2
+		"Ka'het MHD Generator" 6
+		"Ka'het Reserve Accumulator" 11
+		"Ka'het Primary Cooling"
+		"Ka'het Support Cooling"
+		"Vareti Engine Block"
+		"Hyperdrive"
+		"Anomalous Shield Restorer"
+
+ship "Arach Courier"
+	outfits
+		"Small Collector Module"
+		"Small Battery Module"
+		"Small Repair Module"
+		"Small Thrust Module" 2
+		"Small Reverse Module" 2
+		"Small Steering Module" 2
+		"Hyperdrive"
+		"Small Shield Module"
+
+ship "Avlaki"
+	outfits
+		"Ultracapacitor Bank"
+		"Multispectral Scanner"
+		"Optical Laser Rifle" 2
+		"Magnetoplasma Drive" 3
+		"Hyperdrive"
+		"nGVF-AA Fuel Cell"
+		"D23-QP Shield Generator"
+
+ship "Gull"
+	outfits
+		"Inhibitor Cannon"
+		"Point Defense Turret"
+		"Epoch Cell"
+		"Crystal Capacitor"
+		"Emergency Ramscoop" 2
+		"Quantum Key Stone"
+		"Salvage Scanner"
+		"Thermoelectric Cooler"
+		"Tuning Rifle" 3
+		"Forge-Class Thruster"
+		"Forge-Class Steering"
+		"Hyperdrive"
+		"Anomalous Shield Restorer"
+
+ship "Interferos"
+	outfits
+		"Green Optical Laser"
+		"Speckle Turret" 2
+		"Speck Round" 4800
+		"Ultracapacitor Bank" 2
+		"Diffuse Deflector"
+		"Optical Lasing Generator"
+		"Magnetic Scoop"
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector"
+		"R-180 RCS Thrusters"
+		"Hyperdrive"
+		"D23-QP Shield Generator"
+
+ship "Prismaios"
+	outfits
+		"Speckle Turret" 2
+		"Speck Round" 4800
+		"Small VLS"
+		`"Nettle" KKV` 54
+		"Green Optical Laser"
+		"Ultracapacitor Bank"
+		"Diffuse Deflector"
+		"Multispectral Scanner"
+		"Magnetic Scoop"
+		"Optical Lasing Generator"
+		"Optical Laser Rifle" 6
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector" 2
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+		"D41-HY Shield Generator"
+
+ship "Pug Zibruka"
+	outfits
+		"Pug Zapper" 2
+		"Pug Biodefenses" 4
+		"Pug Peacekeeping Staff" 4
+		"Pug Akfar Thruster"
+		"Pug Akfar Steering"
+		"Jump Drive"
+		"nGVF-BB Fuel Cell"
+
+ship "Aerie"
+	outfits
+		"Sidewinder Missile Launcher" 2
+		"Sidewinder Missile" 90
+		"Heavy Laser Turret" 2
+		"Heavy Anti-Missile Turret"
+		"NT-200 Nucleovoltaic"
+		"LP072a Battery Pack"
+		"D41-HY Shield Generator"
+		"Large Radar Jammer"
+		"Laser Rifle" 3
+		"X3700 Ion Thruster"
+		"X3200 Ion Steering"
+		"Hyperdrive"
+		"Cargo Scanner"
+		"Outfit Scanner"
+		"Asteroid Scanner"
+	gun -6 -39 "Sidewinder Missile Launcher"
+	gun 6 -39 "Sidewinder Missile Launcher"
+	turret 0 1.5 "Heavy Anti-Missile Turret"
+	turret -15.5 7.75 "Heavy Laser Turret"
+	turret 15.5 7.75 "Heavy Laser Turret"
+
+ship "Diaspersi"
+	outfits
+		"Green Optical Laser" 2
+		"Medium VLS" 2
+		`"Nettle" KKV` 216
+		"Ultracapacitor Bank"
+		"Diffuse Deflector"
+		"Optical Lasing Generator"
+		"Multispectral Scanner" 4
+		"Concealment Lamina"
+		"Deuterium Slush Tank" 3
+		"Magnetic Scoop"
+		"Optical Laser Rifle" 36
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector" 2
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+		"D41-HY Shield Generator"
+
+ship "Difraktos"
+	outfits
+		"Green Optical Laser" 2
+		"Speckle Turret" 4
+		"Speck Round" 9600
+		"Medium VLS" 2
+		`"Nettle" KKV` 216
+		"Lantern Fission Core"
+		"Ultracapacitor Bank"
+		"Specular Deflector"
+		"Optical Lasing Generator"
+		"Multispectral Scanner" 3
+		"Concealment Lamina"
+		"Magnetic Scoop"
+		"Optical Laser Rifle" 42
+		`Z-333 "Spark" Fusion Torch`
+		"Inductive Extractor"
+		"Remass Injector" 2
+		"R-180 RCS Thrusters"
+		"R-360 RCS Thrusters"
+		"Hyperdrive"
+		"D41-HY Shield Generator"
+
+ship "Pug Arfecta"
+	outfits
+		"Tier 3 Anti-Missile" 2
+		"Pug Gridfire Turret" 3
+		"Cloaking Device"
+		"Pug Biodefenses" 12
+		"Pug Peacekeeping Staff" 36
+		"Pug Lohmar Thruster"
+		"Pug Lohmar Steering" 2
+		"Jump Drive"
+		"D14-RN Shield Generator"
+
+ship "Pug Enfolta"
+	outfits
+		"Pug Zapper" 2
+		"Pug Seeker" 2
+		"Pug Zapper Turret"
+		"Pug Biodefenses" 6
+		"Pug Peacekeeping Staff" 19
+		"Pug Cormet Thruster"
+		"Pug Cormet Steering"
+		"Jump Drive"
+		"nGVF-BB Fuel Cell"
+		"D14-RN Shield Generator"
+
+ship "Melodikos"
+	outfits
+		"Green Optical Laser" 2
+		"Ultracapacitor Bank"
+		"Optical Lasing Generator"
+		"Luxury Accommodations"
+		"Multispectral Scanner"
+		"Optical Laser Rifle" 6
+		"Magnetoplasma Drive" 2
+		"Hyperdrive"
+		"nGVF-BB Fuel Cell"
+		"D23-QP Shield Generator"
+
+ship "Koryfi"
+	outfits
+		"Ultracapacitor Cell" 3
+		"Luxury Accommodations"
+		"Multispectral Scanner"
+		"Optical Laser Rifle" 2
+		"Magnetoplasma Drive" 3
+		"Hyperdrive"
+		"nGVF-AA Fuel Cell"
+		"D23-QP Shield Generator"
+
+ship "Penguin"
+	outfits
+		"Millennium Cell"
+		"Emergency Ramscoop"
+		"Quantum Key Stone"
+		"Thermoelectric Cooler"
+		"Tuning Rifle"
+		"Crucible-Class Thruster"
+		"Crucible-Class Steering"
+		"Hyperdrive"
+		"Ka'het Shield Restorer"
+
+ship "Entasi"
+	outfits
+		"Blue Optical Laser" 2
+		"Ultracapacitor Bank" 3
+		"Diffuse Deflector"
+		"Optical Lasing Generator" 2
+		"Multispectral Scanner" 2
+		"Spectrometer Array" 6
+		"Optical Laser Rifle" 9
+		"Magnetoplasma Drive" 3
+		"Hyperdrive"
+		"nGVF-BB Fuel Cell"
+		"D14-RN Shield Generator"
+
+ship "Kyanite"
+	outfits
+		"Astuit Battery" 2
+		"Acuit Artillery"
+		"Plasmasickle" 33
+		"Plasma Grenades" 33
+		"SC-14 Plasma Thruster" 2
+		"SC-14 Plasma Steering" 2
+		"Hyperdrive"
+		"nGVF-BB Fuel Cell"
+
+ship "Modified Dromedary"
+	outfits
+		"Thrasher Turret" 2
+		"Point Defense Turret" 2
+		"Aeon Cell"
+		"Crystal Capacitor" 2
+		"Thermoelectric Cooler" 3
+		"Quantum Key Stone"
+		"Salvage Scanner"
+		"Tuning Rifle" 95
+		"Smelter-Class Thruster"
+		"Smelter-Class Steering"
+		"Hyperdrive"
+		"Scram Drive"
+		"Anomalous Shield Restorer"
+
+ship "Modified Tachytia"
+	outfits
+		"Blue Optical Laser" 6
+		"Green Optical Laser" 3
+		"Plasmadyne Scoop"
+		"Lantern Fission Core" 3
+		"Photoelectric Lamina"
+		"Ultracapacitor Bank" 6
+		"Specular Deflector" 2
+		"Optical Lasing Generator" 5
+		"Multispectral Scanner" 9
+		"Spectrometer Array" 6
+		"Magnetic Scoop" 3
+		"Concealment Lamina"
+		"Radiative Lamina"
+		"Optical Laser Rifle" 900
+		`A-3600 "Beam" Amat Drive`
+		"Inductive Extractor" 6
+		"Hyperdrive"
+		"D41-HY Shield Generator"

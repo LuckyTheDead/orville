@@ -45,16 +45,16 @@ ship "Kaiken"
 		"Chiisana Rift Thruster" 2
 		"Chiisana Rift Steering"
 	
-	engine -5.5 30.5
-	engine 5.5 30.5
-	gun -7 -31
-	gun 7 -31
+	engine -3 28
+	engine 3 28
+	gun -3.5 -15.5
+	gun 3.5 -15.5
 	gun 0 -20
 	leak "flame" 60 80
 	explode "tiny explosion" 20
 	explode "small explosion" 15
 	description "Kaiken is a Fighter of the Botwin, and the Botwin have been flying it for longer than the Union has been keeping records."
-	description "\tThe tolerances are loose by Union standards and the result is, somehow, more reliable."
+	description "	The tolerances are loose by Union standards and the result is, somehow, more reliable."
 
 
 
@@ -105,10 +105,10 @@ ship "Sasumata"
 		"Ookii Rift Steering"
 		"Hyperdrive"
 	
-	engine -11 109
-	engine 11 109
-	gun -12.5 -110.5
-	gun 12.5 -110.5
+	engine -2 40
+	engine 3 40
+	gun 0 -42
+	gun -1 -41
 	turret -10 -5
 	turret 10 -5
 	bay "Fighter" 0 -93
@@ -123,7 +123,7 @@ ship "Sasumata"
 	explode "large explosion" 5
 	"final explode" "final explosion small"
 	description "Sasumata is a Transport of the Botwin, and the Botwin have been flying it for longer than the Union has been keeping records."
-	description "\tIt does the job it was built for, and it does not pretend to do anything else."
+	description "	It does the job it was built for, and it does not pretend to do anything else."
 
 
 
@@ -164,12 +164,12 @@ ship "Tanto"
 		"Chiisana Rift Thruster"
 		"Hyperdrive"
 		
-	engine -20 148
-	engine 20 148
-	gun -16.5 -135
-	gun 16.5 -135
-	turret 0 -74.5
-	turret 0 108
+	engine -4 32
+	engine 5 34
+	gun -4 -36
+	gun 4 -36
+	turret 0 -37.25
+	turret 5 34
 	leak "leak" 60 50
 	leak "flame" 40 80
 	leak "big leak" 80 30
@@ -224,12 +224,12 @@ ship "Ararebo"
 		"Ookii Rift Steering"
 		"Hyperdrive"
 	
-	engine -17 185
-	engine 17 185
-	turret 0 -118.5 "Buzzer Anti-Missile"
+	engine -4 44
+	engine 4 45
+	turret 0 -48 "Buzzer Anti-Missile"
 	turret 0 -41 "Locust Turret"
-	turret 0 79.5 "Locust Turret"
-	turret 0 112 "Buzzer Anti-Missile"
+	turret 0 39.75 "Locust Turret"
+	turret 0 48 "Buzzer Anti-Missile"
 	bay "Fighter" 0 -132
 	bay "Fighter" 0 -132
 	bay "Fighter" -7 -132
@@ -290,9 +290,9 @@ ship "Tekkan"
 		"Ookii Rift Steering"
 		"Hyperdrive"
 	
-	engine -11.5 66.5
-	engine 11.5 66.5
-	gun -24 -62.5
+	engine -6 40
+	engine 6 77
+	gun -12 -31.25
 	gun 24 -62.5
 	turret 0 -42 "Locust Turret"
 	turret -25 -2 "Buzzer Anti-Missile"
@@ -349,8 +349,8 @@ ship "Kunai"
 		"Chiisana Rift Steering"
 		"Hyperdrive"
 	
-	engine -8 49
-	engine 8 49
+	engine -4 77
+	engine 4 77
 	gun -5.5 -29.5 "Locust Blaster"
 	gun 5.5 -29.5 "Locust Blaster"
 	gun -13.5 -20.5 "Mandible Cannon"
@@ -411,19 +411,19 @@ ship "Kama"
 		"Nami Rift Steering"
 		"Hyperdrive"
 		
-	engine -11.5 132.5
-	engine 11.5 132.5
-	gun -24.5 -129 "Swarm Pod"
-	gun 24.5 -129 "Swarm Pod"
-	gun -5 -114 "Mandible Cannon"
-	gun 5 -114 "Mandible Cannon"
-	gun -14 -105.5 "Mandible Cannon"
-	gun 14 -105.5 "Mandible Cannon"
-	gun -54.5 -20 "Swarm Pod"
-	gun 54.5 -20 "Swarm Pod"
-	gun -62.5 -9.5 "Swarm Pod"
-	gun 62.5 -9.5 "Swarm Pod"
-	turret 0 54.5
+	engine -9 30
+	engine 10 31
+	gun -4 -32 "Swarm Pod"
+	gun 12 -31 "Swarm Pod"
+	gun -3 -32 "Mandible Cannon"
+	gun 2 -32 "Mandible Cannon"
+	gun -5 -31 "Mandible Cannon"
+	gun 1 -32 "Mandible Cannon"
+	gun -27.25 -10 "Swarm Pod"
+	gun 27.25 -10 "Swarm Pod"
+	gun -31.25 -4.75 "Swarm Pod"
+	gun 31.25 -4.75 "Swarm Pod"
+	turret -5 23
 	leak "leak" 50 50
 	leak "flame" 80 80
 	leak "big leak" 80 30
@@ -480,29 +480,29 @@ ship "Chigiriki"
 		"Subarashii Rift Steering"
 		"Hyperdrive"
 		
-	engine -75 155
-	engine 75 155
-	engine -22.5 183.5
-	engine 22.5 183.5
-	gun -33.5 -175 "Locust Blaster"
-	gun 33.5 -175 "Locust Blaster"
-	gun -24 -157.5 "Locust Blaster"
-	gun 24 -157.5 "Locust Blaster"
-	gun -14.5 -153 "Locust Blaster"
-	gun 14.5 -153 "Locust Blaster"
-	gun 0 -143 "Thorax Cannon"
-	gun -67 -26.5 "Swarm Pod"
-	gun 67 -26.5 "Swarm Pod"
-	gun -75 12.5 "Swarm Pod"
-	gun 75 12.5 "Swarm Pod"
-	gun -82.5 21.5 "Swarm Pod"
-	gun 82.5 21.5 "Swarm Pod"
-	gun -95.5 85.5 "Swarm Pod"
-	gun 95.5 85.5 "Swarm Pod"
-	gun -106.5 105.5 "Swarm Pod"
-	gun 106.5 105.5 "Swarm Pod"
-	turret -20.5 40
-	turret 20.5 40
+	engine -8 20
+	engine 8 16
+	engine -4 32
+	engine 4 30
+	gun -1 -36 "Locust Blaster"
+	gun 0 -36 "Locust Blaster"
+	gun -1 -35 "Locust Blaster"
+	gun 0 -35 "Locust Blaster"
+	gun 1 -35 "Locust Blaster"
+	gun -2 -34 "Locust Blaster"
+	gun -1 -34 "Thorax Cannon"
+	gun -18 3 "Swarm Pod"
+	gun 16 2 "Swarm Pod"
+	gun -19 6 "Swarm Pod"
+	gun 19 7 "Swarm Pod"
+	gun -19 10 "Swarm Pod"
+	gun 19 11 "Swarm Pod"
+	gun -16 18 "Swarm Pod"
+	gun 14 20 "Swarm Pod"
+	gun -16 17 "Swarm Pod"
+	gun 13 19 "Swarm Pod"
+	turret -10.25 20
+	turret 10.25 20
 	leak "leak" 30 50
 	leak "flame" 30 80
 	leak "big leak" 30 30

@@ -485,7 +485,7 @@ tip "leak resistance heat:"
 	`Heat generated per second when resisting leak damage.`
 
 tip "maintenance costs:"
-	`Credits spent per day to maintain this outfit. Even if a ship is parked or an outfit is in cargo, you still need to pay for its maintenance.`
+	`Exchange or requisition balance needed to keep this outfit serviceable, even if a ship is parked or the outfit is in cargo. Union crew and upkeep require no wages.`
 
 tip "map:"
 	`The number of star systems included in this map.`
@@ -512,10 +512,10 @@ tip "movement (full - no cargo):"
 	`How quickly this ship can accelerate and turn when its cargo hold is full versus when it is empty.`
 
 tip "operating costs:"
-	`Credits spent per day to maintain this outfit when it is in active use.`
+	`Exchange or requisition balance drawn on while this outfit is in active use. Crew service is not paid a wage.`
 
 tip "operating income:"
-	`Credits received per day when this outfit is in active use.`
+	`Exchange or requisition balance earned while this outfit is in active use, credited to that government's exchange account rather than paid out as wages.`
 
 tip "outfit scan:"
 	`Allows scanning of your target ship's outfits from up to this distance away.`

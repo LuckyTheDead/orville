@@ -50,8 +50,8 @@ ship "Marauder Arrow"
 		"A255 Atomic Steering"
 		"Hyperdrive"
 		
-	engine -8 56
-	engine 8 56
+	engine -4 68
+	engine 4 68
 	gun -7.5 -36 "Heavy Laser"
 	gun 7.5 -36 "Heavy Laser"
 	turret 0 17.5 "Quad Blaster Turret"
@@ -64,6 +64,8 @@ ship "Marauder Arrow"
 
 ship "Marauder Arrow" "Marauder Arrow (Engines)"
 	sprite "ship/marrowe"
+	engine -4 88
+	engine 4 89
 	thumbnail "thumbnail/marrowe"
 	add attributes
 		"engine capacity" 20
@@ -86,6 +88,8 @@ ship "Marauder Arrow" "Marauder Arrow (Engines)"
 
 ship "Marauder Arrow" "Marauder Arrow (Weapons)"
 	sprite "ship/marroww"
+	engine -4 48
+	engine 4 47
 	thumbnail "thumbnail/marroww"
 	add attributes
 		"weapon capacity" 5
@@ -103,10 +107,10 @@ ship "Marauder Arrow" "Marauder Arrow (Weapons)"
 		"A255 Atomic Steering"
 		"Hyperdrive"
 		
-	gun -7.5 -36 "Energy Blaster"
-	gun -7.5 -36 "Energy Blaster"
-	gun 7.5 -36 "Energy Blaster"
-	gun 7.5 -36 "Energy Blaster"
+	gun -3.75 -18 "Energy Blaster"
+	gun -3.75 -18 "Energy Blaster"
+	gun 3.75 -18 "Energy Blaster"
+	gun 3.75 -18 "Energy Blaster"
 	turret 0 17.5 "Heavy Laser Turret"
 	description "Malidora Arrow" "Malidora Arrow (Weapons) is a ship that has been captured, recaptured and scrapped more times than anyone is willing to admit. She is fast because everything unnecessary has been cut away, including most of the hull. The Union keeps a dozen or so of this class in service at any given time."
 
@@ -154,8 +158,8 @@ ship "Marauder Bounder"
 		"Volcano Afterburner"
 		"Hyperdrive"
 		
-	engine -10 44
-	engine 10 44
+	engine -10 58
+	engine 10 68
 	gun 0 -84.5 "Particle Cannon"
 	turret -38 12 "Quad Blaster Turret"
 	turret 38 12 "Quad Blaster Turret"
@@ -187,9 +191,9 @@ ship "Marauder Bounder" "Marauder Bounder (Engines)"
 		"A375 Atomic Steering"
 		"Hyperdrive"
 		
-	engine -12.5 56 .7
-	engine 0 52.5
-	engine 12.5 56 .7
+	engine -5 27 .7
+	engine 0 29
+	engine 5 26 .7
 	description "Malidora Bounder" "Malidora Bounder (Engines) is a ship of the Malidora, put together from salvage and whatever the crew could steal. Her crew sleep in shifts and keep theirSidearms close, which tells you most of what you need to know about discipline aboard."
 
 
@@ -214,8 +218,8 @@ ship "Marauder Bounder" "Marauder Bounder (Weapons)"
 		"A255 Atomic Steering"
 		"Hyperdrive"
 		
-	engine -10 44
-	engine 10 44
+	engine -5 140
+	engine 5 136
 	gun -9 -84.5 "Modified Blaster"
 	gun 9 -84.5 "Modified Blaster"
 	turret -38 12 "Heavy Laser Turret"
@@ -270,8 +274,8 @@ ship "Marauder Falcon"
 		"A525 Atomic Steering"
 		"Hyperdrive"
 
-	engine -16.5 143
-	engine 16.5 143
+	engine -6 58
+	engine 6 60
 	gun -16 -86.5 "Plasma Cannon"
 	gun 16 -86.5 "Plasma Cannon"
 	gun -19 -76.5 "Proton Gun"
@@ -311,17 +315,17 @@ ship "Marauder Falcon" "Marauder Falcon (Engines)"
 		"A525 Atomic Steering"
 		"Hyperdrive"
 	
-	engine -23.5 140 .7
-	engine 0 151
-	engine 23.5 140 .7
-	gun -16 -86.5
-	gun 16 -86.5
-	gun -19 -76.5
-	gun 19 -76.5
-	turret -16 -29 "Modified Blaster Turret"
-	turret 16 -29 "Modified Blaster Turret"
-	turret -50 39.5 "Quad Blaster Turret"
-	turret 50 39.5 "Quad Blaster Turret"
+	engine -4 28 .7
+	engine 0 29
+	engine 5 28 .7
+	gun 0 -30
+	gun 1 -30
+	gun -1 -29
+	gun 0 -29
+	turret -8 -14.5 "Modified Blaster Turret"
+	turret 8 -14.5 "Modified Blaster Turret"
+	turret -25 19.75 "Quad Blaster Turret"
+	turret 25 19.75 "Quad Blaster Turret"
 	description "Malidora Falcon" "Malidora Falcon (Engines) is a ship that flies no colours at all, which is the first warning sign. The hull is patched with plate from at least four other ships, and the inspectors have stopped asking. Her shuttlebay door sticks in wet weather, and the crew have learned to live with it."
 
 
@@ -349,18 +353,18 @@ ship "Marauder Falcon" "Marauder Falcon (Weapons)"
 		"Volcano Afterburner"
 		"Hyperdrive"
 	
-	engine -16.5 143
-	engine 16.5 143
-	gun -16 -86.5
-	gun 16 -86.5
-	gun -19 -76.5
-	gun 19 -76.5
-	gun -24.5 -66.5
-	gun 24.5 -66.5
-	turret -16 -29
-	turret 16 -29
-	turret -50 39.5
-	turret 50 39.5
+	engine -3 25
+	engine 3 25
+	gun -1 -28
+	gun 1 -28
+	gun 0 -28
+	gun 0 -27
+	gun -4 -25
+	gun 7 -23
+	turret -8 -14.5
+	turret 8 -14.5
+	turret -18 14
+	turret 18 14
 	description "Malidora Falcon" "Malidora Falcon (Weapons) is a ship of the Malidora, put together from salvage and whatever the crew could steal. She is fast because everything unnecessary has been cut away, including most of the hull."
 
 
@@ -407,12 +411,12 @@ ship "Marauder Firebird"
 		"A525 Atomic Steering"
 		"Hyperdrive"
 	
-	engine -31.5 68
-	engine 31.5 68
-	gun -28 -34 "Plasma Cannon"
-	gun 28 -34 "Plasma Cannon"
-	gun -39 -19 "Plasma Cannon"
-	gun 39 -19 "Plasma Cannon"
+	engine -15 33
+	engine 15 33
+	gun -14 -17 "Plasma Cannon"
+	gun 14 -17 "Plasma Cannon"
+	gun -15 -11 "Plasma Cannon"
+	gun 17 -6 "Plasma Cannon"
 	turret 0 -44 "Heavy Anti-Missile Turret"
 	turret 0 -2.5 "Heavy Laser Turret"
 	explode "tiny explosion" 18
@@ -425,6 +429,8 @@ ship "Marauder Firebird"
 
 ship "Marauder Firebird" "Marauder Firebird (Engines)"
 	sprite "ship/mfirebirde"
+	engine -8 30
+	engine 7 32
 	thumbnail "thumbnail/mfirebirds"
 	add attributes
 		"engine capacity" 20
@@ -447,14 +453,16 @@ ship "Marauder Firebird" "Marauder Firebird (Engines)"
 		"A525 Atomic Steering"
 		"Hyperdrive"
 
-	engine -31.5 75.5
-	engine 31.5 75.5
+	engine -12 68
+	engine 14 64
 	engine 0 78
 	description "Malidora Firebird" "Malidora Firebird (Engines) is a ship that has never carried a lawful registry, and was most likely assembled in a yard that no longer exists. Her crew sleep in shifts and keep theirSidearms close, which tells you most of what you need to know about discipline aboard. She is not fast, but she is honest, and that counts for a great deal on a long route."
 
 
 ship "Marauder Firebird" "Marauder Firebird (Weapons)"
 	sprite "ship/mfirebirdw"
+	engine -15 59
+	engine 15 56
 	thumbnail "thumbnail/mfirebirdw"
 	add attributes
 		"weapon capacity" 35
@@ -477,8 +485,8 @@ ship "Marauder Firebird" "Marauder Firebird (Weapons)"
 	
 	gun -27.5 -33.5 "Particle Cannon"
 	gun 27.5 -33.5 "Particle Cannon"
-	gun -38.5 -18.5 "Particle Cannon"
-	gun 38.5 -18.5 "Particle Cannon"
+	gun -19.25 -9.25 "Particle Cannon"
+	gun 19.25 -9.25 "Particle Cannon"
 	turret 0 -44 "Quad Blaster Turret"
 	turret 0 -2.5 "Quad Blaster Turret"
 	description "Malidora Firebird" "Malidora Firebird (Weapons) is a ship that has never carried a lawful registry, and was most likely assembled in a yard that no longer exists. The cargo hold has been fitted with a set of doors that open from the inside, for reasons the captain declines to explain. Her deflector array was upgraded twice in the last decade, and the chief engineer will happily explain why both upgrades were necessary."
@@ -530,12 +538,12 @@ ship "Marauder Leviathan"
 		"Ionic Afterburner"
 		"Hyperdrive"
 	
-	engine -23 126.5
-	engine 23 126.5
-	gun -39.5 -33 "Particle Cannon"
-	gun 39.5 -33 "Particle Cannon"
-	gun -51 -21 "Particle Cannon"
-	gun 51 -21 "Particle Cannon"
+	engine -12 64
+	engine 11 64
+	gun -19.75 -16.5 "Particle Cannon"
+	gun 19.75 -16.5 "Particle Cannon"
+	gun -25.5 -10.5 "Particle Cannon"
+	gun 25.5 -10.5 "Particle Cannon"
 	turret -14.5 -11.5 "Quad Blaster Turret"
 	turret 14.5 -11.5 "Quad Blaster Turret"
 	turret -26 11.5 "Heavy Laser Turret"
@@ -573,15 +581,17 @@ ship "Marauder Leviathan" "Marauder Leviathan (Engines)"
 		"A865 Atomic Steering"
 		"Hyperdrive"
 	
-	engine -41 118.5 0.6
-	engine 41 118.5 0.6
-	engine -21 126.5 0.8
-	engine 21 126.5 0.8
+	engine -21 90 0.6
+	engine 20 91 0.6
+	engine -11 75 0.8
+	engine 10 72 0.8
 	description "Malidora Leviathan" "Malidora Leviathan (Engines) is a ship that flies no colours at all, which is the first warning sign. Her crew sleep in shifts and keep theirSidearms close, which tells you most of what you need to know about discipline aboard."
 
 
 ship "Marauder Leviathan" "Marauder Leviathan (Weapons)"
 	sprite "ship/mleviathanw"
+	engine -8 36
+	engine 8 37
 	thumbnail "thumbnail/mleviathanw"
 	add attributes
 		"weapon capacity" 35
@@ -660,11 +670,11 @@ ship "Marauder Manta"
 		"A525 Atomic Steering"
 		"Hyperdrive"
 	
-	engine -33 40
-	engine 33 40
-	gun -68.5 -33 "Meteor Missile Launcher"
-	gun 68.5 -33 "Meteor Missile Launcher"
-	gun -20 -31 "Plasma Cannon"
+	engine -17 26
+	engine 16 52
+	gun -34.25 -16.5 "Meteor Missile Launcher"
+	gun 38 -15 "Meteor Missile Launcher"
+	gun -10 -15.5 "Plasma Cannon"
 	gun 20 -31 "Plasma Cannon"
 	gun -26.5 -30 "Plasma Cannon"
 	gun 26.5 -30 "Plasma Cannon"
@@ -697,9 +707,9 @@ ship "Marauder Manta" "Marauder Manta (Engines)"
 		"A525 Atomic Steering"
 		"Hyperdrive"
 	
-	engine -33 43
-	engine 0 82.5 0.7
-	engine 33 43
+	engine -17 40
+	engine 0 75 0.7
+	engine 16 43
 	gun "Meteor Missile Launcher"
 	gun "Meteor Missile Launcher"
 	gun "Plasma Cannon"
@@ -735,10 +745,10 @@ ship "Marauder Manta" "Marauder Manta (Weapons)"
 		"A375 Atomic Steering"
 		"Hyperdrive"
 		
-	engine -33.5 38
-	engine 33.5 38
-	gun -68.5 -43 "Meteor Missile Launcher"
-	gun 68.5 -43 "Meteor Missile Launcher"
+	engine -17 70
+	engine 17 70
+	gun -34.25 -21.5 "Meteor Missile Launcher"
+	gun 34.25 -21.5 "Meteor Missile Launcher"
 	gun -26.5 -33 "Proton Gun"
 	gun 26.5 -33 "Proton Gun"
 	gun -20 -33 "Particle Cannon"
@@ -788,8 +798,8 @@ ship "Marauder Quicksilver"
 		"A255 Atomic Steering"
 		"Hyperdrive"
 	
-	engine -15.5 54
-	engine 15.5 54
+	engine -8 76
+	engine 8 74
 	gun -6 -39.5 "Heavy Laser"
 	gun 6 -39.5 "Heavy Laser"
 	turret 0 26 "Heavy Anti-Missile Turret"
@@ -825,9 +835,9 @@ ship "Marauder Quicksilver" "Marauder Quicksilver (Engines)"
 		"A375 Atomic Steering"
 		"Hyperdrive"
 	
-	engine -15.5 54
-	engine 0 57
-	engine 15.5 54
+	engine -8 43
+	engine 0 55
+	engine 8 40
 	description "Malidora Quicksilver" "Malidora Quicksilver (Engines) is a ship that has been captured, recaptured and scrapped more times than anyone is willing to admit. Her crew sleep in shifts and keep theirSidearms close, which tells you most of what you need to know about discipline aboard."
 
 
@@ -852,14 +862,16 @@ ship "Marauder Quicksilver" "Marauder Quicksilver (Engines) (Safe)"
 		"A375 Atomic Steering"
 		"Hyperdrive"
 	
-	engine -16 52
-	engine 0 52
-	engine 16 52
+	engine -8 43
+	engine 0 55
+	engine 8 40
 	description "Malidora Quicksilver" "Malidora Quicksilver (Engines) (Safe) is a ship that flies no colours at all, which is the first warning sign. The cargo hold has been fitted with a set of doors that open from the inside, for reasons the captain declines to explain."
 
 
 ship "Marauder Quicksilver" "Marauder Quicksilver (Weapons)"
 	sprite "ship/mquicksilverw"
+	engine -8 80
+	engine 8 80
 	thumbnail "thumbnail/mquicksilverw"
 	add attributes
 		"weapon capacity" 15
@@ -905,8 +917,8 @@ ship "Marauder Quicksilver" "Marauder Quicksilver (Weapons) (Safe)"
 		"A255 Atomic Steering"
 		"Hyperdrive"
 	
-	engine -17 54
-	engine 17 54
+	engine -9 79
+	engine 8 80
 	description "Malidora Quicksilver" "Malidora Quicksilver (Weapons) (Safe) is a ship that flies no colours at all, which is the first warning sign. Her crew sleep in shifts and keep theirSidearms close, which tells you most of what you need to know about discipline aboard."
 
 
@@ -953,8 +965,8 @@ ship "Marauder Raven"
 		"Laser Rifle" 14
 		"Nerve Gas" 3
 	
-	engine -9.5 63
-	engine 9.5 63
+	engine -5 76
+	engine 5 76
 	gun -13.5 -35.5 "Heavy Laser"
 	gun 13.5 -35.5 "Heavy Laser"
 	gun -21 -28 "Heavy Laser"
@@ -989,15 +1001,17 @@ ship "Marauder Raven" "Marauder Raven (Engines)"
 		"Laser Rifle" 14
 		"Nerve Gas"
 	
-	engine -10.5 63.5
-	engine 10.5 63.5
-	engine -4.5 62.5 .5
-	engine 4.5 62.5 .5
+	engine -5 83
+	engine 5 81
+	engine -2 84 .5
+	engine 2 83 .5
 	description "Malidora Raven" "Malidora Raven (Engines) is a ship that has been captured, recaptured and scrapped more times than anyone is willing to admit. Her weapons are a mixture of makes, and the crew keep a written list of which mounts will fire and which only make a noise."
 
 
 ship "Marauder Raven" "Marauder Raven (Weapons)"
 	sprite "ship/mravenw"
+	engine -5 39
+	engine 4 40
 	thumbnail "thumbnail/mravenw"
 	add attributes
 		"weapon capacity" 30
@@ -1018,10 +1032,10 @@ ship "Marauder Raven" "Marauder Raven (Weapons)"
 		"Laser Rifle" 14
 		"Nerve Gas" 5
 	
-	gun -13.5 -35.5
-	gun 13.5 -35.5
-	gun -21 -28 "Pulse Cannon"
-	gun 21 -28 "Pulse Cannon"
+	gun -6.75 -17.75
+	gun 6.75 -17.75
+	gun -10.5 -14 "Pulse Cannon"
+	gun 10.5 -14 "Pulse Cannon"
 	turret 0 7.5 "Heavy Laser Turret"
 	description "Malidora Raven" "Malidora Raven (Weapons) is a ship that has never carried a lawful registry, and was most likely assembled in a yard that no longer exists. She is fast because everything unnecessary has been cut away, including most of the hull. She is the sort of ship that gets the job done and then goes home, which is all anyone asks of her."
 
@@ -1068,11 +1082,11 @@ ship "Marauder Splinter"
 		"A525 Atomic Steering"
 		"Hyperdrive"
 	
-	engine -15.5 115
-	engine 15.5 115
-	gun -12 -93 "Plasma Cannon"
-	gun 12 -93 "Plasma Cannon"
-	turret -13 42 "Heavy Laser Turret"
+	engine 1 54
+	engine 8 79
+	gun -6 -46.5 "Plasma Cannon"
+	gun 6 -46.5 "Plasma Cannon"
+	turret -6.5 21 "Heavy Laser Turret"
 	turret 0 9 "Heavy Anti-Missile Turret"
 	turret 13 42 "Heavy Laser Turret"
 	explode "tiny explosion" 18
@@ -1105,9 +1119,9 @@ ship "Marauder Splinter" "Marauder Splinter (Engines)"
 		"A525 Atomic Steering"
 		"Hyperdrive"
 	
-	engine -15.5 115 .7
-	engine 0 117
-	engine 15.5 115 .7
+	engine -7 59 .7
+	engine 0 75
+	engine 8 58 .7
 	turret "Quad Blaster Turret"
 	turret "Heavy Anti-Missile Turret"
 	turret "Quad Blaster Turret"
@@ -1116,6 +1130,8 @@ ship "Marauder Splinter" "Marauder Splinter (Engines)"
 
 ship "Marauder Splinter" "Marauder Splinter (Weapons)"
 	sprite "ship/msplinterw"
+	engine 1 89
+	engine 8 88
 	thumbnail "thumbnail/msplinterw"
 	add attributes
 		"weapon capacity" 15
@@ -1136,8 +1152,8 @@ ship "Marauder Splinter" "Marauder Splinter (Weapons)"
 		"A525 Atomic Steering"
 		"Hyperdrive"
 	
-	gun -11.5 -98 "Plasma Cannon"
-	gun 11.5 -98 "Plasma Cannon"
+	gun -5.75 -49 "Plasma Cannon"
+	gun 5.75 -49 "Plasma Cannon"
 	gun -23.5 -28 "Plasma Cannon"
 	gun 23.5 -28 "Plasma Cannon"
 	turret -13.5 42.5 "Quad Blaster Turret"
