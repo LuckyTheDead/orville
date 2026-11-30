@@ -21,8 +21,8 @@
 planet "Aava-Aasa-Khora"
 	"display name" "Calivon Capital"
 	description `Calivon Capital is a Calivon world, administered by the Calivon Zoo Authority and closed to Union ships by Council order.`
-	spaceport `The spaceport is old, and the landing pads are worn smooth by generations of ships.`
-	spaceport `Round the clock, the port never sleeps and the landing lights never go out.`
+	spaceport `The port is old, its pads worn smooth by generations of distinguished visitors, and the Calivon Zoo Authority still treats arrival as a spectacle. The Union observer's berth is kept apart by Council order.`
+	spaceport `Berths are assigned by the Zoo Authority, and the Union observer's transcript is opened before any hatch is released.`
 
 
 
@@ -172,7 +172,7 @@ planet "Albatross"
 	government "Republic"
 	"display name" "Rana 3"
 	description `Farming colony near the Krill border. The crops are engineered for nutrition density, not flavor. The Krill raids take the harvest; the Union replaces it.`
-	spaceport `It is never truly dark here. The port runs all night and the lights stay up. The harvest ships leave under escort and return empty — the Krill took the cargo.`
+	spaceport `The port runs all night because the harvest convoys leave before dawn under escort and come back empty; the Krill take the crop and the Union replaces it. The fields beyond the pads are engineered for calories, not for taste.`
 
 
 
@@ -189,8 +189,8 @@ planet "Alexandria"
 	government "Hicemus"
 	"display name" "Alibar"
 	description `Alibar is an Earthlike world whose elected government once held Planetary Union membership before seceding in 2400.`
-	spaceport `A wide concrete apron with beacons that blink in order, one after another, like a slow signal.`
-	spaceport `More ships than berths, and a harbourmaster who has run out of surprises.`
+	spaceport `The apron is wide enough for a parade; Alibar's secession left the customs flags unchanged but the voters at the desk very particular about which one flies.`
+	spaceport `Berths go to the registry in order of arrival, and the harbourmaster reads the Alibar election notice pinned beside the manifest slot.`
 
 
 
@@ -206,7 +206,7 @@ planet "Alexandria"
 planet "Alfheim"
 	"display name" "Dakeel"
 	description `Dakeel is the homeworld of the Dakeeli, a Planetary Union member species whose crystal cities are cut from ring ice that sings under the tool.`
-	spaceport `The queue for a berth stretches past the outer pads; the harbourmaster has seen it all before.`
+	spaceport `The berth queue runs back past the outer pads, and the harbourmaster has watched every arrival of it before. Crystal from the ring cities comes down the ramps singing under the cargo crews' tools; the sound carries to the terminal.`
 
 
 
@@ -238,7 +238,7 @@ planet "Alix"
 planet "Allhome"
 	"display name" "Retepsia Colony"
 	description `Retepsia Colony is a Retepsian settlement in Union space; the homeworld lies further out along the border.`
-	spaceport `The spaceport is quiet and cool, its halls lit by light that filters through the reef above.`
+	spaceport `Landing lights are set into the reef itself; Retepsian arrivals bow to the corridor before they ever reach the desk.`
 
 
 
@@ -269,7 +269,7 @@ planet "Alonis Observatory"
 planet "Alta Hai"
 	"display name" "Union Dockyard"
 	description `Union Dockyard is the orbital dockyard in Earth orbit where Union vessels are built and repaired for a post-scarcity fleet.`
-	spaceport `A noisy, well-lit dock that never shuts and never sleeps.`
+	spaceport `This is a yard berth, not a town: gantries move hull sections past the viewport while the dock crew argues over tolerances in three shifts.`
 
 
 
@@ -302,8 +302,8 @@ planet "Alvorada"
 planet "Amathil"
 	"display name" "Xelaya Orbit"
 	description `Xelaya Orbit is the high-gravity rendezvous above Xelaya where Xelayan strength is native and visitors use gravity protection.`
-	spaceport `The spaceport is a place of constant movement, with ships arriving and leaving in no particular order.`
-	spaceport `Cargo traffic from the outer colonies keeps the port humming around the clock.`
+	spaceport `Ships arrive and depart in no particular order at the high-gravity rendezvous; the station keeps no schedule beyond the next docking window. Gravity protection is issued at the pad, and nobody leaves the berth without it.`
+	spaceport `Freight from the outer colonies comes up the well in a steady chain, and the Xelayan handlers carry it in strides that leave visitors behind.`
 
 
 
@@ -319,7 +319,7 @@ planet "Amathil"
 planet "Amazon"
 	"display name" "Sanctuary"
 	description `Sanctuary is the refuge colony for Moclan females founded after the Moclus expulsion.`
-	spaceport `Cargo outruns paperwork here; the docks trust the manifests and sort them out later.`
+	spaceport `The manifests are sealed and opened by Sanctuary's own registrar; nobody at this desk asks where a passenger came from, only where she means to go.`
 
 
 
@@ -351,8 +351,8 @@ planet "Anatrefo"
 planet "Angko"
 	"display name" "Antares 2"
 	description `Antares 2 is a Union world hosting a school where biohistory classes teach the next generation.`
-	spaceport `The spaceport is a model of Hemblicite efficiency, and nothing here is left to chance.`
-	spaceport `Pads lit until dawn, and cranes that swing and settle without ever quite coming to rest.`
+	spaceport `Cadets in biohistory uniforms unload the term's specimen crates; the dock crew knows their schedules better than the school does.`
+	spaceport `Cranes work late over the school's supply field, and the students are warned twice about the gantry before they are allowed to cross.`
 
 
 
@@ -481,7 +481,7 @@ planet "Arachne Station"
 planet "Araio"
 	"display name" "Vikarris"
 	description `Vikarris is a Union world on the Kaylon frontier, close to Xelaya, where Union and Vikarris crews share the interception batteries.`
-	spaceport `The spaceport is a temporary structure, and the Navidian will take it down and move it within the season.`
+	spaceport `The berths are temporary and the crews rotate; a Vikarris interceptor is usually tied down beside your own.`
 
 
 
@@ -873,7 +873,7 @@ planet "Bloodsea"
 planet "Bloptab's Furnace"
 	"display name" "Sanctuary 3"
 	description `Industrial refuge where the exiles build the ships that protect the others. The foundry runs on Moclan engineering and Union funding.`
-	spaceport `The freight clears faster than the forms. Nobody loses sleep over it. The workers' chants echo off the blast walls in a language the Union banned.`
+	spaceport `Cargo clears the dock faster than the forms are stamped, and the workers' chants carry off the blast walls in a language the Union once banned. This is the refuge where exiles build the ships that protect them, on Moclan engineering and Union funding.`
 
 
 
@@ -905,7 +905,7 @@ planet "Blubipad's Workshop"
 planet "Blue Interior"
 	"display name" "Union Dockyard 3"
 	description `Second orbital yard, specializing in repair and refit. The graveyard orbit holds hulls waiting for parts that haven't been manufactured yet.`
-	spaceport `Loud, bright, and never closed; the docks run all night to the rhythm of the cranes. A noisy, well-lit dock that never shuts and never sleeps.`
+	spaceport `Hulls in the graveyard orbit wait on parts nobody manufactures yet; the refit crews strip them in plain sight of the pads.`
 
 
 
@@ -1067,7 +1067,7 @@ planet "Builder Settlement"
 planet "Bunthro"
 	"display name" "Xelaya 4"
 	description `Research station studying gravitational lensing at the system edge. The labs are buried; the antenna array is the only thing on the surface.`
-	spaceport `The spaceport is quiet, clean and heavily monitored. Gravity protection is mandatory — the port provides it, for a fee that funds the research.`
+	spaceport `The port is a single shielded pad beside the buried labs, the antenna array turning slowly overhead. The ground crew wear grav-suits and ask you to keep your thrusters low; the lenses are always listening.`
 
 
 
@@ -1116,7 +1116,7 @@ planet "Byruca"
 planet "Caelian"
 	"display name" "Union Dockyard 4"
 	description `Newest yard, building the next generation. The keels are laid in zero-g; the launch is the only time they feel gravity.`
-	spaceport `Loud, bright, and never closed; the docks run all night to the rhythm of the cranes. A noisy, well-lit dock that never shuts and never sleeps.`
+	spaceport `Keel sections go up in zero-g and never know a downward pull until launch; the launch crew keeps a spare chair for the feeling.`
 
 
 
@@ -1359,7 +1359,7 @@ planet "Chiron"
 planet "Chosen Nexus"
 	"display name" "Jora"
 	description `Chosen Nexus is an urban world, its economy built on the shipyard that dominates the northern continent and on the farms that supply it.`
-	spaceport `The spaceport predates the colony. The landing ledgers are kept in a room that smells of paper and oil.`
+	spaceport `The northern yard sets the clock: farm freighters come down out of the dark on its schedule, and the pads fill in the hour before shift change.`
 
 
 
@@ -1440,7 +1440,7 @@ planet "Cloudfire"
 	"display name" "Bruidian Outpost"
 	description `Bruidian Outpost is a world of the Bruidian Conglomerate, its cities grown rather than built, the whole surface a lattice of living stone.`
 	description `The climate is temperate and wet, and the planet's long seasons are marked by the arrival and departure of the merchant convoys.`
-	spaceport `The spaceport is grown rather than built, a structure of living stone that the Bruidian have shaped over centuries.`
+	spaceport `The berths are cut into living stone that keeps growing around the bolts; a Bruidian groundskeeper trims the apron each season.`
 
 
 
@@ -1472,7 +1472,7 @@ planet "Cold Horizon"
 planet "Cool Forest"
 	"display name" "Thaeh"
 	description `Cool Forest is an urban world under Union administration, its cities built around a deep natural harbour and a shipyard that turns out everything from shuttles to full-size cruisers for the merchant fleet.`
-	spaceport `A crossroads for sector traders; the port checks the paperwork twice and the cargo once.`
+	spaceport `The harbour is deep enough to bring a full hull alongside, and the shuttles use it as a shortcut in bad weather.`
 	spaceport `Everyone passes this way sooner or later, and the clerks are thorough about it.`
 
 
@@ -1489,7 +1489,7 @@ planet "Cool Forest"
 planet "Cornucopia"
 	"display name" "Korma"
 	description `Korma is an education world under Union administration, its cities built around a deep natural harbour and a shipyard that turns out everything from shuttles to full-size cruisers for the merchant fleet.`
-	spaceport `Cargo outruns paperwork here; the docks trust the manifests and sort them out later.`
+	spaceport `Term-time freight arrives in a single convoy; the rest of the year the apron belongs to the ground crews and their own lessons.`
 
 
 
@@ -1585,7 +1585,7 @@ planet "Cyife"
 planet "Cyreal"
 	"display name" "Navidian Tide"
 	description `Navidian Tide's settlements move with the seasons. The spaceport is a temporary affair of fabric and cable, taken down and re-erected each migration. The climate is temperate and wet.`
-	spaceport `The spaceport is a place of constant movement, with ships arriving and leaving in no particular order. The Navidian will take it down and move it within the season.`
+	spaceport `Ships come and go in no particular order because the port itself will not stand still: the Navidian strike these fabric halls and cable pads at migration and raise them again on the next route. There is no permanent berth to queue for.`
 
 
 
@@ -1679,7 +1679,7 @@ planet "Darkrest"
 planet "Darkstone"
 	"display name" "Lez"
 	description `Lez is an agricultural world on the Union frontier. A few coastal cities hold the population; the interior is farmed and mined by machines for the orbital yards. The spaceport is a sprawling complex that never sleeps.`
-	spaceport `Nobody remembers who built the port. It is simply there, the way the river is, and the locals treat it that way.`
+	spaceport `Machine tenders bring the interior's yield down to the coast at dusk; the harbourmaster knows which of them will still be moving at dawn.`
 
 
 
@@ -1711,7 +1711,7 @@ planet "Darkwaste"
 planet "Deadman's Cove"
 	"display name" "Kanda"
 	description `Kanda is a core world on the Union frontier, its spaceport a sprawling complex of docking arms and repair bays that never quite sleeps.`
-	spaceport `Busy, unglamorous, and quick. The clerks read the manifest and wave you through.`
+	spaceport `Repair bays line both sides of the approach; the clerks process arrivals by bay number, not by name.`
 
 
 
@@ -1759,7 +1759,7 @@ planet "Deep Treasure"
 planet "Deep Water"
 	"display name" "Jasy"
 	description `Deep Water is a research world, its economy built on the shipyard that dominates the northern continent and on the farms that supply it.`
-	spaceport `Bright lights, hard noise, and a dock crew that works through the dark.`
+	spaceport `Research vessels tie up beside the supply freighters, and the dock crew can tell which is which by the way the cranes are loaded.`
 
 
 
@@ -1841,7 +1841,7 @@ planet "Delve"
 	government "Republic"
 	"display name" "Luun"
 	description `Luun is a core world under Union administration, its cities built around a deep natural harbour and a shipyard that turns out everything from shuttles to full-size cruisers for the merchant fleet.`
-	spaceport `No frills here. Fuel, spares, and a clerk with a checklist.`
+	spaceport `The harbour wall shelters a small inner basin; the outer pads are for the shuttles that cannot wait for a berth inside.`
 
 
 
@@ -1857,7 +1857,7 @@ planet "Delve"
 planet "Delve of Bloptab"
 	"display name" "Uraos"
 	description `Delve of Bloptab is a mining world, its economy built on the shipyard that dominates the northern continent and on the farms that supply it.`
-	spaceport `The spaceport is a grid of floodlights and fuel lines, and it runs all night.`
+	spaceport `Ore barges come in under the floodlights and are gone before the shift report is filed; the mine runs on its own clock.`
 
 
 
@@ -1873,7 +1873,7 @@ planet "Delve of Bloptab"
 planet "Desi Seledrak"
 	"display name" "Mempa"
 	description `Mempa is a Janisi world — the oldest foundries are here, guarded by kinetic batteries. The cities retain the old survey grid quarters along the coast.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The foundries never sleep.`
+	spaceport `The pad sits on the old survey grid, the same numbered blocks the first foundry crews laid down. Kinetic batteries on the ridge track your descent; the oldest forges in the system still pour, morning and night.`
 
 
 
@@ -1920,7 +1920,7 @@ planet "Diligent Hand"
 planet "Disara"
 	"display name" "Hemblicite Span"
 	description `Hemblicite Span's cities are the product of a deliberately slow building programme. The climate is temperate and wet. The long seasons are charted by the merchant convoys.`
-	spaceport `The spaceport is precise to the centimetre, and the guards are courteous in a way that makes you feel examined. The Hemblicite don't rush.`
+	spaceport `Hemblicite surveyors record the season's first rainfall before they record your arrival; both go into the same ledger.`
 
 
 
@@ -2031,7 +2031,7 @@ planet "Dueyu Eitch"
 planet "Dune"
 	"display name" "Lisa"
 	description `Lisa is a mining colony world, heavily populated and industrially developed, with a Union administrative capital and a large commercial spaceport.`
-	spaceport `By the time you call the tower, they have already got your transponder.`
+	spaceport `By the time you call the tower on this mining colony, your transponder is already logged and your berth assigned. The commercial port runs on prediction: the traffic office tracks every approach long before the radio call.`
 
 
 
@@ -2095,7 +2095,7 @@ planet "Dwelling of Speloog"
 planet "Earth"
 	"display name" "Earth"
 	description `Earth hosts Planetary Union Central and is the homeworld of humanity. The Union is a union of 300+ planetary governments based at Central; its combined fleet in 2419 was roughly 3,000 vessels in one quadrant. No prisons since 2215, only rehabilitation.`
-	spaceport `Freighters queue two deep at the pads, and the fuel derricks never sleep.`
+	spaceport `Freighters queue two deep over Planetary Union Central, the approach lanes stacked with traffic bound for every member world. The fuel derricks on the outer pads never sleep; the port is the busiest door in the Union.`
 
 
 
@@ -2428,7 +2428,7 @@ planet "Eragarthro"
 planet "Ergastirio Station"
 	"display name" "Navidian Camp"
 	description `Navidian Camp is a world of the Navidian tribes, its settlements strung along a river delta and moved every few years as the seasons turn.`
-	spaceport `The spaceport is a place of constant movement, with ships arriving and leaving in no particular order.`
+	spaceport `The port is a place of constant movement, like the camps themselves: craft come and go in no particular order, and the delta berths shift with the season. A newly arrived ship is simply the next one to tie up.`
 
 
 
@@ -2678,7 +2678,7 @@ planet "Far'en Lai"
 planet "Fara Skaeruti"
 	"display name" "Janisi Hollow"
 	description `Janisi Hollow is scarred by a war they never stopped fighting. The landing fields are ringed with emplacements. The climate is temperate and wet. The seasons are paced by the convoys.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The war doesn't stop for cargo.`
+	spaceport `Emplacements ring the field on every side, their crews watching the sky even in peacetime - the war here never formally ended. Convoy clerks work under cover, logging cargo between the wet-season squalls.`
 
 
 
@@ -2694,7 +2694,7 @@ planet "Fara Skaeruti"
 planet "Farpoint"
 	"display name" "Kis"
 	description `Kis is one of the older frontier worlds in the Union, settled in the first wave of expansion out of the Sol system and still home to a busy orbital dockyard that services the surrounding systems.`
-	spaceport `The queue for a berth stretches past the outer pads; the harbourmaster has seen it all before.`
+	spaceport `Berths are hard to come by on this old frontier world, and the queue reaches past the outer pads before the tower answers. The harbourmaster has seen every kind of ship in the queue and is not surprised by yours.`
 
 
 
@@ -2726,7 +2726,7 @@ planet "Farseer"
 planet "Farwater"
 	"display name" "Bruidian Reef"
 	description `Bruidian Reef is a Bruidian world — forests older than any settlement, cities hidden among them. One continent, mostly fields, with dark stands of old forest left where the soil is poor. The spaceport glows at night like a second city. The reef-song guides the freighters.`
-	spaceport `The spaceport is grown rather than built, a structure of living stone that the Bruidian have shaped over centuries. The forest watches every landing.`
+	spaceport `The reef above filters the light to green; Bruidian pilots bring you in by the gaps between the trees, not by the beacons.`
 
 
 
@@ -2758,7 +2758,7 @@ planet "Featherweight"
 planet "Fek Rembatu"
 	"display name" "Veklor"
 	description `Veklor is a Janisi world — cities built underground to escape the furnace heat above. The surface is scorched.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The real city is below.`
+	spaceport `The port is a shaft-head on a scorched plain; the real city is hundreds of metres below, where the furnace heat can be borne. You dock at the surface and ride down with the ore crews as the hatch seals against the wind.`
 
 
 
@@ -2806,7 +2806,7 @@ planet "Fenrir Station"
 planet "Feo Platform"
 	"display name" "Navidian Landing"
 	description `Navidian Landing is a world of the Navidian, its spaceport a temporary affair of fabric and tensioned cable that is taken down and re-erected each season.`
-	spaceport `The spaceport is a patchwork of fabric and cable, and it smells of cooking fuel and animal hide.`
+	spaceport `The tensioned cables hum at night. By next season the whole terminal will be folded onto a freighter and put up somewhere else.`
 
 
 
@@ -2854,7 +2854,7 @@ planet "Firefall"
 planet "Firelode"
 	"display name" "Luku"
 	description `Luku is a frontier world on the Union frontier, its spaceport a sprawling complex of docking arms and repair bays that never quite sleeps.`
-	spaceport `The freight clears faster than the forms. Nobody loses sleep over it.`
+	spaceport `Freight clears the sprawling docking arms faster than the paperwork can follow, and nobody at this frontier port loses sleep over the difference. The repair bays take the overflow.`
 
 
 
@@ -2870,7 +2870,7 @@ planet "Firelode"
 planet "Firka Tesk"
 	"display name" "Ghoran"
 	description `Ghoran is a Janisi world — oldest foundries here, guarded by kinetic batteries. The northern continent is industrial and the southern agricultural, and the narrow strait between them is one of the sector's busiest shipping channels. The forges never sleep.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The war economy runs on ore.`
+	spaceport `You land on the industrial northern continent, a short run from the strait that keeps the sector's cargo moving. Foundry glow lights the terminal at all hours, and the batteries on the ridge never stop tracking arrivals.`
 
 
 
@@ -2934,7 +2934,7 @@ planet "Follower"
 planet "Forpelog"
 	"display name" "Calivon Watch"
 	description `Calivon Watch is a lunar world under Union administration. The climate is temperate and wet. The long seasons are charted by the merchant convoys.`
-	spaceport `Freighters queue two deep at the pads, and the fuel derricks never sleep. The Calivon zoo is visible from orbit.`
+	spaceport `Freighters queue two deep above the lunar port, the fuel derricks working the long wet seasons by the merchant convoy calendar. From the pads you can see the Calivon zoo on the neighbouring world; Union administrators keep this station strictly separate.`
 
 
 
@@ -2983,7 +2983,7 @@ planet "Fourth Shadow"
 planet "Freedom"
 	"display name" "Lifi"
 	description `Lifi is an agricultural world, its economy built on the shipyard that dominates the northern continent and on the farms that supply it.`
-	spaceport `Warm light, hard noise, and refuelling arms that swing from one ship to the next without a break.`
+	spaceport `The farm lift comes down the northern line at first light; if your berth is empty at noon you have missed it.`
 
 
 
@@ -2999,7 +2999,7 @@ planet "Freedom"
 planet "Frostmark"
 	"display name" "Bruidian Merchant Port"
 	description `Bruidian Merchant Port is a Bruidian world — cities grown rather than built, a lattice of living stone. The northern continent is given over to industry, the southern to agriculture, and the narrow strait carries the busiest shipping channel. The spaceport is a place of careful courtesy.`
-	spaceport `The spaceport is a place of careful courtesy, and the officials here will expect you to observe the local customs. The reef-song guides the pilots.`
+	spaceport `Trade halls grow out of the northern stone; the Bruidian clerks keep the contracts in the same rooms where the walls are still moving.`
 
 
 
@@ -3080,7 +3080,7 @@ planet "Gara Pvu"
 planet "Garden Empyreal"
 	"display name" "Orayn"
 	description `Garden Empyreal is a resort colony world, heavily populated and industrially developed, with a Union administrative capital and a large commercial spaceport.`
-	spaceport `All hours, and every ship is entered in the book before it lifts.`
+	spaceport `Resort traffic and the administrative fleet share the same apron; the terminal keeps a separate, very quiet counter for the capital's couriers.`
 
 
 
@@ -3096,7 +3096,7 @@ planet "Garden Empyreal"
 planet "Geminus"
 	"display name" "Hijrat"
 	description `Hijrat is an industrial world under Union administration, its cities built around a deep natural harbour and a shipyard that turns out everything from shuttles to full-size cruisers for the merchant fleet.`
-	spaceport `A practical port that has grown around its landing field rather than being planned.`
+	spaceport `Industry fills the harbour before the sun is up; the port grew outward from the yards and never bothered to draw a plan.`
 
 
 
@@ -3193,7 +3193,7 @@ planet "Gi Tiures"
 	"display name" "Nymis"
 	description `Gi Tiures is a Thetan world, its spaceport decorated with the recorded genealogies of the ruling lineages.`
 	spaceport `The spaceport is busy with Thetan ships, and the duelling grounds are visible from the landing pads.`
-	spaceport `It is never truly dark here. The port runs all night and the lights stay up.`
+	spaceport `The port never truly goes dark; the lights stay up all night because the duelling grounds and the terminal share the same grid. Genealogies of the ruling lineages line the arrival hall, and the officials will ask about yours.`
 
 
 
@@ -3256,7 +3256,7 @@ planet "Giiq-Sou-Kella"
 planet "Giverstone"
 	"display name" "Bruidian Territory"
 	description `Bruidian Territory is a Bruidian world — the native reef cultivated into a sprawling habitat covering most of the northern continent. The climate is temperate and wet; the long seasons are marked by the arrival and departure of the merchant convoys. The spaceport is a place of careful courtesy.`
-	spaceport `The spaceport is a place of careful courtesy, and the officials here will expect you to observe the local customs. The reef-song guides the pilots.`
+	spaceport `The cultivated reef covers the north; the port sits at its edge, where the living breakwater ends and the surveyed pads begin.`
 
 
 
@@ -3369,7 +3369,7 @@ planet "Graede"
 planet "Grakhord"
 	"display name" "Calivon"
 	description `Calivon's northern continent is the zoo's backstage — breeding pens, genetic labs, the infrastructure of exhibition. The south is the public menagerie. The strait carries the feed ships and the waste barges.`
-	spaceport `Goods move, cranes swing, and the paperwork catches up eventually. The spaceport is old, and the landing pads are worn smooth by generations of ships.`
+	spaceport `The pads here serve the zoo's backstage: the northern continent is breeding pens and genetic labs, and freight for the exhibitions moves before the paperwork does. The southern menagerie is strictly off-limits to arriving crews.`
 
 
 
@@ -3416,8 +3416,8 @@ planet "Graveyard Wormhole (Unstable)"
 planet "Greenbloom"
 	"display name" "Rakg"
 	description `Rakg is a world under Bruidian administration, its spaceport a carefully tended structure of grown crystal and bone.`
-	spaceport `The spaceport is grown rather than built, a structure of living stone that the Bruidian have shaped over centuries.`
-	spaceport `Pads lit until dawn, and cranes that swing and settle without ever quite coming to rest.`
+	spaceport `Crystal spars and bone struts are polished by hand every season; a Bruidian gardener apologises for the weathering.`
+	spaceport `The grown pads flex a little under a heavy hull; the ground crew checks the crystal before every landing and after it.`
 
 
 
@@ -3481,7 +3481,7 @@ planet "Greenwater"
 planet "Gresku Fodar"
 	"display name" "Janisi Deep"
 	description `Janisi Deep is a world of the Janisi, its surface a scorched plain of ash and slag where they have smelted metal since before the Union was founded.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed.`
+	spaceport `Ash and slag stretch to the horizon, laid down by smelters older than the Union itself. The pad is a slab of poured metal; the dock crew wear filter masks and speak in the short sentences of people who work beside open furnaces.`
 
 
 
@@ -3513,7 +3513,7 @@ planet "Greymoon"
 planet "Guardian Array Sapphire"
 	"display name" "Vesys"
 	description `Guardian Array Sapphire is a frontier world on the Union frontier, its spaceport a sprawling complex of docking arms and repair bays that never quite sleeps.`
-	spaceport `The spaceport is a grid of floodlights and fuel lines, and it runs all night.`
+	spaceport `The defence array's service craft share these arms with merchants; their crews are quiet about what they carry past the repair bays.`
 
 
 
@@ -3545,7 +3545,7 @@ planet "Gue Faur"
 planet "Hai-home"
 	"display name" "Charyb"
 	description `Charyb is a Bruidian world, its surface pocked with the sinks and caverns they prefer, and its spaceport built down into the rock.`
-	spaceport `The spaceport is a place of careful courtesy, and the officials here will expect you to observe the local customs.`
+	spaceport `The berths go down into a sink rather than up on a plateau; the descent takes longer than the approach.`
 
 
 
@@ -3561,7 +3561,7 @@ planet "Hai-home"
 planet "Hammer of Debrugt"
 	"display name" "Fenyra"
 	description `Hammer of Debrugt is a mining world, its economy built on the shipyard that dominates the northern continent and on the farms that supply it.`
-	spaceport `The pads never empty; the night crew simply takes over the lights.`
+	spaceport `The mine's own freighters have priority on the inner pads; everyone else waits on the outer ring and watches the scale weigh them in.`
 
 
 
@@ -3642,7 +3642,7 @@ planet "Heartland"
 planet "Heartvalley"
 	"display name" "Wesuri"
 	description `Heartvalley is a Bruidian world, and they have cultivated the native reef into a sprawling habitat that covers most of the northern continent.`
-	spaceport `The spaceport is a place of careful courtesy, and the officials here will expect you to observe the local customs.`
+	spaceport `The reef habitat covers the north, and its port is a grown thing: the Bruidian pilots read the openings in the wall as clearly as a chart.`
 
 
 
@@ -3897,7 +3897,7 @@ planet "Icefall"
 planet "Icelake"
 	"display name" "Calar"
 	description `Icelake is a Bruidian world, and they have cultivated the native reef into a sprawling habitat that covers most of the northern continent.`
-	spaceport `The spaceport is quiet and cool, its halls lit by light that filters through the reef above.`
+	spaceport `Cold air sinks through the reef halls; the pads are carved into its lower edge and lit from inside the stone.`
 
 
 
@@ -3929,7 +3929,7 @@ planet "Iconil"
 planet "Iddesato"
 	"display name" "Talik"
 	description `Iddesato is a Hemblicite world, its spaceport notable for the precision of its construction and the severity of its security.`
-	spaceport `The spaceport is quiet, clean and heavily monitored.`
+	spaceport `Every seam and fastener in the terminal is machined to a tolerance no other port bothers with. Security is polite and absolute: a scanner follows you from the pad to the customs desk and never blinks.`
 
 
 
@@ -3994,7 +3994,7 @@ planet "Ijra-Ea, Shimmering Veil"
 planet "Illbo Avo"
 	"display name" "Nymesh"
 	description `Nymesh is a Hemblicite world — patience that unnerves neighbours. The climate is temperate and wet. The seasons are charted by the convoys.`
-	spaceport `The spaceport is quiet, clean and heavily monitored. Busy, unglamorous, and quick. The clerks read the manifest and wave you through.`
+	spaceport `The clerks read your manifest slowly, twice, and do not hurry even when the wet-season rain drums on the roof. Hemblicite patience is famous here; the convoy schedule is posted by the season, not the hour.`
 
 
 
@@ -4010,7 +4010,7 @@ planet "Illbo Avo"
 planet "Illbo Elo"
 	"display name" "Cynos"
 	description `Cynos is a Hemblicite world — a slow, careful building programme. A single shallow sea coasts the cities, and the old quarters follow the survey grid. The spaceport is quiet and clean.`
-	spaceport `The spaceport is quiet, clean and heavily monitored. The Hemblicite efficiency is absolute.`
+	spaceport `The port was built a section at a time over decades, each addition matched so precisely to the last that the joins are invisible. A shallow sea borders the old grid quarters; the harbour master gives your berth number as if it were a considered decision.`
 
 
 
@@ -4042,8 +4042,8 @@ planet "Independance"
 planet "Ingot"
 	"display name" "Konin"
 	description `Konin is one of the older mining worlds in the Union, settled in the first wave of expansion out of the Sol system and still home to a busy orbital dockyard that services the surrounding systems.`
-	spaceport `The docks are bright and busy at every hour of the day.`
-	spaceport `Everything the outer colonies send through comes here, and it keeps the cranes busy.`
+	spaceport `Konin's old dockyard still tags every hull by the year it was laid down; the oldest ones get the berths nearest the scales.`
+	spaceport `Mining freight from the outer colonies comes through on the second shift; the night clerk has worked here since the yard was new.`
 
 
 
@@ -4122,8 +4122,8 @@ planet "Ironfirth"
 planet "Iyra-Ijasa-Iret"
 	"display name" "Calivon Seat"
 	description `Calivon Seat is a Calivon world, administered by the Calivon Zoo Authority and closed to Union ships by Council order.`
-	spaceport `The spaceport is a study in continuity: everything here was built by someone's ancestor and is maintained by their descendants.`
-	spaceport `A plain working dock where the only question is whether the manifest balances.`
+	spaceport `Every arrival is logged twice, once for the Zoo Authority and once for the Union observer, and neither copy leaves the desk.`
+	spaceport `The working dock is the one the keepers use; visitors are processed through a separate hall with no windows onto the habitat.`
 
 
 
@@ -4188,7 +4188,7 @@ planet "Janiculum"
 planet "Jentuthro"
 	"display name" "Mynese"
 	description `Jentuthro is a Hemblicite world, and they have a reputation for patience that their neighbours find unnerving.`
-	spaceport `The spaceport is quiet, clean and heavily monitored.`
+	spaceport `Nothing at this port is done quickly, and the officials seem to find haste faintly rude. They verify your papers with unruffled care while the rain waits - patience here is a point of pride, and a warning to neighbours.`
 
 
 
@@ -4348,7 +4348,7 @@ planet "Kasii-Cavasaa-Oa"
 planet "Kasii-Tuur-Saqru"
 	"display name" "Calivon Great Hall"
 	description `Calivon Great Hall is a world administered by the Calivon zoo-keepers, its spaceport flying the Calivon standard beside the Union observer flag.`
-	spaceport `The spaceport flies the colours of the house that claims the planet, and the officials are elected delegates rather than appointed administrators.`
+	spaceport `Two flags hang over the pad, and the keepers require both to be saluted on the way in.`
 
 
 
@@ -4412,7 +4412,7 @@ planet "Keneska Fek"
 planet "Kessel Sepret"
 	"display name" "Kavrel"
 	description `Kavrel is a Janisi world — scarred by endless war, landing fields ringed with emplacements. People cluster on the coast. The interior belongs to agriculture, to automation, and to the yards. The forges never sleep.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The war economy runs on ore.`
+	spaceport `The landing field sits among coastal emplacements, the automated yards visible beyond the breakwater. Cargo is logged by the hour while the forges inland burn through the night; the war here is a condition of life, not an event.`
 
 
 
@@ -4444,7 +4444,7 @@ planet "Khora-Uurau-Uuoru"
 planet "Khora-Vasa-Reyyaa"
 	"display name" "Calivon Vault"
 	description `Calivon Vault is a Calivon world, administered by the Calivon Zoo Authority and closed to Union ships by Council order.`
-	spaceport `The spaceport is old, and the landing pads are worn smooth by generations of ships.`
+	spaceport `Old pads and polished approaches: the Vault has received dignitaries for longer than anyone here can say. A Union ship is not expected, but the berth exists, watched by the Zoo Authority and logged for the record.`
 
 
 
@@ -4476,7 +4476,7 @@ planet "Khosa-Kella-Oa"
 planet "Ki Patek Ka"
 	"display name" "Quiren"
 	description `Quiren is an agricultural world on the Union frontier. The cities are strung along the shore of a single shallow sea, and the old quarters follow the survey grid. The spaceport is a sprawling complex.`
-	spaceport `It is never truly dark here. The port runs all night and the lights stay up. The harvest ships leave under escort.`
+	spaceport `The port never closes because the harvest ships work around the clock, and the lights stay up over the shallow sea. The old quarters still follow the survey grid; the harbourmaster knows every hull that ties up here.`
 
 
 
@@ -4492,7 +4492,7 @@ planet "Ki Patek Ka"
 planet "Kisarra"
 	"display name" "Pyrese"
 	description `Pyrese is a Hemblicite world — patience that unnerves neighbours. The air is temperate and damp, and the long seasons are marked by the merchant convoys. The spaceport is precise.`
-	spaceport `The spaceport is quiet, clean and heavily monitored. The Hemblicite efficiency is absolute.`
+	spaceport `The port is as precise as the surveys promise, but the real measure here is patience: the clerks file your papers against the slow turn of the seasons, and the merchant convoys are expected rather than scheduled.`
 
 
 
@@ -4539,7 +4539,7 @@ planet "Korbatri Eska"
 planet "Kort Kehai"
 	"display name" "Ladra"
 	description `Ladra is a frontier world, its economy built on the shipyard that dominates the northern continent and on the farms that supply it.`
-	spaceport `The queue for a berth stretches past the outer pads; the harbourmaster has seen it all before.`
+	spaceport `The queue for a berth stretches past the outer pads, mostly yard workers and farm haulers on the shipyard's timetable. The harbourmaster has seen it all before and slots you in without comment.`
 
 
 
@@ -4587,7 +4587,7 @@ planet "Kraken Station"
 planet "Kua-Oa-Aava"
 	"display name" "Xanion"
 	description `Xanion is a Calivon world — administered by the zoo-keepers. The cities are on the coast because the interior is given over to crops and machines that feed the orbital yards. The spaceport flies the Calivon standard beside the Union observer flag.`
-	spaceport `The spaceport is old, and the landing pads are worn smooth by generations of ships. Traders from across the sector land here, and the clerks check everything twice.`
+	spaceport `Clerks check every manifest twice on this zoo-keeper world, where the coastal cities exist to feed the habitats above. The pads are old and worn smooth by generations of supervised arrivals; the interior is given over to crops and machines, not visitors.`
 
 
 
@@ -4634,7 +4634,7 @@ planet "Kumkapi"
 planet "Kuwaru Efreti"
 	"display name" "Uraesh"
 	description `Kuwaru Efreti is a frontier world, its economy built on the shipyard that dominates the northern continent and on the farms that supply it.`
-	spaceport `The freight clears faster than the forms. Nobody loses sleep over it.`
+	spaceport `Cargo off the farm haulers and yard freighters clears before the forms are stamped; the frontier port has never treated paperwork as urgent. The yard, by contrast, is exact about everything it builds.`
 
 
 
@@ -4650,7 +4650,7 @@ planet "Kuwaru Efreti"
 planet "Lagrange"
 	"display name" "Lethen"
 	description `Lagrange is one of the older resort worlds in the Union, settled in the first wave of expansion out of the Sol system and still home to a busy orbital dockyard that services the surrounding systems.`
-	spaceport `The dockworkers here will take your cargo and give you a story for it, and they trade both.`
+	spaceport `Resort traffic is entered in the dockyard book by hand; the clerk will tell you which page your ship is on.`
 
 
 
@@ -4666,7 +4666,7 @@ planet "Lagrange"
 planet "Laki Nemparu"
 	"display name" "Syrir"
 	description `Syrir is a Janisi world — oldest foundries here, guarded by kinetic batteries. Seen from orbit, the planet shows one continent of farmland broken by dark patches of old-growth forest, and a spaceport that glows at night like a city. The spaceport is spare and functional.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. Loud, bright, and never closed; the docks run all night to the rhythm of the cranes.`
+	spaceport `From orbit the port glows like a second city, ringed by the foundries that have poured here since the first surveys. Kinetic batteries watch the farmland approach; the docks run through the night to the rhythm of the cranes.`
 
 
 
@@ -4762,8 +4762,8 @@ planet "Limejog"
 planet "Livolua"
 	"display name" "Aelovar"
 	description `Livolua is a world of the Navidian, its spaceport a temporary affair of fabric and tensioned cable that is taken down and re-erected each season.`
-	spaceport `The spaceport is a place of constant movement, with ships arriving and leaving in no particular order.`
-	spaceport `The spaceport predates the colony. The landing ledgers are kept in a room that smells of paper and oil.`
+	spaceport `Fabric and tensioned cable, struck and re-erected with the seasons: the port is as temporary as the camps it serves. Ships come and go in no particular order, and the crews dismantle the empty berths behind them.`
+	spaceport `The ledgers here predate the current terminal: each season's port inherits the last one's paper records, folded into the same crate.`
 
 
 
@@ -4828,7 +4828,7 @@ planet "Luna"
 planet "Mabatham"
 	"display name" "Zareh"
 	description `Zareh is a Navidian world — they build nothing that cannot be carried, their culture organised around migration routes. The seasons are long and the rain is steady, and everyone dates the year by the convoy schedule. The spaceport is temporary.`
-	spaceport `The spaceport is a place of constant movement, with ships arriving and leaving in no particular order. The Navidian take it down each season.`
+	spaceport `Ships come and go in no particular order because the Navidian strike camp with the season and leave nothing that cannot be carried. The port is a circle of pads in the steady rain, dismantled behind the last departing hull.`
 
 
 
@@ -4860,7 +4860,7 @@ planet "Maelstrom"
 planet "Mahoganybox"
 	"display name" "Gorios"
 	description `Gorios is a Bruidian world — surface pocked with sinks and caverns. A mild, rainy world whose calendar is set by the convoys coming in and going out. The spaceport is built down into the rock. The forests are older than any settlement.`
-	spaceport `The spaceport is grown rather than built, a structure of living stone that the Bruidian have shaped over centuries. The forest watches every landing.`
+	spaceport `The calendar is the convoy schedule; in a rainy year the pads are shuttered for a week and nobody treats it as an emergency.`
 
 
 
@@ -4924,7 +4924,7 @@ planet "Makerplace"
 planet "Mani"
 	"display name" "Leen"
 	description `Leen is a lunar world on the Union frontier, its spaceport a sprawling complex of docking arms and repair bays that never quite sleeps.`
-	spaceport `Berths are scarce, ships are patient, and the harbourmaster is unflappable.`
+	spaceport `This close to the moon the berths turn over fast; the harbourmaster keeps one arm free for ships that arrive early.`
 
 
 
@@ -4940,8 +4940,8 @@ planet "Mani"
 planet "Market of Gupta"
 	"display name" "Vorek"
 	description `Market of Gupta is a frontier colony world, heavily populated and industrially developed, with a Union administrative capital and a large commercial spaceport.`
-	spaceport `By the time you call the tower, they have already got your transponder.`
-	spaceport `Busy, unglamorous, and quick. The clerks read the manifest and wave you through.`
+	spaceport `The tower answers before you finish hailing - the commercial port has tracked your transponder since you entered the system. Freight is assigned a berth before the pilot has finished the request.`
+	spaceport `The market opens before the flight line does; traders lay out their goods along the corridor and the customs clerks walk around them.`
 
 
 
@@ -5022,8 +5022,8 @@ planet "Maspa-Viir-Kella"
 planet "Mavra-Sol-Kvel"
 	"display name" "Merira"
 	description `Mavra-Sol-Kvel is a world administered by the Calivon zoo-keepers, its spaceport flying the Calivon standard beside the Union observer flag.`
-	spaceport `The spaceport is old, and the landing pads are worn smooth by generations of ships.`
-	spaceport `The concrete goes on for a kilometre. The beacons blink, and the ships obey.`
+	spaceport `The pads are worn smooth by centuries of careful arrivals, and the port still treats every docking as a formal display. Two flags fly over the terminal - the Calivon standard and the Union observer's - and the staff keep them exactly level.`
+	spaceport `The apron is broad, flat and deliberately empty; the keepers prefer to see a ship from a long way off.`
 
 
 
@@ -5070,7 +5070,7 @@ planet "Melatos"
 planet "Melenci"
 	"display name" "Jynesh"
 	description `Melenci is a Hemblicite world, its spaceport notable for the precision of its construction and the severity of its security.`
-	spaceport `The spaceport is a model of Hemblicite efficiency, and nothing here is left to chance.`
+	spaceport `Angles here are measured in millimetres, and the guards ask the same three questions twice.`
 
 
 
@@ -5134,7 +5134,7 @@ planet "Mendez Station"
 planet "Merask Fortuno"
 	"display name" "Kaelar"
 	description `Kaelar is a Janisi world — scarred by endless war, landing fields ringed with emplacements. The orbital yards are the reason the coast is where the people are. The forges never sleep.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The war economy runs on ore.`
+	spaceport `The orbital yards are why the coast is crowded and the interior is not; every freighter that lands here feeds the yards above. Emplacements ring the field, and the forges burn whether the convoy arrives or not.`
 
 
 
@@ -5279,7 +5279,7 @@ planet "Millrace"
 planet "Mirrorlake"
 	"display name" "Korovar"
 	description `Mirrorlake is a world under Bruidian administration, its spaceport a carefully tended structure of grown crystal and bone.`
-	spaceport `The spaceport is grown rather than built, a structure of living stone that the Bruidian have shaped over centuries.`
+	spaceport `The terminal's bone arches are polished each morning; the Bruidian clerk will tell you which arch is oldest if you ask.`
 
 
 
@@ -5502,7 +5502,7 @@ planet "Nasqueron"
 planet "Navigeo Yards"
 	"display name" "Sarande"
 	description `Sarande is a Navidian world — settlements strung along a river delta, moved each season. The cities are strung along the shore of a single shallow sea, and the old quarters follow the survey grid.`
-	spaceport `The spaceport is a place of constant movement, with ships arriving and leaving in no particular order. The Navidian take it down each season.`
+	spaceport `The Navidian move their delta settlements each season, so the port is rebuilt as often as it is used; ships arrive and leave in whatever order the migration allows. The old survey-grid quarters along the shallow sea are the only part that stays.`
 
 
 
@@ -5518,7 +5518,7 @@ planet "Navigeo Yards"
 planet "Nearby Jade"
 	"display name" "Lyrar"
 	description `Nearby Jade is one of the older agricultural worlds in the Union, settled in the first wave of expansion out of the Sol system and still home to a busy orbital dockyard that services the surrounding systems.`
-	spaceport `No frills here. Fuel, spares, and a clerk with a checklist.`
+	spaceport `The agricultural lift is unglamorous work; the yard crew still enters every load in the same leather book their predecessors used.`
 
 
 
@@ -5582,7 +5582,7 @@ planet "New Argentina"
 planet "New Austria"
 	"display name" "Kurak"
 	description `Kurak is a mining colony world, heavily populated and industrially developed, with a Union administrative capital and a large commercial spaceport.`
-	spaceport `Bright lights, hard noise, and a dock crew that works through the dark.`
+	spaceport `Kurak's mine shafts open onto the lower apron; the capital's traffic uses the upper one and the two rarely mix.`
 
 
 
@@ -5662,7 +5662,7 @@ planet "New Finding"
 planet "New Greenland"
 	"display name" "Laris"
 	description `Laris is one of the older frozen worlds in the Union, settled in the first wave of expansion out of the Sol system and still home to a busy orbital dockyard that services the surrounding systems.`
-	spaceport `The pads are busy with freight from the outer colonies, and it never quite quietens down.`
+	spaceport `Freight comes off the frozen coast on a fixed timetable; in a whiteout the beacons are the only part of the port still visible.`
 
 
 
@@ -5726,7 +5726,7 @@ planet "New India"
 planet "New Kansas"
 	"display name" "Lifa"
 	description `Lifa is one of the older frontier worlds in the Union, settled in the first wave of expansion out of the Sol system and still home to a busy orbital dockyard that services the surrounding systems.`
-	spaceport `It is never truly dark here. The port runs all night and the lights stay up.`
+	spaceport `It is never truly dark at this old frontier port: the lights stay up while the orbital traffic keeps its uneven hours. Ships come and go on their own schedules, and the night crew handles the same work as the day crew.`
 	spaceport `Busy from first light to last, and the night shift arrives before the day shift leaves.`
 
 
@@ -5760,8 +5760,8 @@ planet "New Portland"
 planet "New Sahara"
 	"display name" "Krios"
 	description `Krios is an industrial world under Union administration, its cities built around a deep natural harbour and a shipyard that turns out everything from shuttles to full-size cruisers for the merchant fleet.`
-	spaceport `The pads never empty; the night crew simply takes over the lights.`
-	spaceport `The queue for a berth stretches past the outer pads; the harbourmaster has seen it all before.`
+	spaceport `The night shift takes over without a handover ceremony; the cranes simply keep moving and the manifests change hands.`
+	spaceport `Ships queue for a berth past the outer pads, waiting on the shipyard's deep harbour; the harbourmaster has seen every class of vessel pass through this gate. The wait is ordinary here, and nobody treats it as an inconvenience.`
 
 
 
@@ -5810,8 +5810,8 @@ planet "New Tibet"
 planet "New Tortuga"
 	"display name" "Lona"
 	description `Lona is a core world, its economy built on the shipyard that dominates the northern continent and on the farms that supply it.`
-	spaceport `The concrete goes on for a kilometre. The beacons blink, and the ships obey.`
-	spaceport `Nobody remembers who built the port. It is simply there, the way the river is, and the locals treat it that way.`
+	spaceport `Lona's northern hulls come down to the coast for fitting out; the pad crews know every launch window by heart.`
+	spaceport `The port has no monument to its builders; the dock crew shrugs and points at the oldest crane.`
 
 
 
@@ -5875,7 +5875,7 @@ planet "Newhome"
 planet "Nifel"
 	"display name" "Candor"
 	description `Candor is one of the older frozen worlds in the Union, settled in the first wave of expansion out of the Sol system and still home to a busy orbital dockyard that services the surrounding systems.`
-	spaceport `Night landings are common enough that the pad lights are never fully dimmed.`
+	spaceport `Frozen freight arrives wrapped and is unwrapped indoors; the pad is cleared by heat more than by sweepers.`
 
 
 
@@ -6020,7 +6020,7 @@ planet "Oberon Station"
 planet "Oblivion"
 	"display name" "Leff"
 	description `Leff is a mining planet — the northern continent is devoted to industry and the southern to agriculture, with the narrow strait among the busiest shipping channels. The deep-space tracking station keeps watch.`
-	spaceport `The controllers have your transponder on the board before you have finished your approach call. Freighters queue two deep at the pads, and the fuel derricks never sleep.`
+	spaceport `The controllers have your transponder before the approach call is finished, and freighters stack two deep on the strait that carries the mining planet's ore. The northern continent pours out industry while the southern one feeds the crews.`
 
 
 
@@ -6052,7 +6052,7 @@ planet "Occupas"
 planet "Ochrescoop"
 	"display name" "Navesto"
 	description `Navesto is a Bruidian world — surface pocked with sinks and caverns, spaceport built down into the rock. The orbital yards are the reason the coast is where the people are. The reef-song guides the pilots.`
-	spaceport `The spaceport is a place of careful courtesy, and the officials here will expect you to observe the local customs. The forest watches every landing.`
+	spaceport `The port goes down into the rock, and the yard traffic that justifies it never touches the surface.`
 
 
 
@@ -6100,7 +6100,7 @@ planet "Ogmur's Siphon"
 planet "Okoity"
 	"display name" "Ulmara"
 	description `Ulmara is a Hemblicite world — a slow, careful building programme. The cities are built along the coast of a single shallow sea, and the old quarters follow the survey grid. The spaceport is precise.`
-	spaceport `The spaceport is precise to the centimetre, and the guards are courteous in a way that makes you feel examined. The Hemblicite don't rush.`
+	spaceport `The Hemblicite built this quay in stages over generations; each course of stone is dated, and the harbourmaster can read the dates.`
 
 
 
@@ -6227,7 +6227,7 @@ planet "Oura"
 planet "Outpost Alkos"
 	"display name" "Fenij"
 	description `Fenij is a Navidian world — settlements strung along a river delta, moved each season. The cities are built along the coast of a single shallow sea, and the old quarters follow the survey grid. The spaceport is temporary.`
-	spaceport `The spaceport is a place of constant movement, with ships arriving and leaving in no particular order. The Navidian take it down each season.`
+	spaceport `Nothing here is permanent: the Navidian fold the port away each season and the ships come and go in no fixed order. The shallow-sea cities follow the old survey grid, and the berth you used last year will not be there next year.`
 
 
 
@@ -6291,8 +6291,8 @@ planet "Outpost Pilos"
 planet "Outpost Tekis"
 	"display name" "Zehudd"
 	description `Outpost Tekis is a world of the Navidian tribes, its settlements strung along a river delta and moved every few years as the seasons turn.`
-	spaceport `The spaceport is a patchwork of fabric and cable, and it smells of cooking fuel and animal hide.`
-	spaceport `Berths are scarce, ships are patient, and the harbourmaster is unflappable.`
+	spaceport `The delta settlements move every few years; the landing beacon travels with them, so ask where the port is before you plot the approach.`
+	spaceport `Berths are assigned by the current river channel; a freshet can put the whole terminal on the other bank before you return.`
 
 
 
@@ -6449,7 +6449,7 @@ planet "Periaxle Circuit"
 	"display name" "Koron"
 	description `Periaxle Circuit is a research world, its economy built on the shipyard that dominates the northern continent and on the farms that supply it.`
 	spaceport `No curfew, no closure, no dark. The port lights burn until the sun comes up.`
-	spaceport `Freighters queue two deep at the pads, and the fuel derricks never sleep.`
+	spaceport `Freighters queue two deep at the pads of this research world, bringing instrument freight to the stations beyond. The fuel derricks work around the clock; the scientists keep their own hours and the dock crews keep theirs.`
 
 
 
@@ -6465,7 +6465,7 @@ planet "Periaxle Circuit"
 planet "Peripheria"
 	"display name" "Kesath"
 	description `Kesath is a Navidian world — they build nothing that cannot be carried, their culture organised around migration routes. The seasons are long and the rain is steady, and everyone dates the year by the convoy schedule. Peripheria is the same people.`
-	spaceport `The spaceport is a place of constant movement, with ships arriving and leaving in no particular order. All hours, and every ship is entered in the book before it lifts.`
+	spaceport `Every ship is entered in the book before it lifts, though the book itself travels with the Navidian when they move. The port is a set of carried pads in the long rainy season, and traffic comes and goes without schedule.`
 
 
 
@@ -6561,7 +6561,7 @@ planet "Placer"
 	government "Republic"
 	"display name" "Ligu"
 	description `Ligu is one of the older core worlds in the Union, settled in the first wave of expansion out of the Sol system and still home to a busy orbital dockyard that services the surrounding systems.`
-	spaceport `The freight clears faster than the forms. Nobody loses sleep over it.`
+	spaceport `The freight is gone from the pads before the clerk has finished the manifest; this old core world has streamlined the habit out of necessity. Nobody loses sleep over a late form.`
 
 
 
@@ -6689,7 +6689,7 @@ planet "Pugglemug"
 planet "Pugglequat"
 	"display name" "Teylar"
 	description `Teylar is one of the older frontier worlds in the Union, settled in the first wave of expansion out of the Sol system and still home to a busy orbital dockyard that services the surrounding systems.`
-	spaceport `More ships than berths, and a harbourmaster who has run out of surprises.`
+	spaceport `The yard runs its own freight service to the surface; arriving on your own is possible but noticeably inconvenient.`
 
 
 
@@ -6770,7 +6770,7 @@ planet "Quirinal"
 planet "Raaqa-Kvelq-Ryuit"
 	"display name" "Ithudd"
 	description `Raaqa-Kvelq-Ryuit is a world whose claim was staked before the Union charted this corridor.`
-	spaceport `The spaceport is old, and the landing pads are worn smooth by generations of ships.`
+	spaceport `The landing pads are worn smooth by ships that came here before the Union charted this corridor, and the harbour log goes back further than the survey office's records. The old claim is still marked at the field's edge.`
 
 
 
@@ -6786,7 +6786,7 @@ planet "Raaqa-Kvelq-Ryuit"
 planet "Raaqa-Puan-Uuoru"
 	"display name" "Quiroma"
 	description `Quiroma's claim predates the Union. The cities stand along the coast of one shallow sea, and the old quarters follow the survey grid. The spaceport flies the colours of the claiming house.`
-	spaceport `The spaceport is a study in continuity: everything here was built by someone's ancestor and is maintained by their descendants.`
+	spaceport `Quiroma's claim predates the Union and the harbourmaster keeps the original grant on the wall; newer ships are entered beneath it.`
 
 
 
@@ -6930,7 +6930,7 @@ planet "Remote Blue"
 	"display name" "Ithoth"
 	description `Remote Blue is an urban planet under Union jurisdiction, its deep-space tracking station keeping watch over the shipping lanes that converge here.`
 	description `From above there is one continent, and it is almost entirely given over to crops; the forest survives only in the broken ground.`
-	spaceport `A crossroads for sector traders; the port checks the paperwork twice and the cargo once.`
+	spaceport `Tracking is the reason this port exists; every arrival is already on a plot board before you raise the tower.`
 
 
 
@@ -6994,7 +6994,7 @@ planet "Revelation"
 planet "Ring of Friendship"
 	"display name" "Yorys"
 	description `Ring of Friendship is a frontier world, its economy built on the shipyard that dominates the northern continent and on the farms that supply it.`
-	spaceport `The port has been here longer than the town; the family that runs the fuel dock can name every ship that has landed this year.`
+	spaceport `The fuel dock is family-run and has been since the first survey; they remember which captains still pay in person.`
 
 
 
@@ -7011,7 +7011,7 @@ planet "Ring of Power"
 	"display name" "Ligo"
 	description `Ligo is a frontier colony world, heavily populated and industrially developed, with a Union administrative capital and a large commercial spaceport.`
 	spaceport `Goods move, cranes swing, and the paperwork catches up eventually.`
-	spaceport `An old port, worn smooth by generations of boots and tyres, and the locals still turn out to watch an unfamiliar hull.`
+	spaceport `Ligo's older pads are worn smooth by the colony's first freighters; the new terminal sits a kilometre back from them.`
 
 
 
@@ -7107,7 +7107,7 @@ planet "Ruin"
 planet "Rust"
 	"display name" "Dertha"
 	description `Dertha is an education world on the Union frontier, its spaceport a sprawling complex of docking arms and repair bays that never quite sleeps.`
-	spaceport `The spaceport predates the colony. The landing ledgers are kept in a room that smells of paper and oil.`
+	spaceport `The teaching fleet uses half the arms; the other half are repair bays that take whoever arrives.`
 	spaceport `The port runs on a simple rule: fuel first, then parts, then paperwork.`
 
 
@@ -7140,7 +7140,7 @@ planet "Rusty Second"
 planet "Sabira Eseskrai"
 	"display name" "Darnesh"
 	description `Darnesh is a Janisi world scarred by endless war. The landing fields are ringed with emplacements. The cities retain the old survey grid quarters along the coast.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The war economy runs on ore.`
+	spaceport `The field is a grid of old survey blocks pressed into service as hardstand, each bay still numbered. Emplacements face the horizon; the crews here have fought long enough to log a manifest with the care they give a targeting solution.`
 
 
 
@@ -7172,7 +7172,7 @@ planet "Saeketer"
 planet "Safaresk Enlai"
 	"display name" "Caluun"
 	description `Caluun is a Janisi world — cities built underground. The climate is temperate and wet. The seasons are charted by the convoys.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The forges run day and night.`
+	spaceport `You land at the mouth of an underground city; the wet air tastes of metal from the vents. Convoy crews come down with the seasons, and the dock master keeps their berths by climate rather than by clock.`
 
 
 
@@ -7219,7 +7219,7 @@ planet "Sandswell"
 planet "Sandy Two"
 	"display name" "Mynuri"
 	description `Mynuri is an industrial world — economy built on the shipyard and farms. A single shallow sea coasts the cities, and the old quarters follow the survey grid. The strait is one of the busiest channels.`
-	spaceport `The queue for a berth stretches past the outer pads; the harbourmaster has seen it all before. No frills here. Fuel, spares, and a clerk with a checklist.`
+	spaceport `Fuel, spares, and a clerk with a checklist: that is the whole port, and the berths are worn smooth by the shipyard traffic that predates the survey grid. No frills, and no need for them.`
 
 
 
@@ -7250,7 +7250,7 @@ planet "Sapira Mereti"
 planet "Sardva"
 	"display name" "Merea"
 	description `Merea is a Hemblicite world — spaceport notable for precision and severity. Seen from orbit, the planet shows one continent of farmland broken by dark patches of old-growth forest, and a spaceport that glows at night like a city. The Hemblicite patience is measured in forest growth.`
-	spaceport `The spaceport is quiet, clean and heavily monitored. The clerks verify twice. The forest is preserved by law.`
+	spaceport `The terminal is machined to the last millimetre, its security severe even by Hemblicite standards. Beyond the lit apron the farmland gives way to old forest; the clerks measure their patience in the growth rings of those trees.`
 
 
 
@@ -7266,7 +7266,7 @@ planet "Sardva"
 planet "Sarisa Fentra"
 	"display name" "Caelira"
 	description `Caelira is a Janisi forge world — sky permanently hazed by industrial exhaust. The air is temperate and damp, and the long seasons are marked by the merchant convoys. The forges never sleep.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The war economy runs on ore.`
+	spaceport `A brown haze hangs over the port at every hour, the breath of the forge stacks beyond the field. The damp air carries the taste of metal; convoys arrive by season and the furnaces never note the difference.`
 
 
 
@@ -7298,7 +7298,7 @@ planet "Saros"
 planet "Sasirka Gatru"
 	"display name" "Kaeloma"
 	description `Kaeloma is a Janisi forge world — sky permanently hazed by industrial exhaust. Temperate and wet, with long seasons set by the arrival and departure of the merchant convoys. The air is temperate and damp.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The forges never sleep.`
+	spaceport `The sky is the colour of old copper, permanently hazed by the exhaust of the forge country. Rain on the terminal roof marks the long season; the dock crews work the berths in wet-weather gear and say little.`
 
 
 
@@ -7314,7 +7314,7 @@ planet "Sasirka Gatru"
 planet "Saska-Aa-Noorr"
 	"display name" "Xania"
 	description `Saska-Aa-Noorr is a world whose claim was staked before the Union charted this corridor.`
-	spaceport `The spaceport is old, and the landing pads are worn smooth by generations of ships.`
+	spaceport `Generations of ships have polished these pads, long before a Union beacon ever stood here. The original claim stake is preserved beside the terminal; the harbourmaster will point it out if you ask, and not if you don't.`
 
 
 
@@ -7377,7 +7377,7 @@ planet "Second Cerulean"
 planet "Second Rose"
 	"display name" "Jorara"
 	description `Second Rose is one of the older agricultural worlds in the Union, settled in the first wave of expansion out of the Sol system and still home to a busy orbital dockyard that services the surrounding systems.`
-	spaceport `Nobody remembers who built the port. It is simply there, the way the river is, and the locals treat it that way.`
+	spaceport `Second Rose has been feeding the orbital yards since the first wave; the dock crew still calls the freight runs by their original numbers.`
 
 
 
@@ -7409,7 +7409,7 @@ planet "Second Viridian"
 planet "Secret Sky"
 	"display name" "Zehuri"
 	description `Secret Sky is a research planet under Union jurisdiction, its deep-space tracking station keeping watch over the shipping lanes that converge here.`
-	spaceport `It is never truly dark here. The port runs all night and the lights stay up.`
+	spaceport `The tracking station watches the lanes around the clock, so the port lights never come down. You berth under a sky of antenna dishes, and the night shift logs your arrival without looking up.`
 
 
 
@@ -7425,7 +7425,7 @@ planet "Secret Sky"
 planet "Sek Alarfarat"
 	"display name" "Veyelle"
 	description `Veyelle is a Janisi world — scarred by endless war. Landing fields ringed with emplacements. The climate is temperate and wet.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The war doesn't stop for cargo.`
+	spaceport `The field is ringed with the low concrete backs of emplacements, their crews scanning the wet sky between showers. Cargo here is logged under guard and moved quickly; the war is old enough that nobody discusses it.`
 
 
 
@@ -7471,7 +7471,7 @@ planet "Selefkar Refinery"
 planet "Seleptra Nak"
 	"display name" "Xanij"
 	description `Xanij is a Janisi world — cities built underground to escape the furnace heat. The northern continent is devoted to industry and the southern to agriculture, with the narrow strait among the busiest shipping channels. The forges never sleep.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The war economy runs on ore.`
+	spaceport `You dock at the northern industrial end, within sight of the strait that carries half the sector's trade. The cities are below, safe from the furnace heat; the surface crews load in shifts and the forges never cool.`
 
 
 
@@ -7503,7 +7503,7 @@ planet "Seli'het"
 planet "Separa Tiklar"
 	"display name" "Aldon"
 	description `Aldon is a Janisi world — cities built underground. One continent of farmland, broken by old-growth forest covers the planet. The spaceport glows at night.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The field is cut into hardpan and lit from one end.`
+	spaceport `The field is cut into hardpan and lit from one end, the glow visible from the forested far side of the continent. The city lies underground; you berth at the rim and descend with the shift crews as the lights come on.`
 
 
 
@@ -7519,7 +7519,7 @@ planet "Separa Tiklar"
 planet "Septar Lorku"
 	"display name" "Vesara"
 	description `Septar Lorku is a world of the Janisi, its surface a scorched plain of ash and slag where they have smelted metal since before the Union was founded.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed.`
+	spaceport `Smelting here predates the Union, and the slag plains show it in every direction. The port is a working yard more than a terminal - crane crews and filter masks, ore dust on every surface, and no ceremony for arrivals.`
 
 
 
@@ -7583,7 +7583,7 @@ planet "Servian"
 planet "Sessiliki Far"
 	"display name" "Lorea"
 	description `Sessiliki Far is a world of the Janisi, its surface a scorched plain of ash and slag where they have smelted metal since before the Union was founded.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed.`
+	spaceport `The plain of ash runs right up to the pad, the product of centuries of continuous smelting. Dock crews wave you to a berth between the slag heaps; the furnaces that made this landscape are still burning behind them.`
 
 
 
@@ -7599,7 +7599,7 @@ planet "Sessiliki Far"
 planet "Sestor Ikfar"
 	"display name" "Sestor Ikfar"
 	description `Sestor Ikfar is a Janisi forge world — sky permanently hazed by industrial exhaust. The climate is temperate and wet.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The forge never sleeps.`
+	spaceport `The exhaust haze softens the light over the field, and the rain comes often enough to wash the soot back into the stacks. The single forge never sleeps; the port exists to keep it fed and to log what leaves it.`
 
 
 
@@ -7647,7 +7647,7 @@ planet "Shadow of Leaves"
 planet "Shadowed Valley"
 	"display name" "Vesar"
 	description `Shadowed Valley is a research colony world, heavily populated and industrially developed, with a Union administrative capital and a large commercial spaceport.`
-	spaceport `By the time you call the tower, they have already got your transponder.`
+	spaceport `Your transponder is on the board before you call the tower; the commercial port keeps a running tally of every approach. The research colony behind it runs quieter than the docks, but both watch the same lanes.`
 	spaceport `Traders from across the sector land here, and the clerks check everything twice.`
 
 
@@ -7681,7 +7681,7 @@ planet "Shangri-La"
 planet "Shassa-Wyra-Orrou"
 	"display name" "Fenudd"
 	description `Fenudd's claim predates the Union. Along the coast of a single shallow sea stand the cities, and the old quarters follow the survey grid. The spaceport is old.`
-	spaceport `The spaceport is old, and the landing pads are worn smooth by generations of ships. The controllers know every hull that flies this corridor.`
+	spaceport `The controllers know every hull that flies this corridor, and the pads are worn smooth by ships that came before the Union charted it. The old quarters still follow the survey grid along the shallow sea; the harbour log is older than the beacon.`
 
 
 
@@ -7729,7 +7729,7 @@ planet "Shih's Locker"
 planet "Shiver"
 	"display name" "Leben"
 	description `Leben is a frozen world, its economy built on the shipyard that dominates the northern continent and on the farms that supply it.`
-	spaceport `Warm light, hard noise, and refuelling arms that swing from one ship to the next without a break.`
+	spaceport `The refuelling arms are heated along their whole length; without that, a cold snap would freeze a ship to the pad.`
 
 
 
@@ -7809,7 +7809,7 @@ planet "Sies Upi"
 planet "Silo of Ablodab"
 	"display name" "Ireor"
 	description `Silo of Ablodab is an industrial colony world, heavily populated and industrially developed, with a Union administrative capital and a large commercial spaceport.`
-	spaceport `Freighters queue two deep at the pads, and the fuel derricks never sleep.`
+	spaceport `Freighters queue two deep behind the industrial colony's outer buoys, and the fuel derricks never idle. This is a working port first and a doorway second; cargo moves before anyone thinks to make you welcome.`
 
 
 
@@ -7924,7 +7924,7 @@ planet "Skyfarm"
 planet "Skymoot"
 	"display name" "Linu"
 	description `Linu is a resort world under Union administration, its cities built around a deep natural harbour and a shipyard that turns out everything from shuttles to full-size cruisers for the merchant fleet.`
-	spaceport `The port has been here longer than the town; the family that runs the fuel dock can name every ship that has landed this year.`
+	spaceport `The harbour handles the resort liners; shuttles to the larger hulls leave from the outer pads on a ten-minute clock.`
 
 
 
@@ -7973,7 +7973,7 @@ planet "Smuggler's Den"
 planet "Snowfeather"
 	"display name" "Kesea"
 	description `Kesea's Bruidian forests are older than any settlement. The cities are hidden among them. Most population lives in coastal cities.`
-	spaceport `The spaceport is a place of careful courtesy, and the officials here will expect you to observe the local customs. The forest watches every landing.`
+	spaceport `The Bruidian keep the pads clear without cutting a tree; the approach corridor bends around the forest rather than through it.`
 
 
 
@@ -8005,7 +8005,7 @@ planet "Solace"
 planet "Solima Skarati"
 	"display name" "Nyren"
 	description `Nyren is a Janisi world — cities built underground to escape the furnace heat. The northern continent is given over to industry and the southern to agriculture; the narrow strait is one of the busiest channels. The forges never sleep.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The war economy runs on ore.`
+	spaceport `The northern continent is all industry and the busiest strait in the sector; the people live below, out of the furnace heat. Your berth is a surface shaft-head, and the cargo you carry is measured against the notch of the forges.`
 
 
 
@@ -8021,7 +8021,7 @@ planet "Solima Skarati"
 planet "Sopi Lefarkata"
 	"display name" "Nyrai"
 	description `Nyrai is a Janisi world — oldest foundries here, guarded by kinetic batteries. The northern continent is industrial and the southern agricultural, and the narrow strait between them is one of the sector's busiest shipping channels. The foundries never sleep.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The war economy runs on ore.`
+	spaceport `Old foundries line the approach to the strait, their kinetic batteries turning to follow your descent. The northern continent pours metal while the southern one grows food; the port handles both and never closes.`
 
 
 
@@ -8053,7 +8053,7 @@ planet "Sopoyra"
 planet "Spec Inci"
 	"display name" "Caelyn"
 	description `Spec Inci is a frontier world on the Union frontier, its spaceport a sprawling complex of docking arms and repair bays that never quite sleeps.`
-	spaceport `Every pad is lit and most of them are occupied; the cranes swing overhead like patient birds.`
+	spaceport `Every pad is lit and most are occupied; Spec Inci's repair crews work from a single queue that nobody has ever finished clearing.`
 
 
 
@@ -8069,7 +8069,7 @@ planet "Spec Inci"
 planet "Spera Anatrusk"
 	"display name" "Aeroma"
 	description `Aeroma is a Janisi world — scarred by endless war. Landing fields ringed with emplacements. The climate is temperate and wet.`
-	spaceport `The spaceport is spare and functional, its buildings all the same dull grey, and the guards are armed. The forges run day and night.`
+	spaceport `Wet fields and old emplacements, the guns still manned though the war has settled into routine. The dock crews work fast under the grey sky, cataloguing cargo with the brisk precision they use for ammunition.`
 
 
 
@@ -8133,7 +8133,7 @@ planet "Ssil Vida"
 planet "Staja-Kella-Oa"
 	"display name" "Kesik"
 	description `Kesik is a Calivon world — administered by the zoo-keepers. The cities are built along the coast of a single shallow sea, and the old quarters follow the survey grid. The spaceport flies the Calivon standard.`
-	spaceport `The spaceport flies the colours of the house that claims the planet, and the officials are elected delegates rather than appointed administrators.`
+	spaceport `The keepers process arrivals through the survey-grid quarter, where the streets still follow the first map of the coast.`
 
 
 
@@ -8150,7 +8150,7 @@ planet "Starcross"
 	"display name" "Cygnet"
 	description `Cygnet is an agricultural colony world, heavily populated and industrially developed, with a Union administrative capital and a large commercial spaceport.`
 	spaceport `The pads are worn smooth by a century of landings, and the wind carries the smell of ozone and freight.`
-	spaceport `Pads lit until dawn, and cranes that swing and settle without ever quite coming to rest.`
+	spaceport `Cygnet's harvest freight and the capital's couriers use different gates; the clerks will point you to the right one without being asked.`
 
 
 
@@ -8167,7 +8167,7 @@ planet "Starting Rubin"
 	"display name" "Talek"
 	description `Starting Rubin is a well-provided world under Union jurisdiction, its deep-space tracking station keeping watch over the shipping lanes that converge here.`
 	spaceport `The authority logs every arrival and every departure, and never once lets a hull slip through uncounted.`
-	spaceport `All hours, and every ship is entered in the book before it lifts.`
+	spaceport `The tracking station knows your transponder before you call the tower; the book is open to the current page when you reach the desk.`
 
 
 
@@ -8231,7 +8231,7 @@ planet "Steli"
 planet "Stilacrest"
 	"display name" "Hesos"
 	description `Stilacrest is a world of the Navidian, its spaceport a temporary affair of fabric and tensioned cable that is taken down and re-erected each season.`
-	spaceport `The spaceport is a place of constant movement, with ships arriving and leaving in no particular order.`
+	spaceport `The port is taken down and raised again each season, so arrival is a matter of finding whichever berths are standing this week. Ships come and go in no particular order; the Navidian crews treat a landing as ordinary.`
 
 
 
@@ -8247,8 +8247,8 @@ planet "Stilacrest"
 planet "Stonebreak"
 	"display name" "Greon"
 	description `Stonebreak is a Bruidian world, its forests older than any settlement in this region and its cities hidden among them.`
-	spaceport `The spaceport is a place of careful courtesy, and the officials here will expect you to observe the local customs.`
-	spaceport `Freighters queue two deep at the pads, and the fuel derricks never sleep.`
+	spaceport `Stonebreak's port is screened by forest on every side; the pilots follow a lighted gap that closes behind them.`
+	spaceport `Freighters queue two deep at the forest port, the pads cut into clearings between trees older than any settlement here. The fuel derricks hum through the night; the cities stay hidden among the branches.`
 
 
 
@@ -8281,7 +8281,7 @@ planet "Stormhold"
 planet "Stronghold of Flugbu"
 	"display name" "Ilois"
 	description `Stronghold of Flugbu is an industrial world under Union administration, its cities built around a deep natural harbour and a shipyard that turns out everything from shuttles to full-size cruisers for the merchant fleet.`
-	spaceport `Freighters queue two deep at the pads, and the fuel derricks never sleep.`
+	spaceport `Freighters queue two deep on the deep-harbour approach, waiting on the shipyard's schedule rather than their own. The fuel derricks along the breakwater never rest; the harbourmaster assigns berths by the yard's needs.`
 
 
 
@@ -8362,8 +8362,8 @@ planet "Sunracer"
 planet "Swiftsong"
 	"display name" "Ondis"
 	description `Swiftsong is a world under Bruidian administration, its spaceport a carefully tended structure of grown crystal and bone.`
-	spaceport `The spaceport is quiet and cool, its halls lit by light that filters through the reef above.`
-	spaceport `An old port, worn smooth by generations of boots and tyres, and the locals still turn out to watch an unfamiliar hull.`
+	spaceport `The halls are cool and faintly luminous; the Bruidian say the crystal remembers every ship that has landed here.`
+	spaceport `Beneath the grown terminal the older stone pads still show; the ground crew treats them as foundations, not as a second port.`
 
 
 
@@ -8443,7 +8443,7 @@ planet "Thilos"
 	"display name" "Veyudd"
 	description `Thilos is a world of the Navidian, its spaceport a temporary affair of fabric and tensioned cable that is taken down and re-erected each season.`
 	description `Temperate, wet, and quiet — until the convoys arrive and the port comes alive.`
-	spaceport `The spaceport is a temporary structure, and the Navidian will take it down and move it within the season.`
+	spaceport `Thilos moves its port with the season; the fabric is struck, folded and flying again before the first storm.`
 
 
 
@@ -8653,7 +8653,7 @@ planet "Triton Station"
 	description `Latar is a military colony world, heavily populated and industrially developed, with a Union administrative capital and a large commercial spaceport.`
 	description `The climate is temperate and wet, and the long seasons are paced by the coming and going of the merchant convoys.`
 	spaceport `Routine landings are the whole business here; the tower reads you faster than you can introduce yourself.`
-	spaceport `Cargo outruns paperwork here; the docks trust the manifests and sort them out later.`
+	spaceport `Military traffic has the inner apron and commercial freight the outer one; the line between them is painted but rarely crossed.`
 
 
 
@@ -8670,7 +8670,7 @@ planet "Trove"
 	government "Republic"
 	"display name" "Leto"
 	description `Leto is one of the older core worlds in the Union, settled in the first wave of expansion out of the Sol system and still home to a busy orbital dockyard that services the surrounding systems.`
-	spaceport `A practical port that has grown around its landing field rather than being planned.`
+	spaceport `Leto's port grew outward from the yard with no master plan; each generation added a berth where there was room.`
 
 
 
@@ -8686,8 +8686,8 @@ planet "Trove"
 planet "Truklar"
 	"display name" "Fyrios"
 	description `Truklar is a frontier planet under Union jurisdiction, its deep-space tracking station keeping watch over the shipping lanes that converge here.`
-	spaceport `A noisy, well-lit dock that never shuts and never sleeps.`
-	spaceport `The freight clears faster than the forms. Nobody loses sleep over it.`
+	spaceport `Truklar's traffic is mostly lanes traffic; the tower sounds surprised when a ship arrives without a filed track.`
+	spaceport `Cargo moves faster than the paperwork at this tracking-station port, and no one here minds: the station cares about what crosses the lanes, not what the forms say. Freight is logged in the order it arrives.`
 
 
 
@@ -8719,8 +8719,8 @@ planet "Tschyss"
 planet "Tundra"
 	"display name" "Kurma"
 	description `Kurma is a frozen world under Union administration, its cities built around a deep natural harbour and a shipyard that turns out everything from shuttles to full-size cruisers for the merchant fleet.`
-	spaceport `Bright lights, hard noise, and a dock crew that works through the dark.`
-	spaceport `Night landings are common enough that the pad lights are never fully dimmed.`
+	spaceport `The harbour freezes over in hard years and the yard keeps a breaker on standby; the dock crew treats it as routine.`
+	spaceport `Night landings are common here; the pad lights stay at half so the ice glare does not blind the approach.`
 
 
 
@@ -8736,8 +8736,8 @@ planet "Tundra"
 planet "Turquoise Four"
 	"display name" "Helara"
 	description `Turquoise Four is an agricultural planet under Union jurisdiction, its deep-space tracking station keeping watch over the shipping lanes that converge here.`
-	spaceport `The dockworkers here will take your cargo and give you a story for it, and they trade both.`
-	spaceport `Round the clock, the port never sleeps and the landing lights never go out.`
+	spaceport `The dockworkers trade a cargo story for a landing slot; both are entered in the same tally.`
+	spaceport `The apron never fully goes dark, and the tracking station's dish turns above it all night.`
 
 
 
@@ -8754,7 +8754,7 @@ planet "Turra"
 	government "Republic"
 	"display name" "Luzo"
 	description `Luzo is a frontier colony world — heavily populated, industrially developed. The cities are built along the coast of a single shallow sea, and the old quarters follow the survey grid. The Union administrative capital is here.`
-	spaceport `The spaceport is a sprawling complex of docking arms and repair bays that never quite sleeps. The tracking data is classified.`
+	spaceport `Luzo's old quarter still follows the survey grid; the port's newest berths were laid out along the same lines.`
 
 
 
@@ -8770,7 +8770,7 @@ planet "Turra"
 planet "Tuur-Aasa-Kaska"
 	"display name" "Sareth"
 	description `Sareth is a Calivon world administered by the zoo-keepers. Temperate and wet, the world sees its long seasons marked by the arrival and departure of the merchant convoys. The spaceport flies the Calivon standard beside the Union observer flag.`
-	spaceport `The spaceport is old, and the landing pads are worn smooth by generations of ships. A practical port that has grown around its landing field rather than being planned.`
+	spaceport `The port grew around its landing field rather than being planned, its pads polished by generations of keepers and their scheduled visitors. The long wet seasons are marked by the merchant convoys, and every arrival is entered in the keeper's book.`
 
 
 
@@ -8866,7 +8866,7 @@ planet "Uryyhr"
 planet "Ut Divitas"
 	"display name" "Fyrivar"
 	description `Ut Divitas is a frontier world, its economy built on the shipyard that dominates the northern continent and on the farms that supply it.`
-	spaceport `Freighters queue two deep at the pads, and the fuel derricks never sleep.`
+	spaceport `Freighters queue two deep where the shipyard's ore traffic meets the farm convoys, and the fuel derricks run without a shift change. Berths are scarce and assigned by the yard; nobody here waits for a formal welcome.`
 
 
 
@@ -9090,8 +9090,8 @@ planet "Vara Ke'sok"
 planet "Vara Ke'stai"
 	"display name" "Hekar"
 	description `Hekar is an agricultural world on the Union frontier, its spaceport a sprawling complex of docking arms and repair bays that never quite sleeps.`
-	spaceport `Everything the outer colonies send through comes here, and it keeps the cranes busy.`
-	spaceport `By the time you call the tower, they have already got your transponder.`
+	spaceport `Agricultural freight comes through in convoy and is gone by evening; the repair crews have the night to themselves.`
+	spaceport `The tower already has your transponder when you call, the agricultural port having tracked the approach from the outer marker. Berths are assigned by cargo, not by request; the repair bays stay full.`
 
 
 
@@ -9203,7 +9203,7 @@ planet "Varu K'prai"
 planet "Varu Mer'ek"
 	"display name" "Doir"
 	description `Doir is an industrial colony world, heavily populated and industrially developed, with a Union administrative capital and a large commercial spaceport.`
-	spaceport `A plain working dock where the only question is whether the manifest balances.`
+	spaceport `Doir's works run three shifts; the plain working dock exists mainly to keep their freight out of the capital's terminal.`
 
 
 
@@ -9219,8 +9219,8 @@ planet "Varu Mer'ek"
 planet "Varu Tek'kai"
 	"display name" "Lein"
 	description `Lein is an industrial world on the Union frontier, its spaceport a sprawling complex of docking arms and repair bays that never quite sleeps.`
-	spaceport `Cargo traffic from the outer colonies keeps the port humming around the clock.`
-	spaceport `The pads are busy with freight from the outer colonies, and it never quite quietens down.`
+	spaceport `The outer colonies' freight keeps Lein's arms busy, and the repair bays are never entirely empty.`
+	spaceport `Freight pads line the west side of the field; the night crew routes every arrival to them first.`
 
 
 
@@ -9300,7 +9300,7 @@ planet "Veliante"
 planet "Vibrant Water"
 	"display name" "Lomos"
 	description `Vibrant Water is an agricultural world on the Union frontier, its spaceport a sprawling complex of docking arms and repair bays that never quite sleeps.`
-	spaceport `The pads never empty; the night crew simply takes over the lights.`
+	spaceport `The pads never empty; Vibrant Water's night crew simply takes over the lights at the change of shift.`
 
 
 
@@ -9332,7 +9332,7 @@ planet "Vigales"
 planet "Viminal"
 	"display name" "Kaylon Relay"
 	description `Kaylon Relay is a frozen world held by the Kaylon, its dome spaceport built of the same metal as a Kaylon hull, and the beacon that repeats their signal to the outer systems.`
-	spaceport `It is never truly dark here. The port runs all night and the lights stay up.`
+	spaceport `The dome port is built of the same metal as a Kaylon hull and holds its light without day or night; the beacon repeats its message regardless of the hour. There is no night shift here - only the message, and the cold.`
 
 
 
@@ -9412,7 +9412,7 @@ planet "Vulpa"
 	government "Republic"
 	"display name" "Ellis"
 	description `Ellis is a frontier planet — deep-space tracking station watches the converging lanes. Temperate and wet, with long seasons set by the arrival and departure of the merchant convoys. The tracking data is the real export.`
-	spaceport `The spaceport is a sprawling complex of docking arms and repair bays that never quite sleeps. The tracking data is classified.`
+	spaceport `Ellis's long seasons are marked by the convoys, and the port keeps a separate board for the ones the tracking station never saw coming.`
 
 
 
@@ -9460,7 +9460,7 @@ planet "Vyraa-Viir-Kella"
 planet "Warfeed"
 	"display name" "Kovat"
 	description `Kovat is a frontier world on the Union frontier, its spaceport a sprawling complex of docking arms and repair bays that never quite sleeps.`
-	spaceport `The docks are bright and busy at every hour of the day.`
+	spaceport `Kovat's crews work the arms at all hours; the repair bays are the loudest part of the field.`
 
 
 
@@ -9492,8 +9492,8 @@ planet "Warm Slope"
 planet "Warm Wind"
 	"display name" "Vaelira"
 	description `Warm Wind is a resort world under Union administration, its cities built around a deep natural harbour and a shipyard that turns out everything from shuttles to full-size cruisers for the merchant fleet.`
-	spaceport `Warm light, hard noise, and refuelling arms that swing from one ship to the next without a break.`
-	spaceport `A wide concrete apron with beacons that blink in order, one after another, like a slow signal.`
+	spaceport `The resort liners come in warm-lit and low over the water; refuelling arms move between them all afternoon.`
+	spaceport `The apron is broad and pale, with beacons in a row that the harbourmaster sweeps like a drive.`
 
 
 
@@ -9557,7 +9557,7 @@ planet "Weir of Glubatub"
 planet "Weledos"
 	"display name" "Caelald"
 	description `Caelald is a Hemblicite world — spaceport notable for precision and severity. One continent, mostly fields, with dark stands of old forest left where the soil is poor. The spaceport glows at night like a second city. The Hemblicite patience is measured in forest growth.`
-	spaceport `The spaceport is quiet, clean and heavily monitored. The clerks verify twice. The forest is preserved by law.`
+	spaceport `The terminal is precision-built and severely guarded, glowing at night like a second city over the dark fields. Where the soil is poor, old forest stands untouched; the Hemblicite clerks measure their long patience by the growth of those trees.`
 
 
 
@@ -9653,7 +9653,7 @@ planet "Wormhole Barren Beta"
 planet "Wormhole Link"
 	"display name" "Kusal"
 	description `Kusal is a frontier planet — deep-space tracking station watches the converging lanes. People cluster on the coast. The interior belongs to agriculture, to automation, and to the yards. The tracking data is the real export.`
-	spaceport `The spaceport is a sprawling complex of docking arms and repair bays that never quite sleeps. The tracking data is classified.`
+	spaceport `Kusal's coast holds the port and most of the people; the tracking dish watches the lanes that bring both.`
 
 
 
@@ -9811,7 +9811,7 @@ planet "Yniu Ena"
 planet "Yoqqa-Vasa-Vasa"
 	"display name" "Thaesh"
 	description `Thaesh's claim predates the Union. The whole planet is one continent of farms, and the forest is what is left where the plough could not go. The spaceport is old.`
-	spaceport `The spaceport is old, and the landing pads are worn smooth by generations of ships. The house banner snaps in the wind.`
+	spaceport `The house banner snaps over an old port whose pads were worn smooth before the Union arrived. Beyond the field the whole planet is one continent of farms, with forest left only where the plough could not go.`
 
 
 
@@ -9828,7 +9828,7 @@ planet "Zenith"
 	government "Republic"
 	"display name" "Luse"
 	description `Luse is one of the older frontier worlds in the Union, settled in the first wave of expansion out of the Sol system and still home to a busy orbital dockyard that services the surrounding systems.`
-	spaceport `Every pad is lit and most of them are occupied; the cranes swing overhead like patient birds.`
+	spaceport `Every pad is lit and most are taken; the yard at Luse keeps a running count of hulls in and hulls out.`
 
 
 

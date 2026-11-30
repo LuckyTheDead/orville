@@ -2042,8 +2042,7 @@ mission "Orville Episode: Lasting Impressions"
 	landing
 	non-blocking
 	name "The Perfect Woman"
-	description "A holographic simulation has become the most popular program on the ship, and one of the crew has stopped coming out of it. Carry the counselling log to <destination> and decide what a perfect thing is for."
-	cargo "Union Counselling Log" 1 1
+	description "A holographic simulation has become the most popular program on the ship, and one of the crew has stopped coming out of it. See the simulation for yourself at <destination> and decide what a perfect thing is for."
 	source
 		government "Republic"
 		attributes "spaceport"
@@ -2081,7 +2080,7 @@ mission "Orville Episode: Lasting Impressions"
 			label done
 			`The counselling log records a program that was perfect and a crew that was not.`
 			choice
-				`	"I'll carry the log."`
+				`	"I'll see it for myself."`
 					accept
 				`	"I am not deleting a man's only room."`
 					decline
@@ -2171,7 +2170,6 @@ mission "Orville Moclan Crisis 13"
 	non-blocking
 	name "Topa: The Hearing"
 	description "Topa, the young Moclan female kidnapped by her own government, must testify before the Union Council. Escort her to <destination>."
-	cargo "Moclan Mission Supplies" 5 20
 	deadline
 	source
 		government "Moclan"
@@ -2182,6 +2180,12 @@ mission "Orville Moclan Crisis 13"
 		distance 1 4
 	to offer
 		has "orville arc: step28"
+	npc accompany
+		government "Republic"
+		personality escort
+		system destination
+		dialog `Topa's hearing is at the Council chamber. Keep her escort clear of the Moclan cruisers and get her there in one piece.`
+		fleet "Small Union"
 	npc kill
 		government "Moclan"
 		personality nemesis heroic
@@ -2208,7 +2212,7 @@ mission "Orville Moclan Crisis 13"
 					accept
 				`	"Why is she leaving?"`
 					goto explain
-				`	"I don't carry passengers."`
+				`	"I won't put her in the middle of this."`
 					decline
 			label explain
 			`Moclan law corrects a female child shortly after birth and calls the result order. To love as Locar loves is a crime that draws a lifetime sentence; Bortus's former kodashik sits in a cell for it now.`
@@ -2272,8 +2276,7 @@ mission "Orville Episode: Tomorrow"
 	landing
 	non-blocking
 	name "The Same Day Twice"
-	description "The Orville has lived the same day four times, and only the captain remembers all four. Carry the loop log to <destination> before the day starts again."
-	cargo "Union Loop Log" 1 1
+	description "The Orville has lived the same day four times, and only the captain remembers all four. Return to <destination> and close the loop before the day starts again."
 	source
 		government "Republic"
 		attributes "spaceport"
@@ -2312,7 +2315,7 @@ mission "Orville Episode: Tomorrow"
 			label done
 			`The loop log is a single page with four versions of the same morning on it.`
 			choice
-				`	"I'll carry the log."`
+				`	"I'll close it."`
 					accept
 				`	"I have had enough of this morning."`
 					decline
@@ -2326,8 +2329,7 @@ mission "Orville Episode: Road Not Taken"
 	landing
 	non-blocking
 	name "The Other Orville"
-	description "A parallel Orville has crossed into this timeline, and in hers the Krill won. Carry the warning to <destination> before her ship is used to prove the warning is real."
-	cargo "Union Parallel Record" 1 1
+	description "A parallel Orville has crossed into this timeline, and in hers the Krill won. Scan her registry at <destination> before her ship is used to prove the warning is real."
 	source
 		government "Republic"
 		attributes "spaceport"
@@ -2366,7 +2368,7 @@ mission "Orville Episode: Road Not Taken"
 			label done
 			`The parallel record is filed with a warning that may never be needed and a captain who may never be believed.`
 			choice
-				`	"I'll carry the record."`
+				`	"I'll scan her."`
 					accept
 				`	"She has her own timeline to save."`
 					decline
@@ -2375,6 +2377,12 @@ mission "Orville Episode: Road Not Taken"
 		set "orville arc: step32"
 		set "orville arc: ch92"
 		log "The Road Not Taken: a parallel Orville crossed into this timeline from a war the Union lost. Her captain was you with eleven years of scars, and she asked only that this timeline be ready before the day she was not."
+	npc 
+		government "Republic"
+		personality surveillance uninterested
+		system destination
+		dialog `The other Orville is holding position with our registry on her hull. Scan her transponder, log the discrepancy, and do not let the record be lost.`
+		fleet "Small Union"
 
 mission "Orville Coalition 18"
 	landing
@@ -2439,8 +2447,7 @@ mission "Orville Coalition 19"
 	landing
 	non-blocking
 	name "New Horizons: Refit"
-	description "The Orville nears completion of a refit in spacedock; resentment toward Isaac persists after his betrayal. Carry the refit manifest to <destination>."
-	cargo "Xelayan Mission Supplies" 5 20
+	description "The Orville nears completion of a refit in spacedock; resentment toward Isaac persists after his betrayal. Escort the refit convoy to <destination>."
 	deadline
 	source
 		government "Coalition"
@@ -2467,7 +2474,7 @@ mission "Orville Coalition 19"
 			`At the refit briefing, Isaac came in and sat down, and every crewman at the table got up and left.`
 			`One of them, later: "I do not think Isaac should have been reinstated. Whether he was reactivated or not, he does not belong on that bridge."`
 			choice
-				`	"I'll carry the manifest."`
+				`	"I'll fly cover for the convoy."`
 					accept
 				`	"Can the crew accept him?"`
 					goto explain
@@ -2483,6 +2490,12 @@ mission "Orville Coalition 19"
 		set "orville arc: ch19"
 		log "New Horizons: Refit. The Orville came out of spacedock with a new spine and the same crew; the resentment over Isaac's betrayal was still warm in the corridors. No Xelayan siege -- the Battle of Xelaya had already been won by the interlink weapon."
 
+	npc accompany
+		government "Republic"
+		personality escort
+		system destination
+		dialog `The refit convoy is carrying the Orville's new components. Keep the haulers between you and the raiders, and see them to the docks.`
+		fleet "Republic Logistics"
 	npc kill
 		government "Pirate"
 		personality nemesis staying
@@ -2579,8 +2592,8 @@ mission "Orville Aftermath 22"
 	landing
 	non-blocking
 	name "Shadow Realms: Sanctuary II"
-	description "The Sanctuary colony needs legal recognition after Moclus expulsion. Carry the charter to <destination>."
-	cargo "Moclan Mission Supplies" 5 20
+	description "The Sanctuary colony needs legal recognition after Moclus expulsion. Carry the Sanctuary delegation to <destination> for the recognition hearing."
+	passengers 6
 	deadline
 	source
 		government "Moclan"
@@ -2608,7 +2621,7 @@ mission "Orville Aftermath 22"
 			label topa_affirmed_echo_done
 			`Bortus watches Topa playing with the same girl she once pushed, and smiles.`
 			choice
-				`	"I'll carry it."`
+				`	"I'll take them."`
 					accept
 				`	"Are they leaving the Union?"`
 					goto explain
@@ -2739,8 +2752,7 @@ mission "Orville Aftermath 25"
 	landing
 	non-blocking
 	name "A Tale of Two Topas"
-	description "Topa must choose her future. Carry her decision to <destination>."
-	cargo "Kaylon Mission Supplies" 5 20
+	description "Topa must choose her future. Escort her envoy to <destination>."
 	deadline
 	source
 		government "Kaylon"
@@ -2802,6 +2814,12 @@ mission "Orville Aftermath 25"
 		set "orville arc: ch25"
 		log "A Tale of Two Topas: Topa becomes female; Bortus supports; Klyden does not. Moclan biology (ridge/cleft) and law enforced until expulsion. Topa's sex change left center-ridge spots and a female forehead cleft distinct from a male diamond-flat ridge, a biology Moclan law enforced until expulsion."
 
+	npc accompany
+		government "Republic"
+		personality escort
+		system destination
+		dialog `Topa's envoy is crossing contested space to put her case. Stay with the envoy and bring her through.`
+		fleet "Small Union"
 	npc kill
 		government "Moclan"
 		personality nemesis staying
@@ -2814,7 +2832,6 @@ mission "Gordon: Twice in a Lifetime"
 	non-blocking
 	name "Ten Years Too Late"
 	description "A temporal disturbance strands a Union officer four centuries behind the fleet. The rescue window is short and the law is shorter: fifty counts of temporal contamination, and the order is to leave no footprints."
-	cargo "Union Mission Supplies" 2 8
 	source
 		government "Republic"
 		attributes "spaceport"
@@ -2858,6 +2875,12 @@ mission "Gordon: Twice in a Lifetime"
 # --- ENCOUNTER: MAJORITY RULE (S1E7) ---
 # A Union survey world where public opinion is quantified by a digital badge.
 # The Orville crew must navigate a society that has outsourced truth to polls.
+	npc accompany
+		government "Republic"
+		personality escort
+		system destination
+		dialog `The recovered officer is four centuries out of his own time. Bring him home without leaving a footprint the temporal laws can charge us for.`
+		fleet "Small Union"
 
 mission "Orville Aftermath 26"
 	landing
@@ -3006,8 +3029,7 @@ mission "Orville Kaylon Invasion 15"
 	landing
 	non-blocking
 	name "The Quantum Weapon (Design)"
-	description "Isaac and Charly Burke have a design for a quantum weapon that strikes the Kaylon interlink chain rather than any one ship. The Council wants the question of an off-switch settled before it is built. Carry the test design to <destination>."
-	cargo "Union Mission Supplies" 5 20
+	description "Isaac and Charly Burke have a design for a quantum weapon that strikes the Kaylon interlink chain rather than any one ship. The Council wants the question of an off-switch settled before it is built. Escort the test design to <destination> before the Council decides."
 	deadline
 	source
 		government "Republic"
@@ -3018,6 +3040,12 @@ mission "Orville Kaylon Invasion 15"
 		distance 1 4
 	to offer
 		has "orville arc: step42"
+	npc accompany
+		government "Republic"
+		personality escort
+		system destination
+		dialog `The design team is carrying the interlink test data. Keep them alive long enough to reach the Council -- the Kaylon are already moving.`
+		fleet "Small Union"
 	npc kill
 		government "Kaylon"
 		personality nemesis heroic
@@ -3075,8 +3103,7 @@ mission "Orville Kaylon Invasion 16"
 	landing
 	non-blocking
 	name "Battle of Xelaya (Deployment)"
-	description "Sixty-one Kaylon Spheres are inbound for Xelaya and the interlink weapon is the only answer the Union has. The firing run needs a ship at the head of it. Report to <destination>."
-	cargo "Union Mission Supplies" 5 20
+	description "Sixty-one Kaylon Spheres are inbound for Xelaya and the interlink weapon is the only answer the Union has. Hold the firing line at <destination> while the weapon is brought to bear."
 	deadline
 	source
 		government "Republic"
@@ -3087,6 +3114,12 @@ mission "Orville Kaylon Invasion 16"
 		planet "Xelaya"
 	to offer
 		has "orville arc: step43"
+	npc save
+		government "Republic"
+		personality target marked
+		system destination
+		dialog `The firing platform is defenceless until the interlink weapon cycles. Keep the Kaylon off it -- Xelaya holds or it does not.`
+		fleet "Large Union"
 	npc kill
 		government "Kaylon"
 		personality nemesis heroic
@@ -3313,8 +3346,7 @@ mission "Orville Resolution 20"
 	landing
 	non-blocking
 	name "Kaylon Provisional Membership"
-	description "The Kaylon have joined the Union as provisional members. Carry the Council charter to <destination>."
-	cargo "Union Mission Supplies" 5 20
+	description "The Kaylon have joined the Union as provisional members. See the Council charter ratified at <destination> -- the hardliners will not allow it quietly."
 	deadline
 	source
 		government "Republic"
@@ -3333,7 +3365,7 @@ mission "Orville Resolution 20"
 			`You: "You could start by sitting down."`
 			`You, on the safeguard: "I will take full responsibility for Isaac from here on out." The off-switch is refused -- that is exactly what caused the genocide on his homeworld.`
 			choice
-				`	"I'll carry the terms."`
+				`	"I'll see it ratified."`
 					accept
 				`	"What are the terms?"`
 					goto explain
@@ -3362,8 +3394,7 @@ mission "Orville New Horizons 30"
 	landing
 	non-blocking
 	name "Future Unknown: Marriage"
-	description "Isaac and Claire Finn marry. Carry the wedding charter to <destination>."
-	cargo "Xelayan Mission Supplies" 5 20
+	description "Isaac and Claire Finn marry. Escort the wedding party to <destination>."
 	deadline
 	source
 		government "Coalition"
@@ -3418,7 +3449,7 @@ mission "Orville New Horizons 30"
 			label wedding_ready
 			`The charter rides in the hold; Isaac's name is on the manifest either way.`
 			choice
-				`	"I'll haul the components."`
+				`	"I'll see them to the chapel."`
 					accept
 				`	"What does the relay watch?"`
 					goto explain
@@ -3440,6 +3471,12 @@ mission "Orville New Horizons 30"
 		set "orville arc: ch30"
 		log "Future Unknown: Isaac marries Claire Finn, closing the path that began with the mid-2420 Finn study and the 2421 betrayal. The provisional Kaylon membership stands, the Krill crusade wanes, Moclus sits expelled, and Sanctuary keeps its charter under Union protection rather than a Council seat."
 
+	npc accompany
+		government "Republic"
+		personality escort
+		system destination
+		dialog `The wedding party is crossing to the ceremony with the last of the components. See them there in one piece; the charter can wait, the couple cannot.`
+		fleet "Small Union"
 	npc kill
 		government "Pirate"
 		personality nemesis staying
