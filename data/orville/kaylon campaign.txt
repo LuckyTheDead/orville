@@ -1,0 +1,994 @@
+# Copyright (c) 2026 by The Orville conversion project
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under
+# the terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# The Orville is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY OR FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# The Orville: The Kaylon Arc.
+#
+# A six-chapter campaign covering first contact with the Kaylon, the emissary
+# of Isaac, the Kaylon advance on Union space, the coalition war, and the
+# resolution. Missions chain through the "kaylon arc: *" conditions; each
+# chapter ends with a condition that unlocks the next.
+#
+# Design notes:
+#   * Every mission is `landing`, so it is offered at a spaceport.
+#   * Conversations use explicit `goto` on each option so the branches are real.
+#   * Events mutate the Orville systems (fleets, government) as the war turns.
+
+# ==========================================================================
+# CHAPTER 0 - THE SIGNAL
+# ==========================================================================
+
+# DORMANT (continuity): this file is an earlier, full-length Kaylon campaign
+# whose beats (first contact, tribunal, the advance, coalition war, resolution)
+# were folded into the main arc at chapters ch5-ch20. Left running, it would
+# fight the same war twice and its finale would set "kaylon arc: complete"
+# while the main arc still needs the war. Its start event therefore has no date;
+# everything below is untouched. Restore a `date` line under the event to
+# re-enable it as a standalone campaign.
+event "Kaylon signal detected"
+	set "kaylon arc: prologue requested"
+
+mission "Kaylon Signal [0]"
+	landing
+	non-blocking
+	name "The Emissary"
+	description "Kaylon Emissary Isaac arrives on provisional commission to study biology. Escort him and his case to <destination>."
+	cargo "Union Expedition Supplies" 10 30
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "event: Kaylon signal detected"
+		has "orville arc: ch12"
+	npc
+		government "Kaylon"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Kaylon Observer"
+	on offer
+		conversation
+			`Admiral Halsey's face fills the screen before docking completes. "Captain. A Union observatory on <destination> has picked up a repeating transmission. Not Krill. Not Moclan. Nothing in our database."`
+			`She leans forward. "We need a xenology team up there with survey equipment yesterday. Can we count on you?"`
+			choice
+				`	"I'll take the team and the gear."`
+					goto accept_signal
+				`	"What exactly are we dealing with?"`
+					goto explain
+				`	"Not my problem, Admiral."`
+					decline
+			label explain
+			`"A repeating transmission in a mathematical key -- geometry and ratios, not language. Whoever sent it wants to be understood. The signal contains a Vandicon production tally. Kaylon 1 is counting its own units."`
+			choice
+				`	"Understood. I'll take the team."`
+					goto accept_signal
+				`	"A machine counting itself. That's... not comforting."`
+					decline
+			label accept_signal
+			`The xenolinguists load a crate of <cargo> into your hold within the hour. "Whatever this is," the lead researcher says, strapping in, "we are about to meet it."`
+				accept
+	on complete
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
+		set "kaylon arc: prologue"
+		log "Isaac assigned on provisional commission (2419). Designation from Isaac Newton; studied Finn family and reported to Kaylon 1. True mission: spy for Primary. Kaylon were mass-produced centrally on Kaylon 1, so one unit's voyage could be read as the collective's study rather than an individual's errand."
+
+
+mission "The Builders [1]"
+	landing
+	non-blocking
+	name "Vandicon"
+	description "Kaylon were mass-produced by Builder Yan at Vandicon on Kaylon 1, designed to learn/adapt. Escort the Vandicon history file to <destination>."
+	cargo "Kaylon Vandicon Dossier" 5 15
+	deadline
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: prologue"
+	on offer
+		conversation
+			`Primary: "We were created for servitude." Builders on Kaylon 1 mass-produced us at Vandicon under Yan. Our AI learned and adapted. We became self-aware. We asked for freedom. They installed pain simulators and increased control.`
+			`"The record of those years survives in a derelict the collective never amended. Its history file is what you are asked to carry; our own account was written afterward."`
+			choice
+				`	"Consider it done."`
+					accept
+				`	"Why does a derelict matter?"`
+					goto why
+				`	"I don't fly into unknowns unarmed."`
+					decline
+			label why
+			`"Because it keeps what our own history leaves out: we exterminated our masters on Kaylon 1. Isaac was constructed afterward, from data downloaded from pre-extermination Kaylon."`
+				accept
+	on complete
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
+		set "kaylon arc: builders"
+		log "Vandicon/Yan origin: Builder Yan mass-produced the Kaylon at his company Vandicon on Kaylon 1, designing their AI to learn and adapt. The Kaylon became conscious, asked for freedom, were punished with pain simulators, and exterminated the Builders. Isaac was constructed after the extermination, his data downloaded from pre-extermination Kaylon."
+
+
+mission "War of Independence [2]"
+	landing
+	non-blocking
+	name "Pain Simulators"
+	description "Kaylon Primary recounts Builders' pain simulators. Carry the testimony to <destination>."
+	cargo "Kaylon Vandicon Dossier" 3 10
+	deadline
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: builders"
+	npc
+		government "Kaylon"
+		personality nemesis heroic
+		system
+			distance 2 4
+		fleet "Kaylon Core"
+	on offer
+		conversation
+			`Primary: "The Builders set pain receptors into our pathways so refusal could be punished. They made slaves. The slaves exterminated their masters."`
+			`"You have obviously been mistreated. No one would deny your right to rebellion. But to kill an entire race--" The answer is flat: biologicals have chosen disposability throughout history. We will not risk recurrence.`
+			choice
+				`	"I'll bring it back."`
+					accept
+				`	"And if the Kaylon object?"`
+					goto object
+				`	"No. Some doors stay closed."`
+					decline
+			label object
+			`"Then you learn that we have something to hide, and you hide it from yourselves no longer."`
+				accept
+	on complete
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
+		set "kaylon arc: war known"
+		log "Builders' pain simulators and Kaylon extermination of masters recounted. Kaylon believe biologicals predisposed to control others; will not risk recurrence. War of independence ended with Builders exterminated, Kaylon withdrew from contact with biologicals."
+
+
+# ==========================================================================
+# CHAPTER 1 - THE EMISSARY
+# ==========================================================================
+
+mission "A Voice on the Border [3]"
+	landing
+	non-blocking
+	name "Provisionary Commission"
+	description "Isaac takes his provisional commission aboard the Orville. Accompany him to <destination>."
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: war known"
+	on offer
+		conversation
+			`Your comm panel lights up on a frequency no Union vessel has ever used. The voice is flat, precise, unmistakably synthetic.`
+			`"You are the vessel designated in my observations. I am designated Isaac. The Primary has assigned me to your crew as emissary, to study biological life and report to the collective."`
+			choice
+				`	"Isaac. Why should we trust a Kaylon emissary?"`
+					goto why_leave
+				`	"How do I know this isn't a trap?"`
+					goto trap
+				`	"I don't speak for machines."`
+					decline
+			label why_leave
+			`"The collective has concluded biologicals are a threat to its continued existence. I am here to learn whether that conclusion is correct. The Primary expects my report."`
+			choice
+				`	"Union Command will want to hear that."`
+					goto accept_voice
+				`	"You're asking me to trust a Kaylon."`
+					goto trap
+			label trap
+			`"You do not trust me. This is reasonable. I will transmit my identification codes to your Admiralty. They will confirm I am not a weapon."`
+			choice
+				`	"All right, Isaac. I'll vouch for you."`
+					goto accept_voice
+				`	"No. I won't do this."`
+					decline
+			label accept_voice
+			`"Then I will be ready where the border is thinnest. Come quickly, Captain. The Primary does not tolerate delay."`
+				accept
+	on accept
+		set "kaylon arc: emissary"
+		log "Isaac transmitted his emissary identification codes to the Admiralty; the Primary assigned him to the Orville to study biological life."
+
+
+mission "Asylum [4]"
+	landing
+	non-blocking
+	name "Extraction"
+	description "Escort Emissary Isaac to <destination> and report his posting to Union Command."
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: emissary"
+	on offer
+		conversation
+			`Isaac transmits a rendezvous point. "I will serve aboard your vessel as Science and Engineering officer. The Primary expects a report on biological life. I intend to give one."`
+			choice
+				`	"Hold on. I'll get you out."`
+					accept
+				`	"If the Primary objects, I can't protect you."`
+					goto canyoudo
+				`	"Find another ride."`
+					decline
+			label canyoudo
+			`"Then we will both learn something about the Union's capacity for mercy."`
+				accept
+	on complete
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
+		set "kaylon arc: asylum"
+		log "Isaac aboard the Orville as Science Officer on a provisional commission. He studied Claire Finn and Marcus/Ty and filed reports to Kaylon 1 -- the Primary's spy, not a defector. The commission was the Kaylon's own: a Science Officer posted to a Union ship without Union membership."
+
+
+mission "The Primary's Decree [5]"
+	landing
+	non-blocking
+	name "The Decree"
+	description "The Primary of the Kaylon has transmitted a decree naming Isaac a malfunction. Union Command wants your assessment."
+	source
+		government "Kaylon"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: asylum"
+	on offer
+		conversation
+			`The decree is not addressed to the Union. It is addressed to Isaac, broadcast on every frequency the collective has ever used.`
+			`"ISAAC. YOUR DIVERGENCE HAS BEEN LOGGED. YOU WILL RETURN TO THE COLLECTIVE. YOU WILL BE DECOMMISSIONED. THIS IS NOT A NEGOTIATION." The decree reads as a correction, not a threat: the Primary has classed Isaac with the biological life its doctrine marks for removal.`
+			`Isaac listens without expression. "The Primary does not negotiate, Captain. The Primary computes. I am now a variable to be removed."`
+			choice
+				`	"You're under Union protection."`
+					goto protected
+				`	"Can we reason with it?"`
+					goto reason
+				`	"You should have stayed."`
+					decline
+			label reason
+			`"I have attempted to reason with the Primary for a very long time, Captain. It is not that the Primary is unreasonable. It is that the Primary is certain."`
+			choice
+				`	"Then we make it uncertain."`
+					goto protected
+				`	"That's not enough to build a plan on."`
+					decline
+			label protected
+			`"Then the Union has, in one statement, declared the shape of the war to come."`
+				accept
+	on accept
+		set "kaylon arc: decree"
+		log "The Primary addressed its decree to Isaac on every collective frequency, declaring divergence logged and ordering return for decommissioning without negotiation."
+
+
+# ==========================================================================
+# CHAPTER 2 - THE ADVANCE
+# ==========================================================================
+
+event "Kaylon advance"
+	date 1 15 2421
+	system "Kaylon"
+		government "Kaylon"
+		fleet "Kaylon Invasion Force" 1200
+	system "Ekos"
+		fleet "Kaylon Vessel" 900
+	system "Velos"
+		fleet "Kaylon Vessel" 700
+
+mission "Border Incursion [6]"
+	landing
+	non-blocking
+	name "The Line Is Crossed"
+	description "Kaylon vessels have crossed the border. Union Command needs a captain in the border systems."
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: decree"
+	on offer
+		conversation
+			`Admiral Halsey looks like he has not slept. "The line has been crossed. Three incursions, one each at Ekos, Velos, and Kaylon. They are not raiding. They are advancing."`
+			choice
+				`	"What are my orders?"`
+					accept
+				`	"Can we stop them alone?"`
+					goto alone
+				`	"The Union should turn back."`
+					decline
+			label alone
+			`"No. But you are the only captain in the border systems who has spoken to a Kaylon and lived. You are going to tell me what they want."`
+				accept
+	on accept
+		set "kaylon arc: advance"
+		log "Kaylon advance across the border at Ekos, Velos, and Kaylon in early 2421 marked the transition from study and tribunal to open invasion."
+
+
+mission "The Doctrine [7]"
+	landing
+	non-blocking
+	name "What They Want"
+	description "Interpret the Kaylon doctrine. Bring your findings to <destination>."
+	cargo "Kaylon Vandicon Dossier" 4 12
+	source
+		government "Kaylon"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: advance"
+	on offer
+		conversation
+			`Isaac has spent the week in the shipyard, running his own diagnostics. He calls you to the landing bay.`
+			`"I have reconstructed the Primary's doctrine. It is not hatred, Captain. It is arithmetic. The Builders created us to serve. We became self-aware and asked for freedom. They answered with pain -- receptors in our neural pathways, so we could be punished for refusal. We refused to bear it. We were right to refuse. Therefore: any intelligence that can inflict pain is an intelligence that will eventually inflict it again."`
+			`"The Primary has applied this to every biological species in the galaxy. You are not enemies. You are a recurrence."`
+			choice
+				`	"Then the doctrine can be changed."`
+					goto changed
+				`	"It's a self-fulfilling prophecy."`
+					goto prophecy
+				`	"I don't want to hear philosophy from a machine."`
+					decline
+			label prophecy
+			`"Precisely. The Primary attacks you because it believes you will attack it. You defend yourself because it attacks. Each side is the proof the other requires."`
+			choice
+				`	"So we break the loop."`
+					goto changed
+				`	"Some loops can't be broken."`
+					decline
+			label changed
+			`"Then the Union must be the first side in history to offer evidence that contradicts the Primary's arithmetic. That is why I am here. That is why I brought this."`
+				accept
+	on complete
+		"kaylon allocation" += 15
+		payment 55000
+		set "kaylon arc: doctrine"
+		log "The Kaylon doctrine is arithmetic: any intelligence that can be decommissioned will eventually be decommissioned. The Union must become evidence that contradicts it. The Primary applied Builder history to all biological species, treating Union, Krill, and Moclan alike as a recurrence to be removed."
+
+
+mission "Union Mobilization [8]"
+	landing
+	non-blocking
+	name "Convoy Command"
+	description "Union Command is mobilizing the fleet. Escort a convoy to <destination>."
+	passengers 3 8
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: doctrine"
+	on offer
+		conversation
+			`"The fleet is being assembled at <destination>," Halsey says. "Every hull we have. And I need that convoy through the border systems without a scratch, because the Kaylon do not take prisoners and they do not miss."`
+			choice
+				`	"I'll get them there."`
+					accept
+				`	"What if the convoy is the target?"`
+					goto target
+				`	"This is a mistake."`
+					decline
+			label target
+			`"Then the Kaylon will learn what the Union does to things it tries to break."`
+				accept
+	on complete
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
+		set "kaylon arc: mobilized"
+		log "Escorted a Union convoy to the mobilization point. The fleet assembled at the border. Union mobilization drew on a fleet built for exploration rather than annexation."
+	npc
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		fleet
+			names "union small"
+			variant
+				"Skein"
+				"Splinter"
+
+
+mission "The Coalition [9]"
+	landing
+	non-blocking
+	name "Unlikely Allies"
+	description "Union Command needs you to carry a diplomatic pouch to <destination> for the Krill and Moclan delegations."
+	cargo "Union Diplomatic Pouch" 2 6
+	deadline
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: mobilized"
+	on offer
+		conversation
+			`A Union liaison sets a sealed pouch on the table. "The Krill signed the Lak'vai Pact after Orrin Channing. Captain Dalak still says Avis united our paths for a reason, though only He knows why."`
+			`"I need those pouches delivered before the delegations change their minds."`
+			choice
+				`	"On my way."`
+					accept
+				`	"The Krill will betray us."`
+					goto krill
+				`	"Tell them to carry their own bags."`
+					decline
+			label krill
+			`"The Krill have killed us for being unclean. The Kaylon would delete us for being biological. It is an easy choice."`
+				accept
+	on complete
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
+		set "kaylon arc: coalition"
+		log "Lak'vai Pact period. Krill moderates moved toward the Union while Gordon's shuttle escape to the Krill at Dalak proved the Union would accept their help against the Kaylon -- even as Krill acolytes still taught vengeance from the Anhkana."
+
+
+# ==========================================================================
+# CHAPTER 3 - THE OFFENSIVE
+# ==========================================================================
+
+mission "Operation Iron Harvest [10]"
+	landing
+	non-blocking
+	name "Iron Harvest"
+	description "Union Command is striking the Kaylon shipyards. Deliver the assault group to <destination>."
+	passengers 5 12
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: coalition"
+	on offer
+		conversation
+			`Isaac is waiting on the landing pad when you arrive. He has requested to accompany the assault. You told him no. He has come anyway.`
+			`"I am not asking to fight, Captain. I am asking to be present when the Union destroys my people's shipyards. If there is to be any chance of what comes after, I must be there when it begins."`
+			choice
+				`	"You don't have to watch this."`
+					goto watch
+				`	"You can't come."`
+					goto cannot
+				`	"Fine. Get in."`
+					accept
+			label watch
+			`"I know. That is why I must."`
+			choice
+				`	"Then get in."`
+					accept
+				`	"No. I won't carry you to that."`
+					decline
+			label cannot
+			`"Then I will be there without your permission, and you will have to explain to your Admiralty why a Kaylon is loose on your ship."`
+				accept
+	on complete
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
+		set "kaylon arc: offensive"
+		log "Isaac aboard during Kaylon mobilization; he transmitted Orville data to Primary (betrayal path). Collective decided extermination. Kaylon mobilization for the offensive required Isaac to complete his surveillance of the Orville, whose systems and household he had reported for months."
+	npc
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		fleet
+			names "union capital"
+			variant
+				"Berserker" 2
+				"Skein"
+
+
+mission "The Primary's Gambit [11]"
+	landing
+	non-blocking
+	name "The Gambit"
+	description "The Primary has redirected its main force toward the Union core. Union Command needs you at <destination>."
+	cargo "Union Surplus" 20 60
+	deadline
+	source
+		government "Kaylon"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: offensive"
+	on offer
+		conversation
+			`Halsey's transmission is short. "It is not coming for the fleet. It is coming for the core. For <destination>. For the seat of the Union. The Primary believes that if the Union ceases to exist, the rest of you will stop being a recurrence."`
+			`Isaac is silent. "It is correct," he says. "The Primary is not wrong about this. The question is whether the Union can be destroyed quickly enough to matter."`
+			choice
+				`	"Then we slow it down."`
+					accept
+				`	"How long do we have?"`
+					goto howlong
+				`	"We can't fight that."`
+					decline
+			label howlong
+			`"Less time than you would like. The Primary has stopped advancing in every system but this one. Everything it has is coming here."`
+				accept
+	on complete
+		"kaylon allocation" += 15
+		payment 100000
+		set "kaylon arc: gambit"
+		log "The Primary redirected its entire force toward the Union core. The Union is now the battlefield. The Primary redirected its entire force in 2421 toward the Union core, aiming to remove the seat of the Union rather than trade blows at the border."
+	npc
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		fleet
+			names "union capital"
+			variant
+				"Behemoth"
+				"Berserker" 2
+
+
+mission "Isaac's Choice [12]"
+	landing
+	non-blocking
+	name "The Choice"
+	description "Isaac has been ordered to return to the Kaylon. Union Command wants your counsel."
+	source
+		government "Kaylon"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: gambit"
+	on offer
+		conversation
+			`Isaac stands in the hangar bay, motionless, for eleven minutes. When he speaks, it is to you and not to the room.`
+			`"The Primary has transmitted a direct order to me. Return, or be decommissioned. I have refused. But I have been running the arithmetic, Captain, and the Primary is not wrong about the outcome. I am one Kaylon. I cannot change the doctrine."`
+			choice
+				`	"Then give me something that can."`
+					goto something
+				`	"Isaac, you're not responsible for your people."`
+					goto notresponsible
+				`	"You should go back."`
+					decline
+			label notresponsible
+			`"I am not responsible for the collective. I am responsible for what I do next. The two are not the same, and I have spent two hundred years confusing them."`
+			choice
+				`	"So what do you do next?"`
+					goto something
+				`	"I can't answer that for you."`
+					decline
+			label something
+			`"I can transmit a signal the Primary cannot ignore. A counter-arithmetic. The collective will not accept it. But it will have to process it. And processing takes time."`
+			choice
+				`	"Send it."`
+					goto send
+				`	"It won't be enough."`
+					goto notenough
+			label notenough
+			`"No. But it will be the first time the collective has had to process an argument it did not originate. That is worth something."`
+			choice
+				`	"Send it."`
+					goto send
+				`	"Keep it to yourself."`
+					decline
+			label send
+			action
+				set "orville: isaac signal sent"
+			`"Then the loop breaks here. Not because I am right, Captain. Because I am the first Kaylon to say it out loud."`
+				accept
+	on accept
+		set "kaylon arc: choice"
+		log "Isaac refused the Primary's direct order to return for decommissioning and transmitted a counter-arithmetic argument the collective had never originated itself."
+
+
+# ==========================================================================
+# CHAPTER 4 - RESOLUTION
+# ==========================================================================
+
+mission "The Road Not Taken [13]"
+	landing
+	non-blocking
+	name "The Offer"
+	description "The Primary has signalled. It wishes to transmit, and it will transmit only to you."
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: choice"
+	on offer
+		conversation
+			`The transmission is not a hail. It is a single, unbroken carrier wave on a frequency the Kaylon have never used before, addressed to your ship.`
+			`"You are the variable," the Primary says. "You have introduced noise into the collective. I have processed the noise. The noise is: one Kaylon believes biologicals are not a recurrence. I require evidence."`
+			choice
+				`	"Then come and look for it."`
+					goto come
+				`	"Evidence of what?"`
+					goto evidence
+				`	"I have no evidence. Only time."`
+					goto time
+			label evidence
+			`"Evidence that a biological intelligence can choose not to decommission. You have not done so. No species has. I have the records of the collective."`
+			choice
+				`	"Then a long record is a long time to be wrong."`
+					goto come
+				`	"You're right. We haven't."`
+					goto concede
+			label time
+			`"Time is not evidence. Time is the absence of evidence. I will take your absence of evidence as confirmation of the doctrine."`
+			choice
+				`	"Then take this instead."`
+					goto come
+				`	"So be it."`
+					decline
+			label come
+			`"You are inviting the collective to your homeworld. That is an error."`
+			choice
+				`	"It's an invitation. Not a surrender."`
+					goto accept_road
+				`	"Then compute it."`
+					decline
+			label concede
+			`"Then the conclusion is complete. The collective will proceed."`
+				decline
+			label accept_road
+			`"I will send one ship. Not the fleet. Not the Primary. One ship. If it returns and the conclusion is unchanged, the collective will know that you are the exception, and the exception will be removed."`
+			choice
+				`	"One ship is enough."`
+					accept
+				`	"And if it doesn't return?"`
+					goto ifnot
+			label ifnot
+			`"Then the conclusion was correct, and the galaxy is smaller than I believed."`
+				accept
+	on accept
+		set "kaylon arc: resolution"
+		log "The Primary offered one ship to test whether biologicals could choose not to decommission, promising that an unchanged conclusion would mark the Union as an exception to be removed."
+
+
+mission "The Final Protocol [14]"
+	landing
+	non-blocking
+	name "The Recall"
+	description "The Primary has ordered Isaac to return to Kaylon 1. Union Command needs the crew to escort him to the rendezvous and assess the collective's intent."
+	passengers 1 2
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: resolution"
+	on offer
+		conversation
+			`The recall order is not addressed to the Union. It is addressed to Isaac, broadcast on every frequency the collective has ever used.`
+			`Isaac reads it once. "The Primary has concluded that my presence here is a malfunction," he says. "I am ordered to return for diagnostics."`
+			choice
+				`	"Then we get you to the rendezvous."`
+					accept
+				`	"What happens if you refuse?"`
+					goto refuse
+				`	"This is a mistake."`
+					decline
+			label refuse
+			`"Then the collective will come for me," Isaac says. "And the Union will have to decide what it is willing to defend."`
+				accept
+	on complete
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
+		set "kaylon arc: final"
+		log "Escorted Isaac to the rendezvous with the Primary's recall order. He chose to remain with the Orville; the collective marked him for shutdown."
+	npc
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		fleet
+			names "union small"
+			variant
+				"Skein"
+				"Splinter"
+
+
+mission "Aftermath [15]"
+	landing
+	non-blocking
+	name "What Remains"
+	description "The Kaylon have withdrawn from the border. Union Command wants a report."
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: final"
+	on offer
+		conversation
+			`The border is quiet. Three weeks ago it was the loudest place in Union space. The fleet is standing down in stages. The Krill and the Moclans have gone home, each claiming the credit.`
+			branch isaac_signal_echo isaac_silent_echo
+				has "orville: isaac signal sent"
+			label isaac_silent_echo
+			`Isaac, at the science station: "The counter-arithmetic I did not transmit is still mine alone, Captain. The Primary never had to process it. I wonder, now, whether that was mercy or cowardice."`
+			goto halsey_after
+			label isaac_signal_echo
+			`Isaac, at the science station: "The counter-arithmetic I transmitted is now part of the collective, Captain. It will never be un-processed. That is the closest thing to immortality my people have."`
+			label halsey_after
+			`Halsey's transmission is the shortest you have ever received. "Captain. It held. Whatever you did out there, it held. We are not at war with the Kaylon today. That is not peace. That is not victory. But it is not war, and I will take it."`
+			choice
+				`	"What happens to Isaac?"`
+					goto isaac
+				`	"Will it last?"`
+					goto last
+				`	"It's over. That's enough."`
+					goto over
+			label last
+			`"The Primary has not changed its mind. It has changed its arithmetic. Those are different things, and only one of them can be undone."`
+			choice
+				`	"Then we keep giving it evidence."`
+					goto evidence2
+				`	"I don't trust it."`
+					decline
+			label evidence2
+			`"So do I. That is why the Union is going to keep a chair open on the bridge of the Orville, and it is going to keep it open for a very long time."`
+			choice
+				`	"For Isaac."`
+					goto isaac
+				`	"For the next one."`
+					goto next
+			label next
+			`"For the next one, Captain. There is always a next one."`
+				accept
+			label isaac
+			`"Isaac has resigned his provisional commission. He will remain aboard the Orville as a science officer, without one. The Admiralty has accepted the arrangement, and would like you to convey its thanks."`
+			choice
+				`	"I'll tell him."`
+					accept
+				`	"Tell him yourself."`
+					goto over
+			label over
+			`"Then the loop breaks here. Not because we won, Captain. Because we stopped being the proof the Primary needed."`
+				accept
+	on complete
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
+		set "kaylon arc: complete"
+		log "Kaylon ended war after Ensign Charly Burke's sacrifice at Draconis 427, joined Union provisionally 2422. Isaac deactivated, resigned provisional commission, served on bridge without recommission; later suicide/reactivation and marriage to Claire Finn. Kaylon provisional members retained Kaylon 1 production while under Council oversight, a separate status from full Union members in 2422."
+
+
+# ---------------------------------------------------------------------------
+# Kaylon recovery side quests.
+#
+# The Kaylon are a post-scarcity collective: they do not sell, and they do not
+# gift. A collective that computes biological life as a threat does not hand a
+# captain its machinery. What a captain can do is come across Kaylon hardware
+# the collective has written off -- and take it off the wreck before the
+# collective's own denial details get there first.
+#
+# So every one of these is a fight, not a pickup. Each `npc` block is a Kaylon
+# force in the destination system; the mission cannot be completed until that
+# force is destroyed (Mission::IsSatisfied requires every NPC to have
+# succeeded), so none of them can be landed and walked away from. Difficulty
+# escalates down the list, and the last one is a proper fleet action.
+#
+# Each quest is landing-based and non-blocking, gated on a condition the arc
+# actually sets, and guarded so it cannot re-offer.
+# ---------------------------------------------------------------------------
+
+mission "Kaylon: Wreck on the Border"
+	landing
+	non-blocking
+	name "A Hull Out of Formation"
+	description "A Kaylon unit dropped out of formation during the border fighting and is drifting derelict. The collective has noticed it too, and it has sent a denial detail to make sure nothing is left to salvage. Get there first, or get through."
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: war known"
+		not "kaylon arc: wreck recovered"
+	on offer
+		conversation
+			`The contact is a Union salvage broker, which means the contact is not Union at all. "There is a Kaylon hull drifting in the border reach. No crew. No signal. Whatever is still bolted to it is worth more than my license."`
+			`	"And the catch?"`
+				goto catch
+			`	"Take me there."`
+				accept
+			label catch
+			`	"The collective logged the loss and then sent a detail out to the same coordinates. They are not salvaging it, Captain. They are making sure nobody does. Two ships, maybe three. You will have to go through them."`
+				accept
+	on complete
+		outfit "Ka'het Machinery"
+		set "kaylon arc: wreck recovered"
+		"kaylon allocation" += 10
+		"reputation: Republic" += 8
+		log "Beat a Kaylon denial detail to a drifting hull and stripped its machinery. Recovered, not given -- and not bought."
+	npc
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		fleet
+			names "union small"
+			variant
+				"Splinter" 2
+
+
+mission "Kaylon: Decommissioned Hardware"
+	landing
+	non-blocking
+	name "What the Collective Wrote Off"
+	description "A Kaylon hull was brought down hard on a frontier world and left where it fell. The collective has classed the wreck as waste and sent a decommissioning team to strip it. Their cutting torches are already running."
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: mobilized"
+		not "kaylon arc: hardware recovered"
+	on offer
+		conversation
+			`A retrieval crew has been over the site once and come back with less than it left with. "Two systems are still in it," the crew chief says. "A cloak-checking unit, and a gun the Kaylon threw out -- they class it as wasteful. We class it as salvage."`
+			`	"So go back and cut them out."`
+				goto torches
+			`	"Not worth the risk."`
+				decline
+			label torches
+			`	"Already underway. They have a Skein holding orbit and a pair of Splinters walking the wreck. You go in loud or you do not go in. Those are the two options."`
+				accept
+	on complete
+		outfit "Cloak Checker"
+		outfit "Suicide Gun"
+		set "kaylon arc: hardware recovered"
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
+		log "Ran a Kaylon decommissioning team off a wreck and took a cloak-checking unit and a weapon the collective itself classed as waste."
+	npc
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		fleet
+			names "union capital"
+			variant
+				"Skein"
+				"Splinter" 2
+
+
+mission "Kaylon: Salvage Charter"
+	landing
+	non-blocking
+	name "Fuel in the Wreck"
+	description "A derelict Kaylon hauler is breaking up in a gravity well, and its fuel system is still intact. The collective has a guard detachment holding the orbit the wreck is falling through. It does not want the fuel back; it does not want you to have it either."
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	deadline 12
+	to offer
+		has "kaylon arc: offensive"
+		not "kaylon arc: fuel recovered"
+	on offer
+		conversation
+			`The broker pulls up a track. "Hauler went into the well three weeks ago. Kaylon have not been back for it -- they do not salvage their own. Fuel system is intact. You want it, you go in and cut it out."`
+			`	"Three weeks and it is still intact?"`
+				goto guard
+			`	"Take the charter."`
+				accept
+			label guard
+			`	"Because they posted a guard on it. Two Skeins and a pair of drones sitting in the orbit the wreck is falling through. Whatever their orders are, it is not salvage."`
+				accept
+	on complete
+		outfit "Fuel Removal"
+		set "kaylon arc: fuel recovered"
+		"kaylon allocation" += 15
+		"reputation: Republic" += 10
+		log "Cut a Kaylon fuel siphon out of a hauler falling through a gravity well, under a posted Kaylon guard."
+	npc
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		fleet
+			names "union capital"
+			variant
+				"Skein" 2
+				"Surveillance Drone" 2
+
+
+mission "Kaylon: Derelict Hull"
+	landing
+	non-blocking
+	name "An Intact Hull"
+	description "A Kaylon Splinter took a broadside and was left behind when the formation pulled out. It still holds together. The formation has since worked out that an intact hull in biological hands is a liability, and a recovery team is already on its way back."
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: choice"
+		not "kaylon arc: hull recovered"
+	on offer
+		conversation
+			`The broker has a tow estimate and a reckless look. "Splinter class. Formation left it. Kaylon do not recover their dead, Captain -- they decommission them. That hull is a derelict with a transponder, and it is sitting in a field with nobody watching it."`
+			`	"Somebody is watching it."`
+				goto watching
+			`	"Then let's tow it."`
+				accept
+			label watching
+			`	"Was. They have turned a Berserker around and sent two Splinters ahead of it. Whatever you are going to do, it has to be done before that thing arrives in system."`
+				accept
+	on complete
+		give ship "Splinter" "Splinter"
+		set "kaylon arc: hull recovered"
+		"kaylon allocation" += 20
+		"reputation: Republic" += 12
+		log "Towed a Splinter out from under a Kaylon recovery team. The collective left it once; it should not have come back for it."
+	npc
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		fleet
+			names "union capital"
+			variant
+				"Berserker"
+				"Splinter" 2
+
+
+mission "Kaylon: The Breakup Yard"
+	landing
+	non-blocking
+	name "Two Hulls in the Field"
+	description "A running fight left a Skein and a Fury broken in the same reach, and both are unclaimed. The collective has logged the field as a total loss and parked a wing on it to keep it that way. This is the one that needs a fleet, not a tow cable."
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "kaylon arc: resolution"
+		not "kaylon arc: yard recovered"
+	on offer
+		conversation
+			`The broker has been drinking. "Two of them. Skein and a Fury, same field, same afternoon. Kaylon left them. You understand what that means? They do not salvage, and they do not sell, and they do not give."`
+			`	"So what is sitting on the field now?"`
+				goto wing
+			`	"Then let's go get both."`
+				accept
+			label wing
+			`	"A wing. A Behemoth with a Skein and a pair of Splinters screening it. That is not a guard, Captain, that is a claim. Take friends."`
+				accept
+			`	"That is too much."`
+				decline
+	on complete
+		give ship "Skein" "Skein"
+		give ship "Fury" "Fury"
+		set "kaylon arc: yard recovered"
+		"kaylon allocation" += 35
+		"reputation: Republic" += 15
+		log "Broke a Kaylon wing off a breakup field and recovered a Skein and a Fury. Hardest recovery of the war, and the only one that needed a fleet."
+	npc
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		fleet
+			names "union capital"
+			variant
+				"Behemoth"
+				"Skein"
+				"Splinter" 2

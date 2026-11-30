@@ -1,0 +1,113 @@
+# Orville conversion -- raid policy.
+#
+# How raids work in the engine: when the player enters a system, the system's
+# own `raid` fleets spawn if defined, otherwise the SYSTEM GOVERNMENT's raid
+# fleets do. Attraction only applies while the raiding government IsEnemy()
+# toward the player (PlayerInfo::RaidFleetAttraction), which is the story gate.
+#
+# Policy for this setting: the only raids are Krill incursions into Union
+# border space, and only while the Theocracy is hostile (before first contact,
+# and again during the Domino war). The Lak'vai pact and the post-2422
+# settlement make the Krill non-hostile, so the same definitions quietly stop
+# firing without any extra conditions.
+#
+# Everything inherited from stock data is stripped below: Republic's generic
+# "pirate raid", the Moclus/Free Worlds, Syndicate, pirate dens, the Bruidian
+# civil-war fleets and the Calivon/Avgi house raiders. No other power raids.
+
+government "Republic"
+	remove raid
+
+government "Free Worlds"
+	remove raid
+
+government "Independent"
+	remove raid
+
+government "Neutral"
+	remove raid
+
+government "Syndicate"
+	remove raid
+
+government "Pirate"
+	remove raid
+
+government "Pirate (Rival)"
+	remove raid
+
+government "Hai (Unfettered)"
+	remove raid
+
+government "Avgi (Dissonance Angry)"
+	remove raid
+
+government "House Aqrabe"
+	remove raid
+
+government "House Chydiyi"
+	remove raid
+
+government "House Kaatrij"
+	remove raid
+
+government "House Myurej"
+	remove raid
+
+government "House Seineq"
+	remove raid
+
+government "House Sioeora"
+	remove raid
+
+government "New Houses"
+	remove raid
+
+government "Old Houses"
+	remove raid
+
+# Bruidian internal raids (stock Hai systems) are off too; their system-level
+# definitions are suppressed rather than deleted.
+system "Bore Fah"
+	"display name" "Draune"
+	remove raid "Unfettered Hai Space Raid"
+
+system "Bote Asu"
+	"display name" "Kesor"
+	remove raid "Unfettered Hai Space Raid"
+
+system "Imo Dep"
+	"display name" "Ravir"
+	remove raid "Unfettered Hai Space Raid"
+
+system "Wah Ki"
+	"display name" "Loruun"
+	remove raid "Unfettered Hai Space Raid"
+
+system "Zuba Zub"
+	"display name" "Grear"
+	remove raid "Unfettered Hai Space Raid"
+
+# --- Krill incursions into Union space -------------------------------------
+# Border worlds the Theocracy actually probes in the fiction: Ekos and Gendel 3
+# sit on the border itself; Aldebaran (Epsilon), Kastra Reach, Tarazed Reach and
+# Velos are the colonies the broadcasts say have been struck. Attraction is kept
+# low so raids are a presence, not a wall.
+
+system "Ekos"
+	raid "Krill Raider" 1 6
+
+system "Gendel 3"
+	raid "Krill Raider" 1 6
+
+system "Aldebaran"
+	raid "Krill Raider" 1 6
+
+system "Kastra Reach"
+	raid "Krill Raider" 1 6
+
+system "Tarazed Reach"
+	raid "Krill Raider" 1 6
+
+system "Velos"
+	raid "Krill Raider" 1 6

@@ -1,0 +1,43 @@
+# Post-scarcity bequests -- gear that is never sold.
+#
+# Three governments in this conversion run a post-scarcity economy
+# (data/orville/governments.txt): Republic (the Planetary Union), Kaylon
+# (central-allocation) and Coalition (Xelaya). None of them runs a shop for
+# their own technology, and none of them hands it over out of goodwill:
+#
+#   Union    -- issued by Council requisition against earned allocation.
+#   Kaylon   -- recovered from wrecks the collective wrote off
+#               (see the recovery side quests in kaylon campaign.txt).
+#   Xelaya   -- entrusted by the Xelayan delegation during the accords below.
+#
+# Xelaya is a Union member world, so it still sells Union issue from the
+# Planetary Union Fabricator like any other member world; what it does not do
+# is sell Xelayan technology.
+
+mission "Xelayan Heritage"
+	landing
+	non-blocking
+	name "The Delegation's Trust"
+	description "The Xelayan delegation at <origin> has asked to see the captain who opened the accords. It is not a trade delegation."
+	source
+		government "Republic"
+		attributes "spaceport"
+	to offer
+		has "orville arc: ch5"
+		not "orville arc: xelayan heritage"
+	on offer
+		conversation
+			`The Xelayan delegate is tall even for a Xelayan, and she has brought a case. "Xelaya does not sell its heirlooms. It does not sell its prototypes. It entrusts them."`
+			`	"You are asking me to carry them."`
+				goto carry
+			`	"I am a captain, not a courier."`
+				decline
+			label carry
+				`	"A pair of heritage cooling and power units, and we do not build them any more. They should be somewhere the Union will use them. That is not a purchase, Captain. That is a trust."`
+					accept
+	on complete
+		outfit "Heirloom Cooling"
+		outfit "Heirloom Power Reserve"
+		set "orville arc: xelayan heritage"
+		"reputation: Coalition" += 15
+		log "The Xelayan delegation entrusted a pair of heirloom cooling and power units to the captain. Xelaya does not sell its own technology; it entrusts it."

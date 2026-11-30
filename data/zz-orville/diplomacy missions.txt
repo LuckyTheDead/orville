@@ -1,0 +1,86 @@
+# Phase 5 — player-driven diplomacy.
+#
+# These commissions exist to prove the political loop end to end: the player
+# takes a job, finishes it, and the galaxy's faction relationships move
+# permanently. Because relationships feed Government::AttitudeToward, that move
+# changes who is hostile to whom — patrols, escorts and combat follow without any
+# further wiring.
+#
+# The conditions used here are exposed by PlayerInfo:
+#   "galaxy relation: <A>:<B>"   relationship in hundredths (-100 .. 100)
+#   "galaxy stability: <gov>"    0 .. 100
+#   "galaxy war count"           number of active conflicts
+
+mission "Union Backchannel to the Moclan"
+	name "Backchannel to Moclus"
+	description "Two Moclan officers have asked to talk without their government's letterhead attached. Getting them to <destination> and back without an audience is worth more than the flight pay: it is the first warm word between the Union and Moclus in a long while, and the Union settles it in allocation."
+	job
+	to offer
+		has "first contract resolved"
+		"galaxy relation: Republic:Moclan" < -10
+		random < 40
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 2 5
+	passengers 2 2
+	on visit
+		dialog `The two Moclan officers spend the crossing in the mess, eating nothing and talking tactics. One asks whether Union ships always carry this much open space. "It is waste," the other says. "That is how you know it is a Union ship."`
+	on complete
+		diplomacy "Republic" "Moclan" 0.05
+		"reputation: Republic" += 5
+		"union allocation" += 4
+		dialog "The Moclan officers leave without ceremony. Three days later the Union desk at Command notes a measurable thaw in Moclan signalling. Nobody claims credit, which is the point. The file is marked closed before anyone can ask who started it."
+
+mission "Krill Border Incident"
+	name "Incident on the <destination> Corridor"
+	description "A Krill patrol has been burning Union drifters along the <destination> corridor. Command wants the sector enforced hard, whatever the chaplains call it. This will be remembered on the other side of the line, and the Council records it in standing."
+	job
+	repeat
+	to offer
+		has "first contract resolved"
+		"galaxy relation: Republic:Krill" > -90
+		random < 35
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 2 5
+	npc
+		government "Krill"
+		personality "heroic" "staying"
+		fleet "Small Krill Patrol"
+	on visit
+		dialog `The Krill chaplain broadcasts the Anhkana hymn as you close. "Mathematically recursive," your comms officer says. "It folds back on itself. I have heard it three times and could not tell you where the third began."`
+	on complete
+		diplomacy "Republic" "Krill" -0.06
+		"reputation: Republic" += 4
+		dialog "The Krill formation breaks off and jumps. The corridor is quiet, and the quiet has a cost: the Krill chaplains will read this as a declaration, because to them it is one. Your comms officer keeps the recording of the hymn; nobody asks why."
+
+mission "Border Ceasefire Initiative"
+	name "Terms Under Seal"
+	description "Both sides have lost enough ships that staffs are quietly looking for a way to stop. Carry the ceasefire terms to <destination> and bring back an answer; the Union settles the run in allocation and record."
+	job
+	to offer
+		"galaxy war count" > 0
+		"reputation: Republic" >= 20
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		government "Republic"
+		attributes "spaceport"
+		distance 3 6
+	cargo "Ceasefire Terms" 2
+	on visit
+		dialog `The ceasefire terms sit in a sealed case. "Arbor Day code," the courier says. "Every root, every name. The list runs longer than the terms. Do not lose the case."`
+	on complete
+		ceasefire "Republic" "Krill"
+		"reputation: Republic" += 10
+		"union allocation" += 6
+		dialog "The answer comes back terse and official: a ceasefire, signed by staffs who will deny signing it. The shooting stops within the week. Something has changed, and it did not happen by accident. The Union desk files your name under 'carried the case' and nothing more."

@@ -1,0 +1,34 @@
+# Phase 5, Stage A — the faction-level galaxy simulation.
+#
+# This file declares the participating factions and their declared baselines.
+# "baseline" is where a relationship drifts back to on its own; "relation" sets
+# the starting point, which may differ (a war can be already in progress).
+#
+# Only three factions for now, deliberately: the loop must be provably correct
+# end to end before more are added. Add a faction here and it joins the sim; the
+# rest of the game reads it through Government::AttitudeToward, so patrols,
+# escorts and combat follow with no further wiring.
+politics "Default"
+	# The Union and the Krill are canonically hostile. That hostility is a fact
+	# about them, not an event: it decays only if diplomacy actively repairs it.
+	faction "Republic"
+	faction "Krill"
+	faction "Moclan"
+	# The Kaylon are a machine collective: no diplomacy can warm them, but a war
+	# with them is a fact the sim should still be able to represent.
+	faction "Kaylon"
+
+	baseline "Republic" "Krill" -0.45
+	baseline "Republic" "Moclan" -0.20
+	baseline "Krill" "Moclan" 0.10
+	baseline "Republic" "Kaylon" -0.85
+	baseline "Krill" "Kaylon" -0.60
+	baseline "Moclan" "Kaylon" -0.50
+
+	# Start exactly at the declared baselines.
+	relation "Republic" "Krill" -0.45
+	relation "Republic" "Moclan" -0.20
+	relation "Krill" "Moclan" 0.10
+	relation "Republic" "Kaylon" -0.85
+	relation "Krill" "Kaylon" -0.60
+	relation "Moclan" "Kaylon" -0.50

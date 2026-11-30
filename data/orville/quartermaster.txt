@@ -1,0 +1,153 @@
+# Copyright (c) 2026 by The Orville conversion project
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under
+# the terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# The Orville is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program.  If not, see <https://www.gnu.org/licenses/>.
+
+# The Orville: the quartermaster's service record.
+#
+# Onboarding for the Union's post-scarcity requisition economy. A commissioned
+# captain's first visit to the Requisition & Allocation Office opens the
+# service record: the ledger that is not money, the number that is not a
+# price, and the Council that registers captains rather than ships.
+
+mission "Union Quartermaster Orientation"
+	landing
+	non-blocking
+	name "The Quartermaster's Ledger"
+	description "A Union quartermaster at <origin> keeps the service record for commissioned captains. Visit the Requisition & Allocation Office to have your ledger opened."
+	source
+		government "Republic"
+	to offer
+		has "license: Pilot's"
+		not "union: quartermaster oriented"
+		has "orville arc: ch0"
+	on offer
+		set "union: quartermaster offered"
+		conversation
+			`The quartermaster's office is a plain room with a plain desk and a ledger that is not plain at all. The quartermaster does not look up.`
+			`"Captain. The Union allocates ships against service. You hold a commission; you will hold a ship. The ledger is how the Council keeps track."`
+			`She turns the ledger so you can see it. One column is your name. The next is a number.`
+			choice
+				`"What does the number mean?"`
+					goto number
+				`"What does the Council want?"`
+					goto want
+				`"I'll take my commission."`
+					accept
+			label number
+				`"Allocation. What your service has earned against the Council's production -- ships, outfits, stores. The requisition office draws against it."`
+				`"Service earns it."`
+					goto close
+			label want
+				`"Charts, Captain. The Council funds ships to find things, not to keep them."`
+					goto close
+			label close
+				`She signs the ledger once. "Your record is open. The Requisition Office will know you now."`
+					accept
+
+	on accept
+		"union allocation" += 10
+		set "union: quartermaster oriented"
+		log "The Quartermaster's Ledger: the Union's service record is open. Allocation is the Council's accounting of earned production, drawn against ships, outfits and stores by requisition."
+		dialog `The quartermaster's ledger now carries your name and your commission. The Requisition & Allocation Office on any Union world will know you.`
+	on decline
+		set "union: quartermaster oriented"
+
+# The Council's acknowledgments: service milestones tallied against the
+# requisition allocation. The Union does not pay its own -- it records service,
+# and the record is drawn against the Council's production.
+
+mission "Union Service Milestone I"
+	landing
+	non-blocking
+	name "The Council's Acknowledgment"
+	description "The Union Council has tallied your service record at <origin>. Your allocation balance has earned an acknowledgment."
+	source
+		government "Republic"
+	to offer
+		has "union: quartermaster oriented"
+		"union allocation" >= 100
+		not "union: service milestone 1"
+	on offer
+		conversation
+			`The quartermaster looks up from the ledger. "The Council has tallied your service, Captain. Your record is acknowledged."`
+			`She signs a requisition order and pushes it across the desk. "An acknowledgment, drawn against the Council's account. It is a record of service."`
+			choice
+				`"I serve the Union."`
+					accept
+				`"What does the record unlock?"`
+					goto unlock
+			label unlock
+			`"Nothing you have not earned. The record is the Union's memory of your service, and the requisition office draws against it. Service is the point, Captain -- the ships are only how the Union says so."`
+				accept
+	on accept
+		"union allocation" += 25
+		set "union: service milestone 1"
+		log "The Council's Acknowledgment: the Union has tallied your service and entered an acknowledgment in your record (+25 union allocation)."
+		dialog `The Council's acknowledgment is entered in your service record: +25 union allocation.`
+
+mission "Union Service Milestone II"
+	landing
+	non-blocking
+	name "The Council's Commendation"
+	description "The Union Council has commended your service record at <origin>. Your allocation balance has earned a commendation."
+	source
+		government "Republic"
+	to offer
+		has "union: quartermaster oriented"
+		"union allocation" >= 250
+		not "union: service milestone 2"
+	on offer
+		conversation
+			`The quartermaster does not look up. "The Council has commended your service, Captain. The commendation is drawn against the Council's account."`
+			`"The Union does not decorate its captains with medals. It equips them."`
+			choice
+				`"The equipment is the decoration."`
+					accept
+				`"What is the commendation for?"`
+					goto why
+			label why
+			`"For the commissions you have flown and the charts you have brought back. The Council does not commend intention, Captain -- it commends service."`
+				accept
+	on accept
+		"union allocation" += 50
+		set "union: service milestone 2"
+		log "The Council's Commendation: the Union has commended your service and entered a commendation in your record (+50 union allocation)."
+		dialog `The Council's commendation is entered in your service record: +50 union allocation.`
+
+mission "Union Service Milestone III"
+	landing
+	non-blocking
+	name "The Council's Star"
+	description "The Union Council has entered a star in your service record at <origin>. Your allocation balance has earned the Council's Star."
+	source
+		government "Republic"
+	to offer
+		has "union: quartermaster oriented"
+		"union allocation" >= 500
+		not "union: service milestone 3"
+	on offer
+		conversation
+			`The quartermaster closes the ledger and looks at you for the first time. "The Council has entered a star in your service record, Captain."`
+			`"The Union does not give stars for killing. It gives them for service -- for the charts, the rescues, the first contacts, the cultures you have left alone. The star is the Union's memory of what you have done for others."`
+			choice
+				`"I flew the commissions."`
+					accept
+				`"What does the star unlock?"`
+					goto unlock
+			label unlock
+			`"The Council's trust. The requisition office will know you, and the Union will answer when you call. That is what a star is for, Captain."`
+				accept
+	on accept
+		"union allocation" += 100
+		set "union: service milestone 3"
+		log "The Council's Star: the Union has entered a star in your service record (+100 union allocation)."
+		dialog `The Council's Star is entered in your service record: +100 union allocation.`

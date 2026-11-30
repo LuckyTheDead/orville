@@ -1,0 +1,1 @@
+/home/lucky/workspace/endless-sky/build/tests/integration_configs/Job Board Mission From Map Test/saves/Three Earthly Barges Save.txt

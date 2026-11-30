@@ -1,0 +1,179 @@
+# Copyright (c) 2026 by The Orville conversion project
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under
+# the terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# The Orville is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program.  If not, see <https://www.gnu.org/licenses/>.
+
+# Union officer ranks -- the service ladder a commissioned captain climbs.
+#
+# Ranks are tracked with the numeric condition "union rank":
+#   0 Ensign | 1 Lieutenant Junior Grade | 2 Lieutenant
+#   3 Lieutenant Commander | 4 Commander | 5 Captain
+#
+# Promotion is offered on landing once a captain's service record meets the
+# Council's standing and story requirements: reputation first, the record of
+# commissions second. Money buys nothing here -- allocation is granted by the
+# Council, and the Quartermaster's office checks the ledger, not the bank.
+#
+# Requisition entries above the starter tier check these same conditions, so
+# the bigger the hull, the longer the Union has known your name.
+
+mission "Union Promotion: Lieutenant Junior Grade"
+	landing
+	non-blocking
+	name "Promotion Board: Lieutenant Junior Grade"
+	description "The Council's promotion board has reviewed your service record after the border fire. Your standing with the Union has earned the Board's attention."
+	to offer
+		has "license: Pilot's"
+		"union rank" == 0
+		"reputation: Republic" >= 30
+		"orville arc: ch2" >= 1
+	on offer
+		conversation
+			`The promotion board meets in a plain room with a view of the Union Point parade ground. The quartermaster turns the ledger to face you.`
+			`"Captain. The Epsilon frontier burned and you did not. The Council registers captains, not ships -- and your name has come up."`
+			choice
+				`"The crew did the flying, not me."`
+					goto modest
+				`"What does the Union ask of a lieutenant?"`
+					goto ask
+				`"Then let's keep going."`
+					accept
+			label modest
+			`"That," the quartermaster says, "is why your name came up."`
+				accept
+			label ask
+			`"Whatever the commission is worth. Bring your crew home, Captain -- and bring back what you found."`
+				accept
+	on accept
+		"union rank" = 1
+		"union allocation" += 20
+		log "Promoted to Lieutenant Junior Grade (Union). The Council's service ladder is open: ranks are earned by reputation and record, and each rank unlocks heavier requisitions."
+		dialog `Lieutenant Junior Grade. The Council's ledger now carries your new rank, and the Quartermaster's office will release patrol and escort requisitions closed to ensigns.`
+
+
+
+mission "Union Promotion: Lieutenant"
+	landing
+	non-blocking
+	name "Promotion Board: Lieutenant"
+	description "First contact work and a season of commissions have put your record before the Council again."
+	to offer
+		has "license: Pilot's"
+		"union rank" == 1
+		"reputation: Republic" >= 60
+		"orville arc: ch5" >= 1
+	on offer
+		conversation
+			`Admiral Halsey signs the promotion order himself, which he only does for captains he has already had to apologize to once.`
+			`"The Xelayan accords held because someone talked first and shot second. That was you. The Council does not forget who opened a door instead of a firing solution."`
+			choice
+				`"We were lucky, Admiral."`
+					goto lucky
+				`"What does a lieutenant command?"`
+					goto command
+			label lucky
+			`"Luck is a record, Captain. Keep making it."`
+				accept
+			label command
+			`"A ship of your own line, and crews who request you by name. Heavy hulls still answer to commanders."`
+				accept
+	on accept
+		"union rank" = 2
+		"union allocation" += 30
+		log "Promoted to Lieutenant (Union). Patrol, escort and cruiser-support requisitions unlocked by rank."
+		dialog `Lieutenant. Your commission now qualifies you for armed patrol requisitions and the Union's plasma batteries, deflectors and reactors previously held back from the service record.`
+
+
+
+mission "Union Promotion: Lieutenant Commander"
+	landing
+	non-blocking
+	name "Promotion Board: Lieutenant Commander"
+	description "The Krill war and the first contacts have made your name a line item in Council business."
+	to offer
+		has "license: Pilot's"
+		"union rank" == 2
+		"reputation: Republic" >= 90
+		"orville arc: ch8" >= 1
+	on offer
+		conversation
+			`The board room is full for once: Halsey, the quartermaster, and two councillors who do not usually attend promotions.`
+			`"Three hundred governments, one fleet," the senior councillor says. "Every member world argues for its own. Your record is the argument we hand back."`
+			choice
+				`"Then I'll keep giving you material."`
+					accept
+				`"And if the argument fails?"`
+					goto fail
+			label fail
+			`"Then the Council votes, and your name is how we vote."`
+				accept
+	on accept
+		"union rank" = 3
+		"union allocation" += 40
+		log "Promoted to Lieutenant Commander (Union). Auxiliary and cruiser commissions now answer to your record."
+		dialog `Lieutenant Commander. The Council registers you for auxiliary and heavy support requisitions; cruiser commissions now clear at the dockyard.`
+
+
+
+mission "Union Promotion: Commander"
+	landing
+	non-blocking
+	name "Promotion Board: Commander"
+	description "After the Moclan crisis the Council stops calling your record in and starts calling it up."
+	to offer
+		has "license: Pilot's"
+		"union rank" == 3
+		"reputation: Republic" >= 150
+		"orville arc: ch14" >= 1
+	on offer
+		conversation
+			`Kelly Grayson meets you at the door of the board room, out of uniform for the first time in your memory.`
+			`"You would have hated this ceremony," she says. "You'd have shown up late and made a joke about committees. You'd also have meant it."`
+			`"The Moclan voted themselves into a crisis and you gave them somewhere to land. Commanders carry that kind of weight."`
+			choice
+				`"For Kelly and Bortus."`
+					accept
+				`"Commanders carry ships, not grudges."`
+					accept
+	on accept
+		"union rank" = 4
+		"union allocation" += 55
+		log "Promoted to Commander (Union). Cruiser and auxiliary carrier requisitions unlocked by rank."
+		dialog `Commander. Cruiser commissions and the Union's heaviest requisitions are now drawn against your service record alone; the Council allocates them, and standing is the only qualification.`
+
+
+
+mission "Union Promotion: Captain"
+	landing
+	non-blocking
+	name "Promotion Board: Captain"
+	description "The post-war year closes with the Council restoring the Union's oldest shipboard rank to your record."
+	to offer
+		has "license: Pilot's"
+		"union rank" == 4
+		"reputation: Republic" >= 200
+		"orville arc: ch20" >= 1
+	on offer
+		conversation
+			`The quartermaster closes the ledger, and for once there is no next page to turn to.`
+			`"Captain. There is no higher commission the Council can issue you. Everything the Union builds, it builds for captains like you to decide what it is for."`
+			choice
+				`"To explore."`
+					accept
+				`"To protect."`
+					accept
+				`"To observe."`
+					accept
+	on accept
+		"union rank" = 5
+		"union allocation" += 75
+		log "Promoted to Captain (Union), the highest rank the Council issues. Carrier command requisitions unlocked."
+		dialog `Captain. The Union's carrier commissions are yours to draw: the Council's production, your record, no price tag attached.`

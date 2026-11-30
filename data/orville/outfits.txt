@@ -1,0 +1,609 @@
+# Orville Endless Sky Mod - Outfit display names
+# Mechanism: "display name" overrides the player-visible outfit name while
+# keeping the model key intact, so all weapon/outfit/shipping references
+# continue to resolve. Sprites are reused; the art is the fiction.
+
+outfit "Jump Drive"
+	"display name" "Union Quantum Drive (Leviathan)"
+
+outfit "Jump Drive (Broken)"
+	"display name" "Union Quantum Drive (Salvaged)"
+
+outfit "Asteroid Jump Drive"
+	"display name" "Calivon Holographic Drive"
+
+outfit "Hyperdrive"
+	"display name" "Union Quantum Drive (Auxiliary)"
+
+outfit "Fusion Reactor"
+	"display name" "Union Quantum Reactor (Mark I)"
+
+outfit "Breeder Reactor"
+	"display name" "Moclan Breeder Reactor"
+
+outfit "Interference Plating"
+	"display name" "Krill Ablative Armor"
+
+outfit "Liquid Helium Cooler"
+	"display name" "Union Cryo Cooling Unit"
+
+outfit "Liquid Nitrogen Cooler"
+	"display name" "Union Cryo Cooling Unit (Auxiliary)"
+
+outfit "Afterburner"
+	"display name" "Union Impulse Afterburner (Standard)"
+
+outfit "Caldera Afterburner"
+	"display name" "Krill Impulse Burn (Caldera)"
+
+outfit "Ionic Afterburner"
+	"display name" "Kaylon Impulse Burn (Ionic)"
+
+outfit "Cargo Expansion"
+	"display name" "Union Cargo Bay Expansion (Mk II)"
+
+outfit "Cargo Scanner"
+	"display name" "Union Long-Range Sensor Array"
+
+outfit "Asteroid Scanner"
+	"display name" "Union Planetary Survey Array"
+
+outfit "Local Map"
+	"display name" "Union Stellar Chart (Radius 150)"
+	# Negative "map" values are a radius in system-position units (see
+	# DistanceMap): the chart maps every system within this distance of the
+	# player's current system, instead of a fixed count of systems.
+	"map" -150
+
+outfit "Brig"
+	"display name" "Union Rehabilitation Facility"
+
+outfit "Bunk Room"
+	"display name" "Union Crew Quarters (Standard)"
+
+outfit "Emotional Baggage"
+	"display name" "Union Personal Effects Kit"
+
+outfit "Cloaking Device"
+	"display name" "Calivon Phase Cloak"
+
+outfit "Beam Laser"
+	"display name" "Union Plasma Cannon (Light)"
+
+outfit "Heavy Laser"
+	"display name" "Union Plasma Cannon (Heavy)"
+
+outfit "Heavy Laser Turret"
+	"display name" "Union Plasma Turret (Heavy)"
+
+outfit "Electron Beam"
+	"display name" "Union Ion Beam (Standard)"
+
+outfit "Electron Turret"
+	"display name" "Union Ion Turret (Standard)"
+
+outfit "Energy Blaster"
+	"display name" "Union Plasma Blaster (Light)"
+
+outfit "Heavy Blaster"
+	"display name" "Union Plasma Blaster (Heavy)"
+
+outfit "Blaster Turret"
+	"display name" "Union Plasma Turret (Blaster)"
+
+outfit "Heavy Blaster Turret"
+	"display name" "Union Plasma Turret (Heavy Blaster)"
+
+outfit "Anti-Missile Turret"
+	"display name" "Union Point-Defense Turret (Light)"
+
+outfit "Heavy Anti-Missile Turret"
+	"display name" "Union Point-Defense Turret (Heavy)"
+
+outfit "Armageddon Core"
+	"display name" "Kaylon Interlink Targeter (Primary)"
+
+outfit "Dwarf Core"
+	"display name" "Union Reactor Core (Compact)"
+
+outfit "Fuel Pod"
+	"display name" "Union Dysonium Tank (Standard)"
+	plural "Union Dysonium Tanks"
+
+outfit "Fuel Scoop"
+	"display name" "Union Quantum Intake Scoop"
+
+outfit "Navy License"
+	"display name" "Union Commission (Officer)"
+
+outfit "Navy Auxiliary License"
+	"display name" "Union Commission (Auxiliary)"
+
+outfit "Navy Carrier License"
+	"display name" "Union Commission (Carrier)"
+
+outfit "Navy Cruiser License"
+	"display name" "Union Commission (Cruiser)"
+
+outfit "Militia License"
+	"display name" "Moclan Militia Commission"
+
+outfit "Pilot's License"
+	"display name" "Union Commission (Pilot)"
+
+outfit "Carrier License"
+	"display name" "Union Commission (Carrier Patrol)"
+
+outfit "Cruiser License"
+	"display name" "Union Commission (Cruiser Patrol)"
+
+outfit "City-Ship License"
+	"display name" "Union Commission (City-Ship)"
+
+outfit "gbullet"
+	"display name" "Union Kinetic Round (Standard)"
+
+outfit "Heavy Rocket"
+	"display name" "Union Quantum Warhead (Reserve)"
+
+outfit "Heavy Rocket Launcher"
+	"display name" "Union Quantum Warhead Launcher (Reserve)"
+
+outfit "Heavy Rocket Pod"
+	"display name" "Union Quantum Warhead Pod (Reserve)"
+
+outfit "Heavy Rocket Rack"
+	"display name" "Union Quantum Warhead Rack (Reserve)"
+
+outfit "Javelin"
+	"display name" "Union Seeker Missile (Reserve)"
+
+outfit "Javelin Mini Pod"
+	"display name" "Union Seeker Missile Mini Pod (Reserve)"
+
+outfit "Javelin Pod"
+	"display name" "Union Seeker Missile Pod (Reserve)"
+
+outfit "Javelin Storage Crate"
+	"display name" "Union Seeker Missile Crate (Reserve)"
+
+outfit "Javelin Turret"
+	"display name" "Union Seeker Turret (Reserve)"
+
+outfit "Blood of Surtr"
+	"display name" "Moclan Plasma Cannon (Fire Weapon)"
+
+outfit "Imaginary Weapon"
+	"display name" "Union Training Plasma Rifle"
+
+outfit "Laser Rifle"
+	"display name" "Union Plasma Rifle (Standard)"
+
+outfit "Flamethrower"
+	"display name" "Moclan Plasma Projector"
+
+outfit "Flamethrower Projectile"
+	"display name" "Moclan Plasma Projectile"
+
+outfit "Fragmentation Grenades"
+	"display name" "Union Fragmentation Grenades"
+
+outfit "KP-6 Photovoltaic Array"
+	"display name" "Union Solar Array (KP-6)"
+
+outfit "KP-6 Photovoltaic Panel"
+	"display name" "Union Solar Panel (KP-6)"
+
+outfit "LP036a Battery Pack"
+	"display name" "Union Power Cell (Small)"
+
+outfit "LP072a Battery Pack"
+	"display name" "Union Power Cell (Medium)"
+
+outfit "LP144a Battery Pack"
+	"display name" "Union Power Cell (Large)"
+
+outfit "LP288a Battery Pack"
+	"display name" "Union Power Cell (Heavy)"
+
+outfit "LP576a Battery Pack"
+	"display name" "Union Power Cell (Capital)"
+
+outfit "Large Radar Jammer"
+	"display name" "Union Sensor Jammer (Heavy)"
+
+outfit "Cooling Ducts"
+	"display name" "Union Heat Sink Ducts"
+
+outfit "Antigrav Glass"
+	"display name" "Union Transparent Aluminum (Antigrav)"
+
+outfit "Integral Wood"
+	"display name" "Union Cabin Wood (Integral)"
+
+outfit "Crystalline Formation"
+	"display name" "Calivon Crystal (Formation)"
+
+outfit "Floating Crystal"
+	"display name" "Calivon Crystal (Floating)"
+
+outfit "Hexagonal Crystal"
+	"display name" "Calivon Crystal (Hexagonal)"
+
+outfit "Greyhound Plasma Steering"
+	"display name" "Union Plasma Steering (Greyhound)"
+
+outfit "Greyhound Plasma Thruster"
+	"display name" "Union Plasma Thruster (Greyhound)"
+
+outfit "Chipmunk Plasma Steering"
+	"display name" "Moclan Plasma Steering (Chipmunk)"
+
+outfit "Chipmunk Plasma Thruster"
+	"display name" "Moclan Plasma Thruster (Chipmunk)"
+
+outfit "Impala Plasma Steering"
+	"display name" "Krill Plasma Steering (Impala)"
+
+outfit "Impala Plasma Thruster"
+	"display name" "Krill Plasma Thruster (Impala)"
+
+outfit "Aluminum"
+	"display name" "Union Duratanium (Raw)"
+
+outfit "Copper"
+	"display name" "Union Duratanium Alloy (Copper)"
+
+outfit "Gold"
+	"display name" "Duratanium Ore (Gold)"
+	plural "Duratanium Ore (Gold)"
+
+outfit "Silver"
+	"display name" "Duratanium Ore (Silver)"
+	plural "Duratanium Ore (Silver)"
+
+outfit "Platinum"
+	"display name" "Duratanium Ore (Platinum)"
+	plural "Duratanium Ore (Platinum)"
+
+outfit "Titanium"
+	"display name" "Duratanium Ore (Titanium)"
+	plural "Duratanium Ore (Titanium)"
+
+outfit "Iron"
+	"display name" "Duratanium Ore (Iron)"
+	plural "Duratanium Ore (Iron)"
+
+outfit "Copper"
+	"display name" "Duratanium Ore (Copper)"
+	plural "Duratanium Ore (Copper)"
+
+outfit "Aluminum"
+	"display name" "Duratanium Ore (Aluminum)"
+	plural "Duratanium Ore (Aluminum)"
+
+outfit "Silicon"
+	"display name" "Duratanium Ore (Silicon)"
+	plural "Duratanium Ore (Silicon)"
+
+outfit "Lead"
+	"display name" "Duratanium Ore (Lead)"
+	plural "Duratanium Ore (Lead)"
+
+outfit "Tungsten"
+	"display name" "Duratanium Ore (Tungsten)"
+	plural "Duratanium Ore (Tungsten)"
+
+outfit "Neodymium"
+	"display name" "Duratanium Ore (Neodymium)"
+	plural "Duratanium Ore (Neodymium)"
+
+outfit "Uranium"
+	"display name" "Duratanium Ore (Uranium)"
+	plural "Duratanium Ore (Uranium)"
+
+outfit "Lead"
+	"display name" "Duratanium Ore (Lead)"
+
+outfit "D14-RN Shield Generator"
+	"display name" "Union Deflector Shield (Light)"
+
+outfit "D23-QP Shield Generator"
+	"display name" "Union Deflector Shield (Compact)"
+
+outfit "D41-HY Shield Generator"
+	"display name" "Union Deflector Shield (Standard)"
+
+outfit "D67-TM Shield Generator"
+	"display name" "Union Deflector Shield (Heavy)"
+
+outfit "D94-YV Shield Generator"
+	"display name" "Kaylon Deflector Shield (Heavy)"
+
+outfit "S-270 Regenerator"
+	"display name" "Union Regenerator (Compact)"
+
+outfit "S-970 Regenerator"
+	"display name" "Union Regenerator (Heavy)"
+
+outfit "Catalytic Ramscoop"
+	"display name" "Union Quantum Intake Scoop (Catalytic)"
+
+outfit "Ramscoop"
+	"display name" "Union Quantum Intake Scoop (Standard)"
+
+outfit "Scram Drive"
+	"display name" "Union Emergency Impulse Drive"
+
+outfit "Luxury Accommodations"
+	"display name" "Union Luxury Cabins"
+
+outfit "Small Bunk Room"
+	"display name" "Union Crew Quarters (Compact)"
+
+outfit "Small Radar Jammer"
+	"display name" "Union Sensor Jammer (Compact)"
+
+outfit "Surveillance Pod"
+	"display name" "Union Surveillance Pod (Standard)"
+
+outfit "Tactical Scanner"
+	"display name" "Union Tactical Scanner (Standard)"
+
+outfit "Outfit Scanner"
+	"display name" "Union Ship Scanner (Standard)"
+
+outfit "Outfits Expansion"
+	"display name" "Union Outfit Bay Expansion (Standard)"
+
+outfit "Security Station"
+	"display name" "Union Defensive System (Standard)"
+
+outfit "Water Coolant System"
+	"display name" "Union Coolant Tank (Standard)"
+
+outfit "Mug"
+	"display name" "Union Mess Hall Mug"
+
+outfit "Nerve Gas"
+	"display name" "Union Restraint Agent (Chemical)"
+
+outfit "Old Man's Sword"
+	"display name" "Union Ceremonial Sword (Officer)"
+
+outfit "Puny"
+	"display name" "Union Training Drone (Target)"
+
+outfit "Tear of Skade"
+	"display name" "Calivon Tear Crystal (Skade)"
+
+outfit "Sidewinder Missile"
+	"display name" "Union Seeker Missile (Sidewinder)"
+
+outfit "Sidewinder Missile Launcher"
+	"display name" "Union Seeker Launcher (Sidewinder)"
+
+outfit "Sidewinder Missile Pod"
+	"display name" "Union Seeker Pod (Sidewinder)"
+
+outfit "Sidewinder Missile Rack"
+	"display name" "Union Seeker Rack (Sidewinder)"
+
+outfit "Meteor Missile"
+	"display name" "Union Comet Missile (Meteor)"
+
+outfit "Meteor Missile Box"
+	"display name" "Union Comet Missile Box (Meteor)"
+
+outfit "Meteor Missile Launcher"
+	"display name" "Union Comet Launcher (Meteor)"
+
+outfit "Meteor Missile Pod"
+	"display name" "Union Comet Pod (Meteor)"
+
+outfit "Torpedo"
+	"display name" "Union Quantum Warhead (Torpedo)"
+
+outfit "Torpedo Launcher"
+	"display name" "Union Quantum Warhead Launcher (Torpedo)"
+
+outfit "Torpedo Pod"
+	"display name" "Union Quantum Warhead Pod (Torpedo)"
+
+outfit "Torpedo Storage Rack"
+	"display name" "Union Quantum Warhead Rack (Torpedo)"
+
+outfit "Particle Cannon"
+	"display name" "Union Plasma Cannon (Particle)"
+
+outfit "Proton Gun"
+	"display name" "Union Plasma Gun (Proton)"
+
+outfit "Proton Fragment"
+	"display name" "Union Plasma Charge (Proton)"
+
+outfit "Proton Turret"
+	"display name" "Union Plasma Turret (Proton)"
+
+outfit "Mining Laser"
+	"display name" "Union Extraction Beam (Mining)"
+
+outfit "Mining Laser Turret"
+	"display name" "Union Extraction Turret (Mining)"
+
+outfit "Laser Turret"
+	"display name" "Union Plasma Turret (Standard)"
+
+outfit "Tractor Beam"
+	"display name" "Union Tractor Beam (Standard)"
+
+outfit "Plasma Cannon"
+	"display name" "Moclan Plasma Cannon (Heavy)"
+
+outfit "Plasma Turret"
+	"display name" "Moclan Plasma Turret (Heavy)"
+
+outfit "Plasma Repeater"
+	"display name" "Moclan Plasma Repeater (Heavy)"
+
+outfit "Modified Blaster"
+	"display name" "Union Blaster (Refitted)"
+
+outfit "Modified Blaster Turret"
+	"display name" "Union Blaster Turret (Refitted)"
+
+outfit "Modified Blaster Submunition"
+	"display name" "Union Blaster Charge (Refitted)"
+
+outfit "Twin Blaster"
+	"display name" "Union Twin Blaster (Standard)"
+
+outfit "Twin Modified Blaster"
+	"display name" "Union Twin Blaster (Refitted)"
+
+outfit "Blaster Submunition"
+	"display name" "Union Blaster Charge (Standard)"
+
+outfit "Quad Blaster Turret"
+	"display name" "Union Quad Blaster Turret (Standard)"
+
+outfit "Gatling Gun"
+	"display name" "Union Rotary Blaster (Standard)"
+
+outfit "Gatling Gun Ammo"
+	"display name" "Union Rotary Blaster Charge (Standard)"
+
+outfit "Gatling Turret"
+	"display name" "Union Rotary Turret (Standard)"
+
+outfit "Bullet Boxes"
+	"display name" "Union Rotary Charge Box (Standard)"
+
+outfit "Reverse Thruster"
+	"display name" "Union Retro Thruster (Standard)"
+
+outfit "Mass Expansion"
+	"display name" "Union Hull Expansion (Standard)"
+
+outfit "Quantum Shield Generator"
+	"display name" "Calivon Quantum Shield (Generator)"
+
+outfit "Nuclear Missile"
+	"display name" "Union Nuclear Warhead (Standard)"
+
+outfit "Intrusion Countermeasures"
+	"display name" "Union Countermeasures (Standard)"
+
+outfit "Korath Banisher"
+	"display name" "Kaylon Primary Banisher"
+
+outfit "Korath Disruptor"
+	"display name" "Kaylon Primary Disruptor"
+
+outfit "Korath Fire-Lance"
+	"display name" "Kaylon Primary Fire-Lance"
+
+outfit "Korath Grab-Strike"
+	"display name" "Kaylon Grab-Strike"
+
+outfit "Korath Heat Shunt"
+	"display name" "Kaylon Heat Shunt"
+
+outfit "Korath Mine"
+	"display name" "Kaylon Mine"
+
+outfit "Korath Mine Rack"
+	"display name" "Kaylon Mine Rack"
+
+outfit "Korath Minelayer"
+	"display name" "Kaylon Minelayer"
+
+outfit "Korath Piercer"
+	"display name" "Kaylon Piercer"
+
+outfit "Korath Piercer Launcher"
+	"display name" "Kaylon Piercer Launcher"
+
+outfit "Korath Piercer Rack"
+	"display name" "Kaylon Piercer Rack"
+
+outfit "Korath Repeater"
+	"display name" "Kaylon Repeater"
+
+outfit "Korath Repeater Rifle"
+	"display name" "Kaylon Repeater Rifle"
+
+outfit "Korath Repeater Turret"
+	"display name" "Kaylon Repeater Turret"
+
+outfit "Korath Shield Generator"
+	"display name" "Kaylon Deflector Shield"
+
+outfit "Korath Slicer"
+	"display name" "Kaylon Secondary Slicer"
+
+outfit "Korath Slicer Turret"
+	"display name" "Kaylon Secondary Slicer Turret"
+
+outfit "Korath Tek'far Reactor"
+	"display name" "Kaylon Primary Reactor"
+
+outfit "Korath Tek'nel Reactor"
+	"display name" "Kaylon Secondary Reactor"
+
+outfit "Korath Warder"
+	"display name" "Kaylon Warder"
+
+outfit "Korath Ark'parat Steering"
+	"display name" "Kaylon Primary Steering"
+
+outfit "Korath Ark'torbal Thruster"
+	"display name" "Kaylon Primary Thruster"
+
+outfit "Korath Jak'parat Steering"
+	"display name" "Kaylon Secondary Steering"
+
+outfit "Korath Jak'torbal Thruster"
+	"display name" "Kaylon Secondary Thruster"
+
+outfit "Quarg Anti-Missile"
+	"display name" "Calivon Anti-Missile Turret"
+
+outfit "Quarg Skylance"
+	"display name" "Calivon Heavy Skylance"
+
+outfit "Teciimach Canister"
+	"display name" "Xelayan Element Canister (Teciimach)"
+
+outfit "Teciimach Canister Rack"
+	"display name" "Xelayan Element Rack (Teciimach)"
+
+outfit "Typhoon Launcher"
+	"display name" "Union Comet Warhead Launcher (Typhoon)"
+
+outfit "Typhoon Pod"
+	"display name" "Union Comet Warhead Pod (Typhoon)"
+
+outfit "Typhoon Storage Tube"
+	"display name" "Union Comet Warhead Tube (Typhoon)"
+
+outfit "Typhoon Torpedo"
+	"display name" "Union Comet Warhead (Typhoon)"
+
+outfit "Bullfrog Anti-Missile Turret"
+	"display name" "Union Anti-Missile Turret (Heavy)"
+
+outfit "Chameleon Anti-Missile Turret"
+	"display name" "Union Anti-Missile Turret (Light)"
+
+outfit "Nettle Magazine"
+	"display name" "Union Sealant Magazine (Nettle)"
+
+outfit "Orchid Magazine"
+	"display name" "Union Guidance Magazine (Orchid)"
+
+outfit "Nanotech Battery"
+	"display name" "Union Nanotech Cell"
+
+outfit "Multimodal Armor: Resilient"
+	"display name" "Union Resilient Armor (Multimodal)"

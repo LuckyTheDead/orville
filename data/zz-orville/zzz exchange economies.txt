@@ -1,0 +1,91 @@
+# Exchange economies for every Orville government that trades with the player.
+#
+# There is no universal credit balance in The Orville. Each government that
+# trades uses its own exchange resource, stored as the player condition
+# "<name> exchange" and earned by completing commissions issued by that
+# government (see Mission::Do and GameAction::Do). It is spent at that
+# government's own outfitter, shipyard and commodity market.
+#
+# Republic (Union) and Kaylon are excluded: they are post-scarcity /
+# central-allocation and issue equipment by requisition instead of selling it.
+# Coalition (Xelaya) is post-scarcity but uses a bequest model (see
+# post-scarcity bequests.txt).
+
+government "Krill"
+	economy "state-controlled"
+		allocation name "Krill exchange"
+
+government "Moclan"
+	economy "state-controlled"
+		allocation name "Moclan exchange"
+
+government "Calivon"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "Crildari"
+	economy "state-controlled"
+		allocation name "Crildari exchange"
+
+government "Olix"
+	economy "state-controlled"
+		allocation name "Olix exchange"
+
+government "Incipias"
+	economy "market"
+		allocation name "Incipias exchange"
+
+government "Vyrmeid"
+	economy "state-controlled"
+		price multiplier 1.2
+		allocation name "Vyrmeid exchange"
+
+government "Dakeeli"
+	economy "market"
+		allocation name "Dakeeli exchange"
+
+government "Bunrodea"
+	economy "market"
+		allocation name "Hemblicite exchange"
+
+government "Korath"
+	economy "state-controlled"
+		price multiplier 1.3
+		allocation name "Janisi exchange"
+
+government "Kamalid"
+	economy "state-controlled"
+		allocation name "Kamalid exchange"
+
+government "Bruidian"
+	economy "state-controlled"
+		price multiplier 1.5
+		allocation name "Bruidian exchange"
+
+government "Retepsian Science"
+	economy "state-controlled"
+		allocation name "Retepsian Science exchange"
+
+government "Alibar"
+	economy "state-controlled"
+		allocation name "Alibar exchange"
+
+government "Chak'tal"
+	economy "market"
+		allocation name "Chak'tal exchange"
+
+government "Retepsian"
+	economy "state-controlled"
+		allocation name "Retepsian exchange"
+
+government "Raider"
+	economy "state-controlled"
+		allocation name "Raider exchange"
+
+government "Planetary Union Corporate"
+	economy "state-controlled"
+		allocation name "Planetary Union Corporate exchange"
+
+government "Planetary Union Corporate (Extremist)"
+	economy "state-controlled"
+		allocation name "Planetary Union Corporate (Extremist) exchange"

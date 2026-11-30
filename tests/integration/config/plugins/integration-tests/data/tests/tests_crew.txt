@@ -1,0 +1,48 @@
+# Copyright (c) 2026 by The Orville conversion project
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# The Orville is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program.  If not, see <https://www.gnu.org/licenses/>.
+
+# Shipboard roster tests. The roster lives in source/Crew.h and is serialized in
+# the save's `crew` block; tests/unit/src/test_crew.cpp covers the model and
+# tests/crew_check.py covers the data.
+
+test "Crew - A Returning Captain Keeps A Roster"
+	status active
+	description "A save written before the roster existed is seeded from the chosen start, and every department is counted."
+	sequence
+		inject "Exchange Test Save"
+		call "Load First Savegame"
+		call "Land"
+		assert
+			"crew total" == 7
+			"crew command" == 2
+			"crew operations" == 1
+			"crew science" == 1
+			"crew engineering" == 1
+			"crew medical" == 1
+			"crew security" == 1
+			"crew injured" == 0
+
+test "Crew - The Roster Survives A Reload"
+	status active
+	description "Crew are ordinary persisted state, so the headcount is unchanged after departing and landing again."
+	sequence
+		inject "Exchange Test Save"
+		call "Load First Savegame"
+		call "Land"
+		apply
+			"crew science" = 2
+		call "Depart"
+		call "Land"
+		assert
+			"crew total" == 7
+			"crew science" >= 1

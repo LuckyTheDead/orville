@@ -1,0 +1,345 @@
+# Outfitter name pass -- the last unnamed outfits the shops actually sell.
+#
+# 447 outfits are sold across the tree; 39 of them had no "display name" override,
+# so the outfitter showed raw stock model keys (A120 Atomic Thruster, Stack Core,
+# Supercapacitor, nGVF-AA Fuel Cell, ...). Keys are untouched; these are merge
+# overrides only, so every existing outfit/shipping/outfitter reference still
+# resolves.
+#
+# Additional overrides for stock outfits used by fleet refits and faction balance.
+
+
+outfit "A120 Atomic Thruster"
+	"display name" "Union A120 Ion Thruster"
+
+outfit "A125 Atomic Steering"
+	"display name" "Union A125 Ion Steering"
+
+outfit "A250 Atomic Thruster"
+	"display name" "Union A250 Ion Thruster"
+
+outfit "A255 Atomic Steering"
+	"display name" "Union A255 Ion Steering"
+
+outfit "A370 Atomic Thruster"
+	"display name" "Union A370 Ion Thruster"
+
+outfit "A375 Atomic Steering"
+	"display name" "Union A375 Ion Steering"
+
+outfit "A520 Atomic Thruster"
+	"display name" "Union A520 Ion Thruster"
+
+outfit "A525 Atomic Steering"
+	"display name" "Union A525 Ion Steering"
+
+outfit "A860 Atomic Thruster"
+	"display name" "Union A860 Ion Thruster"
+
+outfit "A865 Atomic Steering"
+	"display name" "Union A865 Ion Steering"
+
+outfit "AR120 Reverse Thruster"
+	"display name" "Union AR120 Retro Thruster"
+
+outfit "Capybara Reverse Thruster"
+	"display name" "Union Capybara Retro Thruster"
+
+outfit "Fission Reactor"
+	"display name" "Union Fission Reactor"
+
+outfit "NT-200 Nucleovoltaic"
+	"display name" "Union NT-200 Nucleovoltaic Cell"
+
+outfit "Orca Plasma Steering"
+	"display name" "Union Orca Plasma Steering"
+
+outfit "Orca Plasma Thruster"
+	"display name" "Union Orca Plasma Thruster"
+
+outfit "RT-I Radiothermal"
+	"display name" "Union RT-I Radiothermal Cell"
+
+outfit "S3 Thermionic"
+	"display name" "Union S3 Thermionic Cell"
+
+outfit "Stack Core"
+	"display name" "Union Reactor Core"
+
+outfit "Supercapacitor"
+	"display name" "Union Capacitor Bank"
+
+outfit "Tyrant Plasma Steering"
+	"display name" "Union Tyrant Plasma Steering"
+
+outfit "Tyrant Plasma Thruster"
+	"display name" "Union Tyrant Plasma Thruster"
+
+outfit "Volcano Afterburner"
+	"display name" "Union Volcano Afterburner"
+
+outfit "X1100 Ion Reverse Thruster"
+	"display name" "Union X1100 Ion Retro Thruster"
+
+outfit "X1200 Ion Steering"
+	"display name" "Union X1200 Ion Steering"
+
+outfit "X1700 Ion Thruster"
+	"display name" "Union X1700 Ion Thruster"
+
+outfit "X2200 Ion Steering"
+	"display name" "Union X2200 Ion Steering"
+
+outfit "X2700 Ion Thruster"
+	"display name" "Union X2700 Ion Thruster"
+
+outfit "X3200 Ion Steering"
+	"display name" "Union X3200 Ion Steering"
+
+outfit "X3700 Ion Thruster"
+	"display name" "Union X3700 Ion Thruster"
+
+outfit "X4200 Ion Steering"
+	"display name" "Union X4200 Ion Steering"
+
+outfit "X4700 Ion Thruster"
+	"display name" "Union X4700 Ion Thruster"
+
+outfit "X5200 Ion Steering"
+	"display name" "Union X5200 Ion Steering"
+
+outfit "X5700 Ion Thruster"
+	"display name" "Union X5700 Ion Thruster"
+
+outfit "nGVF-AA Fuel Cell"
+	"display name" "Union nGVF-AA Fuel Cell"
+
+outfit "nGVF-BB Fuel Cell"
+	"display name" "Union nGVF-BB Fuel Cell"
+
+outfit "nGVF-CC Fuel Cell"
+	"display name" "Union nGVF-CC Fuel Cell"
+
+outfit "nGVF-DD Fuel Cell"
+	"display name" "Union nGVF-DD Fuel Cell"
+
+outfit "nGVF-EE Fuel Cell"
+	"display name" "Union nGVF-EE Fuel Cell"
+
+# Stock outfits used by fleet refits and faction balance
+
+outfit "Green Optical Laser"
+	"display name" "Union Plasma Cannon (Refit Light)"
+
+outfit "Blue Optical Laser"
+	"display name" "Union Plasma Cannon (Refit Medium)"
+
+outfit "Ultracapacitor Bank"
+	"display name" "Union Capacitor Bank (High-Density)"
+
+outfit "Optical Lasing Generator"
+	"display name" "Union Targeting Computer"
+
+outfit "Multispectral Scanner"
+	"display name" "Union Multispectral Scanner"
+
+outfit "Optical Laser Rifle"
+	"display name" "Union Plasma Rifle (Optical)"
+
+outfit "Speckle Turret"
+	"display name" "Union Point-Defense Turret (Refit)"
+
+outfit "Speck Round"
+	"display name" "Union Point-Defense Round"
+
+outfit "Medium VLS"
+	"display name" "Union Vertical Launch System (Medium)"
+
+outfit "Nettle KKV"
+	"display name" "Union Kinetic Kill Vehicle"
+
+outfit "Specular Deflector"
+	"display name" "Union Deflector Shield (Specular)"
+
+outfit "Deuterium Slush Tank"
+	"display name" "Union Deuterium Slush Tank"
+
+outfit "Magnetic Scoop"
+	"display name" "Union Magnetic Scoop"
+
+outfit "Z-666 Zap Fusion Torch"
+	"display name" "Union Fusion Torch (Z-666)"
+
+outfit "Inductive Extractor"
+	"display name" "Union Inductive Extractor"
+
+outfit "Remass Injector"
+	"display name" "Union Remass Injector"
+
+outfit "R-720 RCS Thrusters"
+	"display name" "Union RCS Thruster (R-720)"
+
+outfit "Z-333 Spark Fusion Torch"
+	"display name" "Union Fusion Torch (Z-333)"
+
+outfit "R-180 RCS Thrusters"
+	"display name" "Union RCS Thruster (R-180)"
+
+outfit "R-360 RCS Thrusters"
+	"display name" "Union RCS Thruster (R-360)"
+
+outfit "Diffuse Deflector"
+	"display name" "Union Deflector Shield (Diffuse)"
+
+outfit "Concealment Lamina"
+	"display name" "Union Stealth Lamina"
+
+outfit "Radiative Lamina"
+	"display name" "Union Radiative Lamina"
+
+outfit "Photoelectric Lamina"
+	"display name" "Union Photoelectric Lamina"
+
+outfit "Lantern Fission Core"
+	"display name" "Union Fission Core"
+
+outfit "Plasmadyne Scoop"
+	"display name" "Union Plasma Scoop"
+
+outfit "Spectrometer Array"
+	"display name" "Union Spectrometer Array"
+
+outfit "Thrasher Turret"
+	"display name" "Union Plasma Turret (Thrasher)"
+
+outfit "Point Defense Turret"
+	"display name" "Union Point-Defense Turret (Close-In)"
+
+outfit "Aeon Cell"
+	"display name" "Union Power Cell (Aeon)"
+
+outfit "Crystal Capacitor"
+	"display name" "Union Crystal Capacitor"
+
+outfit "Thermoelectric Cooler"
+	"display name" "Union Thermoelectric Cooler"
+
+outfit "Quantum Key Stone"
+	"display name" "Union Quantum Key Stone"
+
+outfit "Salvage Scanner"
+	"display name" "Union Salvage Scanner"
+
+outfit "Tuning Rifle"
+	"display name" "Union Tuning Rifle"
+
+outfit "Smelter-Class Thruster"
+	"display name" "Union Plasma Thruster (Smelter)"
+
+outfit "Smelter-Class Steering"
+	"display name" "Union Plasma Steering (Smelter)"
+
+outfit "Emergency Ramscoop"
+	"display name" "Union Emergency Ramscoop"
+
+outfit "Ka'het Shield Restorer"
+	"display name" "Kaylon Shield Restorer"
+
+outfit "Pug Seeker"
+	"display name" "Union Seeker Missile (Refit)"
+
+outfit "Pug Zapper"
+	"display name" "Union Plasma Blaster (Refit)"
+
+outfit "Pug Biodefenses"
+	"display name" "Union Biodefense System (Refit)"
+
+outfit "Pug Peacekeeping Staff"
+	"display name" "Union Peacekeeping Staff (Refit)"
+
+outfit "Pug Lohmar Thruster"
+	"display name" "Union Plasma Thruster (Lohmar)"
+
+outfit "Pug Lohmar Steering"
+	"display name" "Union Plasma Steering (Lohmar)"
+
+outfit "Pug Akfar Thruster"
+	"display name" "Union Plasma Thruster (Akfar)"
+
+outfit "Pug Akfar Steering"
+	"display name" "Union Plasma Steering (Akfar)"
+
+outfit "Pug Cormet Thruster"
+	"display name" "Union Plasma Thruster (Cormet)"
+
+outfit "Pug Cormet Steering"
+	"display name" "Union Plasma Steering (Cormet)"
+
+outfit "Pug Zapper Turret"
+	"display name" "Union Plasma Turret (Refit)"
+
+outfit "Pug Gridfire Turret"
+	"display name" "Union Gridfire Turret (Refit)"
+
+outfit "Tier 3 Anti-Missile"
+	"display name" "Union Heavy Anti-Missile Turret (Tier 3)"
+
+outfit "Large Radar Jammer"
+	"display name" "Union Sensor Jammer"
+
+outfit "Sidewinder Missile"
+	"display name" "Union Seeker Missile"
+
+outfit "Heavy Laser Turret"
+	"display name" "Union Heavy Plasma Turret"
+
+outfit "Heavy Anti-Missile Turret"
+	"display name" "Union Heavy Point-Defense Turret"
+
+outfit "Laser Rifle"
+	"display name" "Union Plasma Rifle"
+
+outfit "Cargo Scanner"
+	"display name" "Union Long-Range Sensor Scanner"
+
+outfit "Outfit Scanner"
+	"display name" "Union Ship Scanner"
+
+outfit "Asteroid Scanner"
+	"display name" "Union Planetary Survey Scanner"
+
+outfit "Millennium Cell"
+	"display name" "Union Power Cell (Millennium)"
+
+outfit "Hyperdrive"
+	"display name" "Union Quantum Drive (Auxiliary)"
+
+outfit "Jump Drive"
+	"display name" "Union Quantum Drive"
+
+outfit "Cloaking Device"
+	"display name" "Calivon Cloak"
+
+outfit "LP072a Battery Pack"
+	"display name" "Union Power Cell (Medium)"
+
+outfit "D41-HY Shield Generator"
+	"display name" "Union Deflector Shield (Standard)"
+
+outfit "X3700 Ion Thruster"
+	"display name" "Union X3700 Ion Thruster"
+
+outfit "X3200 Ion Steering"
+	"display name" "Union X3200 Ion Steering"
+
+outfit "NT-200 Nucleovoltaic"
+	"display name" "Union NT-200 Nucleovoltaic Cell"
+
+outfit "Scram Drive"
+	"display name" "Union Emergency Impulse Drive"
+
+outfit "S-270 Regenerator"
+	"display name" "Union Regenerator (Compact)"
+
+outfit "S-970 Regenerator"
+	"display name" "Union Regenerator (Heavy)"

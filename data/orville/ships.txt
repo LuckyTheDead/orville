@@ -1,0 +1,594 @@
+# Orville Endless Sky Mod - Ship display names
+# Mechanism: "display name" overrides the player-visible model name while
+# keeping the model key intact, so all fleet/sprite/variant references
+# continue to resolve. Sprites are reused; the art is the fiction.
+
+ship "Aerie"
+	"display name" "USS Orville (ECV-197)"
+	engine -11 62
+	engine 11 62
+	plural "Orville Explorers"
+	# The Orville is a survey vessel: she carries her own sensor suite, so the
+	# investigation commissions never depend on the player buying a scanner.
+	outfits
+		"Cargo Scanner"
+		"Outfit Scanner"
+		"Asteroid Scanner"
+
+ship "Argosy"
+	"display name" "USS Roosevelt"
+	engine -13 82 0.6
+	engine -7 92 0.8
+	engine 7 90 0.8
+	engine 12 80 0.6
+	plural "Union Transports"
+
+ship "Arrow"
+	"display name" "Leviathan-class Explorer"
+	engine -4 45
+	engine 4 43
+	plural "Leviathan-class Explorers"
+
+ship "Auxiliary"
+	"display name" "Olympus-class Survey Vessel"
+	engine -8 86 0.45
+	engine 7 87 0.45
+	plural "Olympus-class Survey Vessels"
+
+ship "Bactrian"
+	"display name" "Yakar-class Battle Cruiser"
+	engine 4 53
+	engine -4 55
+	plural "Yakar-class Battle Cruisers"
+
+ship "Barb"
+	"display name" "Kakov-class Scout"
+	engine 4 12
+	engine -4 13
+	plural "Kakov-class Scouts"
+
+ship "Bastion"
+	"display name" "Moclan Orbital Station"
+	engine -5 43
+	engine -16 65
+	plural "Moclan Orbital Stations"
+
+ship "Behemoth"
+	"display name" "Kaylon Sphere (Capital)"
+	engine -7 51 0.8
+	engine 11 45 0.8
+	engine -18 47 0.6
+	engine 15 41 0.6
+	plural "Kaylon Capital Spheres"
+
+ship "Berserker"
+	"display name" "Kaylon Construct (Assault)"
+	engine -5 29
+	engine 5 28
+	plural "Kaylon Assault Constructs"
+
+ship "Blackbird"
+	"display name" "Sagittarius-class Stealth Surveyor"
+	engine -20 26
+	engine 21 23
+	plural "Sagittarius-class Stealth Surveyors"
+
+ship "Bounder"
+	"display name" "Kakov-class Raider"
+	engine -5 33
+	engine 5 33
+	plural "Kakov-class Raiders"
+
+ship "Boxwing"
+	"display name" "Moclan Kivala-class Escort"
+	engine 11 8
+	engine -12 7
+	engine 7 11
+	engine -7 11
+	plural "Moclan Kivala-class Escorts"
+
+ship "Bulk Freighter"
+	"display name" "Olympus-class Heavy Cruiser"
+	# The heavy cruiser line uses the Union cruiser hull: same sprite, same
+	# nacelles. (It previously inherited the stock bulk freighter sprite, which
+	# read as a Krill hull at this size.)
+	sprite "ship/cruiser"
+	thumbnail "thumbnail/cruiser"
+	engine -13 77 0.95
+	engine 14 78 0.95
+	engine -27 74 0.75
+	engine 29 74 0.75
+	plural "Olympus-class Heavy Cruisers"
+
+ship "Bulwark"
+	"display name" "Moclan Dreadnought (Bulwark)"
+	engine 16 71
+	engine -16 72
+	plural "Moclan Bulwark Dreadnoughts"
+
+ship "Carrier"
+	"display name" "Spruance-class Carrier"
+	engine -43 78
+	engine 42 78
+	plural "Spruance-class Carriers"
+
+ship "Class C Freighter"
+	"display name" "Krill Yakar-class Freighter"
+	engine -4 87
+	engine 9 86
+	plural "Krill Yakar-class Freighters"
+
+ship "Clipper"
+	"display name" "Union Clipper (Olympus)"
+	engine -22 48
+	engine 22 48
+	plural "Union Clippers"
+
+ship "Combat Drone"
+	"display name" "Kaylon Surveillance Construct"
+	engine -4 18 0.9
+	engine 4 17 0.9
+	plural "Kaylon Surveillance Constructs"
+
+ship "Container Transport"
+	"display name" "Union Heavy Freighter (Container)"
+	engine -25 96
+	engine 6 83
+	plural "Union Heavy Freighters (Container)"
+
+ship "Corvette"
+	"display name" "Leviathan-class Corvette"
+	engine -5 59
+	engine 4 58
+	plural "Leviathan-class Corvettes"
+
+ship "Cruiser"
+	"display name" "Leviathan-class Cruiser"
+	engine -13 77 0.95
+	engine 14 78 0.95
+	engine -27 74 0.75
+	engine 29 74 0.75
+	plural "Leviathan-class Cruisers"
+
+ship "Cutthroat"
+	"display name" "Krill Yakar-class Cutthroat"
+	engine -8 24
+	engine 8 24
+	engine -7 27 .7
+	engine 6 31 .7
+	plural "Krill Yakar-class Cutthroats"
+
+ship "Dagger"
+	"display name" "Leviathan-class Interceptor"
+	engine -4 38
+	engine 4 35
+	plural "Leviathan-class Interceptors"
+
+ship "Dreadnought"
+	"display name" "Moclan Kivala-class Dreadnought"
+	engine 0 73
+	engine 8 72
+	plural "Moclan Kivala-class Dreadnoughts"
+
+ship "Dropship"
+	"display name" "Union Dropship (Assault)"
+	engine 6 13
+	engine -7 13
+	plural "Union Assault Dropships"
+
+ship "Enforcer"
+	"display name" "Leviathan-class Enforcer"
+	engine 0 33
+	plural "Leviathan-class Enforcers"
+
+ship "Falcon"
+	"display name" "Sagittarius-class Scout"
+	engine -8 77
+	engine 8 78
+	plural "Sagittarius-class Scouts"
+
+ship "Finch"
+	"display name" "Union Light Courier"
+	engine -3 39
+	engine 2 40
+	plural "Union Light Couriers"
+
+ship "Firebird"
+	"display name" "Spruance-class Carrier (Firebird)"
+	engine -16 73
+	engine 16 73
+	plural "Spruance-class Firebirds"
+
+ship "Flivver"
+	"display name" "Union Flivver (Runabout)"
+	engine -7 13
+	engine 6 13
+	plural "Union Flivvers"
+
+ship "Freighter"
+	"display name" "Leviathan-class Freighter"
+	engine -4 51
+	engine 4 53
+	plural "Leviathan-class Freighters"
+
+ship "Frigate"
+	"display name" "Leviathan-class Frigate"
+	engine -13 85
+	engine 13 85
+	plural "Leviathan-class Frigates"
+
+ship "Fury"
+	"display name" "Kaylon Construct (Heavy)"
+	engine -6 27 0.8
+	engine 5 28 0.8
+	engine -9 22 0.6
+	engine 9 25 0.6
+	plural "Kaylon Heavy Constructs"
+
+ship "Gunboat"
+	"display name" "Leviathan-class Gunboat"
+	engine -6 43 0.7
+	engine 6 38 0.7
+	plural "Leviathan-class Gunboats"
+
+ship "Hauler"
+	"display name" "Union Transport (Hauler)"
+	engine -18 59
+	engine 16 60
+	plural "Union Haulers"
+
+ship "Hauler II"
+	"display name" "Union Heavy Transport (Hauler II)"
+	engine -29 72
+	engine 28 73
+	plural "Union Heavy Haulers"
+
+ship "Hauler III"
+	"display name" "Union Super Transport (Hauler III)"
+	engine -18 93
+	engine 18 93
+	plural "Union Super Haulers"
+
+ship "Hawk"
+	"display name" "Sagittarius-class Interceptor"
+	engine -12 25
+	engine 12 24
+	plural "Sagittarius-class Interceptors"
+
+ship "Headhunter"
+	"display name" "Krill Yakar-class Hunter"
+	engine -7 23
+	engine 7 25
+	plural "Krill Yakar-class Hunters"
+
+ship "Heavy Shuttle"
+	"display name" "Union Heavy Shuttle"
+	engine -3 27
+	engine 3 29
+	plural "Union Heavy Shuttles"
+
+ship "Hogshead"
+	"display name" "Union Tanker (Hogshead)"
+	engine 17 62
+	engine -17 61
+	plural "Union Hogshead Tankers"
+
+ship "Jackal"
+	"display name" "Leviathan-class Raider"
+	engine -5 21
+	engine 5 21
+	plural "Leviathan-class Raiders"
+
+ship "Lance"
+	"display name" "Leviathan-class Lancer"
+	engine -6 14
+	engine 8 14
+	plural "Leviathan-class Lancers"
+
+ship "Leviathan"
+	"display name" "Calivon Zoo Tender (Leviathan)"
+	engine -17 58
+	engine 17 59
+	plural "Calivon Zoo Tenders"
+
+ship "Mammoth"
+	"display name" "Calivon Holographic Ark (Mammoth)"
+	engine 8 81 0.8
+	engine -9 83 0.8
+	engine -17 80 0.8
+	engine 17 78 0.8
+	engine -21 73 0.6
+	engine 20 71 0.6
+	plural "Calivon Holographic Arks"
+
+ship "Manta"
+	"display name" "Calivon Zoo Skiff (Manta)"
+	engine -17 33
+	engine 16 35
+	plural "Calivon Zoo Skiffs"
+
+ship "Modified Argosy"
+	"display name" "Modified Union Transport (Argosy)"
+	engine -3 28 0.6
+	engine 0 29 0.8
+	engine 1 29 0.8
+	engine 3 28 0.6
+	plural "Modified Union Transports"
+
+ship "Monitor"
+	"display name" "Moclan Monitor (Defense)"
+	engine -10 71
+	engine 10 67
+	plural "Moclan Monitors"
+
+ship "Mule"
+	"display name" "Union Tug (Mule)"
+	engine 5 63
+	engine -4 64
+	plural "Union Mules"
+
+ship "Nest"
+	"display name" "Kaylon Nest (Hive)"
+	engine -14 53
+	engine 15 53
+	plural "Kaylon Nests"
+
+ship "Nighthawk"
+	"display name" "Krill Nighthawk (Stealth)"
+	engine -14 28 .8
+	engine 12 31 .8
+	engine -12 37 .6
+	engine 11 37 .6
+	plural "Krill Nighthawks"
+
+ship "Osprey"
+	"display name" "Sagittarius-class Scout (Osprey)"
+	engine -21 38 .8
+	engine 21 38 .8
+	engine -8 53 .6
+	engine 8 54 .6
+	plural "Sagittarius-class Osprey Scouts"
+
+ship "Protector"
+	"display name" "Moclan Kivala-class Protector"
+	engine -6 73
+	engine 6 73
+	plural "Moclan Kivala-class Protectors"
+
+ship "Quicksilver"
+	"display name" "Leviathan-class Quicksilver"
+	engine -8 45
+	engine 8 45
+	plural "Leviathan-class Quicksilvers"
+
+ship "Rainmaker"
+	"display name" "Union Weather Control (Rainmaker)"
+	engine -6 36 0.4
+	engine 6 34 0.4
+	plural "Union Weather Control Ships"
+
+ship "Raven"
+	"display name" "Krill Yakar-class Raven"
+	engine -5 43
+	engine 5 43
+	plural "Krill Yakar-class Ravens"
+
+ship "Roost"
+	"display name" "Kaylon Roost (Carrier)"
+	engine -1 78
+	engine 1 77
+	plural "Kaylon Roost Carriers"
+
+ship "Saber"
+	"display name" "Leviathan-class Saber"
+	engine 0 54
+	plural "Leviathan-class Sabers"
+
+ship "Scout"
+	"display name" "Leviathan-class Scout"
+	engine -4 36
+	engine 3 36
+	plural "Leviathan-class Scouts"
+
+ship "Scrapper"
+	"display name" "Union Salvage (Scrapper)"
+	engine -3 17
+	engine 3 18
+	plural "Union Scrappers"
+
+ship "Shuttle"
+	"display name" "Union Shuttle (Standard)"
+	engine -3 25
+	engine 3 23
+	plural "Union Shuttles"
+
+ship "Skein"
+	"display name" "Kaylon Skein (Collector)"
+	engine -12 52
+	engine 11 54
+	plural "Kaylon Skein Collectors"
+
+ship "Sparrow"
+	"display name" "Leviathan-class Courier"
+	engine -3 39
+	engine 2 38
+	plural "Leviathan-class Couriers"
+
+ship "Splinter"
+	"display name" "Kaylon Splinter (Drone)"
+	engine -5 58
+	engine 4 56
+	plural "Kaylon Splinter Drones"
+
+ship "Star Barge"
+	"display name" "Union Star Barge (Olympus)"
+	engine -5 33
+	engine 5 32
+	plural "Union Star Barges"
+
+ship "Star Queen"
+	"display name" "Union Star Queen (Flagship)"
+	engine -6 55
+	engine 4 56
+	plural "Union Star Queens"
+
+ship "Sunder"
+	"display name" "Moclan Sunder (Siege)"
+	engine -6 34
+	engine 6 40
+	plural "Moclan Sunder Siege Ships"
+
+ship "Surveillance Drone"
+	"display name" "Kaylon Surveillance Drone (Micro)"
+	engine -2 49
+	engine 1 49
+	plural "Kaylon Surveillance Micro-Drones"
+
+ship "Valkyrie"
+	"display name" "Moclan Valkyrie (Heavy Fighter)"
+	engine 7 56
+	engine -8 55
+	plural "Moclan Valkyrie Heavy Fighters"
+
+ship "Vanguard"
+	"display name" "Leviathan-class Vanguard"
+	engine -8 82
+	engine 8 79
+	plural "Leviathan-class Vanguards"
+
+ship "Wasp"
+	"display name" "Leviathan-class Wasp"
+	engine -3 37
+	engine 3 36
+	plural "Leviathan-class Wasps"
+
+ship "Aphid"
+	"display name" "Retepsian Skirmisher (Aphid)"
+	engine -4 25
+	engine -3 22
+	plural "Retepsian Aphid Skirmishers"
+
+ship "Centipede"
+	"display name" "Retepsian Harvester (Centipede)"
+	engine -8 91
+	engine 7 90
+	plural "Retepsian Centipede Harvesters"
+
+ship "Grasshopper"
+	"display name" "Retepsian Lifter (Grasshopper)"
+	engine 0 81
+	plural "Retepsian Grasshopper Lifters"
+
+# --- Orville custom ship sprites (37 customs: 24 texture replacements + 13 variants) ---
+# Previous model saved several customs to dead filenames (underscore vs space,
+# bulwark vs pirate bulwark) and to unreferenced names (destroyer/schooner/frigate_2).
+# The variants below wire those files so they actually render in-game.
+# Base ship attributes are inherited; only sprite/thumbnail/display change.
+
+ship "Frigate" "Frigate (Union 1)"
+	sprite "ship/frigate_1"
+	thumbnail "thumbnail/frigate_1"
+	"display name" "Leviathan-class Frigate (Union 1)"
+	plural "Leviathan-class Frigates (Union 1)"
+	engine -13 91
+	engine 13 91
+
+ship "Frigate" "Frigate (Union 2)"
+	sprite "ship/frigate_2"
+	thumbnail "thumbnail/frigate_2"
+	"display name" "Leviathan-class Frigate (Union 2)"
+	plural "Leviathan-class Frigates (Union 2)"
+	engine -13 71
+	engine 13 69
+
+ship "Frigate" "Frigate (Union 3)"
+	sprite "ship/frigate_3"
+	thumbnail "thumbnail/frigate_3"
+	"display name" "Leviathan-class Frigate (Union 3)"
+	plural "Leviathan-class Frigates (Union 3)"
+	engine -26 98
+	engine 13 59
+
+ship "Cruiser" "Cruiser (Xelayan Destroyer)"
+	sprite "ship/destroyer"
+	thumbnail "thumbnail/destroyer"
+	"display name" "Xelayan Destroyer (T'Kek)"
+	plural "Xelayan T'Kek Destroyers"
+	engine -13 85
+	engine 14 87
+	engine -22 87
+	engine 23 85
+
+ship "Frigate" "Frigate (Xelayan Schooner)"
+	sprite "ship/schooner"
+	thumbnail "thumbnail/schooner"
+	"display name" "Xelayan Schooner (Vorak)"
+	plural "Xelayan Vorak Schooners"
+	engine -10 48
+	engine 9 47
+
+ship "Frigate" "Frigate (Union Schooner)"
+	sprite "ship/schooner_union"
+	thumbnail "thumbnail/schooner_union"
+	"display name" "Leviathan-class Schooner (Union)"
+	plural "Leviathan-class Union Schooners"
+	engine -9 34
+	engine 9 33
+
+ship "Corvette" "Corvette (Calivon)"
+	sprite "ship/calivon_corvette"
+	thumbnail "thumbnail/calivon_corvette"
+	"display name" "Calivon Corvette (Zoo)"
+	plural "Calivon Zoo Corvettes"
+	engine -6 46
+	engine 6 46
+
+ship "Cruiser" "Cruiser (Calivon Destroyer)"
+	sprite "ship/calivon_destroyer"
+	thumbnail "thumbnail/calivon_destroyer"
+	"display name" "Calivon Destroyer (Zoo)"
+	plural "Calivon Zoo Destroyers"
+	engine -14 30
+	engine 14 29
+	engine -22 23
+	engine 20 24
+
+ship "Freighter" "Freighter (Calivon)"
+	sprite "ship/calivon_freighter"
+	thumbnail "thumbnail/calivon_freighter"
+	"display name" "Calivon Freighter (Zoo)"
+	plural "Calivon Zoo Freighters"
+	engine -3 44
+	engine 2 42
+
+ship "Frigate" "Frigate (Calivon)"
+	sprite "ship/calivon_frigate"
+	thumbnail "thumbnail/calivon_frigate"
+	"display name" "Calivon Frigate (Zoo)"
+	plural "Calivon Zoo Frigates"
+	engine -9 21
+	engine 8 22
+
+ship "Shuttle" "Shuttle (Krill)"
+	sprite "ship/krill_shuttle"
+	thumbnail "thumbnail/krill_shuttle"
+	"display name" "Krill Shuttle (Yakar)"
+	plural "Krill Yakar Shuttles"
+	engine -3 25
+	engine 3 25
+
+ship "Corvette" "Corvette (Xelayan)"
+	sprite "ship/xelayan_corvette"
+	thumbnail "thumbnail/xelayan_corvette"
+	"display name" "Xelayan Corvette (Vorak)"
+	plural "Xelayan Vorak Corvettes"
+	engine -5 66
+	engine 4 72
+
+ship "Shuttle" "Shuttle (Xelayan)"
+	sprite "ship/xelayan_shuttle"
+	thumbnail "thumbnail/xelayan_shuttle"
+	"display name" "Xelayan Shuttle (Vorak)"
+	plural "Xelayan Vorak Shuttles"
+	engine -3 52
+	engine 3 54

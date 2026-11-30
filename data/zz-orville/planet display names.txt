@@ -1,0 +1,88 @@
+# Stock planet and wormhole keys whose fallback names would leak into the UI.
+# Keep keys unchanged for object placement, events, and mission references.
+# These Orville-facing display names do not change internal IDs.
+
+planet "Mereti Station"
+	"display name" "Kelalen Station"
+
+planet "Pelubta Station"
+	"display name" "Miralen Station"
+
+planet "Sapira Mereti"
+	"display name" "Terava"
+
+planet "Sestor Ikfar"
+	"display name" "Orellan"
+
+planet "Beyond Patir North Entrance"
+	"display name" "Northern Passage Entry"
+
+planet "Beyond Patir North Exit"
+	"display name" "Northern Passage Exit"
+
+planet "Chanai Structure"
+	"display name" "Unidentified Structure"
+
+planet "Scar's Hideout"
+	"display name" "Unregistered Raider Anchorage"
+	description `This hollowed asteroid serves as an anchorage for unregistered raiders operating along remote northern routes. Their patrols have recently reached the nearby wormhole, putting more traffic at risk.`
+	spaceport `A single blast door opens into a broad hangar excavated through the asteroid's core.`
+
+planet "The Eye"
+	"display name" "Wormhole Nexus"
+
+# Wormhole planets delegate their on-screen name to the Wormhole object.
+# Mirror each existing Orville planet alias here; keep all internal keys intact.
+wormhole "Beyond Patir North Entrance"
+	"display name" "Northern Passage Entry"
+
+wormhole "Beyond Patir North Exit"
+	"display name" "Northern Passage Exit"
+
+wormhole "Ember Gegno"
+	"display name" "Lawa"
+
+wormhole "Ember Graveyard"
+	"display name" "Jebus"
+
+wormhole "Ember Reaches"
+	"display name" "Lhat"
+
+wormhole "Ember Threshold"
+	"display name" "Vilmora"
+
+wormhole "Ember Twilight"
+	"display name" "Lesi"
+
+wormhole "Ember Wormhole"
+	"display name" "Beldon"
+
+wormhole "Graveyard Wormhole (Stable)"
+	"display name" "Kylis"
+
+wormhole "Graveyard Wormhole (Unstable)"
+	"display name" "Avinlon"
+
+wormhole "Pug Wormhole"
+	"display name" "Lenn"
+
+wormhole "Remnant Wormhole"
+	"display name" "Eneg"
+
+wormhole "Successor Wormhole"
+	"display name" "Lham"
+
+wormhole "The Eye"
+	"display name" "Wormhole Nexus"
+
+wormhole "Wormhole Alpha"
+	"display name" "Lerik"
+
+wormhole "Wormhole Barren Alpha"
+	"display name" "Cheleb"
+
+wormhole "Wormhole Barren Beta"
+	"display name" "Lega"
+
+wormhole "Wormhole Link"
+	"display name" "Kusal"

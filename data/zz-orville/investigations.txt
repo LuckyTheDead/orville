@@ -1,0 +1,254 @@
+# Investigation commissions -- Phase 3
+#
+# Four distinct investigation types, all built from mechanics the engine already
+# has (see Mission::Load for `waypoint` / `stopover`, NPC::Load for the
+# `scan cargo` / `scan outfits` / `board` / `save` objectives, and
+# Mission::Do for the evidence counter):
+#
+#   1. Union Survey Derelict  - multi-target cargo scan in deep space
+#   2. Union Survey Anomaly   - outfit scan of a non-hostile anomaly; destroying
+#                               it fails the commission and sets a different
+#                               outcome condition
+#   3. Union Survey Field     - planetary landings collect samples; the lab at
+#                               Union Point analyses them
+#   4. Union Survey Wreck     - a derelict warship that must be boarded
+#
+# Evidence gathered by scanning a mission target is counted in the ordinary
+# player condition "<mission key>: evidence" (Mission::Do). It persists in the
+# save and gates `to complete`. Completing a survey sets a permanent
+# "discovery: <key>" condition, which gates requisition entries, the follow-up
+# commission at the end of this file, and the news string.
+
+mission "Union Survey Derelict"
+	landing
+	non-blocking
+	name "Survey: The Derelict Drift"
+	description "A Union survey buoy off Retepsia has flagged a cluster of derelicts tumbling in deep space. Sweep every hulk with the long-range scanner and bring the readings home to Union Point."
+	source
+		government "Republic"
+		attributes "spaceport"
+	waypoint
+		system "Retepsia"
+	destination
+		planet "Union Point"
+	to offer
+		has "orville arc: ch4"
+		not "discovery: derelict drift"
+	on offer
+		conversation
+			`The briefing officer at Union Point slides a buoy trace across the desk. "Three hulks, no transponders, no drive signatures. They have been out there long enough that something may have moved in with them."`
+			`Kelly Grayson: "So we fly out, sweep them, and come home. That is a survey, Captain. That is what she is for."`
+			choice
+				`"Three hulls, three sweeps. Understood."`
+					accept
+				`"What if something is still alive out there?"`
+					goto alive
+			label alive
+			`The officer does not look up. "Then you will log that too, Captain. The buoy only records what it can reach."`
+				accept
+	npc scan cargo
+		government "Independent"
+		personality derelict
+		system "Retepsia"
+		dialog `The first hulk is a pre-Union freighter, drive cold, hatches blown. The scanner has to do the talking.`
+		fleet "Derelict Northern"
+	npc scan cargo
+		government "Independent"
+		personality derelict
+		system "Retepsia"
+		dialog `The second hulk still carries its manifest. Whatever killed the crew did not bother to plunder it.`
+		fleet "Derelict Core"
+	npc scan cargo
+		government "Independent"
+		personality derelict
+		system "Retepsia"
+		dialog `The third hulk is sectioned cleanly, almost deliberately. Log it before you wonder about it.`
+		fleet "Derelict Southern"
+	on visit
+		dialog `The survey officer reviews your scans. "Three hulls, three clean returns," she says. "The second one bothers me. Anyone who killed that crew had time to strip her, and did not."`
+	to complete
+		"Union Survey Derelict: evidence" >= 3
+	on complete
+		set "discovery: derelict drift"
+		"union allocation" += 25
+		"reputation: Republic" += 10
+		outfit "Outfit Scanner"
+		log "Surveyed the Retepsia derelict drift. Three hulks swept and logged: a pre-Union freighter, a manifest carrier with no plunder, and one hull sectioned cleanly. Union Command has the readings."
+
+mission "Union Survey Anomaly"
+	landing
+	non-blocking
+	name "Survey: The Kaylon Anomaly"
+	description "Long-range instruments pick up a coherent signal out past Kaylon that no one can classify. Approach, observe, and do not give it a reason to object."
+	source
+		government "Republic"
+		attributes "spaceport"
+	waypoint
+		system "Kaylon"
+	destination
+		planet "Union Point"
+	to offer
+		has "orville arc: ch6"
+		not "discovery: kaylon anomaly"
+	on offer
+		conversation
+			branch anomaly_burned_echo anomaly_ok_path
+				has "orville: anomaly burned"
+			label anomaly_ok_path
+			`Isaac stands at the science station for a long moment before he speaks. "The signal is not a transmission. It is a process. I do not have a category for it."`
+			goto anomaly_brief
+			label anomaly_burned_echo
+			`Isaac, before you speak: "The last anomaly was destroyed before it could be read, Captain. I have not been able to classify that either. I would prefer not to add a second."`
+			label anomaly_brief
+			`Kelly: "Then we go and look. Carefully."`
+			choice
+				`"We observe. We do not provoke."`
+					accept
+				`"If it is a weapon, I want it dead first."`
+					goto provoke
+			label provoke
+			`Isaac turns. "Then you will have a dead anomaly and no data, Captain. The Union sent a survey vessel. Send it home as one."`
+				accept
+	npc save scan outfits
+		government "Independent"
+		personality uninterested
+		system "Kaylon"
+		dialog `It does not maneuver, does not hail, and does not return fire. It simply continues whatever it is doing. Scan it.`
+		fleet "Small Aberrant"
+	on visit
+		dialog `Isaac reviews the scan data. "The anomaly is a process, not a transmission," he says. "It does not answer hails because it is not listening. I would like one more pass before we leave."`
+	to complete
+		"Union Survey Anomaly: evidence" >= 1
+	on complete
+		set "discovery: kaylon anomaly"
+		"union allocation" += 25
+		"reputation: Republic" += 10
+		outfit "Tactical Scanner"
+		log "Observed the Kaylon anomaly and completed a full outfit scan without provoking it. The signal is a process, not a transmission; Isaac has asked for the raw data twice."
+	on fail
+		set "orville: anomaly burned"
+		log "The Kaylon anomaly was destroyed before it could be scanned. Whatever it was doing out there, the Union will have to learn it from the debris."
+
+mission "Union Survey Field"
+	landing
+	non-blocking
+	name "Survey: The Ekos Rift"
+	description "Two frontier worlds show the same impossible mineral signature. Land on both, take the readings, and bring them back to the Union Point lab to be analysed."
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		planet "Union Point"
+	to offer
+		has "orville arc: ch8"
+		not "discovery: ekos rift"
+	on offer
+		conversation
+			`Dr. Finn spreads two assay reports side by side. "Same signature, two worlds, four hundred light years apart. Either the survey was wrong twice, or something moved it."`
+			`Gordon: "Or someone did."`
+			choice
+				`"Two landings, two samples. Let's be quick about it."`
+					accept
+				`"Four hundred light years is a long walk for a rock."`
+					goto long
+			label long
+			`Claire shrugs. "That is why they built a ship, Captain."`
+				accept
+	on land "Ekos Prime"
+		set "Union Survey Field: sample a"
+		dialog `The rift cuts the northern plain open. The assay rig takes its reading and the rock sings at a frequency the manual does not list.`
+	on land "Gothar"
+		set "Union Survey Field: sample b"
+		dialog `Gothar's signature is identical, down to the decimal the manual says is noise. Whatever this is, it is not local.`
+	on land "Union Point"
+		set "Union Survey Field: analysed"
+		dialog `The Union Point lab runs both samples against each other and then runs them again. The technician looks up slowly. "They are the same specimen, Captain. The same one."`
+	on visit
+		dialog `The lab technician compares your samples. "Identical specimen, four hundred light years apart," she says. "I ran it twice. The second run was to make sure I was not the problem."`
+	to complete
+		"Union Survey Field: sample a" >= 1
+		"Union Survey Field: sample b" >= 1
+		"Union Survey Field: analysed" >= 1
+	on complete
+		set "discovery: ekos rift"
+		"union allocation" += 30
+		"reputation: Republic" += 10
+		outfit "Ramscoop"
+		log "Field survey of the Ekos rift: identical mineral signatures on Ekos Prime and Gothar, confirmed as the same specimen by the Union Point lab. The survey was not wrong twice."
+
+mission "Union Survey Wreck"
+	landing
+	non-blocking
+	name "Survey: The Sanctuary Wreck"
+	description "A warship went down in the Sanctuary system before the Moclus expulsion and never came home. Board her, recover the recorder, and bring it back."
+	source
+		government "Republic"
+		attributes "spaceport"
+	waypoint
+		system "Sanctuary"
+	destination
+		planet "Union Point"
+	to offer
+		has "orville arc: ch10"
+		not "discovery: sanctuary wreck"
+	on offer
+		conversation
+			`Talla Keyali's request is formal and short. "A Moclan warship was lost in the Sanctuary system. Moclus will not ask for her back. The Union will not ask for her at all. Someone should."`
+			choice
+				`"We'll bring her home, in pieces if we have to."`
+					accept
+				`"Is she booby-trapped?"`
+					goto trap
+			label trap
+			`"Everything is booby-trapped," Talla says. "That is why they are sending a survey vessel rather than a salvage crew."`
+				accept
+	npc board
+		government "Moclan"
+		personality derelict
+		system "Sanctuary"
+		dialog `She is down to zero hull and holding formation with the debris. The recorder is still in its cradle. Board and take it.`
+		fleet "Small Moclan"
+	on visit
+		dialog `The boarding team reviews the recorder. "Moclan wasabi-cactus-glass diet logged in the mess," the officer says. "Ja'loja cycle marked. They were not running when the ship went down. The recorder says they held formation to the end."`
+	to complete
+		"Union Survey Wreck: evidence" >= 1
+	on complete
+		set "discovery: sanctuary wreck"
+		"union allocation" += 30
+		"reputation: Republic" += 10
+		outfit "Fuel Pod"
+		log "Boarded the Sanctuary wreck and recovered the flight recorder. The warship went down fighting, not running; the recorder says so in Moclan."
+
+# Follow-up commission: only offered once a survey has actually been completed.
+mission "Union Survey Debrief"
+	landing
+	non-blocking
+	name "Debrief: The Survey Office"
+	description "Union Command has read the survey reports. There is one more question, and it wants it answered by the captain who flew them."
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		planet "Union Point"
+	to offer
+		has "discovery: derelict drift"
+		has "discovery: kaylon anomaly"
+		has "discovery: ekos rift"
+		has "discovery: sanctuary wreck"
+		not "union survey: debriefed"
+	on offer
+		conversation
+			`The Survey Office is a small room with a large table. Every reading you brought home is laid out on it, and someone has arranged them in an order.`
+			`Admiral Halsey: "Four reports. Four answers that do not fit together. Command wants a fifth trip, Captain -- and it wants you to make it."`
+			choice
+				`"Then I'll need a ship that can take the reading."`
+					accept
+				`"With respect, Admiral, I have work of my own."`
+					decline
+	on visit
+		dialog `Admiral Halsey reviews the compiled reports. "Derelict drift, Kaylon anomaly, Ekos rift, Sanctuary wreck," he says. "Four reports with nothing in common but your name on them. Command would like to know how you kept that habit."`
+	on complete
+		set "union survey: debriefed"
+		"union allocation" += 50
+		"reputation: Republic" += 15
+		log "Debriefed the Survey Office on the derelict drift, the Kaylon anomaly and the Ekos rift. Union Command has opened a fifth commission."

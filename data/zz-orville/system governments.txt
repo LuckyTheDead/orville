@@ -1,0 +1,126 @@
+# Union core-space corrections.
+#
+# These thirty systems carry the stock "Syndicate" government, which the
+# conversion labelled "Unregistered Syndicate" -- a raider name on worlds
+# that are, in this setting, Union core space. Their fleets keep their own
+# raider governments; the systems themselves are Union.
+
+system "Acamar"
+	"display name" "Pelane"
+	government "Republic"
+
+system "Achernar"
+	"display name" "Heseth"
+	government "Republic"
+
+system "Al Dhanab"
+	"display name" "Aerar"
+	government "Republic"
+
+system "Alderamin"
+	"display name" "Zehath"
+	government "Republic"
+
+system "Algol"
+	"display name" "Jasath"
+	government "Republic"
+
+system "Alnair"
+	"display name" "Briane"
+	government "Republic"
+
+system "Alpha Hydri"
+	"display name" "Rinora"
+	government "Republic"
+
+system "Alpheratz"
+	"display name" "Gorald"
+	government "Republic"
+
+system "Ankaa"
+	"display name" "Joror"
+	government "Republic"
+
+system "Bellatrix"
+	"display name" "Hesis"
+	government "Republic"
+
+system "Caph"
+	"display name" "Sarek"
+	government "Republic"
+
+system "Delta Capricorni"
+	"display name" "Dorik"
+	government "Republic"
+
+system "Diphda"
+	"display name" "Briora"
+	government "Republic"
+
+system "Fomalhaut"
+	"display name" "Dorea"
+	government "Republic"
+
+system "Gamma Cassiopeiae"
+	"display name" "Veyora"
+	government "Republic"
+
+system "Hamal"
+	"display name" "Selolan"
+	government "Republic"
+
+system "Kugel"
+	"display name" "Goreth"
+	government "Republic"
+
+system "Markab"
+	"display name" "Delesh"
+	government "Republic"
+
+system "Matar"
+	"display name" "Torande"
+	government "Republic"
+
+system "Menkar"
+	"display name" "Kaelal"
+	government "Republic"
+
+system "Mirach"
+	"display name" "Darnax"
+	government "Republic"
+
+system "Mirfak"
+	"display name" "Lorea"
+	government "Republic"
+
+system "Moktar"
+	"display name" "Wesande"
+	government "Republic"
+
+system "Persian"
+	"display name" "Tovuri"
+	government "Republic"
+
+system "Polaris"
+	"display name" "Veleon"
+	government "Republic"
+
+system "Ruchbah"
+	"display name" "Kesira"
+	government "Republic"
+
+system "Scheat"
+	"display name" "Rhoeth"
+	government "Republic"
+
+system "Schedar"
+	"display name" "Ireyra"
+	government "Republic"
+
+system "Sheratan"
+	"display name" "Torun"
+	government "Republic"
+
+system "Zaurak"
+	"display name" "Wesun"
+	government "Republic"

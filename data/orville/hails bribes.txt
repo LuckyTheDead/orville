@@ -1,0 +1,333 @@
+# Copyright (c) 2026 by The Orville conversion project
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Expanded ship-to-ship communication: bribe hails and disabled-ship hails.
+#
+# These wire up the four hail channels that hails.txt leaves unused, so that a
+# faction still speaks in character when you try to buy it off or when you have
+# already knocked its systems out. Semantics verified in Government.cpp:207-234
+# and 505-521.
+#
+# Rejection-only (no acceptance phrase) is the stock idiom for "this faction
+# cannot be bribed" -- data/governments.txt:2159 does exactly that for the
+# Republic. The Union, the Krill, the Calivon and the Kaylon are all modelled
+# that way, for very different reasons.
+
+
+# ---- PLANETARY UNION ------------------------------------------------------
+# Post-scarcity, Council model: the Union has no prisons and takes no bribes.
+# A bribe is not wicked, it is simply not something a Union officer is
+# permitted to do. Misconduct is referred to the Union Council for
+# rehabilitation, not to a fine, a citation, or a cell.
+
+phrase "union ship bribe rejection"
+	word
+		"I'm"
+		"We're"
+		"That would be"
+	word
+		" afraid "
+	word
+		"the Union does not take bribes."
+		"we are not authorized to accept that."
+		"referring this to the Union Council for rehabilitation."
+		"going to have to ask you to withdraw that."
+	word
+		" "
+	word
+		"Stand by for a Council rehabilitation referral."
+		"Consider yourself referred to the Union Council."
+		"My commander will hear about this, and so will a rehabilitation counselor."
+		"Now state your business properly."
+
+phrase "union planet bribe rejection"
+	word
+		"The"
+		"This"
+	word
+		"port authority"
+		"Union harbormaster"
+		"dock office"
+	word
+		"does not"
+		"is expressly forbidden from"
+		"has no provision for"
+	word
+		"accept gratuities."
+		"transacting outside the requisition ledger."
+		"taking payments that aren't logged."
+	word
+		" Your"
+		" The"
+	word
+		"offer has been noted for the Council record."
+		"attempt has been noted for a rehabilitation review."
+		"solicitation has been referred to the Union Council for rehabilitation."
+
+phrase "friendly moclan disabled"
+	word
+		"We are"
+		"A Moclan ship is"
+		"The Moclus's"
+	word
+		" not"
+		""
+		" never"
+	word
+		" defeated."
+		" beaten."
+		" finished."
+	word
+		" Only"
+		" Our systems are"
+		"This is"
+	word
+		" damaged."
+		" temporarily silent."
+		"a setback."
+	word
+		" Fire"
+		" man"
+		" Return"
+	word
+		" at will."
+		" the turrets manually."
+		" the compliment."
+
+phrase "hostile moclan disabled"
+	word
+		"You have"
+		"Clever."
+		"Luck."
+	word
+		" crippled us."
+		" earned one kill."
+		" disabled our drive."
+	word
+		" Do not"
+		" Never"
+		" You will not"
+	word
+		" expect surrender."
+		" expect mercy."
+		" be forgiven for this."
+	word
+		" The Moclus"
+		" My"
+		" Your"
+	word
+		"will hear of this."
+		"people will remember your ship's marks."
+		"name is now on a list."
+
+
+# ---- KRILL THEOCRACY -----------------------------------------------------
+# The crusade does not have a price. Rejection is not refusal so much as
+# offense that you assumed it did. (Acceptance phrase deliberately omitted:
+# the Krill cannot be bribed at all.)
+
+phrase "friendly calivon disabled"
+	word
+		"We are"
+		"Curiosity."
+		"Our"
+	word
+		" disabled."
+		" you managed it."
+		"vessel is"
+	word
+		" This is"
+		" We find this"
+		" Noting"
+	word
+		" new to us."
+		"instructive."
+		" the anomaly."
+	word
+		" Observe"
+		" Watch"
+		"You may"
+	word
+		" how a superior species drifts."
+		" and imitate, if you can."
+		" begin your inspection."
+
+phrase "hostile calivon disabled"
+	word
+		"So."
+		"Interesting."
+		"We"
+	word
+		" You have our attention."
+		" This changes nothing."
+		"concede the moment."
+	word
+		" The"
+		"We will"
+		"Our"
+	word
+		"accord still stands."
+		"remember this."
+		"judgment is"
+	word
+		" You are"
+		"Your species is"
+		"Still, you are"
+	word
+		" noted as unusual."
+		"approved for continued existence."
+		"permitted to continue."
+
+
+# ---- KAYLON -------------------------------------------------------------
+# Literal, terse, and reporting status as pure data. They cannot be bribed
+# because they do not value what you are holding out.
+
+phrase "friendly kaylon disabled"
+	word
+		"Status:"
+		"Report."
+		"Advisory."
+	word
+		" propulsion"
+		" main bus"
+		" drive"
+	word
+		" offline."
+		" compromised."
+		" non-functional."
+	word
+		" Damage"
+		"Crew"
+		"Organic"
+	word
+		" assessment: severe."
+		" complement unaffected."
+		" casualties"
+	word
+		" Repair"
+		"We are"
+		"Probability of"
+	word
+		" not contemplated."
+		" stationary."
+		" survival: low."
+	word
+		" You may"
+		"Irrelevant."
+		"Proceed"
+	word
+		" finish this."
+		" leave."
+		" as you wish."
+
+phrase "hostile kaylon disabled"
+	word
+		"Disabled."
+		"Correct."
+		"Damage"
+	word
+		" We"
+		"This unit"
+		" Systems"
+	word
+		" acknowledge the state change."
+		" continues operating."
+		" are degraded."
+	word
+		" This"
+		" Your"
+		"Organic"
+	word
+		" does not constitute defeat."
+		" advantage is temporary."
+		" triumph is"
+	word
+		" Recalculating."
+		"We will adapt."
+		"Noted for"
+	word
+		" Next contact will"
+		" You will"
+		"Future"
+	word
+		" account for this."
+		" not repeat it."
+		" iterations will correct it."
+
+
+# ---- RETEPSIAN (former Wanderers) ----------------------------------------
+# Ascetic warriors who measure worth in discipline. Money offends them, but
+# a demonstration of strength earns their blessing.
+
+phrase "friendly raider disabled"
+	word
+		"Ah,"
+		"Not"
+		"Splash"
+		"Brilliant."
+	word
+		" cripes."
+		" again?"
+		" in the pan."
+	word
+		" Any"
+		"Don't"
+		"We're"
+	word
+		" chance in hell"
+		" leave us"
+		" drifting"
+	word
+		" you'd"
+		" here."
+		" now."
+	word
+		" spare"
+		" tow"
+		" Consider"
+	word
+		" us?"
+		" us and we square up."
+		" it a trade."
+
+phrase "hostile raider disabled"
+	word
+		"Fine."
+		"Good."
+		"All"
+	word
+		" Well played."
+		" You win this round."
+		" right then."
+	word
+		" But"
+		" We'll"
+		"Next"
+	word
+		" we meet,"
+		" remember"
+		" time"
+	word
+		" I'll"
+		" this."
+		" we're"
+	word
+		" not be so generous."
+		" bringing a bigger gun."
+		" armed."
+
+
+# ---- INDEPENDENT CONTRACTORS (bounty hunters) -------------------------
+# Freelancers with invoices. Utterly unbothered about which side pays them.
+

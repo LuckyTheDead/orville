@@ -1,0 +1,88 @@
+# Orville conversion -- reputation mechanics.
+#
+# The engine's reputation model is a bounded double per government, changed by
+# mission effects, by ShipEvents (kills, boarding, scanning), and by tribute
+# penalties. Stock Endless Sky leaves the bounds open and lets the player
+# farm reputation without limit; this file gives the Union a service ladder
+# that behaves like the show's Council: standing is earned slowly, capped by
+# rank, and it decays when you stop serving.
+#
+# LOAD ORDER: data/zz-orville/ sorts after every stock directory and after
+# data/orville/, so these blocks are the last word on Republic reputation.
+#
+# The ladder (data/orville/ranks.txt) runs 0-200:
+#   0-29   Ensign
+#   30-59  Lieutenant Junior Grade
+#   60-89  Lieutenant
+#   90-149 Lieutenant Commander
+#   150-199 Commander
+#   200    Captain
+#
+# Reputation is an integer in the engine's ConditionsStore (int64), so every
+# value here is a whole number. Fractional reputation silently truncates to 0
+# (round 19).
+
+government "Republic"
+	# Standing is bounded by the service ladder, not by how long you fly.
+	# Without a max, a patient player could farm the 1,200+ reputation the
+	# campaign makes earnable and hold a rank the Council never awarded.
+	reputation
+		min 0
+		max 200
+
+	# The Council does not buy its own captains. A bribe is not a mechanic
+	# the Union participates in, and the requisition economy has no credits
+	# to offer anyway.
+	bribe 0
+	fine 0
+
+government "Republic (Friendly)"
+	reputation
+		min 0
+		max 200
+	bribe 0
+	fine 0
+
+# The Krill Theocracy starts hostile to every Union hull ("unclean on sight")
+# and ends the war as a signatory of the Lak'vai pact. Its standing is bounded
+# on both sides so the arc reads as a thaw rather than a flip: you cannot be
+# loved by Avis, and you cannot fall so far that the pact becomes
+# unreachable.
+government "Krill"
+	reputation
+		min -100
+		max 100
+	bribe 0
+
+# Moclus is the Union's brawler ally and the campaign's sharpest internal
+# critic. Standing runs from open contempt to grudging respect, never to
+# devotion: Moclus does not have a warm setting.
+government "Moclan"
+	reputation
+		min -100
+		max 100
+	bribe 0
+
+# The Kaylon do not have reputation in the organic sense; the Primary computes
+# a variable's utility. The bounds are kept narrow and symmetric because the
+# Kaylon arc is a single decision (recommission or do not), not a relationship
+# you can grind.
+government "Kaylon"
+	reputation
+		min -50
+		max 50
+	bribe 0
+
+# Calivon space is closed by Council order. There is no standing to earn and
+# no bribe the stewards would accept; the only correct interaction is to leave.
+government "Calivon"
+	reputation
+		min -100
+		max 0
+	bribe 0
+
+government "Crildari"
+	reputation
+		min -100
+		max 100
+	bribe 0

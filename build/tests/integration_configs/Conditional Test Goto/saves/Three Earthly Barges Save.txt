@@ -1,0 +1,1254 @@
+pilot Bobbi Bughunter
+"original name" Bobbi Bughunter
+date 18 11 3013
+"system entry method" takeoff
+"previous planet" Earth
+system Sol
+planet Luna
+clearance
+playtime 0
+"travel destination" Ruin
+"flagship index" 0
+"map coloring" -6
+"map zoom" 0
+"reputation with"
+	Aberrant -1000
+	Alpha -1000
+	Author 1
+	Avgi 1
+	"Avgi (Consonance)" 1
+	"Avgi (Dissonance Angry)" 0
+	"Avgi (Dissonance)" 1
+	"Avgi (Twilight Guard)" 1
+	"Avgi (Wandering Fleet)" 0
+	"Bad Trip" -1000
+	Bounty 1
+	"Bounty (Disguised)" 1
+	"Bounty Hunter" 1
+	Builder 0
+	Bunrodea 1
+	"Bunrodea (Erabu)" 1
+	"Bunrodea (Guard)" -1
+	"Bunrodea (Megasa)" 1
+	Calivon 0
+	Coalition 1
+	Conlatio 0
+	Crildari 0
+	Deep -1000
+	"Deep Security" 1
+	Derelict 0
+	"Derelict (Boardable)" -1
+	Drak 1
+	"Drak (Hostile)" -1000
+	"Drak (Incipias)" 1
+	"Ember Waste" 1
+	"Escort (Betraying)" 10
+	"Free Worlds" 1
+	Gegno 0
+	"Gegno Scin" 0
+	"Gegno Scin (Combative)" -1
+	"Gegno Scin (Neutral)" 0
+	"Gegno Vi" 0
+	"Gegno Vi (Combative)" -1
+	"Gegno Vi (Duelist A)" 0
+	"Gegno Vi (Duelist B)" 0
+	"Gegno Vi (Neutral)" 0
+	Hai 0
+	"Hai (Unfettered Challenger)" -1000
+	"Hai (Unfettered Civilians)" 10
+	"Hai (Unfettered Wanderer Tribute)" 0
+	"Hai (Unfettered)" -1000
+	"Hai (Wormhole Access)" 0
+	"Hai Merchant" 0
+	"Hai Merchant (Human)" 0
+	"Hai Merchant (Sympathizers)" 0
+	Heliarch 1
+	"Heliarch Test Dummy" -1000
+	Hicemus 0
+	"High Houses (Unknown)" -999
+	"House Aqrabe" 0
+	"House Chydiyi" 0
+	"House Kaatrij" 0
+	"House Myurej" 0
+	"House Seineq" 0
+	"House Sioeora" 0
+	Incipias 0
+	"Incipias Civilian" 0
+	Independent 10
+	"Independent (Killable)" 10
+	"Indigenous Lifeform" 1
+	"Indigenous Lifeform (Acheron)" 1
+	"Indigenous Lifeform (Astral)" 1
+	"Indigenous Lifeform (Subsidurial)" 1
+	"Indigenous Lifeform (Tree Two)" 1
+	"Indigenous Lifeform (Tree)" 1
+	Ka'het -1
+	"Ka'het (Infighting)" -1
+	Ka'sei 1
+	"Ka'sei (12.2)" 10
+	"Ka'sei (Patir 18)" 1
+	Kaylon 0
+	"Kor Efret" 1
+	"Kor Mereti" -1000
+	"Kor Mereti (Hostile)" -1000
+	"Kor Sestor" -1000
+	Korath -10
+	"Korath (Civilian)" 1
+	"Korath Nanobots" -1000
+	Krill 0
+	Lunarium 1
+	"Lunarium (Hidden)" 1
+	"Magic Asteroid" 10
+	"Magic Asteroid (Disabled)" -0.01
+	"Magic Asteroid (Patir 12.2)" 10
+	Marauder 1
+	Merchant 10
+	"Merchant (Hostile)" -10
+	Militia 0
+	Moclan 0
+	"Navy (Oathkeeper)" 100
+	"Navy Intelligence" 0
+	Neutral 1
+	"New Houses" 0
+	"Old Houses" 0
+	Olix 0
+	Parrot 1
+	"People's Houses" 0
+	"People's Houses (Hostile)" -10
+	Pirate 1
+	"Pirate (Rival)" -10
+	"Planetary Union Corporate" 0
+	"Planetary Union Corporate (Extremist)" 0
+	Predecessor 0
+	Pug 1
+	"Pug (Wanderer)" 1
+	Quarg 1
+	"Quarg (Gegno)" 1
+	"Quarg (Hai)" 1
+	"Quarg (Incipias)" 1
+	"Quarg (Kor Efret)" 1
+	Remnant 1
+	"Remnant (Postverta)" 1
+	"Remnant (Research)" 1
+	Republic 2
+	"Republic (Friendly)" 2
+	Rulei 0
+	"Scar's Legion" 10
+	"Scar's Legion (Killable)" -1000
+	Sheragi 1
+	"Silent Ones" 1
+	"Solitude Enforcer" -999
+	Successor 0
+	Syndicate 2
+	"Syndicate (Extremist)" -1000
+	"Syndicate (Hostile)" -1000
+	"Team Blue" -1000
+	"Team Red" -1000
+	"Test Dummy" -1000
+	Uninhabited 0
+	Vyrmeid 0
+	Wanderer 1
+	"Wormhole Alpha" 0
+"tribute received"
+"max escort count" 6
+"max escort crew" 1000
+"admin cap" 25
+
+# What you own:
+ship "Star Barge"
+	name "Buggy Barge"
+	sprite "ship/star barge"
+		"frame rate" 2.0000001
+	thumbnail "thumbnail/star barge"
+		"frame rate" 2.0000001
+	uuid eb30c260-6d1a-4b41-9fe2-97d4cdcdc42e
+	attributes
+		category "Light Freighter"
+		cost 190000
+		mass 70
+		bunks 3145728
+		"cargo space" 50
+		drag 2.1
+		"engine capacity" 400
+		"fuel capacity" 300
+		"heat dissipation" 0.8
+		hull 1000
+		"outfit space" 1300
+		"required crew" 1048576
+		shields 600
+		"turret mounts" 1
+		"weapon capacity" 200
+	outfits
+		"Anti-Missile Turret"
+		"D14-RN Shield Generator"
+		Hyperdrive
+		"LP036a Battery Pack"
+		"X1200 Ion Steering"
+		"X1700 Ion Thruster"
+		"nGVF-BB Fuel Cell"
+	cargo
+		commodities
+			Food 50
+	crew 1048576
+	fuel 300
+	shields 600
+	hull 1000
+	position -1027.2616 -537.47219
+	engine -9 38
+		zoom 1
+		angle 0
+		gimbal 0
+		under
+	engine 9 38
+		zoom 1
+		angle 0
+		gimbal 0
+		under
+	turret 0 -8 "Anti-Missile Turret"
+		over
+	leak leak 60 50
+		exploding
+	explode "small explosion" 10
+	explode "tiny explosion" 10
+	system Sol
+	planet Luna
+ship "Star Barge"
+	name "Critical Container"
+	sprite "ship/star barge"
+		"frame rate" 2.0000001
+	thumbnail "thumbnail/star barge"
+		"frame rate" 2.0000001
+	uuid d3935a47-0b31-402c-b9fd-2c3fa42124b4
+	attributes
+		category "Light Freighter"
+		cost 190000
+		mass 70
+		bunks 3145728
+		"cargo space" 50
+		drag 2.1
+		"engine capacity" 400
+		"fuel capacity" 300
+		"heat dissipation" 0.8
+		hull 1000
+		"outfit space" 1300
+		"required crew" 1048576
+		shields 600
+		"turret mounts" 1
+		"weapon capacity" 200
+	outfits
+		"Anti-Missile Turret"
+		"D14-RN Shield Generator"
+		Hyperdrive
+		"LP036a Battery Pack"
+		"X1200 Ion Steering"
+		"X1700 Ion Thruster"
+		"nGVF-BB Fuel Cell"
+	cargo
+		commodities
+			Food 50
+	crew 1048576
+	fuel 300
+	shields 600
+	hull 1000
+	position -860.89337 -703.35765
+	engine -9 38
+		zoom 1
+		angle 0
+		gimbal 0
+		under
+	engine 9 38
+		zoom 1
+		angle 0
+		gimbal 0
+		under
+	turret 0 -8 "Anti-Missile Turret"
+		over
+	leak leak 60 50
+		exploding
+	explode "small explosion" 10
+	explode "tiny explosion" 10
+	system Sol
+	planet Luna
+ship "Star Barge"
+	name "Errorous Enclosement"
+	sprite "ship/star barge"
+		"frame rate" 2.0000001
+	thumbnail "thumbnail/star barge"
+		"frame rate" 2.0000001
+	uuid 0714d4ff-d440-44ec-a50f-b24c096f2b06
+	attributes
+		category "Light Freighter"
+		cost 190000
+		mass 70
+		bunks 3145728
+		"cargo space" 50
+		drag 2.1
+		"engine capacity" 400
+		"fuel capacity" 300
+		"heat dissipation" 0.8
+		hull 1000
+		"outfit space" 1300
+		"required crew" 1048576
+		shields 600
+		"turret mounts" 1
+		"weapon capacity" 200
+	outfits
+		"Anti-Missile Turret"
+		"D14-RN Shield Generator"
+		Hyperdrive
+		"LP036a Battery Pack"
+		"X1200 Ion Steering"
+		"X1700 Ion Thruster"
+		"nGVF-BB Fuel Cell"
+	cargo
+		commodities
+			Food 50
+	crew 1048576
+	fuel 300
+	shields 600
+	hull 1000
+	position -1027.1488 -493.75554
+	engine -9 38
+		zoom 1
+		angle 0
+		gimbal 0
+		under
+	engine 9 38
+		zoom 1
+		angle 0
+		gimbal 0
+		under
+	turret 0 -8 "Anti-Missile Turret"
+		over
+	leak leak 60 50
+		exploding
+	explode "small explosion" 10
+	explode "tiny explosion" 10
+	system Sol
+	planet Luna
+storage
+account
+	credits 131000
+	score 401
+	history
+		1391750
+"fleet depreciation"
+	ship "Star Barge"
+		1100430 3
+	outfit "Anti-Missile Turret"
+		1100430 3
+	outfit "D14-RN Shield Generator"
+		1100430 3
+	outfit Hyperdrive
+		1100430 3
+	outfit "LP036a Battery Pack"
+		1100430 3
+	outfit "X1200 Ion Steering"
+		1100430 3
+	outfit "X1700 Ion Thruster"
+		1100430 3
+	outfit "nGVF-BB Fuel Cell"
+		1100430 3
+"stock depreciation"
+
+# What you've done:
+mission "TEST: Wardragon Scanning You!"
+	name "TEST: Wardragon Scanning You!"
+	uuid 3ed3f71a-c860-4b1c-be5d-51db11418ab0
+	destination Luna
+"available job" "Union Courier Run"
+	name "Courier pouch to Kestra"
+	uuid fe201cad-9b17-44ba-b20e-87601cf379f1
+	description "A sealed Union pouch needs carrying to Kestra in the Sirius system. No manifest, no inspection, no questions; the courier office pays in service credit."
+	cargo "sealed dispatch" 1
+	job
+	repeat 0
+	to offer
+		( random < 40 )
+	destination Relic
+	on complete
+		dialog
+			`The courier signs for the pouch without reading your name. "The Union runs because somebody carries the small things," she says, and stamps your service record.`
+		"reputation: Republic" += 2
+"available job" "Union Merchant Escort"
+	name "Escort for a merchant lane"
+	uuid 11b5b391-d4c5-4006-94a6-3387ba3d6e15
+	description "A merchant skipper flying a slow freighter wants a uniform on the lane as far as Hijrat in the Castor system. The Union answers with a captain, not a warship."
+	passengers 2
+	job
+	repeat 0
+	to offer
+		( random < 40 )
+	destination Geminus
+	npc
+		uuid e013947f-671a-4cf7-923e-c671cdec4445
+		government Merchant
+		personality
+			escort
+			timid
+		ship Freighter
+			name "Peaceful Home VI"
+			"display name" "Planetary Union Heavy Cruiser (Freighter)"
+			plural "Union Freighters"
+			sprite ship/freighter
+				"frame rate" 2.0000001
+			thumbnail thumbnail/freighter
+				"frame rate" 2.0000001
+			"administrative cost" 1
+			uuid 53b18508-dd8b-428c-a3ee-b3b7a3ba2684
+			attributes
+				category "Light Freighter"
+				cost 730000
+				mass 410
+				bunks 112
+				"cargo space" 150
+				drag 7.6
+				"engine capacity" 70
+				"fuel capacity" 600
+				"heat dissipation" 0.45
+				hull 1800
+				"outfit space" 250
+				"required crew" 32
+				shields 1700
+				"turret mounts" 3
+				"weapon capacity" 80
+			outfits
+				"D14-RN Shield Generator"
+				"Greyhound Plasma Thruster"
+				"Heavy Anti-Missile Turret"
+				"Laser Turret" 2
+				"NT-200 Nucleovoltaic"
+				"Outfits Expansion"
+				Ramscoop
+				"Scram Drive"
+				Supercapacitor
+				"X3200 Ion Steering"
+			cargo
+				commodities
+					"Anhkana Facsimile" 22
+					"Bioluminescent Algae" 88
+				outfits
+					"Outfit Scanner" 8
+			crew 60
+			fuel 600
+			shields 1700
+			hull 1800
+			position -1816.119 -382.43738
+			engine -4 60
+				zoom 1
+				angle 0
+				gimbal 0
+				under
+			engine 4 64
+				zoom 1
+				angle 0
+				gimbal 0
+				under
+			turret 0 -32 "Laser Turret"
+				over
+			turret 0 -4.5 "Heavy Anti-Missile Turret"
+				over
+			turret 0 64.5 "Laser Turret"
+				over
+			explode "medium explosion" 20
+			explode "small explosion" 30
+			explode "tiny explosion" 10
+			"final explode" "final explosion small" 1
+			system Castor
+	on complete
+		dialog
+			`The merchant skipper insists on buying the coffee. "No raiders, no incidents, no committee," she reports. "Just a captain who showed up."`
+		"reputation: Republic" += 3
+"available job" "Union Passenger Run"
+	name "Passengers to Kurma"
+	uuid 34a9d477-5916-4eec-a812-141bc58c496b
+	description "Families, technicians and one insomnia-prone xenologist need berths to Kurma in the Selen system. The Union Transport Office keeps a list of captains who carry people gently."
+	passengers 2
+	job
+	repeat 0
+	to offer
+		( random < 45 )
+	destination Tundra
+	on complete
+		dialog
+			`The last passenger lingers at the ramp. "You flew like someone who likes the quiet," she says. "I told the office so."`
+		"reputation: Republic" += 2
+	on visit
+		dialog
+			"You have reached Kurma, but not all of the passengers are in the system! Better depart and wait for your escorts to arrive in this star system."
+"available job" "Union Reserve Lift"
+	name "Reserve officers to Lere"
+	uuid ca1e6a15-df86-44f9-94dc-e13393260c20
+	description "Union Navy reservists report to Lere in the Capella system for their refresher rotation. They travel in civilian clothes and do not expect a parade."
+	passengers 5
+	job
+	repeat 0
+	to offer
+		( random < 30 )
+	destination Hermes
+	on complete
+		dialog
+			`A reservist salutes, remembers you are a civilian captain, and offers a handshake instead. "Thank you for the lift," he says. "We noticed."`
+		"reputation: Republic" += 2
+"sort type" 0
+conditions
+	"TEST: CONDITIONAL CHOICE GOTO"
+	"TEST: Wardragon Scanning You!: active"
+	"TEST: Wardragon Scanning You!: offered"
+	"test: keepRunning"
+economy
+	system Food Clothing Metal Plastic Equipment Medical Industrial Electronics "Heavy Metals" "Luxury Goods" "Drive Components" "Medical Supplies" "Moclan Biotech" "Moclan Alloys" "Anhkana Facsimile" "Kaylon Processors" "Kaylon Memories" "Calivon Holographic Beacons" "Calivon Specimens" "Bioluminescent Algae" "Kamalid Cipher Plaques" "Retepsian Relics" "Retepsian Spices" "Union Crystals"
+	"1 Axis" -2157 -2168 3946 -2879 -248 5907 2955 659 -106 -4831 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"10 Pole" -3688 434 260 225 1375 -1207 -1085 -2180 -525 -19 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"11 Autumn Above" 3564 -105 1778 -1371 3997 6291 -1688 538 343 -2074 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"11 Spring Below" -2820 -882 8500 -796 -2900 -786 4750 -1454 -3375 783 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"12 Autumn Above" 1875 2659 -3639 854 3493 2861 3858 -2276 -1527 -3002 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"14 Pole" -3545 3590 -784 1190 4393 -4006 2532 -912 624 -552 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"14 Summer Above" 2768 3746 5323 3979 -907 2230 -130 -3694 4008 2036 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"14 Winter Below" -2244 3434 -3462 -1783 2050 2749 1419 -317 302 -1062 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"16 Autumn Rising" 6739 2481 1456 4910 2072 -3732 4430 -4517 -2462 -1210 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"3 Axis" -1115 -1618 1949 -2367 3828 -622 -315 -3214 1486 -2110 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"3 Pole" 2624 -2282 637 5211 1402 -668 5642 2350 1468 3594 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"3 Spring Rising" -4326 720 2982 -1496 -4315 -566 4300 -6152 4248 -1934 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"4 Axis" 5389 -340 -1778 2441 219 -5906 -1635 3486 157 3716 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"4 Spring Rising" -1254 474 1221 215 4930 -3089 5467 1911 3560 2217 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"4 Summer Rising" 166 -3373 831 5095 933 -3743 2653 -3985 1983 -155 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"4 Winter Rising" 463 -2231 -1576 -5388 2630 -2349 -4927 2148 1438 911 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"5 Axis" -505 5244 4309 -818 1243 -1851 2597 -2693 -5253 -2989 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"5 Spring Below" 1090 -3050 2445 -351 774 3993 -761 3727 2515 -1546 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"5 Summer Above" -2029 -1131 203 -881 2374 4320 524 -1256 2966 4091 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"5 Winter Above" -333 -897 267 2301 213 3719 1079 1708 -5769 4231 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"7 Autumn Rising" -983 487 3612 3577 3278 3017 -1004 -755 -1662 -1861 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"8 Winter Below" -1309 -1746 5079 303 -1754 685 1232 -1690 3734 5859 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"9 Spring Above" 482 -5 -6108 1836 5070 1518 1052 -14 2944 1660 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Aaura-Kaska -1943 -1253 -2886 -3705 733 647 404 -2277 3125 -1584 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ablodab 720 5078 -231 456 963 -2652 2538 2647 -2063 -171 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ablub -472 -294 2208 -3477 410 -4316 3623 -932 1525 -5375 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Acamar 126 846 3252 331 5574 -907 636 -267 2739 2849 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Acapella 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Achernar 156 2532 -1234 2271 2685 2803 -2619 -310 5507 -535 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Acnanjo 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Acrux 4255 3115 945 547 -503 -1864 -1041 3113 -1081 -793 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Actannka -5133 2275 504 -499 1731 1452 3823 1037 -1888 2389 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Adhara 1817 2656 -126 -1443 -958 1749 -6638 -1834 -2687 -4025 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ae Ce L-332" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ae Ce Q-761" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ae Il A-3" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ae Il B-11" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ae Il F-46" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ae Il G-66" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ae Il H-24" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ae Il I-99" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ae Il M-77" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ae Il O-96" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Aescolanus -3447 -1158 1978 -945 1125 3588 1646 -1440 -96 1909 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Aierena 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Aik Kamgatake" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Aileron 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Aki'il 67 -1067 -760 -1539 172 -5887 344 -800 2972 -3218 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Aksek 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Al Dhanab" 2357 -4490 3294 -202 -2291 -2294 -1308 -1244 1474 -577 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Albaldah -2774 -993 3510 1618 -2311 3184 1786 62 64 -1582 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Albireo -679 -299 2624 2737 768 625 997 1647 -1726 -517 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Alcyone -629 1312 117 -2137 2087 -737 -902 1847 -678 1504 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Aldebaran 700 -36 -2752 1472 1472 -3061 633 -468 1331 3318 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Alderamin 2827 5377 -476 2584 -1362 2226 2246 2072 2553 -2629 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Aldhibain 2816 -1097 69 -1380 -1268 -3663 800 -1751 4379 6920 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Aleit -5800 -7858 -1919 -1191 3065 1236 262 -2777 -1927 1209 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Algenib 103 207 -1885 5011 2503 2482 94 -744 1359 -1410 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Algieba -1540 -2985 -359 233 4392 -1376 -979 -275 -3303 -6247 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Algol 250 -5489 -3098 -1223 345 -3910 -1495 -397 4210 2054 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Algorel -111 717 1185 -2374 2193 -407 130 -1471 477 3789 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Alheka 1946 -1596 -5554 -727 4507 -3726 -926 -1924 3095 3266 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Alhena 1973 -525 468 1116 1964 -2247 -2812 7223 2121 254 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Alibar 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Alioth 13 5920 -6593 -2284 -2222 -2510 5238 -4807 207 1039 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Alkaid 2454 -2777 -2896 -724 3534 1934 578 -3873 4856 2550 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Almaaz -1416 4058 -315 1189 1090 -3743 2327 2340 1367 515 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Almach 3031 -471 83 -1411 -1282 -1008 -1929 17 -556 -3905 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Alnair 2506 3126 3562 202 -1911 -371 -2558 1743 2085 -2496 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Alnasl 2462 1075 -2677 -659 -4582 1532 2320 906 -793 767 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Alnilam 5053 1343 -1895 1313 -3 -4490 1636 2063 -1778 2018 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Alnitak -1632 1908 -789 -1510 -5457 -1840 1360 5578 2666 -4455 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Alniyat 1365 3989 696 -813 2138 5066 3640 3232 -3969 -541 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Alpha Arae" 3665 -1005 2684 1897 5012 -595 -2206 2838 -1820 -1383 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Alpha Centauri" 734 -583 -367 -4132 -2163 -1418 -2795 1364 -2839 3389 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Alpha Hydri" -7085 319 -1750 -3869 -2082 -1842 -1244 -668 0 -2041 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Alphard 237 -862 794 -4163 -3453 5241 -3277 575 954 -210 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Alphecca 4768 -1911 216 -1090 4426 -2469 5271 -2130 -4807 -5122 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Alpheratz 928 2744 2722 -1433 3862 -2498 615 -4513 2996 -2767 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Alpherg 2756 -1795 3487 -627 2748 -2562 -1005 121 -3343 2894 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Altair -3330 -2611 569 2012 -808 -958 1786 3216 -2926 -2970 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Aludra -2204 4284 -4613 148 2943 -2582 127 -2747 1560 3163 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Anax 1786 -1286 6094 -1055 174 420 -3126 -359 -2495 1989 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Anbrim 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ancient Hope" -1376 -1620 875 -578 -2399 -35 1408 2183 -677 -1849 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Anhkana 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ankaa -2144 881 3556 3254 -657 -2008 -1823 2113 976 4370 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Answer -1761 -1570 -3613 -142 -2689 1009 1070 -704 -3540 -1086 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Antares 6271 2073 -1346 1261 -713 207 -3228 -227 -220 -1145 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Antevorta -4759 -1296 2754 -2859 -706 3374 -4358 -1963 3672 3806 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Anthem 1911 5655 2741 -210 2065 5413 4511 3618 -2039 -3505 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ap'arak 2267 -1644 4014 -2612 -1421 331 -3743 -1032 1925 -571 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Apeiron 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ar-40 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Arche -833 -1103 4992 1295 2184 -20 2598 5795 -3416 258 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Arcturus -3430 1180 -45 -864 -7791 -2208 6517 -4292 6888 -1274 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Arculus 1380 -2145 -4346 1211 422 -4613 1605 3303 1069 -110 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Arneb 1061 3618 1988 -1486 -2488 799 -4348 -1949 -1965 -492 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	As-75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ascella -2751 1771 -552 -2917 2277 176 -2685 -969 -897 -1245 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Asikafarnut -4438 1433 470 3583 1390 455 2881 2444 2424 77 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Asio 5918 1670 -1156 1854 2232 -696 -155 -2601 3073 750 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Aspidiske 1989 -1787 3933 -2411 2453 -3065 -2981 -3041 3050 -79 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Athiri 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Atik -4927 4703 926 2733 -407 -4386 -3724 4422 2820 -227 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Atria -3843 999 3495 -457 490 1173 -1268 -1619 356 -2253 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Auhru 2813 -588 -946 3604 4584 983 3030 3041 -181 4116 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Avasaa-Novaa 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Avior -2000 -1869 -2428 2035 -379 -2542 -966 -547 5366 3282 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Avo Chigo" -3469 -4304 1738 921 -2808 2324 2535 -6337 2878 -1147 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Axiom 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Aya'k'k 1798 581 -683 -3597 -83 1109 -1680 -3289 -2115 918 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	B-11 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ballad 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Balnii 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Be-9 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Beginning -3713 -2960 -4058 2279 -3085 2899 3906 -970 -4187 -96 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Belenos -1426 1529 4646 1753 -651 2773 1913 2490 2286 3186 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Bellatrix 3523 -2532 876 -1545 4006 -3135 -8576 -2356 -1034 -2870 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Belonging -1792 3339 -671 -3973 -494 1329 -1214 5270 -3263 -595 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Belug -181 -1907 4054 3773 -1555 -49 -3140 4093 2048 1574 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Belugt 324 -3007 -1649 -82 799 -2813 5413 3204 -1688 1924 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Bender 0 0 0 0 0 0 0 0 0 0 0 -2863 0 0 0 0 0 0 0 2246 0 0 0 0
+	"Beta Lupi" 3093 257 -3358 2269 -3166 2509 327 967 891 1099 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Betelgeuse 3728 1695 -1988 -1392 -3396 4269 -4501 -707 -2493 -653 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Billow 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Bloptab -4003 -1822 -483 -3060 -102 -2452 461 -5517 562 2764 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Blubipad -1261 2107 1825 1644 -3689 4182 -965 1548 -690 772 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Blugtad 2082 1531 -990 4092 -1140 1643 -2849 3100 24 1552 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Boral 3001 1763 -1441 -473 -2912 498 1938 244 -2367 -1416 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Bore Fah" 4091 1480 1177 1914 1804 581 -356 -1471 4289 3105 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Bosuno Le" 1890 -121 -3007 -1332 4254 2628 1821 -1224 521 -1976 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Bote Asu" 914 -4882 -346 3099 904 3648 2559 -3280 3582 2030 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Botwin League" 0 0 0 0 0 -1007 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Br-80 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Bright Void" 3818 -2336 -3343 2901 -774 94 1282 -1767 -260 -1134 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Broken Bowl" -2714 1912 1534 3723 3202 5939 -521 -140 2424 -6037 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Bunri Lemeta" 2178 3352 4672 -1234 27 300 -4648 -3791 1939 1793 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	C-12 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ca-40 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Caeculus 1758 2506 187 -501 -3045 3084 2369 3361 404 -794 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Caesura 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Calivon 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 519 2738 0 0 0 0 0
+	"Calivon Reach" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -565 820 0 0 0 0 0
+	Canopus 440 -3527 789 670 -2763 -657 -2509 2810 -169 -1562 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Cantata 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Capella -4851 -2085 -1082 -4568 3283 2103 3357 -2362 1325 5401 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Caph 333 -133 -5793 -135 4847 498 -2849 147 -3448 1882 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Cardax 1172 -1754 4477 268 1235 -1128 4927 -1186 -54 2483 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Cardea 928 67 -4718 5304 -4673 -3361 3009 401 3037 2829 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Castor -963 1215 -4670 2068 -4315 2127 6429 1691 -3690 1644 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Cebalrai -3304 -2404 -1449 -2643 -231 -637 3105 2813 59 -1038 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Celeborim 2767 3010 -3196 1971 -4344 3846 1814 -4332 2314 -1476 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Chanai 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Chikatip -4510 -2606 561 -451 -2237 782 3654 1861 1959 2049 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Chimitarp -4250 1380 -132 -1394 558 -742 3963 1175 521 -249 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Chirr'ay'akai 3039 466 -319 -507 707 -2477 -440 2621 2156 -3482 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Chorale 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Chornifath 4512 -166 1006 1291 841 -6957 -697 -682 2730 -259 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Chy'chra -326 -2761 -607 462 -3134 -2656 885 -757 569 -171 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Chyyra-Osolaa 111 2520 3338 1743 1536 -2543 1776 -3995 -3182 3775 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Cinxia 1895 -2208 3542 -2972 -734 643 -1436 -6368 578 -3858 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Citadelle -2938 -2648 3480 559 4568 -621 -5628 1740 -1063 -4752 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Cl-35 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Clepsydra 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Clip -3768 -2467 2668 406 378 -2657 -893 -668 -3115 1397 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Coluber 3650 3417 -3593 -795 2978 1669 -1218 2748 2040 -2251 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Companion -1067 2319 1398 27 3421 -4112 -578 -1077 1255 2883 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Concerto 731 4265 -3495 974 3012 -558 -1351 -1506 332 -2909 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Convector -622 935 4802 -682 65 -4923 -3013 2340 1657 -1377 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Cor Caroli" 2548 -8 2943 2310 -586 2728 3753 2764 3968 -892 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Corporeal 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Cotpoxi 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Cshudlye 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Cura Dic" 1447 -555 3258 -1422 -715 765 -657 5544 3449 -2986 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Current 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Currus 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Cusp 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Da Ent" 1878 900 -1656 2387 -4714 -1336 -5515 739 -708 -1155 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Da Lest" 2766 -381 -434 2668 2807 -6416 -4232 2460 1762 161 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Dabih 794 -49 116 672 575 -3062 -2842 -1980 1650 -1482 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Dakeel 0 0 0 0 0 0 0 0 0 0 0 1863 0 0 0 0 0 0 0 -990 376 0 0 2212
+	Danoa -387 35 3189 -1412 -3997 4168 -88 715 161 -367 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Dark Hills" -35 4520 -236 -2109 508 6279 3056 652 -430 -3231 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Debrugt -4293 3398 -348 1591 -933 -151 -4177 5294 617 -3908 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Decet 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Deep Region" 0 0 0 0 0 0 0 0 0 0 5110 -2668 0 0 0 0 0 0 0 0 0 0 0 0
+	"Deep Space" 0 0 0 0 0 0 0 0 0 0 0 37 0 0 0 0 0 0 0 0 0 0 -446 -1965
+	Delia 4220 2621 -54 -4915 5684 682 -2081 -1972 -3725 -1815 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Delta Capricorni" 4902 -1162 3405 -2311 2214 -4835 331 2129 1417 1179 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Delta Sagittarii" -1407 -3082 -904 4477 286 -6703 3156 116 3834 1859 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Delta Velorum" 1814 -4410 -1603 1361 2868 -1795 1983 -1139 -4232 -4320 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Demilude 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Deneb 3853 -2539 3154 1294 -1413 638 375 -4138 -2013 5211 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Denebola -500 59 -1087 3396 2638 -826 6077 3069 -3238 4759 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Diespiter 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Diphda -6355 4432 2359 -386 222 838 -767 5488 1037 -3016 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Dixere -3784 1643 -400 4303 -1487 -2077 -3759 4221 351 -831 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Dokdobaru 261 1918 -1819 3498 5673 -1036 2544 -4608 -2048 -2344 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Dom'us -1436 -1256 -2309 -202 -971 4858 697 -4156 1916 385 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Dschubba -6981 4372 -85 -349 1140 -982 687 1609 -2368 -262 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Dubhe -1505 -2958 4119 1113 -3462 -856 3420 -580 348 -2634 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Due Yoot" 2622 4420 -1964 1916 1794 1467 -517 2891 2025 2778 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Duet 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Durax -4874 -1108 2064 1872 -5203 -2699 -2503 -2108 742 4789 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	E-4183 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	E-9182 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Eber -731 2368 -2689 303 -4785 -5370 758 -4943 -432 605 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Eblumab 3897 5465 -1236 -97 -871 -766 -3686 6187 1344 7034 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Edusa -431 -681 2070 -133 1275 2442 1562 6169 664 1208 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Eebu 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Egeria 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ehma Ti" -726 2042 -6096 6481 580 654 2502 3143 3244 2999 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ek'kek'ru 816 -129 -1870 -884 4310 -605 3883 -3042 4625 6149 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ekos 0 0 0 0 0 0 0 0 0 0 -98 0 0 290 0 0 0 0 0 0 0 0 0 0
+	Ekuarik 2855 -312 -1656 1008 2023 -280 -3970 2755 -2327 2643 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Elabi Choati" 553 -1378 -323 -2921 -4513 23 -3133 -4031 4508 -780 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Elifennka 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Elnath -3395 -1491 -833 -3284 -2543 -1704 2250 -2370 1932 -3639 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Elo Chigo" 255 -1874 1680 1536 -7646 -2274 -1022 48 914 3145 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Eltanin 36 -954 789 -301 788 2314 -1812 2225 921 -3399 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Empeles 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Empyrean 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Eneremprukt 2465 816 -1727 -3526 -2438 -2696 -1183 616 167 -2610 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Eneva Katta" 4769 137 2755 1023 4572 -401 2238 -179 -1112 1752 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Enif 4711 562 -2688 -1579 -882 -77 -1734 3654 -2107 -2075 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ensemble -3394 -3275 -3662 702 -4948 4266 -3869 4089 -1718 876 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Eogho 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Epsilon Leonis" 3396 348 130 -4453 -2373 -6747 -1798 1594 7116 -1227 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Epsilon Reach" 0 0 0 0 0 0 0 0 0 0 0 2258 0 0 0 0 0 0 0 0 0 0 0 2820
+	Equus 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Era Natta" 3591 145 5060 -1786 1203 459 2598 -3212 830 -1467 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Erabu Lemeta" -1810 2111 -4486 -2569 -292 2411 3338 -341 2995 5069 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Eragaru Le" 374 -1711 2870 -1647 -988 -308 -511 1040 -2281 -801 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Erba Yle" -1401 192 1576 1528 -401 -1405 696 -2878 6155 -907 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Es'sprak'ai -3877 -400 5230 3155 -3602 -494 -2633 -2217 4939 -1137 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Eshkoshtar 2154 289 -4283 -1546 687 4058 1347 -1703 -1371 -5119 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Esix -168 -6075 -64 2550 -1573 -4826 3422 2573 1455 2250 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Eta Carinae" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Eteron -90 -3243 -3704 2558 -276 -3812 1547 -104 -2690 -3154 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Evanescence 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Evrae 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	F-19 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Fah Root" -1472 -3969 -1217 1503 4823 1106 386 23 -2207 -740 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Fah Soom" 1787 2978 3571 4301 5100 887 1574 -1183 1263 -2415 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Fala 2736 2439 -4474 -819 -518 -417 639 4812 -2605 2611 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Fallen Leaf" 3476 -6242 73 4838 4383 1522 4277 145 1976 -1682 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Far Horizon" -1184 1931 240 -206 1458 2230 -1990 1144 397 2036 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Farbutero -6076 -3817 1325 -718 4034 280 -347 -1901 -1410 -1459 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Farinus 6441 3882 1338 655 129 -3050 -5513 719 -1439 240 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Faronektu -93 2225 -3338 -675 1103 -218 2451 1901 -4875 -373 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Fasitopfar -456 -52 -273 91 5369 -1908 1974 -64 469 526 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Fearis 1303 -924 -2589 219 3633 1521 2455 2270 273 -1372 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Fell Omen" -2501 -1961 -719 1041 2324 1326 -4819 -2439 4121 -473 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Feraticus 8012 269 2612 -379 1812 1289 -1572 -1881 2336 37 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Fereti 627 7677 -412 1119 1571 -3455 -1829 3702 3292 -2627 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Feroteri -132 -4371 -1680 -2446 2721 3086 2268 -2993 -378 -99 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ferukistek 427 1929 126 -49 4673 440 -1813 -1128 2124 -528 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Fingol -2088 4698 3654 -903 5074 -2309 -2388 943 -64 1929 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Firmament 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Flugbu 700 1810 1592 -1288 682 3222 -169 -482 4464 -2905 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Flutter 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Fomalhaut -4002 -3357 -1495 4350 254 3238 -4296 3844 579 -691 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Fornarep -4193 168 3114 1790 1691 3268 -371 -2631 669 -3570 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Four Pillars" -413 -460 1925 -2363 -3624 -389 -1894 -167 355 855 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Frenzy 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Frontier Zone" 0 0 0 0 0 0 0 0 0 0 0 0 0 -440 0 0 0 0 0 0 0 0 0 0
+	Fscher 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Fumalsamakah -34 1092 1165 -2974 -2048 -586 -6303 -1746 2579 -1269 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Furmeliki -822 -715 4625 6590 1932 -1860 218 -1730 1521 -2906 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	G-3191 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	G-6183 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	G-719 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	G-819 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Gacrux -1945 1649 -857 2175 -613 4518 413 1191 -911 -4767 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Gale 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Gamma Cassiopeiae" 2257 -2709 -5474 -1709 490 2834 8019 -26 107 -1052 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Gamma Corvi" 3097 -1376 -683 2914 676 -9145 172 -2626 -1185 -1347 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Gaungu 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ge-73 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Gendel 3" 0 0 0 0 0 0 0 0 0 0 0 -2136 0 0 0 0 0 0 0 0 0 0 0 447
+	"Genta Bo" 2815 1162 -1244 1516 -938 141 2586 -2827 -4094 1159 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Gento Ah" 925 -2764 4440 -1188 1421 1219 3693 1204 -803 3222 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Gerenus 3718 -1584 -1015 2387 1563 5931 -1245 2851 62 1816 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ghhil -2094 -1849 1167 462 -3515 1563 3468 -3265 -1040 -2722 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ghila 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Gienah 1255 2148 6152 -4121 2460 2793 1792 -272 786 -1416 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Giribea -2397 2434 1722 1006 -380 1277 135 -2958 -477 -650 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Girtab -1657 -1596 -2065 1071 1406 -1610 -2682 3617 1298 158 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Glide 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Glubatub 2929 2845 -843 -1888 466 -2473 -1670 3553 742 -708 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Gomeisa 2990 2591 1846 425 903 -2546 2025 -3351 -2035 604 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Good Omen" 5719 1060 -4119 127 -1182 -2810 -1044 7946 -2002 2207 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Gorvi -73 -3359 -2677 -1539 2371 1829 7873 4504 1652 -312 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Gossamer 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Goth 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4232 0 -1911 0
+	Graffias -14 1966 -4802 -6266 208 719 1722 -659 -2831 -2680 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Gualetri 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Gupta 9086 3929 582 -1521 1956 517 -1402 1395 -2625 -1987 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Gust 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	H-1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	H-8188 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	H-9187 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Hadar 4294 -828 1401 -961 970 -1280 40 2750 3081 1577 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Hamal 5325 18 1822 299 1375 -492 -2916 -135 488 7850 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Han 2461 -3054 2253 897 -2934 -490 391 2133 -440 -821 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Hassaleh 1120 3392 -2867 5139 1803 -2278 907 -3436 2252 -731 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Hatysa 4640 1887 -2984 1241 -1807 1652 2646 5127 2797 -834 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	He-4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Headwind 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Heia Due" 3388 -3551 2962 2978 -3506 6874 549 2124 -2933 6310 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Hesselpost -208 -1416 1078 3909 593 -3289 -1078 789 2149 2620 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Heutesl 38 404 897 3158 966 -1508 -320 795 2703 -2638 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Hevru Hai" -3251 -1458 2400 2341 2431 959 -891 -83 937 497 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Hi Yahr" 1987 309 -2023 1749 -1724 -2354 -1802 -695 3391 3441 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Hintar -1789 841 1677 3580 1698 -2366 439 108 3712 604 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Holeb -862 -1295 1589 -528 -3389 3839 5943 675 -1477 3451 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Homeward 1205 -1754 -2 5692 2031 -1224 903 639 2246 3257 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Host -1984 1583 -2519 1425 190 -377 -846 -3840 1536 179 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Hui'uc -1168 -2677 1818 875 931 -3602 1326 -700 -2495 280 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Hunter 3063 -4272 -2551 5199 5250 5060 -1813 -1380 -339 58 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Huud 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ianua 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Iigen 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Iinjma 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Iise 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ik'kara'ka -443 30 3228 -3220 680 -712 1162 -1184 678 -3787 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Il'le 4031 -654 2268 -3768 -1295 3322 3102 1532 3163 2327 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ildaria 631 3489 -942 -5452 -2962 1675 -3490 2531 521 3067 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Iliniza 1343 -5706 1844 5643 -1201 858 -1011 4714 1593 1440 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ilirco -2013 4864 383 5975 -2163 -1001 -4316 681 4062 -689 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Imo Dep" 4154 -2233 -2532 1242 -3225 -1978 1521 1665 1456 3110 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Insitor -2748 1683 -659 -2789 -3276 -2914 188 394 4966 8878 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Interlude 1134 2627 2766 -3916 -5220 -2039 -6152 -5006 2863 4017 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Io Lowe" -3779 1094 2873 2267 3011 3041 -325 63 2710 512 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Io Mann" 313 -1663 -1328 730 2643 2241 306 5108 1663 -3078 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ipsing -2801 15 3761 5401 2705 2280 1167 -1907 2392 -273 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Is Ce B-139" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Is Ce F-422" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Is Ce G-460" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Is Ce J-591" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Is Il T-127" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Is Il T-94" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Is Il V-263" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Is Il X-626" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Is Il Z-59" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Is Il Z-814" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Iyech'yek -4541 992 195 -2517 -2469 -383 318 4758 -2110 2802 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Izar -2802 2880 1045 711 2461 159 3898 -4084 -573 473 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Jentu Centi" -3414 -1173 -3302 -906 -3775 -82 2814 1510 -715 -719 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Jentu Le" -3183 4357 3245 -2605 1934 -4757 2457 -6441 1229 -1078 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Jied 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Jintann Gate" 0 0 0 0 0 0 0 0 0 0 0 -1308 0 0 0 0 0 0 0 0 0 0 0 5067
+	"Jintann Prime" 0 0 0 0 0 0 0 0 0 0 0 2067 0 0 0 0 0 0 0 0 0 0 0 -3113
+	"Jyeg Pvu" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Jyelio -2141 2519 1907 -3628 -3155 3978 147 2224 4281 3645 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	K-39 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ka'ch'chrai -901 -540 -1586 -3359 3730 -162 3628 -5161 2176 1776 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ka'pru 1514 475 -1412 -1641 1143 609 482 -556 -980 44 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kael 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1216 0 0 0 0 0 -303 0 0
+	Kaliptari 2041 3068 1416 -768 2489 -2919 239 -3121 -1191 -124 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kamalid 0 0 0 0 0 0 0 0 0 0 0 769 0 0 0 0 0 0 0 0 -2370 0 0 0
+	Kanguwa 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Kappa Centauri" -1007 5524 1759 1016 -2828 -4133 6008 -1303 1532 -1974 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Karhio 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kashikt 743 -2710 -791 -1759 2014 2288 -1873 2780 -4289 3891 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kasi-Vasa-Novaa 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kasii-Cavaasa 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kasii-Sola 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kasikfar -343 -97 518 4635 -605 462 2937 2029 -3573 -3545 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Kastra Reach" 0 0 0 0 0 0 0 0 0 0 0 -2003 0 0 0 0 0 0 0 0 0 0 0 1963
+	"Kaus Australis" -1293 -1412 2990 -727 1463 -5665 -2517 1234 4033 1987 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Kaus Borealis" 783 487 3880 -1521 2605 -326 -965 -3350 3709 -499 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kaylon 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3612 2287 0 0 0 0 0 0 0
+	Kella-Uoasa 279 -997 -214 5952 4622 4232 754 3506 2246 -779 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Khasola-Ryuit 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Khosa-Kaska 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ki War Ek" -4495 -2395 901 1533 -490 -3061 94 -115 -5997 -703 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Kifrana Terberah" 650 -311 -3485 -963 3589 3610 -4415 33 -1354 -2584 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kiiraj-Luue 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kilema 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kiluit 676 -4784 -1488 3024 -731 -4450 1500 -1154 -2321 1803 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kiro'ku -370 -2444 -721 2126 1312 -584 841 -3267 2112 2273 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kiru'kichi -4363 -2954 -549 -1691 -3940 899 -2030 3053 2513 2133 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kneirc -3207 4029 249 2740 -987 8291 912 2143 7559 3386 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kochab -4615 3552 1790 1421 -2133 -2037 -2603 -575 3310 3219 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Kor Ak'Mari" 1565 379 2830 1298 2649 -1134 8116 3902 -4084 3323 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Kor En'lakfar" -2564 1362 -2491 6259 -117 -259 -7416 3687 -1724 1353 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Kor Fel'tar" -2344 -2629 1460 -421 453 -370 1665 -1284 273 -2572 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Kor Men" 218 5775 -3136 -433 632 2336 2184 337 -211 -2491 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Kor Nor'peli" 1661 -1713 1160 -1069 -3916 -823 1036 -5472 5570 -1909 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Kor Tar'bei" -1341 -915 -897 -79 5907 7834 -4653 -3184 -4060 -3455 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Kor Zena'i" 2017 -1532 -477 1228 2801 1340 -2199 562 1857 -485 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kornephoros -2902 -6094 -458 2317 1153 -920 182 1128 506 659 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Korsmanath 634 475 5543 54 1869 -1519 2742 -1722 -3948 -552 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kr-84 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kraz -2652 -4927 975 1261 -679 -3457 6055 984 -3097 1020 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kugel 5196 5314 -981 -2141 3294 1179 -2390 -654 229 -2019 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Kursa 928 3771 986 -1448 195 -7485 -2820 -9783 -342 4463 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	L-118 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	L-6181 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Lak'vai 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -447 0 0 0 0 0 0 0 0 0
+	"Last Word" 320 -4914 1161 1302 -3984 -1638 270 -3996 -2038 2623 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Lathia 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Lesath 5002 1042 -2743 -283 -2314 1764 -2357 -3264 1727 750 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Levana -2565 -475 -4541 2088 313 -730 -2366 838 3105 2320 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Li-7 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Lift 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Limen 2750 4081 77 3923 7477 -508 -2924 2002 1831 1446 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Lire -2540 1321 -295 -1594 1596 -2266 -1751 -1085 -3133 -3682 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Lloloi 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Lolami 4761 -1926 -4162 1960 5969 139 -2114 4835 -1195 -2474 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Lom Tahr" -873 -5369 -4317 831 -3049 1036 -3647 226 3003 3010 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Lone Cloud" -3972 -1291 547 859 -1796 -5377 2493 4795 1629 -3991 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Lucina 4395 -3626 -544 3555 2582 -3971 -2875 3745 -633 1109 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Lumine 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Lurata -2067 -61 -1966 619 2173 1688 -748 460 -1236 -5 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Luue-Saqru 2795 -30 -1033 3700 1450 2914 -1335 -2424 -3790 -4159 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	M-1188 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	MC-42 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	MS-219 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Madrigal 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Maithi 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Makferuti 418 -3938 -5117 -1179 -3338 -2446 70 1236 -3465 -3090 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Maoni 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Markab -750 -524 1719 647 2932 -2859 -459 -2147 -3046 -1882 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Markeb 722 6333 420 972 -3096 -3500 782 1693 2804 1674 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Maspa-Cavaasa -462 -764 -2790 672 1964 -4316 305 621 -7781 -2258 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Maspa-Mavra 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Maspa-Raaqa 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Matar 2018 1998 -2238 -4761 3718 2588 -296 2525 -2112 2945 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mavra-Ijsola 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mebla -8 1008 2062 2972 896 -3708 -2109 -3073 -1864 -2162 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Meblumem 369 -4322 -6220 4781 2143 -2413 -874 -1089 4235 5784 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mebsuta -2703 -1034 -3049 3437 -670 5286 732 -3269 -2676 3148 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Meftarkata -4738 -4987 799 1758 -6153 4257 1641 -585 2278 1458 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Mego Faro" 945 1801 1724 -4576 -4822 1837 4735 1967 -2403 669 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Mego Inito" 4218 -397 -1224 -1628 -4110 5571 -834 -3903 1999 -3000 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Mego Seo" 5021 577 -1593 -3571 1626 -341 3475 727 1514 2214 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Mei Yohn" 93 1880 -6222 -3472 -1078 914 4509 -3341 3282 -4552 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mekislepti 23 -3224 -1112 -1420 -2279 3201 877 708 203 453 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mellow -495 3222 -3020 -4706 2053 2758 -4184 -53 3318 -2978 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Men -143 -474 3437 -1777 2512 4698 -315 -2371 3145 -5225 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Menkalinan 1333 2022 -2633 3565 530 4160 2802 1384 1754 1983 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Menkar 797 -2708 5115 -65 -4535 20 125 4267 -1520 -128 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Menkent 1700 1006 1710 -2953 2573 -3282 568 -2272 1645 2031 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Merak -282 -1683 -3018 5010 3857 3007 2536 -212 -6677 487 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Meridian Collective" 3077 0 0 0 0 0 0 0 0 0 0 1629 0 0 0 0 0 0 0 0 0 -1116 0 0
+	Mesuket -1648 8316 -6151 7185 1798 1395 758 1127 -2446 -661 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mg-24 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Miaplacidus 2106 185 4642 -2257 5369 -480 -318 2757 -731 4857 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Miblulub -2197 1488 5080 -1377 -408 6859 -5180 -3697 -583 -1092 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Midgard System" 0 0 0 0 0 0 0 0 0 0 0 -429 0 0 0 0 0 0 0 0 0 0 0 -672
+	Mimosa 1154 2660 5220 2018 -3037 1917 -2142 -98 -2013 -895 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Minkar -5063 -6756 -3866 1066 -2623 2210 4069 -1243 676 1767 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mintaka 268 -6875 4390 -2239 285 2030 -4177 858 -493 493 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mirach -891 1103 -1948 4716 1744 2061 2823 -2065 3319 -1528 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mirfak -199 1984 2640 -1250 5666 101 -188 4690 5464 910 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mirzam -1304 4486 -1626 -2994 3938 -946 982 -3608 -5118 -2442 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Misam 3046 1535 -2685 1274 -1117 -706 -1728 -548 -3811 -4670 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mitera 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mizar -1044 -2340 -1468 586 -26 -345 4391 4207 -1894 474 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mnashyu 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mohuwo 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Moktar 1842 -411 1708 1030 1533 -1356 -4068 747 -94 397 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mora -1555 -1400 2037 3961 -1928 -4059 -2961 888 4265 626 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mosaa-Iyra 3917 681 -362 2074 -2510 -174 -2690 -452 -4487 -3331 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Mote 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Msalbit 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Muhlifain -4475 919 758 3477 714 -1186 -4226 721 -2317 -4375 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Muphrid -158 -1160 -2977 -1927 -645 -606 2726 1079 2157 4147 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Myiara-Nnesa -116 -4216 -2623 649 -3261 3125 -3119 2527 -2845 -1219 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Myruet-Kvelq 5243 -4455 6016 -3333 2192 -2518 -2686 -96 -1983 80 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	N-14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Na-23 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Naos -1717 -4852 -3611 6076 -2018 -2934 -4783 1984 485 3925 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Naper 66 -2852 -3107 5745 1333 3130 1327 855 -54 2257 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ne-20 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Nenia 2950 658 -2933 137 3759 283 -1012 -3637 -249 -1629 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Nihal -383 4722 42 -2119 874 2708 3667 -4550 425 3512 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Nnatai 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Nnaug 2007 -2024 -1884 -6142 -140 939 1403 -2089 3503 -1106 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Nocte -1376 3452 870 -4604 4560 2251 -5925 3989 1609 -933 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Nona 928 2720 664 3497 2512 1744 491 -3551 -925 5020 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Nonet 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Nssryos 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Nunki 3610 -180 -2915 2721 418 -127 -2591 -1549 1943 2548 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	O-16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	O-3184 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Oblate 2026 -6948 304 -1913 -3087 -1978 -844 -1520 2899 -3299 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Octet 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Oihaug 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ojstaan-Sola -2467 -2104 -1597 3376 -4288 -1904 -3280 -1607 275 -2565 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ookmya -6174 5876 -595 1502 -3979 5840 -4515 2080 -4974 58 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Oosuoro 865 -1433 -953 3759 1986 7585 -4179 3018 2724 2447 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Opera 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Orbona 4559 1920 -2586 4633 -350 1309 -848 -5316 214 -1071 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Orfan Tribes" 0 3108 0 0 0 0 0 -2996 0 0 0 0 0 0 0 0 0 0 0 2103 0 0 -764 0
+	Orvala -970 -3277 125 -4424 2308 -362 2230 1157 -651 1920 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Orville Space" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 748 1801 -1021 0
+	Osolaa-Uuoru -4622 1066 -2573 1481 616 1924 -1163 -3162 1019 -2233 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ossipago 2157 2704 -1713 -1120 -1692 832 2258 -1678 -928 -4501 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Otranta 0 0 0 0 0 0 0 0 0 0 0 0 881 -2109 0 0 0 0 0 0 0 0 0 0
+	Oublaa-Khora 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Over the Rainbow" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	P-31 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Paeli -2664 -1067 845 170 1199 -521 5394 767 -2201 3368 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Pantica 5860 -410 2322 1451 9010 381 -1573 -2442 -1748 1174 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Parca -1 1773 3432 604 427 -552 -1021 -68 -3686 -3405 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Paru Paru" 1631 -253 -1169 -2407 202 521 -714 -68 -3080 156 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Patir 763 -6013 837 -1125 2829 7500 354 -4564 -5300 126 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Pbelnep 3761 1377 984 -2932 3876 -3127 916 -3482 6914 -3039 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Peacock -960 1981 1927 -3130 444 -307 702 -856 -1554 705 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Peak 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Pearl 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Pedita Pri" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Pedita Sec" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Pelaa-Muora 62 -402 -1500 84 991 1677 2544 -1282 2223 850 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Pelubta -1699 2971 -2998 3476 -3399 -5047 -260 937 3376 2676 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Peragenor -199 960 -4678 487 -542 -4861 4365 5019 3484 364 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Peresedersi 347 -1718 2238 -810 -5380 -238 3719 2713 6220 4681 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Perfica -97 -3030 -1414 1436 -1796 1120 -7042 3848 -1169 2141 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Persian -335 -5084 -3710 -1012 1142 71 723 3817 440 1606 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Persitar 4095 1105 -1363 -2585 1164 3952 2806 6411 -1241 -420 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Phact 2721 1378 -4221 -547 3119 -3440 -126 -4234 436 -1073 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Phecda 1049 4962 -603 3670 -251 -154 -2360 1009 3403 -697 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Pherkad -262 -267 773 -574 -833 4295 -1380 -1195 3345 2091 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Phurad 2425 972 -3112 -3786 2414 -846 853 4440 381 550 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Piadenli -1303 3277 -4730 -995 5862 -4228 -122 -541 -1532 8623 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Pik'ro'iyak -374 -5759 3232 -1996 -3550 -2021 2366 -2638 -1682 -454 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Pinnacle 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Plort -3773 -3474 -3308 -766 -1575 2376 1678 -2985 -134 -4235 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Polaris 2775 1754 3472 -1919 6319 -1989 -2356 1751 -902 -414 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Polerius -2395 -375 -1016 1800 -240 -192 319 3087 2083 -4223 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Pollux 1135 1704 -2582 1918 -1046 432 -434 1180 2362 -4057 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Porrima 3500 -1456 -132 3419 4169 -2724 4478 -2572 -144 1396 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Porta Terra" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Postlude 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Postverta 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Prakacha'a 2557 -81 -134 3028 1076 637 2585 746 2124 -3879 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Prelude -2118 -3306 2534 -1910 1056 -1584 -529 -566 592 1464 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Procyon -4678 7669 1 -1310 609 -2042 4883 2407 -1846 4870 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Prosa 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ptetubo 2013 -2318 -3819 -1343 4807 -1450 5870 2919 -87 1802 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ptobeh 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Pug Iyik" 2164 1745 1039 -677 1453 -2568 -3759 3263 3121 443 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Pukako 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Quartet 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Quaru -5067 -4116 -1526 1832 949 -2834 -2423 -654 5642 6092 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Queri 295 -2869 -2291 1874 3987 -1588 7327 -1736 4480 -810 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Quintessence 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Quintet 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Raaqa-Ryuit -1787 -827 1310 -1287 -271 -2013 2477 3920 1504 -558 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Rajak 727 3023 -1546 2185 -4976 -4557 -1060 2199 -978 6769 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Rasalhague -5950 -2273 586 -1048 1657 5921 2265 -1641 3722 2249 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Rastaban -1566 -4585 3188 1760 1457 4667 385 4221 4707 588 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Rati Cal" 1339 -5067 -467 1279 -366 1645 -787 2950 -1129 3120 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ravu Kon" 2210 2657 5644 -1587 -705 -1408 -3808 -952 -1261 -432 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Regor 1601 -918 -3584 -1719 2085 -1364 -3176 -2736 446 -3214 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Regulus -1947 320 1413 630 -677 -659 -5294 -2558 1706 1479 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Relifer -1161 -1970 -2057 884 -608 1077 -8674 2454 691 -1760 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Remembrance -1450 -1126 5813 1766 3716 1012 2038 -641 1956 3535 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Retepsia 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1783 -71 0
+	Rhapsody 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Rigel 3787 -788 -474 -343 168 2885 -682 1043 3627 -3399 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ritilas 158 -2660 -878 1536 -1716 -2191 4052 -1741 -804 -1322 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Rivulet 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Rota 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Rouseu 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Ruchbah 2213 2454 390 -3938 -816 -1729 -1865 -3192 -2803 -2153 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Rutilicus -457 -963 -1293 -2381 217 274 1919 18 -7823 -1197 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	S-32 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sabik -846 -501 2334 186 -4445 -3820 5579 -203 -3135 2528 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sabriset 5716 -469 -460 1854 578 -84 -4832 -5028 -1055 -6921 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sadalmelik 416 -381 2767 241 -552 -2381 -2092 700 -2231 4367 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sadalsuud 5069 -1219 2598 1045 3569 -2295 2600 -641 -479 -2568 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sadr -1367 -3689 -5693 -4606 2558 -2165 -1664 -1427 -3046 1684 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Sagittarius A*" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sail 1301 3603 2664 -99 2832 -3676 -161 -3694 1537 1935 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Saiph -2390 1640 -3337 -4106 3543 358 -2052 -110 -2490 1279 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Salipastart -166 1452 1494 4538 -2816 -502 545 1262 -2465 945 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sanctuary 0 0 0 0 0 0 0 0 0 0 0 5472 0 0 0 0 0 0 0 0 0 0 0 0
+	Saquergen -842 138 -739 -2077 1316 889 2314 244 -1213 -984 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sargas 3831 -1992 2376 -747 218 -1727 -2201 -946 -2903 5212 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sarifa 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sarin 6529 451 -1422 -880 -840 586 -3418 3689 -1361 4911 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sayaiban -1207 -2102 5274 1197 -2123 794 1936 -535 -660 -877 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Scheat -6421 -2968 3464 5139 7202 -5475 715 937 -3228 -4875 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Schedar 1524 2185 -1548 3025 1280 -1072 496 3956 -2540 -2222 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Scija -2381 1387 -1839 -4946 -2087 -1154 -726 -2717 -1314 1111 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sedes 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Segesta 2098 -1229 -943 1135 -3930 962 6832 -3544 -1074 -1791 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Seginus -862 2843 3531 -3789 -5574 8965 2319 -3890 5996 2539 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Seketra 2888 194 2372 842 -1395 533 762 -2315 -4559 -328 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sepetrosk 1078 -2846 -718 -1756 -734 -292 -1146 2224 -259 6900 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sepriaptu 1234 -2960 3651 -3379 2990 -2959 2909 -6610 2716 -4413 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Septet 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Sera Natta" -429 1624 -374 -1571 339 -1230 -4778 1395 771 -1552 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Serenade 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sevrelect -1632 -1261 -4847 460 -670 -1547 -1046 -3614 309 -2114 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sextet 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Shaula 862 -12 -380 262 -1348 -727 -2479 2058 862 821 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sheratan -4458 -1434 35 1453 4074 -1124 2547 -4446 6549 -1362 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Shini Bori" 2238 1951 -776 1414 -2 2880 1819 -304 2681 -941 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Si'yak'ku -882 -3254 1223 -192 -1334 -3845 -777 221 3420 1862 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Si-28 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sich'ka'ara 718 2665 1689 828 371 12 2554 898 759 2622 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Silikatakfar 110 -1595 -339 734 -712 1852 -1385 -2581 -2578 892 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Silurians 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 458 -450 0 0 0 0 0 0 0
+	"Silver Bell" -2992 -687 1414 4466 2509 1960 -2584 -162 2101 -3126 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Silver String" 345 -667 -2060 -1058 3086 1260 2917 1740 5556 -685 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Similisti 1341 -4177 -1335 1696 2805 3256 1110 3205 901 988 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sirius -3620 2112 -876 -3314 -382 1175 -3316 4589 -1366 1602 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Skeruto -3143 -311 -2155 -2880 2503 32 1685 -2537 -1415 1522 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sko'karak -589 2714 -1246 1352 570 2261 -1215 -1441 669 216 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Soar 1751 3128 489 633 2669 1749 4060 3084 1234 3476 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sobarati 2814 4334 298 2915 -2176 1053 2332 -4342 2388 183 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sol 649 -434 4551 6076 -1162 3712 324 -7261 -3037 151 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Sol Arach" -704 -351 2300 -2130 2416 1190 414 -4720 2203 -2175 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Sol Kimek" -2587 1375 -4893 8260 1088 2058 -774 -1634 1784 360 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Sol Saryd" -1255 4147 -2668 -1333 1122 5938 -1553 -562 -1767 -3898 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Solifar 764 6336 3198 3194 -815 3644 1656 -3375 -753 -5649 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sonata 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sospi -1494 1445 170 879 -1848 1919 -2984 -3815 533 -1212 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Span 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Speloog 278 -2089 592 1477 7766 -1486 -4855 1421 2669 727 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Spica -5452 2972 -4080 6014 -3404 -2952 3142 -37 -4443 1032 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Statina 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Steep Roof" 137 -3154 -2885 -1717 2850 4930 -2122 528 -1556 1615 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Stercutus 2104 2328 -272 -749 -294 -2447 -2169 -856 91 -598 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Stiidej-Nnesa 2303 -717 247 -2919 1309 -6200 4122 -1256 -4780 3613 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Stream 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Successor Houses" 0 0 0 0 0 0 0 0 0 0 2006 0 0 0 0 -769 0 0 0 0 0 0 0 0
+	Suhail -847 2563 -1058 -5678 -1561 1214 2733 493 1944 -2819 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sumar -357 68 2236 -190 3928 1960 -3061 126 -1519 -1152 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Sumprast -4679 2544 -2101 -2774 3827 -3693 2275 -1186 -2785 1974 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Supra 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Symphony 560 -1962 1836 1325 -5040 -3519 -459 3521 4773 -2066 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Tailwind 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Tais -1236 979 -1991 660 2806 6428 345 -2272 500 -302 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Talita 939 -1307 900 113 3811 4232 1185 591 2301 4060 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Tandoga 0 0 0 0 0 0 0 0 0 0 -19 0 0 340 0 0 0 0 0 0 0 0 0 0
+	"Tania Australis" 2116 -1882 300 4083 -4489 527 1261 -5122 2356 334 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Tap 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Tarazed 1557 1876 -225 2287 -4025 4028 -2400 1578 -3917 8132 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Tarazed Reach" 0 0 0 0 0 0 0 0 0 0 0 -3443 0 0 0 0 0 0 0 0 0 0 0 -163
+	Tebuteb -1047 715 -212 -2004 2369 1911 -2116 -1939 -514 4622 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Tectum 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Tejat -2770 -2313 3551 3018 3210 -2959 -335 950 3443 3035 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Terminus -158 1793 -1683 -864 494 -278 1767 -4528 -1757 2625 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Terra Incognita" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Them 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1042 0 0 0 0 -1112 0 0
+	Thepa 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Thread -7745 -3548 812 -2216 595 3216 356 523 -3734 -507 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Thshybo Le" -2790 -640 -3757 2880 -2203 1846 -5262 3396 -1188 1747 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Thuban 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Tide 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Torbab -3272 2946 -4446 1406 2534 -2820 -2089 -2901 -425 -1555 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Torrent 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Tortor -1699 -3701 -1613 -2654 1432 2111 -1538 -1322 -1714 2985 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Trio 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Tscera 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Tumble 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Turais 2093 -2292 -581 205 1162 -2139 -4521 5517 2857 7008 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Tuur-Kella 72 -2859 -2305 -1558 253 1699 1264 800 2562 144 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Twirl 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Tzenketh 0 0 0 0 0 0 0 0 0 0 995 0 0 -2032 0 0 0 0 0 0 0 0 0 0
+	U-5188 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Uelawan 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Uhebe 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ula Mon" -1020 -2664 -5119 -671 2381 10 1535 -1568 -1152 491 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ultima Thule" 1189 1113 1585 4696 -699 -201 -3660 1923 814 -1433 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Umbral 2337 2033 91 -4676 147 1053 -2971 -1192 -477 4765 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Unagi 5696 1634 -605 -565 898 -786 1736 -3613 -3117 -4075 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Union Point" 0 0 0 0 0 0 0 0 0 0 0 -1305 0 0 0 0 0 0 0 0 0 0 0 4171
+	Unukalhai -5608 -616 -3949 2030 -3694 2880 5544 2005 -801 -1276 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Urba Pest" 1714 705 1224 2739 3268 118 235 -3629 3720 -3053 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Uttna 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Uuoru-Kella -922 -1165 3379 -4132 -4445 1617 3041 1159 -2646 6719 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Uuoru-Sossa 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Uwa Fahn" -2592 804 -1375 2303 -388 -1683 -4328 3865 -1645 296 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Uwo Seija" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	V-2189 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Vade-Staja -180 2940 2162 -4603 -5272 -5326 -404 5283 -3755 1427 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Vaiov 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Valkraa-Uuoru 1339 -243 2634 -1189 -4256 -4499 3780 -2218 -3691 693 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Vanguwo 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Vasa-Oorua 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Vaticanus 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Vega 3971 4079 -2107 -2477 6575 4472 -489 1423 -1535 -331 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Velos 0 0 0 0 0 0 0 0 0 0 0 1302 0 0 0 0 0 0 0 0 0 0 0 0
+	Vesvii 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Vilacira 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Vindemiatrix 2243 2780 -1106 -1518 2764 2141 -2020 502 2874 -1489 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Vivace 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Volax 1253 -2249 3090 1941 315 2360 492 -4005 6138 510 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Vorpal 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Vorsuke 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Vulcuja 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	W-3197 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Wah Ki" -3334 -5630 1012 211 2935 -9537 -2672 956 1008 399 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Wah Oh" -4962 -2374 -1194 523 1843 -7348 1116 -995 3536 -3134 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Wah Yoot" -1173 2039 636 4580 -23 -4494 727 -492 -2093 -217 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Wake -681 2774 -2422 4551 5020 2438 4880 400 4779 -1660 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Wave 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Waypoint 5978 -1467 -2802 -3237 1426 774 154 1568 -1917 2793 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Wazn -1679 -8501 -711 -815 -4939 -208 -3541 -976 -2528 4699 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Wei -3518 1464 781 -2404 -5361 -4745 1601 2266 -4915 -4196 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Wezen -379 3181 4639 2106 1450 -2055 -5996 -3906 3175 -344 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Whirlwind 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"World's End" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Wreoul 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Xelayan Union" 0 0 0 0 0 0 0 0 0 0 0 0 0 -1522 0 0 0 0 0 0 0 0 0 -1870
+	"Xutluno Fali" 2169 -671 -829 -854 -2496 2524 5248 428 121 -2532 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Xutluno Rees" -901 329 1344 -3710 -2251 4432 2396 -2153 -2582 6401 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Ya Hai" -3608 649 -245 3691 -2451 -614 -3643 2130 -2499 -2290 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Yed Prior" -2375 -2679 1027 -1073 -2883 4953 -946 5794 -3572 3683 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Yerser 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Yli 148 1812 1663 1668 -1645 94 2922 -5224 -4329 -2891 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Yllke 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Yranjiu 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Zaurak -2551 -3243 -317 4984 406 2066 -954 -165 3071 -3376 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Zeinar -1740 -1821 6013 2143 -1513 -5143 759 -6043 3499 787 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Zeta Aquilae" 1294 -4529 -270 485 5728 -1595 -1599 -894 452 -1387 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Zeta Centauri" -2868 3590 -3366 1629 -3929 -2852 -2059 -4751 939 -1666 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Zolpulti 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Zosma 1797 996 877 -1005 -1069 2731 -2702 -3253 -2512 392 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	"Zuba Zub" 2411 -1466 -3253 1889 -638 698 2244 -723 648 -921 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Zubenelgenubi -3167 375 4133 -1918 794 69 137 -2850 1907 -351 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Zubenelhakrabi 1124 1407 -407 -3451 1240 -2676 4408 2208 -663 1356 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+	Zubeneschamali -1552 1025 -6133 -321 5109 3783 2209 3487 1601 -1345 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+# What you know:
+visited "Alpha Centauri"
+visited Menkent
+visited Sol
+visited Vega
+"visited planet" Earth
+"visited planet" Luna
+logbook
+
+# How you began:
+start default
+	system "Midgard System"
+	planet "Midgard Prime"
+	date 1 1 2419
+	account
+		credits 150000
+		score 400
+		history
+
+# Installed plugins:
+plugins
+	integration-tests

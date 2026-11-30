@@ -1,0 +1,95 @@
+# Faction equipment -- the unused outfits that already have art.
+#
+# 26 outfits ship with sprites but are sold by nobody and carry no display name,
+# so their art has never been visible in game. Each is given a faction identity
+# below, and each faction's set is offered at that faction's own outfitter (see
+# the outfitter blocks further down) so alien technology is something you find or
+# are given, never something the Union issues.
+#
+# Display names are merge overrides: model keys are untouched, so every existing
+# reference keeps resolving.
+#
+# Faction identities follow data/orville/governments.txt:
+#   Drak -> Bruidian | Gegno/Scin/Vi -> Retepsian Science | Avgi -> Dakeeli
+#   Successor/Predecessor -> Calivon (Off-Limits) | Remnant -> Kaylon (Dissident)
+#   Sheragi -> Chak'tal | Ka'het -> Kaylon | human pirates -> Raiders
+
+
+outfit "Absorption Organ"
+	"display name" "Bruidian Absorption Organ"
+
+outfit "Cloak Checker"
+	"display name" "Kaylon Cloak Checker"
+
+outfit "Crystal Projector"
+	"display name" "Calivon Crystal Projector"
+
+outfit "Fuel Removal"
+	"display name" "Kaylon Fuel Siphon"
+
+outfit "Heirloom Cooling"
+	"display name" "Calivon Heirloom Cooling"
+
+outfit "Heirloom Power Reserve"
+	"display name" "Calivon Heirloom Power Reserve"
+
+outfit "Ka'het Machinery"
+	"display name" "Kaylon Machinery"
+
+outfit "Pinecone Launcher"
+	"display name" "Dakeeli Pinecone Launcher"
+
+outfit "Point Drive"
+	"display name" "Calivon Point Drive"
+
+outfit "Prototype Fusion Cannon"
+	"display name" "Bruidian Prototype Fusion Cannon"
+
+outfit "Scin Adjutant License"
+	"display name" "Retepsian Science Adjutant License"
+
+outfit "Scin Architect License"
+	"display name" "Retepsian Science Architect License"
+
+outfit "Scin Hoplologist License"
+	"display name" "Retepsian Science Hoplologist License"
+
+outfit "Secret Cargo"
+	"display name" "Raider Contraband"
+
+outfit "Stolen Cloak (Deactivated)"
+	"display name" "Calivon Stolen Cloak (Deactivated)"
+
+outfit "Suicide Gun"
+	"display name" "Kaylon Dissident Gun"
+
+outfit "Timer Weapon"
+	"display name" "Chak'tal Timer Weapon"
+
+outfit "Tree Skeleton Key Stone"
+	"display name" "Retepsian Key Stone"
+
+outfit "Vi Centurion License"
+	"display name" "Retepsian Science Centurion License"
+
+outfit "Vi Evocati License"
+	"display name" "Retepsian Science Evocati License"
+
+outfit "Vi Lord License"
+	"display name" "Retepsian Science Lord License"
+
+outfit "X1050 Ion Engines"
+	"display name" "Union X1050 Ion Engines"
+
+outfit "Jamfruit"
+	"display name" "Dakeeli Jamfruit"
+
+outfit "Pollen"
+	"display name" "Dakeeli Pollen"
+
+outfit "Voidfish"
+	"display name" "Retepsian Voidfish"
+
+outfit "Void Orchid"
+	"display name" "Retepsian Void Orchid"
+

@@ -1,0 +1,704 @@
+# Orville expansion: additional Union member worlds and a Krill mission
+# system, placed into the gaps of the Orville cluster so the core is
+# populated and each faction's territory stays contiguous. Each system
+# carries a full generated planetary set (inner rock, desert world, ringed
+# gas giant with two moons, outer ice world). Loads last, so its links
+# attach to existing systems without editing them.
+
+system "Kastra Reach"
+	government "Republic"
+	pos -95.0 0.0
+	link "Alibar"
+	link "Epsilon Reach"
+	link "Jintann Prime"
+	link "Jintann Gate"
+	link "Kor En'lakfar"
+	attributes "expansion world"
+	habitable 980
+	asteroids "small rock" 12 2.0
+	trade "Medical Supplies" 250
+	trade "Union Crystals" 250
+	minables iron 6 3.7
+	minables titanium 4 4.0
+	fleet "Small Union" 400
+	fleet "Large Union" 800
+	object
+		sprite star/g0
+		period 10
+	object "Kastra Reach"
+		sprite planet/earth
+		distance 900
+		period 365
+	object "Kastra Reach II"
+		sprite planet/rock5
+		distance 330
+		period 182
+	object "Kastra Reach III"
+		sprite planet/desert4
+		distance 600
+		period 290
+	object "Kastra Reach IV"
+		sprite planet/jupiter
+		distance 1500
+		period 660
+		object "Kastra Reach IV a"
+			sprite planet/io
+			distance 270
+			period 60
+		object "Kastra Reach IV b"
+			sprite planet/titan
+			distance 450
+			period 90
+	object "Kastra Reach V"
+		sprite planet/ice5
+		distance 2400
+		period 1010
+
+planet "Kastra Reach"
+	attributes "union"
+	landscape land/city5
+	description `Kastra Reach is a Union farming colony close enough to the Krill border that its sirens are part of daily life. The settlements are dug in, the patrols are constant, and the harvest keeps flying anyway.`
+	spaceport `Union border colony on the Krill frontier, raided twice in one month. The landing field sits behind an interception battery, and the colonists have learned to keep their ships fueled.`
+	outfitter "Planetary Union Fabricator"
+	bribe 0
+	security 0.7
+
+planet "Kastra Reach II"
+	attributes "uninhabited"
+	landscape land/badlands2
+	description `A scorched inner world, its dayside baked to glass by the system's fierce primary. Union survey drones found trace superconducting ore in the crust — not enough to mine, enough to mark the charts.`
+
+planet "Kastra Reach III"
+	attributes "uninhabited"
+	landscape land/desert3
+	description `Rust dunes march across the equator in slow waves. A Krill probe crashed here in 2418; its wreckage is a landmark for the rare survey teams that visit.`
+
+planet "Kastra Reach IV"
+	attributes "uninhabited"
+	description `A banded giant brooding at the system's edge. Its radiation belts fry unshielded electronics at two million kilometers. The Union navigation buoys are hardened — and replaced yearly.`
+
+planet "Kastra Reach IV a"
+	attributes "uninhabited" "moon"
+	landscape land/moon0
+	description `Inner moon, tidally locked, its trailing hemisphere pitted by the giant's radiation. A Union listening post operated here briefly — until the giant's magnetic flare cooked it.`
+
+planet "Kastra Reach IV b"
+	attributes "uninhabited" "moon"
+	landscape land/moon0
+	description `Outer moon, captured asteroid. Its orbit is retrograde, unstable. The Union beacon on its north pole has been replaced three times in a decade.`
+
+planet "Kastra Reach V"
+	attributes "uninhabited"
+	landscape land/snow4
+
+system "Epsilon Reach"
+	government "Republic"
+	pos -50.0 10.0
+	link "Gendel 3"
+	link "Jintann Prime"
+	link "Kastra Reach"
+	link "Kor En'lakfar"
+	link "Kor Men"
+	link "Union Point"
+	attributes "expansion world"
+	habitable 980
+	asteroids "small rock" 12 2.0
+	trade "Medical Supplies" 250
+	trade "Union Crystals" 250
+	minables iron 6 3.7
+	minables titanium 4 4.0
+	fleet "Small Union" 400
+	fleet "Large Union" 800
+	object
+		sprite star/g0
+		period 10
+	object "Epsilon Reach"
+		sprite planet/earth
+		distance 900
+		period 365
+	object "Epsilon Reach II"
+		sprite planet/rock5
+		distance 330
+		period 182
+	object "Epsilon Reach III"
+		sprite planet/desert4
+		distance 600
+		period 290
+	object "Epsilon Reach IV"
+		sprite planet/jupiter
+		distance 1500
+		period 660
+		object "Epsilon Reach IV a"
+			sprite planet/io
+			distance 270
+			period 60
+		object "Epsilon Reach IV b"
+			sprite planet/titan
+			distance 450
+			period 90
+	object "Epsilon Reach V"
+		sprite planet/ice5
+		distance 2400
+		period 1010
+
+planet "Epsilon Reach"
+	attributes "union"
+	landscape land/city5
+	description `Epsilon Reach is a Union science station world on the edge of the surveyed volume. Everything here serves the observatories: the docks, the power plant, and the long antenna fields that turn with the stars.`
+	spaceport `The science station on Epsilon Reach studies the rimward anomaly belt. Its arrays run day and night, and visiting researchers fill the port's single promenade.`
+	outfitter "Planetary Union Fabricator"
+	bribe 0
+	security 0.7
+
+planet "Epsilon Reach II"
+	attributes "uninhabited"
+	landscape land/badlands2
+	description `Airless rock at the inner edge of the habitable zone. Its surface is a palimpsest of impacts — the oldest scars predate the Union by billions of years.`
+
+planet "Epsilon Reach III"
+	attributes "uninhabited"
+	landscape land/desert3
+	description `Desert world with a thin CO2 atmosphere. Dust devils climb ten kilometers high, visible from orbit. The composition suggests ancient water — long gone.`
+
+planet "Epsilon Reach IV"
+	attributes "uninhabited"
+	description `Ringed gas giant shepherding a dense debris disk. The rings are bright enough to read by from the inner worlds. Miners tried once; the ring dynamics shredded their equipment.`
+
+planet "Epsilon Reach IV a"
+	attributes "uninhabited" "moon"
+	landscape land/moon0
+	description `Shepherd moon, grooved by ring resonance. Its surface is water ice so pure it sings under sensor scans. The Union marks it 'reserve — strategic resource.'`
+
+planet "Epsilon Reach IV b"
+	attributes "uninhabited" "moon"
+	landscape land/moon0
+	description `Irregular moon, captured comet. Volatiles vent from its fissures when it nears periapsis. A Union probe sampled the plume — organic compounds, non-biological.`
+
+planet "Epsilon Reach V"
+	attributes "uninhabited"
+	landscape land/snow4
+	description `Frozen super-Earth, its ice shell kilometers thick. Thermal vents hint at a subsurface ocean. The Union marked it 'biological potential — monitor only.' No landings permitted.`
+
+system "Jintann Prime"
+	government "Republic"
+	pos -79.98 43.25
+	link "Epsilon Reach"
+	link "Gendel 3"
+	link "Jintann Gate"
+	link "Kastra Reach"
+	link "Kor En'lakfar"
+	link "Midgard System"
+	link "Union Point"
+	attributes "expansion world"
+	habitable 980
+	asteroids "small rock" 12 2.0
+	trade "Medical Supplies" 250
+	trade "Union Crystals" 250
+	minables iron 6 3.7
+	minables titanium 4 4.0
+	fleet "Small Union" 400
+	fleet "Large Union" 800
+	object
+		sprite star/g0
+		period 10
+	object "Jintann Prime"
+		sprite planet/earth
+		distance 900
+		period 365
+	object "Jintann Prime II"
+		sprite planet/rock5
+		distance 330
+		period 182
+	object "Jintann Prime III"
+		sprite planet/desert4
+		distance 600
+		period 290
+	object "Jintann Prime IV"
+		sprite planet/jupiter
+		distance 1500
+		period 660
+		object "Jintann Prime IV a"
+			sprite planet/io
+			distance 270
+			period 60
+		object "Jintann Prime IV b"
+			sprite planet/titan
+			distance 450
+			period 90
+	object "Jintann Prime V"
+		sprite planet/ice5
+		distance 2400
+		period 1010
+
+planet "Jintann Prime"
+	attributes "union"
+	landscape land/city5
+	description `Jintann Prime feeds half its region from greenhouse valleys and wide grain basins. Life here runs on planting schedules, and the spaceport is a row of loading bays beside a silo the size of a hill.`
+	spaceport `A quiet agricultural world of greenhouse valleys and grain basins. The port is mostly loading bays, and the farmers watch the freighters come and go like weather.`
+	outfitter "Planetary Union Fabricator"
+	bribe 0
+	security 0.7
+
+planet "Jintann Prime II"
+	attributes "uninhabited"
+	landscape land/badlands2
+	description `Barren rock, tide-locked to the primary. The terminator zone holds a Union emergency cache — fuel, air, a beacon. Never used. Checked annually.`
+
+planet "Jintann Prime III"
+	attributes "uninhabited"
+	landscape land/desert3
+	description `Desert of crushed basalt, not sand. The wind doesn't move it — it screams over it. A Union survey team lost a lander here in 2415; the wreckage is a waypoint.`
+
+planet "Jintann Prime IV"
+	attributes "uninhabited"
+	description `Pale banded giant, its storms slow and stately. A Union gas-mining platform operated in the upper atmosphere for three years — until the economics failed.`
+
+planet "Jintann Prime IV a"
+	attributes "uninhabited" "moon"
+	landscape land/moon0
+	description `Smooth ice moon, geologically young. Tidal flexing keeps a subsurface ocean liquid. The Union xenobiology division wants a lander; the Admiralty says 'not yet.'`
+
+planet "Jintann Prime IV b"
+	attributes "uninhabited" "moon"
+	landscape land/moon0
+	description `Dark moon, carbon-rich. Its surface is a tar of complex organics. The Union marks it 'prebiotic chemistry — pristine.' No landings. Ever.`
+
+planet "Jintann Prime V"
+	attributes "uninhabited"
+	landscape land/snow4
+	description `Ice dwarf at the system's edge. Its surface is nitrogen snow over water ice bedrock. A Krill navigation buoy orbits it — the Theocracy claims the outer system too.`
+
+system "Jintann Gate"
+	government "Republic"
+	pos -125.0 70.0
+	link "Deep Region"
+	link "Frontier Zone"
+	link "Jintann Prime"
+	link "Kastra Reach"
+	link "Midgard System"
+	link "Union Point"
+	attributes "expansion world"
+	habitable 980
+	asteroids "small rock" 12 2.0
+	trade "Medical Supplies" 250
+	trade "Union Crystals" 250
+	minables iron 6 3.7
+	minables titanium 4 4.0
+	fleet "Small Union" 400
+	fleet "Large Union" 800
+	object
+		sprite star/g0
+		period 10
+	object "Jintann Gate"
+		sprite planet/earth
+		distance 900
+		period 365
+	object "Jintann Gate II"
+		sprite planet/rock5
+		distance 330
+		period 182
+	object "Jintann Gate III"
+		sprite planet/desert4
+		distance 600
+		period 290
+	object "Jintann Gate IV"
+		sprite planet/jupiter
+		distance 1500
+		period 660
+		object "Jintann Gate IV a"
+			sprite planet/io
+			distance 270
+			period 60
+		object "Jintann Gate IV b"
+			sprite planet/titan
+			distance 450
+			period 90
+	object "Jintann Gate V"
+		sprite planet/ice5
+		distance 2400
+		period 1010
+
+planet "Jintann Gate"
+	attributes "union"
+	landscape land/city5
+	description `Jintann Gate is the younger Jintann colony, carved out of cold forest and river flatland. Its towns are small, its mills are busy, and its spaceport is lit all night through the autumn fog.`
+	spaceport `The newer of the Jintann colonies, still spreading into its northern forest. The landing field was cut from woodland and the trees have not forgiven it.`
+	outfitter "Planetary Union Fabricator"
+	bribe 0
+	security 0.7
+
+planet "Jintann Gate II"
+	attributes "uninhabited"
+	landscape land/badlands2
+	description `Inner sentinel, baked clean by the primary. Its night side is the coldest surface in the system. A Union automated observatory watches the primary's flare activity.`
+
+planet "Jintann Gate III"
+	attributes "uninhabited"
+	landscape land/desert3
+	description `Rust desert cut by ancient flood channels — water once ran here, briefly. The mineralogy suggests a past thick atmosphere. Gone now. The Union surveys it every decade.`
+
+planet "Jintann Gate IV"
+	attributes "uninhabited"
+	description `Gatekeeper giant, its gravity well anchoring the system's outer debris. The rings are faint, dust-thin — the giant ate its moons long ago.`
+
+planet "Jintann Gate IV a"
+	attributes "uninhabited" "moon"
+	landscape land/moon0
+	description `Volcanic moon, tidally heated. Sulphur plumes paint its surface in yellows and reds. A Union probe survived three orbits; the fourth plunged into a caldera.`
+
+planet "Jintann Gate IV b"
+	attributes "uninhabited" "moon"
+	landscape land/moon0
+	description `Cratered moon, geologically dead. Its far side holds a Union deep-space array — shielded from the primary's noise. The data feeds the Jintann Gate observatories.`
+
+planet "Jintann Gate V"
+	attributes "uninhabited"
+	landscape land/snow4
+	description `Frozen world with a nitrogen atmosphere that freezes out at aphelion. The ice caps advance and retreat over a century cycle. The Union watches. And waits.`
+
+system "Gendel 3"
+	government "Republic"
+	pos -8.709 53.93
+	link "Epsilon Reach"
+	link "Jintann Prime"
+	link "Kor Ak'Mari"
+	link "Kor Tar'bei"
+	link "Tarazed Reach"
+	link "Union Point"
+	link "Anhkana"
+	attributes "expansion world"
+	habitable 980
+	asteroids "small rock" 12 2.0
+	trade "Medical Supplies" 250
+	trade "Union Crystals" 250
+	minables iron 6 3.7
+	minables titanium 4 4.0
+	fleet "Small Union" 400
+	fleet "Large Union" 800
+	object
+		sprite star/g0
+		period 10
+	object "Gendel 3"
+		sprite planet/earth
+		distance 900
+		period 365
+	object "Gendel 3 II"
+		sprite planet/rock5
+		distance 330
+		period 182
+	object "Gendel 3 III"
+		sprite planet/desert4
+		distance 600
+		period 290
+	object "Gendel 3 IV"
+		sprite planet/jupiter
+		distance 1500
+		period 660
+		object "Gendel 3 IV a"
+			sprite planet/io
+			distance 270
+			period 60
+		object "Gendel 3 IV b"
+			sprite planet/titan
+			distance 450
+			period 90
+	object "Gendel 3 V"
+		sprite planet/ice5
+		distance 2400
+		period 1010
+
+planet "Gendel 3"
+	attributes "union"
+	landscape land/city5
+	description `Gendel 3 is where the Union learned what interference costs. The port is plain and orderly, the memorial wall is kept polished, and every captain who lands here walks past it.`
+	spaceport `The world where first contact went wrong. A plaque at the port lists the names; the silence around it is the lesson the Union never repeats.`
+	outfitter "Planetary Union Fabricator"
+	bribe 0
+	security 0.7
+
+planet "Gendel 3 II"
+	attributes "uninhabited"
+	landscape land/badlands2
+	description `Airless world where the first contact team's shuttle landed — briefly. The Gendelii ignored it. The landing strut marks are preserved under a force field.`
+
+planet "Gendel 3 III"
+	attributes "uninhabited"
+	landscape land/desert3
+	description `Desert of pale sand, rich in rare earths. The Gendelii don't mine — they consider the ground sacred. The Union respects the claim. Mostly.`
+
+planet "Gendel 3 IV"
+	attributes "uninhabited"
+	description `Gas giant with a lopsided magnetosphere — the Gendelii homeworld orbits in its tail. The aurorae are visible from the surface. Spectacular. And radioactive.`
+
+planet "Gendel 3 IV a"
+	attributes "uninhabited" "moon"
+	landscape land/moon0
+	description `Moon where the Gendelii built their first orbital platform. It's abandoned now, a shrine. The Union leaves it alone. The platform's beacon still transmits — a prayer, not a signal.`
+
+planet "Gendel 3 IV b"
+	attributes "uninhabited" "moon"
+	landscape land/moon0
+	description `Moon of ice and rock. The Gendelii call it 'the witness' — it watched the first contact. The Union survey found a Gendelii cairn at its north pole. No bodies. Just stones.`
+
+planet "Gendel 3 V"
+	attributes "uninhabited"
+	landscape land/snow4
+	description `Ice-rock dwarf in a resonance orbit with IV. Its surface fractures and refreezes every orbit. The Union marks it 'unstable — navigation hazard.'`
+
+system "Union Point"
+	government "Republic"
+	pos -50.0 80.0
+	link "Epsilon Reach"
+	link "Gendel 3"
+	link "Jintann Prime"
+	link "Jintann Gate"
+	link "Midgard System"
+	link "Sanctuary"
+	link "Tarazed Reach"
+	attributes "expansion world"
+	habitable 980
+	asteroids "small rock" 12 2.0
+	trade "Medical Supplies" 250
+	trade "Union Crystals" 250
+	minables iron 6 3.7
+	minables titanium 4 4.0
+	fleet "Small Union" 400
+	fleet "Large Union" 800
+	object
+		sprite star/g0
+		period 10
+	object "Union Point"
+		sprite planet/earth
+		distance 900
+		period 365
+	object "Union Point II"
+		sprite planet/rock5
+		distance 330
+		period 182
+	object "Union Point III"
+		sprite planet/desert4
+		distance 600
+		period 290
+	object "Union Point IV"
+		sprite planet/jupiter
+		distance 1500
+		period 660
+		object "Union Point IV a"
+			sprite planet/io
+			distance 270
+			period 60
+		object "Union Point IV b"
+			sprite planet/titan
+			distance 450
+			period 90
+	object "Union Point V"
+		sprite planet/ice5
+		distance 2400
+		period 1010
+
+planet "Union Point"
+	attributes "union"
+	landscape land/city5
+	description `Union Point is the Union's officer academy, a campus of stone quads and hangars under a grey northern sky. Every ship in the system seems to be learning something.`
+	spaceport `The academy world where Union captains are made. Landing approaches cross the parade ground, and the sky is full of training flights.`
+	outfitter "Planetary Union Fabricator"
+	bribe 0
+	security 0.7
+
+planet "Union Point II"
+	attributes "uninhabited"
+	landscape land/badlands2
+	description `Barren rock used for cadet survival training. The academy drops officer candidates here for seventy-two hours. The pass rate is ninety-four percent. The six percent are remembered.`
+
+planet "Union Point III"
+	attributes "uninhabited"
+	landscape land/desert3
+	description `Desert world where the academy runs navigation exercises. The sand shifts; the beacons don't. Cadets who navigate by beacon become pilots. Those who navigate by star become explorers.`
+
+planet "Union Point IV"
+	attributes "uninhabited"
+	description `Gas giant where the academy practices orbital mechanics. The rings are a natural classroom — every resonance, every shepherd moon, every density wave. The cadets call it 'the final exam.'`
+
+planet "Union Point IV a"
+	attributes "uninhabited" "moon"
+	landscape land/moon0
+	description `Moon where the academy's zero-g combat training happens. The regolith holds fifty years of inert training rounds. The harbourmaster collects them as a hobby.`
+
+planet "Union Point IV b"
+	attributes "uninhabited" "moon"
+	landscape land/moon0
+	description `Moon where the academy's survival school runs its final phase. No equipment. No beacon. Just the primary's light and the cadet's wits. The monument lists the names of those who didn't make it back.`
+
+planet "Union Point V"
+	attributes "uninhabited"
+	landscape land/snow4
+	description `Frozen world at the system's edge. The Gendelii say the spirits of the misunderstood dwell here. The Union xenolinguists translated that as 'we don't go there.' The Admiralty agreed.`
+
+system "Tarazed Reach"
+	government "Republic"
+	pos -8.478 112.254
+	link "Deep Space"
+	link "Gendel 3"
+	link "Sanctuary"
+	link "Union Point"
+	attributes "expansion world"
+	habitable 980
+	asteroids "small rock" 12 2.0
+	trade "Medical Supplies" 250
+	trade "Union Crystals" 250
+	minables iron 6 3.7
+	minables titanium 4 4.0
+	fleet "Small Union" 400
+	fleet "Large Union" 800
+	object
+		sprite star/g0
+		period 10
+	object "Tarazed Reach"
+		sprite planet/earth
+		distance 900
+		period 365
+	object "Tarazed Reach II"
+		sprite planet/rock5
+		distance 330
+		period 182
+	object "Tarazed Reach III"
+		sprite planet/desert4
+		distance 600
+		period 290
+	object "Tarazed Reach IV"
+		sprite planet/jupiter
+		distance 1500
+		period 660
+		object "Tarazed Reach IV a"
+			sprite planet/io
+			distance 270
+			period 60
+		object "Tarazed Reach IV b"
+			sprite planet/titan
+			distance 450
+			period 90
+	object "Tarazed Reach V"
+		sprite planet/ice5
+		distance 2400
+		period 1010
+
+planet "Tarazed Reach"
+	attributes "union"
+	landscape land/city5
+	description `Tarazed Reach sits where three shipping lanes meet, and its conference district has hosted every negotiation the sector can remember. The port keeps a whole district for delegations.`
+	spaceport `A diplomatic hub at the crossroads of three routes. The conference district has hosted every treaty the sector remembers, and a few it would rather forget.`
+	outfitter "Planetary Union Fabricator"
+	bribe 0
+	security 0.7
+
+planet "Tarazed Reach II"
+	attributes "uninhabited"
+	landscape land/badlands2
+	description `Inner rock where the Lak'vai Pact survey team planted the first beacon. The Krill observed from orbit. The Union observed the Krill. The beacon still transmits.`
+
+planet "Tarazed Reach III"
+	attributes "uninhabited"
+	landscape land/desert3
+	description `Desert where the Pact's border markers were calibrated. The sand holds the survey spikes — three meters deep, spaced to the millimeter. The Krill have their own spikes. They match.`
+
+planet "Tarazed Reach IV"
+	attributes "uninhabited"
+	description `Giant at the crossroads of three lanes. Its Lagrange points hold the conference stations — neutral ground for Union, Krill, and independent delegations.`
+
+planet "Tarazed Reach IV a"
+	attributes "uninhabited" "moon"
+	landscape land/moon0
+	description `Moon where the Pact's signing ceremony was observed from orbit. The Krill chapel-spires were visible on the terminator. The Union honour guard stood in vacuum. Both sides recorded it.`
+
+planet "Tarazed Reach IV b"
+	attributes "uninhabited" "moon"
+	landscape land/moon0
+	description `Moon where the follow-up commission meets. The habitat is buried, shielded, comfortable. The minutes are classified. The beacon transmits only 'session in progress.'`
+
+planet "Tarazed Reach V"
+	attributes "uninhabited"
+	landscape land/snow4
+	description `Ice world where the academy tests cold-weather operations. The academy's flagship runs a supply drop every winter. The cadets on the ground track it by sensor — or they don't eat.`
+
+system "Lak'vai"
+	government "Krill"
+	pos 145.0 55.0
+	link "Kael"
+	link "Them"
+	link "Anhkana"
+	attributes "expansion world"
+	habitable 980
+	asteroids "small rock" 12 2.0
+	trade "Anhkana Facsimile" 250
+	minables iron 6 3.7
+	minables titanium 4 4.0
+	fleet "Krill" 400
+	fleet "Large Krill" 800
+	object
+		sprite star/k3
+		period 10
+	object "Lak'vai"
+		sprite planet/earth
+		distance 900
+		period 365
+	object "Lak'vai II"
+		sprite planet/rock5
+		distance 330
+		period 182
+	object "Lak'vai III"
+		sprite planet/desert4
+		distance 600
+		period 290
+	object "Lak'vai IV"
+		sprite planet/jupiter
+		distance 1500
+		period 660
+		object "Lak'vai IV a"
+			sprite planet/io
+			distance 270
+			period 60
+		object "Lak'vai IV b"
+			sprite planet/titan
+			distance 450
+			period 90
+	object "Lak'vai V"
+		sprite planet/ice5
+		distance 2400
+		period 1010
+
+planet "Lak'vai"
+	landscape land/city5
+	description `Lak'vai is a Krill mission world of stone courtyards and tall chapel spires. Pilgrims read the Anhkana aloud through the night, and the port keeps to the secular quarter by agreement.`
+	spaceport `A Krill mission world, its chapel spires lit from below each night. The faithful come here to read the Anhkana in the courtyard where the pact was first spoken.`
+	bribe 0
+	security 0.7
+
+planet "Lak'vai II"
+	attributes "uninhabited"
+	landscape land/badlands2
+	description `Scorched inner world, its surface blessed by the primary's fury. The faithful say Avis walks here at noon. The Union survey found only rock and radiation.`
+
+planet "Lak'vai III"
+	attributes "uninhabited"
+	landscape land/desert3
+	description `Desert where the Anhkana says the first pilgrim walked. The sand holds footprints — fossilized, ancient. The Krill guard the site. The Union respects the boundary.`
+
+planet "Lak'vai IV"
+	attributes "uninhabited"
+	description `Giant whose storms speak in thunder. The Krill interpreters read the cloud bands as scripture. The Union xenolinguists read them as fluid dynamics. Both keep their translations.`
+
+planet "Lak'vai IV a"
+	attributes "uninhabited" "moon"
+	landscape land/moon0
+	description `Moon where the first chapel was built — before the Krill had ships. The ruins are airless, preserved. Pilgrims visit in pressure suits. They pray in silence; the vacuum carries nothing.`
+
+planet "Lak'vai IV b"
+	attributes "uninhabited" "moon"
+	landscape land/moon0
+	description `Moon where the Pact's witness-cairn stands. Stones from eight Krill worlds, stacked by the High Priest. The Union survey counted them. The number matches the scripture.`
+
+planet "Lak'vai V"
+	attributes "uninhabited"
+	landscape land/snow4
+	description `Frozen world where the Pact's deep-storage archives are kept. Treaty texts, sensor logs, the original scan data. The cold preserves data — and secrets.`
+	description `Frozen world where the Anhkana says the unfaithful are sent. The Krill don't send anyone. The Union survey found no structures. The Krill say 'the faithful know the way.'`

@@ -1,0 +1,67 @@
+# Copyright (c) 2026 by The Orville conversion project
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# The Orville is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program.  If not, see <https://www.gnu.org/licenses/>.
+
+# Exchange economy tests. Credits are retired as a gameplay currency: a
+# commission begins with Union allocation and no credit balance, and each
+# trading government keeps its own exchange resource as an ordinary persisted
+# player condition.
+
+test "Exchange - A Commission Begins With Allocation and No Credits"
+	status active
+	description "Load a commission with no credit grant and confirm the Union allocation is the only starting balance."
+	sequence
+		inject "Exchange Test Save"
+		call "Load First Savegame"
+		call "Land"
+		assert
+			"credits" == 0
+			"union allocation" == 40
+
+test "Exchange - A Government Exchange Is an Ordinary Persisted Condition"
+	status active
+	description "A non-Union exchange resource is stored like any other condition and survives a depart/land cycle."
+	sequence
+		inject "Exchange Test Save"
+		call "Load First Savegame"
+		call "Land"
+		# The balance starts empty.
+		assert
+			"krill exchange" == 0
+		# Earning exchange for service to the Krill is recorded as a condition.
+		apply
+			"krill exchange" = 35
+		call "Depart"
+		call "Land"
+		assert
+			"krill exchange" == 35
+			"credits" == 0
+
+test "Exchange - Union Requisition Still Opens at a Union World"
+	status active
+	description "The Union's own exchange (allocation) is what the requisition office draws on."
+	sequence
+		inject "Exchange Test Save"
+		call "Load First Savegame"
+		call "Land"
+		# Open the requisition office.
+		input
+			key r
+		# Navigate and close it again; the game must stay responsive.
+		input
+			key down
+		input
+			key l
+		input
+			key p
+		input
+			key l

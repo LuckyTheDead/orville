@@ -1,0 +1,987 @@
+# Orville Endless Sky Mod - Systems and planets.
+#
+# Model keys unchanged so fleet/trade/link references resolve.
+# galaxy/system blocks DO support "display name" (System.cpp:145,400);
+# the player-visible map name can differ from the engine key. Nested
+# object nodes do not support it, and planets do NOT support "plural".
+#
+# Government keys are stock keys carrying an Orville display name
+# (see data/orville/governments.txt): the Union is "Republic", the
+# The Retepsian use the "Wanderer" government key. Never invent a new government key here.
+
+# ---- ORVILLE SYSTEMS -----------------------------------------------------
+
+# Ekos — Krill border world (Union vs Krill flashpoint)
+system "Ekos"
+	government "Republic"
+	pos 68.125 -21.696
+	link "Orville Space"
+	link "Kor Fel'tar"
+	link "Calivon Reach"
+	link "Xelaya"
+	link "Anhkana"
+	attributes "border world"
+	habitable 950
+	asteroids "small rock" 20 2.0
+	trade "Drive Components" 300
+	trade "Moclan Alloys" 150
+	minables iron 8 3.8
+	minables titanium 4 4.2
+	minables tungsten 2 4.5
+	fleet "Small Union" 400
+	fleet "Large Union" 800
+	object
+		sprite star/o0
+		period 10
+	object
+		sprite planet/mercury
+		distance 400
+		period 60
+	object "Ekos Prime"
+		sprite planet/mars
+		distance 900
+		period 365
+
+	object "Ekos II"
+		sprite planet/mercury
+		distance 297
+		period 169
+	object "Ekos III"
+		sprite planet/desert4
+		distance 558
+		period 273
+	object "Ekos IV"
+		sprite planet/jupiter
+		distance 1440
+		period 636
+		object "Ekos IV a"
+			sprite planet/rhea
+			distance 259
+			period 60
+		object "Ekos IV b"
+			sprite planet/ganymede
+			distance 432
+			period 90
+	object "Ekos V"
+		sprite planet/ice11
+		distance 2340
+		period 986
+planet "Ekos Prime"
+	attributes "union"
+	landscape land/city5
+	description `Ekos is a Union border world near Kastra 4 and Epsilon 2 in the Epsilon frontier. Krill raids hit Union transports and colonies; the Krill Theocracy, preaching the Anhkana and the divine fight of Avis, treats non-Krill as godless heretics. The Planetary Union Fleet maintains patrols here, and Teleya has not yet unified a peace (Lak'vai will come at Tarazed 3 after Orrin Channing).`
+	spaceport `The spaceport is a sprawl of grey landing towers and humming assembly hangars, patrolled constantly by Union interceptors.`
+	shipyard "Basic Ships"
+	outfitter "Planetary Union Fabricator"
+	outfitter "Union Advanced"
+	bribe 0
+	security 0.8
+
+# Otranta — Moclan industrial homeworld (Moclus)
+system "Otranta"
+	government "Moclan"
+	pos -156.875 153.304
+	link Alpheratz
+	link "Deep Region"
+	link Goth
+	link Tandoga
+	link Tzenketh
+	link "Midgard System"
+	attributes "industrial world"
+	habitable 1200
+	asteroids "small rock" 15 1.8
+	trade "Moclan Biotech" 400
+	trade "Moclan Alloys" 350
+	minables titanium 6 3.6
+	minables platinum 3 4.8
+	minables gold 2 5.0
+	fleet "Small Moclan" 300
+	fleet "Large Moclan" 600
+	object
+		sprite star/g3
+		period 10
+	object
+		sprite planet/venus
+		distance 500
+		period 150
+	object Otranta
+		sprite planet/earth
+		distance 1000
+		period 400
+
+	object "Otranta II"
+		sprite planet/rock12
+		distance 297
+		period 169
+	object "Otranta III"
+		sprite planet/venus
+		distance 1440
+		period 626
+	object "Otranta IV"
+		sprite planet/gas10
+		distance 2340
+		period 996
+		object "Otranta IV a"
+			sprite planet/miranda
+			distance 421
+			period 60
+		object "Otranta IV b"
+			sprite planet/callisto
+			distance 702
+			period 90
+planet Otranta
+	"display name" "Moclus"
+	attributes "moclan"
+	landscape land/city5
+	description `Otranta is Moclus, the industrial homeworld of the all-male Moclan species. The surface is entirely industrialized, smog-covered, with Belajok Sea as rare shore leave. Unified government (Minister of Internal Affairs), public courts. Expelled from the Union 2422; the Sanctuary female colony acknowledged as a sovereign state under Union protection, not admitted as a Council member. Krill-Moclan Alliance after Domino.`
+	spaceport `The spaceport is austere and precise: every tower is identical, every landing pad numbered, every arrival logged before the hangar doors open.`
+	shipyard "Basic Ships"
+	outfitter "Planetary Union Fabricator"
+	outfitter "Union Advanced"
+	bribe 0
+	security 0.8
+
+# Kaylon — synthetic collective homeworld
+system "Kaylon"
+	government "Kaylon"
+	pos 120.387 182.829
+	link "Botwin League"
+	link Coluber
+	link Kael
+	link Bender
+	link "Deep Space"
+	attributes "synthetic world"
+	habitable 800
+	asteroids "medium metal" 10 3.0
+	trade "Kaylon Processors" 500
+	trade "Kaylon Memories" 300
+	minables tungsten 5 4.0
+	minables neodymium 3 4.5
+	minables uranium 2 5.2
+	fleet "Kaylon Core" 500
+	fleet "Kaylon Aggressive" 1000
+	object
+		sprite star/g0
+		period 10
+	object
+		sprite planet/mercury
+		distance 600
+		period 90
+	object Kaylon
+		sprite planet/jupiter
+		distance 1200
+		period 500
+
+	object "Kaylon II"
+		sprite planet/mars
+		distance 297
+		period 169
+	object "Kaylon III"
+		sprite planet/dust3
+		distance 1440
+		period 626
+	object "Kaylon IV"
+		sprite planet/gas5
+		distance 2340
+		period 996
+		object "Kaylon IV a"
+			sprite planet/tethys
+			distance 421
+			period 60
+		object "Kaylon IV b"
+			sprite planet/oberon
+			distance 702
+			period 90
+planet Kaylon
+	attributes "kaylon"
+	landscape land/station0
+	description `Kaylon 1 is the homeworld of the Kaylon, artificial lifeforms built by biological Builders (Yan at Vandicon) for servitude with pain simulators; they exterminated their masters. The Kaylon regard themselves superior to biological life; hierarchy is Kaylon Primary, Secondary and Tertiary. Led by Kaylon Primary in early 2421; joined the Union provisionally in 2422 after Charly Burke sacrifice. Isaac was their Emissary.`
+	spaceport `There is no spaceport in the human sense. A flat grey platform extends from the planet's equatorial band; landing here is an act of considerable trust.`
+	outfitter "Planetary Union Fabricator"
+	outfitter "Union Advanced"
+	shipyard "Basic Ships"
+	bribe 0
+	security 0.9
+
+# Calivon — keeper zoo worlds
+system "Calivon"
+	government "Calivon"
+	pos -87.733 -98.411
+	link Durax
+	link "Meridian Collective"
+	link Retepsia
+	attributes "research station"
+	habitable 900
+	asteroids "large metal" 5 4.0
+	trade "Calivon Specimens" 350
+	trade "Calivon Holographic Beacons" 300
+	minables silicon 6 3.5
+	minables lead 4 3.8
+	minables silver 2 4.6
+	fleet "Krill" 700
+	fleet "Large Krill" 1400
+	object
+		sprite star/k3
+		period 10
+	object
+		sprite planet/saturn
+		distance 800
+		period 200
+	object "Calivon Prime"
+		sprite planet/earth
+		distance 1400
+		period 600
+
+	object "Calivon II"
+		sprite planet/rock5
+		distance 462
+		period 235
+	object "Calivon III"
+		sprite planet/dust3
+		distance 2240
+		period 946
+	object "Calivon IV"
+		sprite planet/gas5
+		distance 3640
+		period 1516
+		object "Calivon IV a"
+			sprite planet/io
+			distance 655
+			period 60
+		object "Calivon IV b"
+			sprite planet/ganymede
+			distance 1092
+			period 90
+planet "Calivon Prime"
+	attributes "calivon"
+	landscape land/city5
+	description `Calivon system is off-limits to the Union Council (Admiral Tucker). Calivon -- small red-skinned yellow-eyed humanoids, teleportation and holographic generators -- keep inferior species as animals in the Calivon Zoo (human zoo, reality TV). Kaylon regard Calivon as equals.`
+	spaceport `The zoo's enclosure decks hover above the Calivon surface; Calivon teleportation arrays keep the habitats in view. Union entry is forbidden by Council order (Admiral Tucker).`
+	shipyard "Basic Ships"
+	outfitter "Planetary Union Fabricator"
+	outfitter "Union Advanced"
+	bribe 0
+	security 0.8
+
+# Velos — Union frontier outpost
+system "Velos"
+	government "Republic"
+	pos 18.125 203.304
+	link Almach
+	link "Successor Houses"
+	link Bender
+	link Sanctuary
+	link "Deep Space"
+	attributes "frontier outpost"
+	habitable 1000
+	asteroids "small rock" 25 2.2
+	trade "Medical Supplies" 150
+	minables iron 5 3.7
+	minables aluminum 4 3.5
+	minables copper 3 4.0
+	fleet "Small Union" 500
+	fleet "Large Union" 900
+	object
+		sprite star/g0
+		period 10
+	object
+		sprite planet/mars
+		distance 700
+		period 120
+	object "Velos Station"
+		sprite planet/uranus
+		distance 1100
+		period 450
+
+	object "Velos II"
+		sprite planet/rock5
+		distance 363
+		period 195
+	object "Velos III"
+		sprite planet/rock10
+		distance 1760
+		period 754
+	object "Velos IV"
+		sprite planet/gas5
+		distance 2860
+		period 1204
+		object "Velos IV a"
+			sprite planet/tethys
+			distance 515
+			period 60
+		object "Velos IV b"
+			sprite planet/ganymede
+			distance 858
+			period 90
+planet "Velos Station"
+	attributes "union"
+	landscape land/fields7
+	description `Velos Station is a Union frontier outpost, little more than a landing field and a trading post at the end of the shipping lanes. It is the first stop for captains looking to make their name in the outer reaches.`
+	spaceport `The station is a cluster of prefabricated towers anchored to a rocky plain, its docking bays crowded with freighters taking on cargo for the core worlds.`
+	shipyard "Basic Ships"
+	outfitter "Planetary Union Fabricator"
+	bribe 0
+	security 0.6
+
+
+# ---- START SYSTEMS -------------------------------------------------------
+#
+# These five systems are the start destinations referenced by data/starts.txt.
+# Each pairs a system with a planet that actually has a shipyard: the start
+# conversations end with the player choosing a ship from the yard, so a
+# start planet without one would leave the player stranded.
+
+# Midgard System — Union homeworld region (start "default")
+system "Midgard System"
+	government "Republic"
+	pos -80.394 73.317
+	link "Alpha Hydri"
+	link "Deep Region"
+	link Sanctuary
+	link Otranta
+	link "Frontier Zone"
+	attributes "garden world"
+	habitable 950
+	asteroids "small rock" 12 2.0
+	trade "Union Crystals" 200
+	trade "Medical Supplies" 300
+	minables iron 10 3.6
+	minables titanium 5 3.9
+	minables gold 2 4.8
+	fleet "Small Union" 400
+	fleet "Large Union" 800
+	object
+		sprite star/g0
+		period 10
+	object
+		sprite planet/mercury
+		distance 400
+		period 60
+	object "Midgard Prime"
+		sprite planet/earth
+		distance 900
+		period 365
+
+	object "Midgard System II"
+		sprite planet/mars
+		distance 297
+		period 169
+	object "Midgard System III"
+		sprite planet/desert4
+		distance 558
+		period 273
+	object "Midgard System IV"
+		sprite planet/saturn
+		distance 1440
+		period 636
+		object "Midgard System IV a"
+			sprite planet/tethys
+			distance 259
+			period 60
+		object "Midgard System IV b"
+			sprite planet/callisto
+			distance 432
+			period 90
+	object "Midgard System V"
+		sprite planet/ice5
+		distance 2340
+		period 986
+planet "Midgard Prime"
+	attributes "union" "garden world"
+	landscape land/city5
+	description `Midgard Prime is a Union garden colony in the Midgard system, in the heart of Union space. Planetary Union Central on Earth serves 300+ planetary governments of the Planetary Union Council; this world hosts a Planetary Union shipyard and the commissioning office that sends captains out to the fleet.`
+	spaceport `The spaceport is located in the centre of New Reykjavik, a bustling metropolis which is also the planet's centre of government. It is a collection of tall, square granite towers connected by bridges at various levels.`
+	shipyard "Basic Ships"
+	outfitter "Planetary Union Fabricator"
+	outfitter "Union Advanced"
+	bribe 0
+	security 0.8
+
+# Deep Region — Union core (start "deep")
+system "Deep Region"
+	government "Republic"
+	pos -144.375 115.804
+	link Alpheratz
+	link Otranta
+	link "Midgard System"
+	link Goth
+	link "Frontier Zone"
+	link Tandoga
+	attributes "deep region"
+	habitable 1100
+	asteroids "small rock" 10 1.9
+	trade "Drive Components" 350
+	trade "Medical Supplies" 250
+	minables platinum 4 4.7
+	minables silicon 5 3.8
+	minables neodymium 3 4.4
+	fleet "Small Union" 500
+	fleet "Large Union" 1000
+	object
+		sprite star/g3
+		period 10
+	object
+		sprite planet/venus
+		distance 500
+		period 150
+	object "Deep Region Prime"
+		sprite planet/earth
+		distance 1000
+		period 400
+
+	object "Deep Region II"
+		sprite planet/mars
+		distance 330
+		period 182
+	object "Deep Region III"
+		sprite planet/desert4
+		distance 620
+		period 298
+	object "Deep Region IV"
+		sprite planet/saturn
+		distance 1600
+		period 700
+		object "Deep Region IV a"
+			sprite planet/miranda
+			distance 288
+			period 60
+		object "Deep Region IV b"
+			sprite planet/titan
+			distance 480
+			period 90
+	object "Deep Region V"
+		sprite planet/ice5
+		distance 2600
+		period 1090
+planet "Deep Region Prime"
+	attributes "union" "deep region"
+	landscape land/city5
+	description `Deep Region Prime is a Union colony (Jintann 8/9 region). Planetary Union captains are commissioned through Union Point and Union Central; there is no loan programme or mortgage -- ships are Union Fleet vessels.`
+	spaceport `The spaceport is a calm, orderly place: wide walkways of polished stone, gardens, and a Union Fleet commissioning office that commissions captains through Union Point and Union Central with brisk efficiency.`
+	shipyard "Basic Ships"
+	outfitter "Planetary Union Fabricator"
+	outfitter "Union Advanced"
+	bribe 0
+	security 0.8
+
+# Deep Space — Paradise Worlds (start "paradise")
+system "Deep Space"
+	government "Republic"
+	pos 42.048 131.751
+	link "Kor Tar'bei"
+	link "Botwin League"
+	link Kaylon
+	link Kael
+	link Velos
+	attributes "paradise world"
+	habitable 900
+	asteroids "small rock" 8 2.2
+	trade "Retepsian Spices" 250
+	trade "Union Crystals" 200
+	trade "Medical Supplies" 200
+	minables gold 3 4.9
+	minables silver 2 5.1
+	minables titanium 3 4.3
+	fleet "Small Union" 400
+	fleet "Large Union" 800
+	object
+		sprite star/g0
+		period 10
+	object
+		sprite planet/venus
+		distance 400
+		period 120
+	object "Mainsail Prime"
+		sprite planet/earth
+		distance 800
+		period 300
+
+	object "Deep Space II"
+		sprite planet/rock12
+		distance 264
+		period 156
+	object "Deep Space III"
+		sprite planet/desert4
+		distance 496
+		period 248
+	object "Deep Space IV"
+		sprite planet/saturn
+		distance 1280
+		period 572
+		object "Deep Space IV a"
+			sprite planet/miranda
+			distance 230
+			period 60
+		object "Deep Space IV b"
+			sprite planet/europa
+			distance 384
+			period 90
+	object "Deep Space V"
+		sprite planet/ice11
+		distance 2080
+		period 882
+planet "Mainsail Prime"
+	attributes "union" "paradise world"
+	landscape land/sea0
+	description `Mainsail Prime is a Union resort colony with public shore-leave facilities. Public fabricators and shared infrastructure serve all residents.`
+	spaceport `The spaceport is a marble terrace jutting over a calm turquoise sea, its landing pads polished until they mirror the sky.`
+	shipyard "Basic Ships"
+	outfitter "Planetary Union Fabricator"
+	outfitter "Union Advanced"
+	bribe 0
+	security 0.9
+
+# Frontier Zone — Syndicate frontier (start "syndicate")
+system "Frontier Zone"
+	government "Republic"
+	pos -187.398 42.296
+	link Ruchbah
+	link Alibar
+	link Goth
+	link Silurians
+	link "Deep Region"
+	link "Midgard System"
+	attributes "frontier"
+	habitable 800
+	asteroids "large rock" 18 3.0
+	trade "Moclan Alloys" 200
+	minables iron 8 3.5
+	minables lead 5 3.6
+	minables copper 4 3.9
+	fleet "Small Union" 400
+	fleet "Large Union" 800
+	object
+		sprite star/g0
+		period 10
+	object
+		sprite planet/mars
+		distance 600
+		period 150
+	object "Frontier Outpost"
+		sprite planet/mercury
+		distance 1100
+		period 400
+
+	object "Frontier Zone II"
+		sprite planet/rock5
+		distance 363
+		period 195
+	object "Frontier Zone III"
+		sprite planet/dust3
+		distance 1760
+		period 754
+	object "Frontier Zone IV"
+		sprite planet/jupiter
+		distance 2860
+		period 1204
+		object "Frontier Zone IV a"
+			sprite planet/io
+			distance 515
+			period 60
+		object "Frontier Zone IV b"
+			sprite planet/callisto
+			distance 858
+			period 90
+planet "Frontier Outpost"
+	attributes "frontier"
+	landscape land/fields7
+	description `Frontier Outpost is unlike any world you have been on: the entire spaceport is built into a colossal mountain cave, one side exposed to the open air. It is the last port with a shipyard before the empty systems begin.`
+	spaceport `The landing pads are carved from the cavern floor, their lights strung along the cliff walls like a harbour at night.`
+	shipyard "Basic Ships"
+	outfitter "Union Advanced"
+	outfitter "Planetary Union Fabricator"
+	bribe 0
+	security 0.6
+
+# Orville Space — Retepsian border (start "hai space")
+system "Orville Space"
+	government "Wanderer"
+	pos 58.042 -58.578
+	link "Kor Fel'tar"
+	link Ekos
+	link "Xelaya"
+	link "Calivon Reach"
+	link Retepsia
+	attributes "wanderer"
+	habitable 950
+	asteroids "small rock" 8 2.5
+	trade "Retepsian Relics" 300
+	trade "Retepsian Spices" 250
+	trade "Kamalid Cipher Plaques" 200
+	minables silicon 5 3.7
+	minables aluminum 4 3.6
+	minables titanium 3 4.1
+	fleet "Small Retepsian" 500
+	fleet "Large Retepsian" 1000
+	object
+		sprite star/k3
+		period 10
+	object
+		sprite planet/mars
+		distance 500
+		period 150
+	object "Orville World"
+		sprite planet/earth
+		distance 1000
+		period 400
+
+	object "Orville Space II"
+		sprite planet/rock5
+		distance 330
+		period 182
+	object "Orville Space III"
+		sprite planet/desert4
+		distance 620
+		period 298
+	object "Orville Space IV"
+		sprite planet/saturn
+		distance 1600
+		period 700
+		object "Orville Space IV a"
+			sprite planet/tethys
+			distance 288
+			period 60
+		object "Orville Space IV b"
+			sprite planet/oberon
+			distance 480
+			period 90
+	object "Orville Space V"
+		sprite planet/luna
+		distance 2600
+		period 1090
+planet "Orville World"
+	attributes "wanderer"
+	landscape land/city5
+	description `Orville World is a Retepsian world with a rich and mixed culture thanks to its climate. Humans are welcome here alongside the Retepsian, and the spaceport is a meeting ground for traders from both sides of the border.`
+	spaceport `The spaceport is built into the edge of a sprawling port city, its towers climbing toward a sky the colour of an old rose.`
+	shipyard "Basic Ships"
+	outfitter "Retepsian Foundry"
+	bribe 0
+	security 0.8
+
+
+
+# ---- CANON HOMEWORLDS (Retepsia / Kamalid / Alibar / Sanctuary / Dakeel) ---
+#
+# These species were already named in planets.txt/governments.txt (display
+# names on stock planets/government keys) but had no hyperdrive system of
+# their own. Each system below links to two Orville systems (reciprocal
+# `link` lines added in those blocks above) and to one stock system
+# (reciprocal `add link` stubs at the end of this file). Government keys are
+# stock keys carrying the canon display (Wanderer=Retepsian,
+# Crildari=Kamalid, Hicemus=Alibar, Republic=Planetary Union, Avgi=Dakeeli).
+
+# Retepsia — Retepsian homeworld (Darulio's people)
+system "Retepsia"
+	government "Wanderer"
+	pos -13.297 -109.539
+	link Misam
+	link "Xelaya"
+	link "Orville Space"
+	link Calivon
+	attributes "garden world"
+	habitable 950
+	asteroids "small rock" 15 2.0
+	trade "Retepsian Relics" 300
+	trade "Retepsian Spices" 250
+	minables iron 8 3.8
+	minables titanium 4 4.2
+	fleet "Small Retepsian" 400
+	fleet "Large Retepsian" 800
+	object
+		sprite star/g0
+		period 10
+	object
+		sprite planet/mercury
+		distance 400
+		period 60
+	object Retepsia
+		sprite planet/earth
+		distance 900
+		period 365
+
+	object "Retepsia II"
+		sprite planet/mars
+		distance 297
+		period 169
+	object "Retepsia III"
+		sprite planet/venus
+		distance 558
+		period 273
+	object "Retepsia IV"
+		sprite planet/saturn
+		distance 1440
+		period 636
+		object "Retepsia IV a"
+			sprite planet/io
+			distance 259
+			period 60
+		object "Retepsia IV b"
+			sprite planet/ganymede
+			distance 432
+			period 90
+	object "Retepsia V"
+		sprite planet/ice11
+		distance 2340
+		period 986
+planet Retepsia
+	attributes "wanderer"
+	landscape land/city5
+	description `Retepsia is the homeworld of the Retepsians, a Planetary Union member species and home world of forensic archaeologist Darulio.`
+	spaceport `The spaceport is quiet and cool, its halls lit by light that filters through the reef above.`
+	shipyard "Basic Ships"
+	outfitter "Retepsian Foundry"
+	outfitter "Planetary Union Fabricator"
+	bribe 0
+	security 0.8
+
+# Kamalid — Kamalid homeworld (textile world, non-interference)
+system "Kamalid"
+	government "Crildari"
+	pos -96.45 258.619
+	link Schedar
+	link Tandoga
+	link Tzenketh
+	attributes "industrial world"
+	habitable 950
+	asteroids "small rock" 20 2.0
+	trade "Kamalid Cipher Plaques" 300
+	trade "Medical Supplies" 200
+	minables iron 8 3.8
+	minables titanium 4 4.2
+	fleet "Small Crildari Ship" 300
+	fleet "Large Crildari Ship" 600
+	object
+		sprite star/g3
+		period 10
+	object
+		sprite planet/venus
+		distance 500
+		period 150
+	object Kamalid
+		sprite planet/earth
+		distance 1000
+		period 400
+
+	object "Kamalid II"
+		sprite planet/mercury
+		distance 297
+		period 169
+	object "Kamalid III"
+		sprite planet/dust3
+		distance 1440
+		period 626
+	object "Kamalid IV"
+		sprite planet/saturn
+		distance 2340
+		period 996
+		object "Kamalid IV a"
+			sprite planet/tethys
+			distance 421
+			period 60
+		object "Kamalid IV b"
+			sprite planet/oberon
+			distance 702
+			period 90
+planet Kamalid
+	attributes "crildari"
+	landscape land/city5
+	description `Kamalid is the homeworld of the Kamalid, a Planetary Union member species known for its textiles.`
+	spaceport `The spaceport is a working facility, busy and unglamorous, and the officials here are interested in your cargo manifest and nothing else.`
+	shipyard "Basic Ships"
+	outfitter "Planetary Union Fabricator"
+	outfitter "Union Advanced"
+	bribe 0
+	security 0.8
+
+# Alibar — Alibaran homeworld (seceded 2400, elected president)
+system "Alibar"
+	government "Hicemus"
+	pos -169.375 15.804
+	link "Frontier Zone"
+	link Algol
+	link Silurians
+	link "Orfan Tribes"
+	link Goth
+	attributes "garden world"
+	habitable 950
+	asteroids "small rock" 12 2.0
+	minables iron 10 3.6
+	minables titanium 5 3.9
+	fleet "Small Union" 400
+	fleet "Large Union" 800
+	object
+		sprite star/g0
+		period 10
+	object
+		sprite planet/mars
+		distance 600
+		period 150
+	object Alibar
+		sprite planet/earth
+		distance 1000
+		period 365
+
+	object "Alibar II"
+		sprite planet/mars
+		distance 297
+		period 169
+	object "Alibar III"
+		sprite planet/venus
+		distance 1440
+		period 626
+	object "Alibar IV"
+		sprite planet/gas5
+		distance 2340
+		period 996
+		object "Alibar IV a"
+			sprite planet/io
+			distance 421
+			period 60
+		object "Alibar IV b"
+			sprite planet/oberon
+			distance 702
+			period 90
+planet Alibar
+	attributes "hicemus"
+	landscape land/city5
+	description `Alibar is an Earthlike world whose elected government once held Planetary Union membership before seceding in 2400.`
+	spaceport `The spaceport is crowded with ships of every description, and the landing pads are lit all night.`
+	shipyard "Basic Ships"
+	outfitter "Planetary Union Fabricator"
+	outfitter "Union Advanced"
+	bribe 0
+	security 0.8
+
+# Sanctuary — Moclan female refuge colony (acknowledged as a sovereign state under Union protection in 2422, not admitted as a Council member)
+system "Sanctuary"
+	government "Republic"
+	pos -44.739 154.363
+	link Polaris
+	link "Midgard System"
+	link Velos
+	link Tandoga
+	attributes "garden world"
+	habitable 950
+	asteroids "small rock" 10 1.9
+	trade "Medical Supplies" 300
+	minables iron 8 3.6
+	minables titanium 4 3.9
+	fleet "Small Union" 400
+	fleet "Large Union" 800
+	object
+		sprite star/g0
+		period 10
+	object
+		sprite planet/venus
+		distance 400
+		period 120
+	object Sanctuary
+		sprite planet/earth
+		distance 900
+		period 365
+
+	object "Sanctuary II"
+		sprite planet/rock12
+		distance 297
+		period 169
+	object "Sanctuary III"
+		sprite planet/desert4
+		distance 558
+		period 273
+	object "Sanctuary IV"
+		sprite planet/neptune
+		distance 1440
+		period 636
+		object "Sanctuary IV a"
+			sprite planet/rhea
+			distance 259
+			period 60
+		object "Sanctuary IV b"
+			sprite planet/titan
+			distance 432
+			period 90
+	object "Sanctuary V"
+		sprite planet/luna
+		distance 2340
+		period 986
+planet Sanctuary
+	attributes "union"
+	landscape land/fields7
+	description `Sanctuary is the refuge colony for Moclan females founded after the Moclus expulsion, a Union-protected world where residents choose their own lives.`
+	spaceport `The spaceport is crowded with ships of every description, and the landing pads are lit all night.`
+	shipyard "Basic Ships"
+	outfitter "Planetary Union Fabricator"
+	outfitter "Union Advanced"
+	bribe 0
+	security 0.8
+
+# Dakeel — Dakeeli homeworld (Planetary Union member)
+system "Dakeel"
+	government "Avgi"
+	trade "Bioluminescent Algae" 250
+	trade "Kamalid Cipher Plaques" 250
+	trade "Medical Supplies" 250
+	trade "Union Crystals" 200
+	pos -181.875 -84.196
+	link Menkar
+	link "Orfan Tribes"
+	link "Meridian Collective"
+	attributes "garden world"
+	habitable 950
+	asteroids "small rock" 15 2.0
+	minables iron 8 3.8
+	minables silicon 4 4.2
+	fleet "Small Union" 400
+	fleet "Large Union" 800
+	object
+		sprite star/k3
+		period 10
+	object
+		sprite planet/mars
+		distance 500
+		period 150
+	object Dakeel
+		sprite planet/earth
+		distance 1000
+		period 400
+
+	object "Dakeel II"
+		sprite planet/rock5
+		distance 297
+		period 169
+	object "Dakeel III"
+		sprite planet/desert4
+		distance 1440
+		period 626
+	object "Dakeel IV"
+		sprite planet/jupiter
+		distance 2340
+		period 996
+		object "Dakeel IV a"
+			sprite planet/tethys
+			distance 421
+			period 60
+		object "Dakeel IV b"
+			sprite planet/titan
+			distance 702
+			period 90
+planet Dakeel
+	attributes "avgi"
+	landscape land/fields1
+	description `Dakeel is the homeworld of the Dakeeli, a Planetary Union member species.`
+	spaceport `The spaceport is a working facility, busy and unglamorous, and the officials here are interested in your cargo manifest and nothing else.`
+	shipyard "Basic Ships"
+	outfitter "Planetary Union Fabricator"
+	bribe 0
+	security 0.7
+
+# ---- HYPERSPACE LINKS ------------------------------------------------------
+#
+# Every Orville system links to its three nearest Orville neighbours plus its
+# nearest stock system. NOTE: a `link` line inside a system block is DIRECTED
+# (System::Load only inserts into this system's set), so a route also needs the
+# reverse line in the target's block -- see data/zz-orville/link repair.txt,
+# which loads last and supplies every missing reverse link plus a few direct
+# core links. Keep new links under 100 units so the jump drive stays a genuine
+# alternative to the hyperdrive inside the cluster.

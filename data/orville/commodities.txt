@@ -1,0 +1,342 @@
+# Copyright (c) 2026 by The Orville conversion project
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under
+# the terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# The Orville is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Orville Endless Sky Mod - Commodities.
+#
+# New trade goods for the Orville star map, plus mission-specific cargo.
+# Load order: data/commodities.txt loads before data/orville/, so these blocks
+# ADD to the stock commodity list. Regular commodities carry a price range;
+# special commodities (no range) are used as mission cargo only.
+#
+# Faction goods are themed to The Orville:
+#   Union   - rations, quantum drive components, medical, textiles
+#   Moclan  - biotech, alloys
+#   Krill   - Anhkana facsimiles, relics
+#   Kaylon  - processor cores, memory archives
+#   Calivon - holographic beacons
+#   Kamalid- bioluminescent algae
+#   Retepsian- relics, spices
+
+trade
+	# ---- PLANETARY UNION -------------------------------------------------
+
+	commodity "Drive Components" 550 1650
+		replicable
+		"quantum drive coils"
+		"drive stabilizers"
+		"phase inverters"
+		"coil housings"
+		"drive regulators"
+		"quantum capacitors"
+		"navigational crystals"
+		"drive coolant"
+		"spare drive cores"
+
+	commodity "Medical Supplies" 380 1150
+		replicable
+		"trauma kits"
+		"antibiotic gels"
+		"regenerative serums"
+		"stasis injectors"
+		"bone knits"
+		"antiradiation shots"
+		"pain suppressants"
+		"diagnostic scanners"
+
+	# ---- MOCLAN -----------------------------------------------------------
+
+	commodity "Moclan Biotech" 650 1950
+		replicable
+		"biogenic cultures"
+		"gene therapies"
+		"synthetic tissue"
+		"hormone regulators"
+		"fertility treatments"
+		"genetic sequencers"
+		"bioreactor samples"
+		"stem cell banks"
+
+	commodity "Moclan Alloys" 280 850
+		replicable
+		"hull plating"
+		"armor laminate"
+		"structural trusses"
+		"reinforced bulkheads"
+		"ballistic plating"
+		"ceramic composites"
+		"welded frames"
+
+	# ---- KRILL ------------------------------------------------------------
+
+	commodity "Anhkana Facsimile" 350 1050
+		replicable
+		"bound Avis"
+		"scripture scrolls"
+		"illuminated Avis"
+		"prayer texts"
+		"sermon recordings"
+		"commentary transcripts"
+		"commentary volumes"
+		"consecrated bindings"
+
+
+	# ---- KAYLON -----------------------------------------------------------
+
+	commodity "Kaylon Processors" 800 2400
+		replicable
+		"processor cores"
+		"neural lattice"
+		"logic substrates"
+		"memory banks"
+		"compute clusters"
+		"quantum logic gates"
+		"synthesis matrices"
+		"redundancy arrays"
+
+	commodity "Kaylon Memories" 600 1800
+		replicable
+		"memory archives"
+		"collective records"
+		"historical cores"
+		"archived protocols"
+		"legacy data stores"
+		"identity backups"
+		"census ledgers"
+
+	# ---- CALIVON ---------------------------------------------------------
+
+	commodity "Calivon Holographic Beacons" 700 2100
+		replicable
+		"holographic emitters"
+		"beacon cores"
+		"projection arrays"
+		"hardlight projectors"
+		"beacon housings"
+		"phase converters"
+
+	commodity "Calivon Specimens" 700 2100
+		replicable
+		"keeper records"
+		"specimen catalogs"
+		"exhibit plaques"
+		"habitat inventories"
+		"habitat fittings"
+		"veterinary supplies"
+
+	# ---- CRILDARI --------------------------------------------------------
+
+	commodity "Bioluminescent Algae" 280 680
+		replicable
+		"glow algae"
+		"bioluminescent cultures"
+		"algae vials"
+		"light colonies"
+		"cultured algae"
+		"glowing cultures"
+		"algae colonies"
+
+	commodity "Kamalid Cipher Plaques" 200 560
+		replicable
+		"woven algae cloth"
+		"bioluminescent fabric"
+		"glowing tapestries"
+		"woven reeds"
+		"dyed fibers"
+		"ceremonial cloth"
+
+	# ---- RETEPSIAN ---------------------------------------------------------
+
+	commodity "Retepsian Relics" 480 1050
+		replicable
+		"ceremonial relics"
+		"courtesy tokens"
+		"hearth offerings"
+		"house insignia"
+		"exchange gifts"
+		"ancestral ledgers"
+		"hall plaques"
+
+	commodity "Retepsian Spices" 180 500
+		replicable
+		"fermented pastes"
+		"spice clusters"
+		"dried fungi"
+		"fermented beverages"
+		"aromatic resins"
+		"seasoning salts"
+
+	# ---- NAVARIAN ---------------------------------------------------------
+
+	commodity "Union Crystals" 550 1150
+		replicable
+		"resonance crystals"
+		"harmonic crystals"
+		"cut crystals"
+		"crystal clusters"
+		"tuned resonators"
+		"singing crystals"
+
+	# ---- SPECIAL COMMODITIES (mission cargo; no price range) -------------
+
+
+	commodity "Union Diplomatic Pouch"
+		"diplomatic pouch"
+		"sealed dispatch"
+		"classified briefcase"
+		"envoy's pouch"
+
+	commodity "Anhkana Facsimile"
+		"sacred Avis"
+		"scripture bundle"
+		"prayer codex"
+
+	commodity "Moclan Alloys"
+		"alloy billet"
+		"forge plate"
+		"structural laminate"
+
+
+	commodity "Calivon Holographic Beacons"
+		"holographic beacon"
+		"projection core"
+		"beacon emitter"
+
+	commodity "Union Surplus"
+		"surplus cargo"
+		"military surplus"
+		"decommissioned gear"
+
+	commodity "Kaylon Vandicon Dossier"
+		"vandicon ledger"
+		"production record"
+		"historical core"
+		"collective record"
+		"pre-union cache"
+
+
+	commodity "Union Expedition Supplies"
+		"expedition supplies"
+		"survey equipment"
+		"xenology kit"
+
+	# ---- CAMPAIGN MISSION CARGO -------------------------------------------
+
+	commodity "Union Mission Supplies"
+		"field rations"
+		"medical kit"
+		"survey equipment"
+		"spare drive coil"
+		"sealed tool crate"
+
+	commodity "Krill Relics"
+		"sealed tithe"
+		"chapel relic"
+		"illuminated Avis"
+		"pilgrim offering"
+
+	commodity "Kaylon Mission Supplies"
+		"processor core"
+		"memory archive"
+		"sensor lattice"
+		"power cell"
+		"data core"
+
+	commodity "Krill Mission Supplies"
+		"chapel supplies"
+		"scripture case"
+		"memorial urns"
+		"incense"
+		"prayer texts"
+
+	commodity "Moclan Mission Supplies"
+		"forge alloy"
+		"weapons crate"
+		"armour plate"
+		"targeting module"
+		"ammunition"
+
+	commodity "Calivon Mission Supplies"
+		"survey equipment"
+		"biological sample kit"
+		"containment unit"
+		"field laboratory"
+		"preservation tank"
+
+	commodity "Retepsian Mission Supplies"
+		"field rations"
+		"survey equipment"
+		"cultural liaison kit"
+		"translation records"
+		"spice samples"
+
+	commodity "Xelayan Mission Supplies"
+		"academy materials"
+		"flight simulator"
+		"ringworld alloy"
+		"canyon timber"
+		"forge mould"
+
+	commodity "Planetary Union Survey Supplies"
+		"genealogy scroll"
+		"duelling kit"
+		"assembly records"
+		"lineage seal"
+		"archive case"
+		"tents"
+		"rope"
+		"seasonal goods"
+		"cooking fuel"
+		"trade goods"
+		"precision tools"
+		"measured alloy"
+		"archive ledger"
+		"calibration kit"
+		"blueprint case"
+		"survey equipment"
+		"jungle kit"
+		"containment unit"
+		"preservation tank"
+		"mapping gear"
+		"negotiation goods"
+		"relic case"
+		"spare parts"
+		"trade samples"
+		"trophy case"
+		"excavation tools"
+		"shoring timber"
+		"artifact crate"
+		"brushes"
+		"site survey kit"
+		"unmarked crate"
+		"sensor kit"
+		"medical kit"
+		"cavern lamp"
+		"air filtration unit"
+		"field rations"
+		"water purifier"
+		"foundry parts"
+		"precision tool"
+		"alloy billet"
+		"quality gauge"
+		"forge alloy"
+		"slag container"
+		"smelting tools"
+		"heat shield"
+		"ore sample"
+
+	commodity "Site Survey Kit"
+		"survey kit"
+		"scanner array"
+		"probe launcher"
+		"sensor drone"
+

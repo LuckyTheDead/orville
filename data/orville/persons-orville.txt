@@ -1,0 +1,150 @@
+# Copyright (c) 2026 by The Orville conversion project
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# The Orville -- bridge crew and found-family persons.
+#
+# METHOD (verified in source/Person.cpp, source/Person.h):
+#   A `person` is a named character, but the engine has NO portrait, NO
+#   "display name", and NO description/lore field for a person. Person::Load
+#   only recognises: system, frequency, formation, ship, government,
+#   personality, phrase (hail), "never dies", "must destroy all". Any other
+#   attribute (portrait, display name, description, lore) is dropped with a
+#   "Skipping unrecognized attribute" warning. So the display name IS the
+#   person token below (it is also the given name of their ship, via
+#   Person::FinishLoading), and the hail `phrase` word lines are the only
+#   in-engine voice/portrait-line equivalent. Lore that the engine cannot
+#   carry lives in docs/orville-philosophy.md (Character Bible).
+#
+#   A person is also a ship that may spawn at random (Person::Frequency,
+#   default 100) and IsValid() requires a defined government AND a valid
+#   ship -- so these crew are NOT given frequency 100, or eight duplicate
+#   USS Orvilles (ship "Aerie", display name "USS Orville (ECV-197)") would
+#   wander the galaxy hailing and fighting the player. Spawn tuning below
+#   uses small `frequency 1-5` + "never dies" (rare, respawning cameos):
+#   the person registers by name, parses valid (no CheckReferences
+#   warning), and can spawn uncommonly instead of never. The crew are
+#   also represented where they belong -- in mission descriptions and
+#   conversations in data/orville/orville campaign.txt (ch0 Old Wounds,
+#   ch2 About a Girl: The Egg, ch12 Sanctuary: Heveena), which name all
+#   eight below.
+#
+#   Flagship vs species vessels: ONLY Kelly Grayson (First Officer) keeps
+#   the flagship `ship "Aerie"` (USS Orville ECV-197) -- one Orville, not
+#   eight. Every other entry uses a distinct corrective ship, so no two
+#   spawn as duplicate Orvilles: species aliens fly their own species'
+#   vessels (Isaac: Kaylon Splinter `ship "Splinter"`; Bortus: Moclan
+#   Valkyrie `ship "Valkyrie"`; Alara: Xelayan Corvette
+#   `ship "Corvette (Xelayan)"` -- display names in data/orville/ships.txt),
+#   and Claire (Union, non-flagship) uses a Union Shuttle. The ship name
+#   still defaults to the person token via Person::FinishLoading; the
+#   variant token in `ship "Corvette (Xelayan)"` selects the Xelayan
+#   sprite/model (cf. `ship "Finch (MZ)"` in data/persons.txt), not a
+#   given ship name.
+#
+#   Government keys are stock keys reused per data/orville/governments.txt:
+#   "Republic" displays as Planetary Union, "Coalition" as Xelaya (Union
+#   member), "Remnant" as Kaylon Provisional, "Moclan" as Moclus. Species
+#   and roles are in the Character Bible, not in the person block.
+#
+#   No one in data/persons.txt matched these names (only stock author /
+#   joke persons such as "Michael Zahniser", "Cap'n Pester"), so this
+#   separate file is used instead of editing data/persons.txt.
+
+person "Bortus"
+	government "Moclan"
+	frequency 3
+	"never dies"
+	personality
+		forbearing merciful
+	phrase
+		word
+			"Sir, I have laid an egg. I request leave of absence."
+			"The Krill view humans as godless heretics. They will say the same of us."
+	ship "Valkyrie"
+
+person "Alara Kitan"
+	government "Coalition"
+	frequency 3
+	"never dies"
+	personality
+		forbearing merciful
+	phrase
+		word
+			"I will not abandon the Captain and Commander Grayson."
+			"Xelaya is the best-looking planet in the Union."
+	ship "Corvette (Xelayan)"
+
+person "Talla Keyali"
+	government "Coalition"
+	frequency 2
+	"never dies"
+	personality
+		forbearing merciful
+	phrase
+		word
+			"Krill are boarding? I can cite boarding regulations."
+			"I am Xelayan Security. The crew is my family."
+	ship "Cruiser (Xelayan Destroyer)"
+
+person "Kelly Grayson"
+	government "Republic"
+	frequency 5
+	"never dies"
+	personality
+		forbearing merciful
+	phrase
+		word
+			"Captain, I am your first officer. It will be professional."
+			"We protect non-combatants. The Union does not trade children for books."
+	ship "Aerie"
+
+person "Claire Finn"
+	government "Republic"
+	frequency 2
+	"never dies"
+	personality
+		forbearing merciful
+	phrase
+		word
+			"Sir, I will not do that procedure. Request denied on medical grounds."
+			"Isaac, can you hear me? I am here."
+	ship "Shuttle"
+
+person "Isaac"
+	government "Remnant"
+	frequency 2
+	"never dies"
+	personality
+		forbearing merciful
+	phrase
+		word
+			"I was chosen to represent my planet. I see it as an ideal opportunity to study human behavior."
+			"They will be judged by the collective arithmetic. Witness it accurately."
+	ship "Splinter"
+
+person "Topa"
+	government "Moclan"
+	frequency 1
+	"never dies"
+	personality
+		forbearing merciful
+	phrase
+		word
+			"I am female. I choose. I am my papa's child."
+			"I do not share with females. My papa says females are weak."
+	ship "Boxwing"
+
+person "Heveena"
+	government "Moclan"
+	frequency 1
+	"never dies"
+	personality
+		forbearing merciful
+	phrase
+		word
+			"The revolution has begun. We will rise, one small victory at a time."
+			"Women on Moclus face forced surgery and prison. We run the escape line."
+	ship "Sunder"

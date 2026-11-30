@@ -1,0 +1,89 @@
+# Copyright (c) 2015 by Michael Zahniser
+# Copyright (c) 2021 by Amazinite
+# Copyright (c) 2024 by Hurleveur
+# Copyright (c) 2025 by Anarchist2
+#
+# The Orville is free software: you can redistribute it and/or modify it under the
+# terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# The Orville is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+start "default"
+	name "The Orville"
+	description `You grew up on Midgard Prime, a garden world in the heart of Union space. You graduated from Union Point and served on survey details. You applied for command of a mid-level exploratory vessel. The Union answered with a commission: a ship and orders, issued as a privilege of service.`
+	description `	This is the classic The Orville experience. The Union issues you a ship and orders; service to the Union is the only price.`
+	thumbnail "scene/orville start"
+	date 1 1 2419
+	system "Midgard System"
+	planet "Midgard Prime"
+	conversation "default intro"
+	account
+		score 400
+	set "license: Pilot's"
+	"union allocation" = 40
+	"union rank" = 0
+	set "species: human"
+	set "human space start"
+	set "start: default"
+	set "start: vanilla"
+	set "captain: Orville"
+	set "ship: Orville"
+
+
+conversation "default intro"
+	action
+		log "The Union has issued you a pilot's license and a ship for service. Orders instead."
+		log "Factions" "Planetary Union" `The Planetary Union is a federation of over 300 planetary governments based at Planetary Union Central on Earth and governed by the Planetary Union Council: no single world imposes its will on another. It was established during or before the 23rd century. Its combined fleet in 2419 numbered roughly 3,000 vessels. After Gendel 3 it forbade interfering with pre-spaceflight cultures.`
+			`Union space is post-scarcity, and colonies such as Epsilon 2 and Jintann 8/9 are not sovereign members. Union Central coordinates science, exploration and a unified fleet.`
+		log "Factions" "Retepsian" `Retepsia is a Planetary Union member culture of warmth, ritual and exchange, and the home of forensic archaeologist Darulio -- once Kelly Grayson's lover, a fact Ed Mercer learned with humility. Retepsians remember courtesy longer than cargo.`
+		log "Factions" "Raiders" `In the remote reaches beyond the Union's patrol lanes, unregistered raiders prey on merchant ships and unguarded convoys. They are not a navy and not a government -- only crews that chose theft over commission, and the Union answers them with escort and interception, not with punishment.`
+	scene "scene/lobby"
+	`Planetary Union Central rises above the Manhattan skyline, all glass and daylight. A courier meets you at the lift and walks you through the lobby without ceremony -- no doorman, no velvet rope, nothing to impress. The Council does not decorate its halls; it staffs its fleet.`
+	`Admiral Tom Halsey looks up from his desk. "I have good news. There is a ship available. It is a mid-level craft -- the USS Orville. It is not exactly a heavy cruiser, but it is an exploratory vessel. And we are offering you command."`
+	choice
+		`	"You're kidding."`
+			goto doubt
+		`	"Who had her before me?"`
+			goto previous
+		`	"I am listening, Admiral."`
+			goto ready
+	label doubt
+	`Halsey almost smiles. "Honestly, we would have offered you a command earlier. But you have not really inspired anyone with all that much confidence this past year."`
+	`He lets that sit. "The truth is, you are nobody's first choice for this job. But we have three thousand ships to staff, and we need captains."`
+		goto ready
+	label previous
+	`"Her previous captain retired this month," Halsey says. "She is a good ship, and she deserves someone to fly her. We have three thousand ships to staff, and we need captains."`
+	`He almost smiles. "You are nobody's first choice for this job, Captain. You are simply the one who is available."`
+		goto ready
+	label ready
+	`Halsey slides the commission across the desk. "The Orville has a nearly-full crew complement -- Dr. Finn, Lieutenant LaMarr, Lieutenant Bortus, Security Chief Kitan. They are already aboard. What she needs now is a captain."`
+	`"I wish I could give you something more exciting for your maiden voyage, but it is pretty straightforward. You will be delivering supplies to the science station on Epsilon 2."`
+	`"After that, you chart what you find. The Council wants surveys, Captain -- maps of what is out here, not claims on it."`
+	`He pushes the tablet toward you. "You may keep the registry name or rename her as you see fit. The Union registers captains, not ships."`
+	action
+		give ship "Aerie" "Orville"
+	`The Orville is fueled and waiting in the Union Dockyard above Midgard Prime. Your orders are in the mission log: run supplies out to Epsilon 2 and survey the rim. The requisition office stays open if you want another hull -- but this one is your commission.`
+	`You sign your name one final time:`
+	name
+	`Halsey glances at the registry. "Captain <first>, she's yours. Try not to make me regret the paperwork."`
+	`He offers a hand. "Good hunting, <first>. The Union will be watching."`
+	`The Admiral nods as you head for the dockyard.`
+	`You step through the docking ring into the Union Dockyard above Midgard Prime. In most berths crews are refurbishing survey hulls for the next charter, and in the distant bays welding torches flash on new skeletons. Ships of every line wait to be commissioned. For you, there is only one.`
+
+
+
+# This ship uses the most expensive loadout possible so its sell price is roughly equal to the buy price.
+
+
+# ---- START DESIGN ----------------------------------------------------------
+# One starting scenario only: "default". The player is a stand-in for Captain
+# Ed Mercer, given command of the USS Orville and the Epsilon 2 supply run.
+# Race-specific starts were deliberately not kept -- the fiction has one
+# captain, and the first contract (data/orville/intro missions.txt) is what
+# opens the main campaign.

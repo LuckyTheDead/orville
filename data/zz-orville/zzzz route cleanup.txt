@@ -1,0 +1,19 @@
+# Remove the three redundant Orville links that exceed jump-drive range.
+# The same systems remain connected through shorter adjacent routes.
+# Loaded after the additive link repair so these removals are authoritative.
+
+system "Deep Space"
+	remove link "Kael"
+
+system "Frontier Zone"
+	remove link "Midgard System"
+
+system "Kael"
+	remove link "Deep Space"
+
+system "Midgard System"
+	remove link "Frontier Zone"
+	remove link "Otranta"
+
+system "Otranta"
+	remove link "Midgard System"

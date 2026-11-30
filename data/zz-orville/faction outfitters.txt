@@ -1,0 +1,152 @@
+# Faction outfitters -- technology you find, not technology the Union issues.
+#
+# Every MARKET-economy Orville faction runs a specialty shop carrying the gear
+# named in "faction equipment.txt" plus a little support stock. Attaching an
+# outfitter here is a set-merge on the planet, so each world keeps its existing
+# sales as well.
+#
+# Post-scarcity factions deliberately have NO shop here:
+#   Republic (Union) - issues gear by Council requisition, never sells.
+#   Kaylon          - central allocation; its gear is only ever recovered from
+#                     wrecks the collective wrote off (kaylon campaign.txt).
+#   Coalition (Xelaya) - entrusts its heirlooms (post-scarcity bequests.txt).
+# Trading factions represented here: Dakeeli, Hemblicite, Janisi, Calivon,
+# Kamalid, Bruidian, Retepsian Science, Alibar, Olix, Krill, Moclan,
+# Chak'tal, Retepsian, Raiders.
+
+
+outfitter "Dakeeli Outfitter"
+	"Pinecone Launcher"
+	"Jamfruit"
+	"Pollen"
+	"Fusion Reactor"
+	"Aegis Shield Generator"
+
+outfitter "Hemblicite Janisi Outfitter"
+	"Absorption Organ"
+	"Fusion Reactor"
+	"Aegis Shield Generator"
+
+outfitter "Calivon Outfitter"
+	"Crystal Projector"
+	"Point Drive"
+	"Stolen Cloak (Deactivated)"
+	"Fusion Reactor"
+	"Aegis Shield Generator"
+
+outfitter "Kamalid Outfitter"
+	"Tree Skeleton Key Stone"
+	"Fusion Reactor"
+	"Aegis Shield Generator"
+
+outfitter "Bruidian Outfitter"
+	"Absorption Organ"
+	"Prototype Fusion Cannon"
+	"Fusion Reactor"
+	"Aegis Shield Generator"
+
+outfitter "Retepsian Science Outfitter"
+	"Scin Adjutant License"
+	"Scin Architect License"
+	"Scin Hoplologist License"
+	"Vi Centurion License"
+	"Vi Evocati License"
+	"Vi Lord License"
+	"Tree Skeleton Key Stone"
+	"Fusion Reactor"
+	"Aegis Shield Generator"
+
+outfitter "Alibar Outfitter"
+	"Secret Cargo"
+	"Fusion Reactor"
+	"Aegis Shield Generator"
+
+outfitter "Olix Outfitter"
+	"Fusion Reactor"
+	"Aegis Shield Generator"
+
+outfitter "Krill Outfitter"
+	"Timer Weapon"
+	"Fusion Reactor"
+	"Aegis Shield Generator"
+
+outfitter "Moclan Outfitter"
+	"Prototype Fusion Cannon"
+	"Fusion Reactor"
+	"Aegis Shield Generator"
+
+outfitter "Chak'tal Outfitter"
+	"Timer Weapon"
+	"Crystal Projector"
+	"Fusion Reactor"
+	"Aegis Shield Generator"
+
+outfitter "Calivon Off-Limits Outfitter"
+	"Point Drive"
+	"Stolen Cloak (Deactivated)"
+	"Fusion Reactor"
+	"Aegis Shield Generator"
+
+outfitter "Retepsian Outfitter"
+	"Voidfish"
+	"Void Orchid"
+	"Jamfruit"
+	"Fusion Reactor"
+	"Aegis Shield Generator"
+
+outfitter "Raider Outfitter"
+	"Secret Cargo"
+	"Fusion Reactor"
+	"Aegis Shield Generator"
+
+planet "Dakeel II"
+	outfitter "Dakeeli Outfitter"
+
+planet "Tzenketh Prime"
+	outfitter "Hemblicite Janisi Outfitter"
+
+planet "Botwin"
+	outfitter "Hemblicite Janisi Outfitter"
+
+planet "Calivon Prime"
+	outfitter "Calivon Outfitter"
+
+planet "Calivon Reach"
+	outfitter "Calivon Outfitter"
+
+planet "Kamalid II"
+	outfitter "Kamalid Outfitter"
+
+planet "Them Hold"
+	outfitter "Bruidian Outfitter"
+
+planet "Bender"
+	outfitter "Bruidian Outfitter"
+
+planet "Meridian"
+	outfitter "Retepsian Science Outfitter"
+
+planet "Alibar II"
+	outfitter "Alibar Outfitter"
+
+planet "Tandoga Prime"
+	outfitter "Olix Outfitter"
+
+planet "Kael"
+	outfitter "Olix Outfitter"
+
+planet "Anhkana Prime"
+	outfitter "Krill Outfitter"
+
+planet "Otranta II"
+	outfitter "Moclan Outfitter"
+
+planet "Gothar"
+	outfitter "Chak'tal Outfitter"
+
+planet "Successor Seat"
+	outfitter "Calivon Off-Limits Outfitter"
+
+planet "Retepsia II"
+	outfitter "Retepsian Outfitter"
+

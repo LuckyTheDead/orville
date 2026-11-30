@@ -1,0 +1,689 @@
+# Copyright (c) 2026 by The Orville conversion project
+#
+# Endless Sky is free software: you can redistribute it and/or modify it under
+# the terms of the GNU General Public License as published by the Free Software
+# Foundation, either version 3 of the License, or (at your option) any later version.
+#
+# The Orville is distributed in the hope that it will be useful, but WITHOUT ANY
+# WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE. See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along with
+# this program. If not, see <https://www.gnu.org/licenses/>.
+
+# Orville Endless Sky Mod - Jobs for the Orville star map.
+#
+# Every job here is scoped to the Orville systems (data/orville/systems.txt)
+# using `system` filters, and every cargo references a commodity that actually
+# exists in data/orville/commodities.txt or the stock list.
+
+# ---- UNION TRADE ---------------------------------------------------------
+
+mission "Union Crystal Shipment"
+	name "The Facet Manifest"
+	description "The Union Survey Corps on <origin> needs <cargo> carried to <destination> before the fleet deploys. The Council enters the flight in the record, and the record is the only thing the Union cannot print more of."
+	job
+	repeat
+	cargo "Union Crystals" 10 30
+	to offer
+		random < 60
+	source
+		system "Midgard System" "Deep Region" "Deep Space" "Velos" "Ekos"
+		attributes "spaceport"
+	destination
+		system "Midgard System" "Deep Region" "Deep Space" "Velos" "Ekos"
+		attributes "spaceport"
+		distance 2 6
+	on visit
+		dialog `The quartermaster runs a scanner over each <commodity>. "Facet count matches the manifest," she says. "The Corps checks the lattice at both ends. A flaw that survives the pressure of formation doesn't vanish in transit — better we find it here."`
+	on complete
+		"reputation: Republic" += 5
+		dialog "You unload the <commodity> onto a waiting cargo droid. The quartermaster stamps your manifest, dated and witnessed, and the ink is still wet when the next slip prints. 'The fleet flies because you flew, Captain. The Council takes note.'"
+
+mission "Quantum Component Haul"
+	name "Coils for the Keels"
+	description "A Union yard on <destination> has keels waiting on <cargo>, and a yardmaster who has already written your slip number on the board. Drive coils are counted in launches, not coin."
+	job
+	repeat
+	cargo "Drive Components" 8 30
+	to offer
+		random < 45
+	source
+		system "Midgard System" "Deep Region" "Ekos"
+		attributes "spaceport"
+	destination
+		system "Deep Region" "Midgard System" "Velos"
+		attributes "spaceport"
+		distance 2 5
+	on visit
+		dialog `The yardmaster watches the <commodity> come off the ramp. "Kaylon processors would run these coils for centuries," she says. "Ours won't, so we treat every set like the last. That's why the keels are still waiting."`
+	on complete
+		"reputation: Republic" += 5
+		dialog `The yardmaster inspects the <commodity> and nods once. "Drive coils are always in demand," she says, and marks your slip number on the board. "Card game's in the break room. We play for jump coordinates."`
+
+mission "Union Medical Run"
+	name "The Cold-Chain Run"
+	description "A clinic on <destination> has run short of <cargo>, and the Health Directorate does not haggle over a temperature log. Get the chain there unbroken, and the Directorate enters the run in your record."
+	job
+	repeat
+	cargo "Medical Supplies" 10 40
+	deadline
+	to offer
+		random < 50
+	source
+		system "Midgard System" "Deep Region" "Deep Space" "Velos"
+		attributes "spaceport"
+	destination
+		system "Velos" "Ekos" "Deep Region"
+		attributes "spaceport"
+		distance 2 6
+	on visit
+		dialog `The clinic coordinator checks the temperature log line by line. "Hold there," she says. "The ward needs every case in this load. Half a degree off on the second leg and I'd be writing a different report."`
+	on complete
+		"reputation: Republic" += 5
+		dialog `A medical technician signs for the <commodity>. "You may have kept a frontier clinic open another month," she says. "The Directorate will hear of it. I'll put the hour of delivery in the log, so the next captain knows what early looks like."`
+
+mission "Union Medical Freight"
+	name "Biotech for the Intake"
+	description "A clinic collective on <destination> is preparing for the next intake and needs <cargo> on its shelves first. The collective keeps its own count, and the number it wants highest is patients who never need the emergency ward."
+	job
+	repeat
+	cargo "Medical Supplies" 10 30
+	to offer
+		random < 55
+	source
+		system "Midgard System" "Deep Space" "Deep Region"
+		attributes "spaceport"
+	destination
+		system "Deep Space" "Midgard System" "Velos"
+		attributes "spaceport"
+		distance 2 6
+	on visit
+		dialog `The collective's technician verifies the <commodity> against the intake manifest. "Every dose is a promise kept," she says. "The collective settles in care, not coin — and there's stew on the intake deck tonight."`
+	on complete
+		"reputation: Republic" += 5
+		dialog "You deliver the <commodity> to a brightly lit workshop. The technicians unpack it before you have cleared the ramp. Above the intake desk a board tracks the clinic's quiet days; the collective's thanks follow you to the pad."
+
+# ---- MOCLAN --------------------------------------------------------------
+
+mission "Moclan Biotech Transfer"
+	name "The Foundry Order"
+	description "Precision matters more than speed when the Moclus moves <cargo> between its research facilities. Every crate is logged at both ends; the transfer of <payment> follows the second signature, not the first."
+	job
+	repeat
+	cargo "Moclan Biotech" 5 20
+	to offer
+		random < 35
+	source
+		system "Otranta"
+		attributes "spaceport"
+	destination
+		system "Otranta"
+		attributes "spaceport"
+		distance 1 3
+	on visit
+		dialog `A Moclan technician verifies the <commodity> against a checklist. "Wasabi-cactus-glass diet logged," he says. "Ja'loja cycle marked. The mess hall serves protein blocks on cycle days — outsiders rarely return for seconds."`
+	on complete
+		"reputation: Moclan" += 3
+		payment 12000 90
+		dialog "A Moclan technician verifies the <commodity> against a checklist, then transfers <payment> without a word. Both signatures are in place. There is no second copy and nothing left to discuss; the next crate is already waiting."
+
+mission "Moclan Alloy Freight"
+	name "Alloys for the Keels"
+	description "The foundry on <origin> has keels waiting and <cargo> to feed them. A Moclan inspector will gauge the seal before the ramp is down; <payment> follows the gauge, and the alloy goes straight into the jig."
+	job
+	repeat
+	cargo "Moclan Alloys" 30 100
+	to offer
+		random < 40
+	source
+		system "Otranta" "Frontier Zone"
+		attributes "spaceport"
+	destination
+		system "Otranta" "Ekos"
+		attributes "spaceport"
+		distance 2 6
+	on visit
+		dialog `The foundry foreman weighs the <commodity>, then runs a gauge across its seal. "The gauge will have the last word," he says. "Keels are waiting on this alloy. Bring the whole order and I will tell you what the reading says."`
+	on complete
+		"reputation: Moclan" += 2
+		payment 5000 35
+		dialog `The foundry foreman weighs the <commodity>, logs it, and pays you <payment>. "Acceptable," he says — and from a Moclan foreman, that is a commendation. The alloy goes into the keel jig without a word of thanks; none was expected.`
+
+# ---- KRILL ---------------------------------------------------------------
+
+mission "Krill Pilgrimage"
+	name "The Pilgrim Passage"
+	description "The temple archives on <destination> are a long way from the faithful who want to reach them. The Theocracy books every berth in advance; <payment> is entered against the manifest before the first hymn begins."
+	job
+	repeat
+	passengers 4 12
+	to offer
+		random < 45
+	source
+		system "Calivon" "Ekos" "Velos"
+		attributes "spaceport"
+	destination
+		system "Calivon"
+		attributes "spaceport"
+		distance 2 6
+	on visit
+		dialog `The pilgrims chant the Anhkana hymn in the mess, and the pattern folds back on itself each time they reach the third verse. One of them touches the small Avis at her forehead and asks whether you have heard it before.`
+	on complete
+		"reputation: Krill" += 3
+		payment 8000 70
+		dialog "The pilgrims disembark in silence, each touching a small Avis to their forehead as they pass you. <payment> is entered against the manifest. From the chapel square the Anhkana rises again — the same verse, one more turn through."
+
+mission "Avis Scripture Delivery"
+	name "Scripture and Seals"
+	description "A Krill chapel on <destination> has commissioned <cargo> and will accept nothing less than a clean transfer. An acolyte checks each seal against the light, then checks it again; <payment> is entered as soon as the second check passes."
+	job
+	repeat
+	cargo "Anhkana Facsimile" 6 25
+	to offer
+		random < 40
+	source
+		system "Calivon" "Orville Space"
+		attributes "spaceport"
+	destination
+		system "Calivon"
+		attributes "spaceport"
+		distance 2 5
+	on visit
+		dialog `The acolyte receives the <commodity> with both hands and turns it so the glyphs face the light. "The Anhkana does not say what they say it says," she whispers. "Read it a second time. It will tell you something different. That is how we know it is true."`
+	on complete
+		"reputation: Krill" += 3
+		payment 10000 75
+		dialog "A Krill acolyte receives the <commodity> with both hands and a low bow. Your payment of <payment> is transferred before you have left the pad. She presses a thumb to the Avis at her brow and steps aside for the next penitent; the chapel's recursion chant rises behind you."
+
+mission "Krill Relic Run"
+	name "The Collector's Relics"
+	description "A collector on <destination> has crate-space waiting and <payment> already set aside for <cargo>. The pieces are wrapped in linen and the route is left to you; the collector judges the corners, not the clock."
+	job
+	repeat
+	cargo "Krill Relics" 4 15
+	to offer
+		random < 30
+	source
+		system "Calivon"
+		attributes "spaceport"
+	destination
+		system "Calivon" "Deep Space"
+		attributes "spaceport"
+		distance 2 6
+	on visit
+		dialog `The collector unwraps a <commodity> with a linen glove and sets it back in its linen. "The last carrier chipped a corner," she says. "Bring me the whole consignment unchipped and I will have nothing to write about. That is the whole of my review."`
+	on complete
+		"reputation: Krill" += 2
+		payment 14000 100
+		dialog `The collector unwraps each piece of <commodity> in turn, then nods and pays you <payment>. "Faithfully preserved," she says, and returns each piece to its linen before the light can reach it.`
+
+# ---- CALIVON -------------------------------------------------------------
+
+mission "Calivon Specimen Run"
+	name "Specimens, Contained"
+	description "The Calivon keepers need <cargo> transferred between habitats with the seals unbroken. They pay for the handling rather than the animals: <payment>, and a line in the visitors' log describing your ship as an exhibit behaviour."
+	job
+	repeat
+	cargo "Calivon Holographic Beacons" 3 12
+	deadline
+	to offer
+		random < 30
+	source
+		system "Calivon" "Deep Space"
+		attributes "spaceport"
+	destination
+		system "Calivon"
+		attributes "spaceport"
+		distance 2 5
+	on visit
+		dialog `A Calivon handler checks the containment seals at the ramp. "The seals are what the visitors are here to see," he says. "Get every crate across with its seal unbroken and the habitat holds. There is no higher honesty in our work."`
+	on complete
+		"reputation: Calivon" += 1
+		payment 16000 120
+		dialog `A Calivon handler checks the containment seals on the <commodity>, then pays you <payment>. "Adequate," he says, which is better than most. In the visitors' log he notes your ship among the day's exhibit behaviours and closes the book.`
+
+# ---- CRILDARI / MOTIALI --------------------------------------------------
+
+mission "Crildari Algae Convoy"
+	name "The Algae Convoy"
+	description "The Kamalid guild wants <cargo> walked down the border lane while it still glows. A buyer meets you at the pad with a vial raised to the light; <payment> follows the verdict, and half the guild will call the stuff a hymn."
+	job
+	repeat
+	cargo "Bioluminescent Algae" 20 70
+	to offer
+		random < 40
+	source
+		system "Orville Space" "Velos"
+		attributes "spaceport"
+	destination
+		system "Orville Space" "Calivon"
+		attributes "spaceport"
+		distance 2 6
+	on visit
+		dialog `The Kamalid buyer holds a vial of the <commodity> up to the light. "It glows," she says, delighted. "Half the guild would call this a drink. The other half would call it a hymn. Both are right."`
+	on complete
+		"reputation: Crildari" += 2
+		payment 5500 40
+		dialog `The Kamalid buyer holds a vial of the <commodity> up to the light, smiles, and pays you <payment>. "It glows," she says, delighted. "The guild will drink to this tonight — carefully, in thimblefuls." She pockets the vial like a jewel and waves you off down the lane.`
+
+mission "Retepsian Tribute Run"
+	name "Relics for the Long Drift"
+	description "The council on <planet> wants <cargo> delivered by way of the long drift. They count what arrives rather than what it costs to send; <payment> is entered when the last crate is sealed with the old family mark."
+	job
+	repeat
+	cargo "Retepsian Relics" 5 20
+	to offer
+		random < 35
+	source
+		system "Orville Space"
+		attributes "spaceport"
+	destination
+		system "Orville Space"
+		attributes "spaceport"
+		distance 1 3
+	on visit
+		dialog `A Retepsian councilor accepts the <commodity>. "The drift is patient," he says. "The council is older than the route. We count what arrives, not what it costs." He seals the crate with a mark his grandparents' grandparents used.`
+	on complete
+		"reputation: Republic" += 2
+		payment 9000 70
+		dialog "A Retepsian councilor accepts the <commodity> and presses a hand to his chest. <payment> is transferred without discussion. He seals the manifest with the same mark his grandparents used."
+
+mission "Retepsian Spice Freight"
+	name "The Spice Run"
+	description "A Retepsian kitchen collective needs <cargo> before the season turns. The cook will pay you <payment> at the hatch, before the corridor fills with the smell and the whole deck claims a hand in choosing you."
+	job
+	repeat
+	cargo "Retepsian Spices" 15 60
+	to offer
+		random < 45
+	source
+		system "Orville Space" "Frontier Zone"
+		attributes "spaceport"
+	destination
+		system "Orville Space"
+		attributes "spaceport"
+		distance 2 5
+	on visit
+		dialog `The collective's cook inhales the <commodity>. "These will do," she says. "Our elders seasoned the long drift with less. Hold the hatch a moment — the whole corridor will want a smell."`
+	on complete
+		"reputation: Republic" += 2
+		payment 4500 30
+		dialog `The collective's cook inhales the <commodity> from across the pad and immediately pays you <payment>. "These will do," she says, already shouldering past you toward the galley. Half the deck follows the smell down the corridor, each with an opinion on the seasoning.`
+
+# ---- KAYLON --------------------------------------------------------------
+
+mission "Kaylon Tech Recovery"
+	name "What the Kaylon Left"
+	description "A Union science team has marked a debris field of <cargo> in the border systems. The recovery is hazardous and the crates come back shielded; the team's thanks are quiet, and the Council's record of the run is what stays on your file."
+	job
+	repeat
+	cargo "Kaylon Processors" 4 15
+	deadline
+	to offer
+		has "orville arc: ch8"
+		random < 25
+	source
+		system "Ekos" "Velos" "Frontier Zone"
+		attributes "spaceport"
+	destination
+		system "Midgard System" "Deep Region"
+		attributes "spaceport"
+		distance 3 7
+	npc
+		government "Krill"
+		personality nemesis staying
+		system destination
+		fleet "Krill Raider"
+	on visit
+		dialog `The science team seals the <commodity> in a shielded crate. "Do not ask what these were used for," one says. "We ask what they can still tell us. That is the only question that survives a war."`
+	on complete
+		"reputation: Republic" += 8
+		dialog `The manifest board carries your ship's name beside the <commodity>. The science team wheels the shielded crate into the lab; the first reading will be made in daylight, with two witnesses.`
+
+mission "Kaylon Archive Recovery"
+	name "The Makers' Archive"
+	description "A Union xenology team needs <cargo> recovered from a derelict, and is asking for a careful pilot. The allocation is generous; the discretion is the real fee."
+	job
+	repeat
+	cargo "Kaylon Memories" 3 10
+	deadline
+	to offer
+		has "orville arc: ch8"
+		random < 20
+	source
+		system "Ekos" "Kaylon"
+		attributes "spaceport"
+	destination
+		system "Midgard System" "Deep Region"
+		attributes "spaceport"
+		distance 3 8
+	npc
+		government "Kaylon"
+		personality nemesis staying
+		system destination
+		fleet "Small Kaylon Ship"
+	on visit
+		dialog `The xenologists accept the <commodity> with gloved hands. "These records may rewrite our understanding of the Kaylon," one whispers. They load the crate in silence, as if its contents might object.`
+	on complete
+		"reputation: Republic" += 8
+		dialog `The xenologists accept the <commodity> with gloved hands. "These records may rewrite our understanding of the Kaylon," one whispers. Another asks whether a machine that photographs a star can be said to remember it. No one answers; the crate goes into the vault under seal.`
+
+# ---- ESCORT / PASSENGER --------------------------------------------------
+
+mission "Union Convoy Escort"
+	name "The Long Escort"
+	description "A Union convoy is crossing the border systems with freighters that cannot defend themselves. The Council does not hire swords -- it commissions captains, and the favour is entered on your service record rather than paid out."
+	job
+	repeat
+	passengers 1 3
+	to offer
+		random < 35
+	source
+		system "Ekos" "Velos" "Frontier Zone"
+		attributes "spaceport"
+	destination
+		system "Midgard System" "Deep Region"
+		attributes "spaceport"
+		distance 3 6
+	npc
+		government "Krill"
+		personality nemesis staying
+		system destination
+		fleet "Krill Raider"
+	on visit
+		dialog `The convoy master shares coffee from a thermos. "Krill hymns on the open channel again," she says. "The acolytes will tell you it's a proof. All I know is that it carries farther than their engines, and the freighters hear it all night."`
+	on complete
+		"reputation: Republic" += 8
+		dialog "The convoy master signals her thanks as the last freighter docks. The convoy's safe arrival goes up on the notice board beside your ship's name. One of the freighter crews has left a pot of coffee on the rail for you."
+
+mission "Krill Border Bounty"
+	name "Convoy Cover at <planet>"
+	description "Krill raiders have a border convoy penned in and the Union fleet is elsewhere. The Council asks commissioned captains to fly cover, not to hunt for kills; <payment> is entered at the debrief once the convoy clears the lane."
+	job
+	repeat
+	to offer
+		random < 40
+		"combat rating" > 40
+	source
+		system "Ekos" "Velos" "Frontier Zone"
+		attributes "spaceport"
+	destination
+		system "Ekos" "Velos" "Frontier Zone"
+		attributes "spaceport"
+		distance 1 3
+	npc
+		government "Krill"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Krill Raider"
+	on visit
+		dialog "The Krill raiders see your transponder and turn to engage. Their hymns carry on the open channel as they close, each verse folding into the next. Whatever the hymn is proving, they mean it as a warning."
+	on complete
+		"reputation: Krill" += 4
+		payment 22000 120
+		dialog "The border convoy signals its thanks as the last raider breaks off. <payment> is transferred. The Krill will raid again; that is their way. The convoy master logs your registry and tells the next freighter to watch for it."
+
+mission "Convoy Ambush"
+	name "Break the Attack at <planet>"
+	description "A convoy bound for <destination> is under attack, and its master is asking for cover rather than condolences. She will answer the Krill hymn with a verse of the Anhkana and hold formation; <payment> is entered once the freighters dock."
+	job
+	repeat
+	passengers 1 2
+	to offer
+		random < 35
+		"combat rating" > 50
+	source
+		system "Ekos" "Velos" "Frontier Zone" "Deep Region"
+		attributes "spaceport"
+	destination
+		system "Midgard System" "Deep Region" "Ekos" "Velos"
+		attributes "spaceport"
+		distance 2 4
+	npc
+		government "Krill"
+		personality nemesis staying harvests plunders
+		system destination
+		fleet "Large Krill Patrol"
+	on visit
+		dialog "The Krill broadcast their demand for submission as they close. The convoy master answers with a verse of the Anhkana and holds formation. 'If they want a hymn,' she says, 'they'll get one — with a broadside underneath.'"
+	on complete
+		"reputation: Republic" += 4
+		payment 30000 130
+		dialog "The convoy reaches its destination intact. <payment> is transferred. The Krill escort logs your registry as one that honored the Anhkana — a note that opens temple doors and closes others along the border. Both kinds of door are worth knowing about."
+
+mission "Frontier Commute"
+	name "A Family's Passage"
+	description "A family is relocating to <destination> and has reserved <payment> of allocation for the trip -- more than the seats are worth, and exactly what the seats cost."
+	job
+	repeat
+	passengers 2 5
+	to offer
+		random < 60
+	source
+		system "Frontier Zone" "Velos"
+		attributes "spaceport"
+	destination
+		system "Velos" "Midgard System" "Frontier Zone"
+		attributes "spaceport"
+		distance 2 5
+	on visit
+		dialog `A child presses her hand to the viewport. "First time seeing the Kaylon home star," she says. "My father says the pictures don't do it justice. I think the pictures are lying."`
+	on complete
+		"reputation: Republic" += 2
+		payment 5000 40
+		dialog `The family unloads their belongings and pays you <payment>. "A fresh start," the father says, looking around the docking bay. The child presses a hand to the glass one last time. "They were lying," she tells the window, and her father lets her have the last word.`
+
+mission "Deep Region Commute"
+	name "Researchers in Transit"
+	description "Researchers commuting between the core worlds need a pilot who will not lose their data in transit. The argument aboard is whether it is a discovery or a rounding error; <payment> is entered on docking, whichever it proves to be."
+	job
+	repeat
+	passengers 3 8
+	to offer
+		random < 55
+	source
+		system "Midgard System" "Deep Space"
+		attributes "spaceport"
+	destination
+		system "Deep Region" "Midgard System"
+		attributes "spaceport"
+		distance 2 4
+	on visit
+		dialog `The researchers argue about data the whole way. "The mess runs a card game," one says. "We play for chart sectors." The argument turns on whether the readings are a discovery or a rounding error; neither side yields before docking.`
+	on complete
+		"reputation: Republic" += 2
+		payment 6500 50
+		dialog "The researchers pay you <payment> and immediately begin arguing about data as they walk toward the spaceport exit. One calls it a discovery, the other a rounding error; neither offers to turn around."
+
+mission "Kamalid Crystal Run"
+	name "The Choir's Crystals"
+	description "A Kamalid choir has been flat for a cycle and wants <cargo> for its instruments. The members have pooled their allocation twice to make the request good: <payment>, and a chord to see you off."
+	job
+	repeat
+	cargo "Union Crystals" 6 20
+	to offer
+		random < 30
+	source
+		system "Deep Space"
+		attributes "spaceport"
+	destination
+		system "Deep Space" "Midgard System"
+		attributes "spaceport"
+		distance 2 5
+	on visit
+		dialog `A Kamalid musician taps one of the <commodity>. "It rings true," she says, and taps it again just to hear it. "The choir will argue about this note for a month. That is what a choir is for."`
+	on complete
+		"reputation: Republic" += 2
+		payment 11000 85
+		dialog "A Kamalid musician taps one of the <commodity> and listens to it ring. She pays you <payment> with evident satisfaction. \"The choir has been flat for a cycle,\" she says. \"This will give them something to argue about besides the acoustics.\""
+
+mission "Exotic Fauna Transport"
+	name "Fauna Between Habitats"
+	description "The keepers need <cargo> moved between the zoo's habitats before the visitors arrive. The keeper checks your manifest twice and enters <payment>; the display placard will name your ship as one more behaviour worth watching."
+	job
+	repeat
+	cargo "Calivon Specimens" 5 18
+	to offer
+		random < 25
+	source
+		system "Calivon"
+		attributes "spaceport"
+	destination
+		system "Calivon" "Deep Space"
+		attributes "spaceport"
+		distance 2 5
+	on visit
+		dialog `The zoo's keeper checks the manifest. "Calivon zoo exhibits show up on long-range scans," she says. "We label them for the visitors. Do not mistake the labels for the exhibits." She initials the sheet without looking up.`
+	on complete
+		"reputation: Republic" += 3
+		payment 13000 95
+		dialog `The zoo's keeper checks the manifest twice, then authorises your payment. "You may go," she says, already turning back to the exhibits. On the placard by the habitat your ship's name has been added under 'behaviour worth watching.' You do not stay to read the rest.`
+
+# ---- PLANETARY UNION POST-SCARCITY COMMISSIONS -----------------------------
+# All six are Council-requisitioned Union commissions for commissioned
+# captains: Union spaceport sources, cargo + payment + distance destination.
+# The Union pays for service in the Council's regard; it does not lend,
+# hold property, or detain.
+
+mission "Union Survey Commission"
+	name "The Surveyor's Kit"
+	description "The Survey Corps has a charting commission beyond the rim and needs <cargo> delivered to <destination>. Bring the charts home: a chart that never returns is a chart the Corps must pay to make twice, and your record will show which kind of pilot you are."
+	job
+	repeat
+	cargo "Site Survey Kit" 1 3
+	to offer
+		random < 40
+	source
+		system "Midgard System" "Deep Region" "Deep Space"
+		attributes "spaceport"
+	destination
+		system "Velos" "Ekos" "Deep Space"
+		attributes "spaceport"
+		distance 2 6
+	on visit
+		dialog `The survey coordinator seals the <commodity> in a climate crate. "Bring the charts home," she says. "A chart that never comes back is a chart we paid for twice. Get the kit there in the case it left in."`
+	on complete
+		"reputation: Republic" += 5
+		"union allocation" += 5
+		dialog `The survey coordinator seals the <commodity> in a climate crate. "Bring the charts home," she says, and marks your record. "The Corps has already filed you under reliable. Try not to make a liar of us."`
+
+mission "Union Escort Commission"
+	name "Convoy, Cargo, and Trust"
+	description "A convoy in the border systems is carrying <cargo> to <destination> under a master who calls a convoy a promise with engines. The Council reviewed your service record before offering this one -- being offered it again is the part that counts."
+	job
+	repeat
+	cargo "Union Mission Supplies" 5 15
+	passengers 2 4
+	to offer
+		random < 35
+	source
+		system "Ekos" "Velos" "Frontier Zone"
+		attributes "spaceport"
+	destination
+		system "Midgard System" "Deep Region"
+		attributes "spaceport"
+		distance 3 6
+	npc
+		government "Krill"
+		personality nemesis staying
+		system destination
+		fleet "Krill Raider"
+	on visit
+		dialog `The convoy master meets you at the dock with a slate instead of a greeting. "The Council read your record before they offered this one," she says. "Last captain who flew my lane twice brought every crate home. Don't make them regret the choice."`
+	on complete
+		"reputation: Republic" += 8
+		"union allocation" += 5
+		dialog `The last freighter's ramp comes down and the convoy master closes her slate. "Cargo tallied, crews counted, all of them on this side of the border," she says. "I'll enter you on the escort roll. If the Council sends another convoy my way, I know who to ask for."`
+
+mission "Union Rescue Commission"
+	name "The Fever Line"
+	description "A fever is moving through the clinics of a frontier colony on <destination>. The Health Directorate wants <cargo> in and patients out before the count worsens, and it keeps a place in your record for pilots who flew the fever line."
+	job
+	repeat
+	cargo "Medical Supplies" 10 30
+	passengers 1 3
+	deadline
+	to offer
+		random < 30
+	source
+		system "Midgard System" "Deep Region" "Orville Space"
+		attributes "spaceport"
+	destination
+		system "Velos" "Ekos" "Frontier Zone"
+		attributes "spaceport"
+		distance 2 6
+	on visit
+		dialog `A clinic director checks the <commodity> against the outbreak manifest. "The fever ward is full and the count is still rising," she says. "Get these in before the tally, and nobody has to write the alternative."`
+	on complete
+		"reputation: Republic" += 8
+		"union allocation" += 5
+		dialog `A clinic director checks the <commodity> against the outbreak manifest. "You brought care to people who had stopped expecting any," she says. "The count has stopped rising. That is the only thank-you the ward can spare tonight."`
+
+mission "Union Repair Commission"
+	name "The Stranded Freighter"
+	description "A freighter has been sitting on a pad at <destination> long enough that the yardmaster has stopped pretending to be busy. Bring <cargo> and she will fly again; the yard's note on your record will be short and sincere."
+	job
+	repeat
+	cargo "Drive Components" 8 25
+	to offer
+		random < 45
+	source
+		system "Midgard System" "Deep Region" "Deep Space"
+		attributes "spaceport"
+	destination
+		system "Deep Region" "Midgard System" "Velos"
+		attributes "spaceport"
+		distance 2 5
+	on visit
+		dialog `The yardmaster sets the <commodity> beside a test rig. "She'll fly on this," she says, patting the freighter's hull. "I was beginning to think she'd spend the rest of her life on this pad. Bring me the full set and let's find out."`
+	on complete
+		"reputation: Republic" += 5
+		"union allocation" += 5
+		dialog `The yardmaster fits the <commodity> into a test rig and watches it spin up clean. "The freighter flies again," she says, and crosses her name off the board. "That's one less hull I have to explain to the registry."`
+
+mission "Union Census Transport"
+	name "Every Household"
+	description "The census team needs to reach <destination> with <cargo> in tow and a slate of households to enumerate. A missed household means a service planned for nobody, so the lead counts the team off at the end of every leg."
+	job
+	repeat
+	cargo "Union Expedition Supplies" 10 30
+	passengers 3 6
+	to offer
+		random < 40
+	source
+		system "Midgard System" "Deep Region" "Deep Space"
+		attributes "spaceport"
+	destination
+		system "Velos" "Ekos" "Orville Space"
+		attributes "spaceport"
+		distance 2 5
+	on visit
+		dialog `The census team argues over forms the whole way. "Moclan wasabi-cactus-glass diet skews the nutritional data," one says. "We'll need a footnote for ja'loja years — the forms have no box for a household that grows by egg."`
+	on complete
+		"reputation: Republic" += 5
+		"union allocation" += 5
+		dialog `The census lead signs for the <commodity> and counts the team off her slate. "Every household counted," she says. "No one missed, no one forgotten. A service planned for nobody is a service nobody gets — that's why we count twice."`
+
+mission "Sanctuary Evacuation"
+	name "The Road to Sanctuary"
+	description "Sanctuary is a sovereign state under Union protection now, and its people still need a way home. Carry them and <cargo> to <destination>; the Council keeps the list of who flew, and the colonists keep it longer."
+	job
+	repeat
+	cargo "Medical Supplies" 15 40
+	passengers 4 10
+	to offer
+		has "orville arc: ch14"
+		random < 30
+	source
+		system "Midgard System" "Deep Region" "Orville Space"
+		attributes "spaceport"
+	destination
+		system "Sanctuary"
+		attributes "spaceport"
+		distance 3 6
+	on visit
+		dialog `A Sanctuary coordinator meets the ramp with a slate. "The Council recognized us," she says. "There are families still on the manifest. Get them here with the <commodity> and we will remember who flew. We do not forget easy."`
+	on complete
+		"reputation: Republic" += 8
+		dialog `A Sanctuary coordinator receives the <commodity> and helps the last family off your ramp. "The Council recognized us," she says. "You flew us home. The pad speakers are playing something old and Earth-made, and nobody has asked them to stop."`
