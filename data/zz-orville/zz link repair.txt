@@ -95,7 +95,7 @@ system "Kor En'lakfar"
 	add link "Kastra Reach"
 
 system "Kor Fel'tar"
-	"display name" "Kaelara"
+	"display name" "Ekos Approach"
 	add link "Ekos"
 	add link "Orville Space"
 

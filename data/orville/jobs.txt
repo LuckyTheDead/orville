@@ -222,7 +222,7 @@ mission "Krill Relic Run"
 
 mission "Calivon Specimen Run"
 	name "Specimens, Contained"
-	description "The Calivon keepers need <cargo> transferred between habitats with the seals unbroken. They pay for the handling rather than the animals: <payment>, and a line in the visitors' log describing your ship as an exhibit behaviour."
+	description "The Calivon keepers need <cargo> transferred between habitats with the seals unbroken. They pay for the handling rather than the collection: <payment>, and a line in the visitors' log describing your ship as an exhibit behaviour."
 	job
 	repeat
 	cargo "Calivon Holographic Beacons" 3 12
@@ -420,7 +420,7 @@ mission "Krill Border Bounty"
 	on visit
 		dialog "The Krill raiders see your transponder and turn to engage. Their hymns carry on the open channel as they close, each verse folding into the next. Whatever the hymn is proving, they mean it as a warning."
 	on complete
-		"reputation: Krill" += 4
+		"reputation: Republic" += 4
 		payment 22000 120
 		dialog "The border convoy signals its thanks as the last raider breaks off. <payment> is transferred. The Krill will raid again; that is their way. The convoy master logs your registry and tells the next freighter to watch for it."
 
@@ -450,7 +450,7 @@ mission "Convoy Ambush"
 	on complete
 		"reputation: Republic" += 4
 		payment 30000 130
-		dialog "The convoy reaches its destination intact. <payment> is transferred. The Krill escort logs your registry as one that honored the Anhkana — a note that opens temple doors and closes others along the border. Both kinds of door are worth knowing about."
+		dialog `The convoy reaches its destination intact. <payment> is transferred. The convoy master logs your registry beside the verse she answered the raiders with, and tells the next captain on her lane which ships held formation. A good note on a convoy roll travels farther than a cargo manifest.`
 
 mission "Frontier Commute"
 	name "A Family's Passage"
@@ -468,7 +468,7 @@ mission "Frontier Commute"
 		attributes "spaceport"
 		distance 2 5
 	on visit
-		dialog `A child presses her hand to the viewport. "First time seeing the Kaylon home star," she says. "My father says the pictures don't do it justice. I think the pictures are lying."`
+		dialog `A child presses her hand to the viewport. "First time seeing another system's sun," she says. "My father says the pictures don't do it justice. I think the pictures are lying."`
 	on complete
 		"reputation: Republic" += 2
 		payment 5000 40
@@ -516,7 +516,7 @@ mission "Kamalid Crystal Run"
 	on complete
 		"reputation: Republic" += 2
 		payment 11000 85
-		dialog "A Kamalid musician taps one of the <commodity> and listens to it ring. She pays you <payment> with evident satisfaction. \"The choir has been flat for a cycle,\" she says. \"This will give them something to argue about besides the acoustics.\""
+		dialog `A Kamalid musician taps one of the <commodity> and listens to it ring. She pays you <payment> with evident satisfaction. "The choir has been flat for a cycle," she says. "This will give them something to argue about besides the acoustics."`
 
 mission "Exotic Fauna Transport"
 	name "Fauna Between Habitats"
@@ -536,7 +536,7 @@ mission "Exotic Fauna Transport"
 	on visit
 		dialog `The zoo's keeper checks the manifest. "Calivon zoo exhibits show up on long-range scans," she says. "We label them for the visitors. Do not mistake the labels for the exhibits." She initials the sheet without looking up.`
 	on complete
-		"reputation: Republic" += 3
+		"reputation: Calivon" += 3
 		payment 13000 95
 		dialog `The zoo's keeper checks the manifest twice, then authorises your payment. "You may go," she says, already turning back to the exhibits. On the placard by the habitat your ship's name has been added under 'behaviour worth watching.' You do not stay to read the rest.`
 

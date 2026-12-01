@@ -116,6 +116,59 @@ def main():
         if not re.search(r'"%s"' % re.escape(cond), text):
             problems.append("branch condition %r is never referenced" % cond)
 
+    # --- the Kaylon depth arc must not be 30 identical cargo runs.
+    arc_text = open(ROOT + "/data/orville/kaylon arc.txt").read()
+    arc_blocks = re.split(r'(?m)^(?=mission ")', arc_text)[1:]
+    arc_kinds = []
+    for block in arc_blocks:
+        km = re.match(r'mission "(.+?)"', block)
+        key = km.group(1) if km else "<unnamed>"
+        kind = classify(block)
+        arc_kinds.append(kind)
+        legs_here = re.search(r"(?m)^\t(waypoint|stopover)", block)
+        npc_here = re.search(r"(?m)^\tnpc ", block)
+        cargo_here = re.search(r"(?m)^\tcargo ", block)
+        if not (legs_here or npc_here or cargo_here):
+            problems.append("%s: arc mission has no objective" % key)
+    if len(arc_kinds) != 30:
+        problems.append("expected 30 Kaylon arc missions, found %d" % len(arc_kinds))
+    if len(set(arc_kinds)) < 3:
+        problems.append("Kaylon arc has only %d objective class(es)" % len(set(arc_kinds)))
+    run = 1
+    for a, b in zip(arc_kinds, arc_kinds[1:]):
+        run = run + 1 if a == b else 1
+        if run == 5:
+            problems.append("Kaylon arc ch%d-ch%d are five consecutive %r missions"
+                            % (arc_kinds.index(b) - 3, arc_kinds.index(b), b))
+
+    # --- race arcs: every entry must be more than a bare fetch run.
+    race_text = open(ROOT + "/data/orville/race arcs.txt").read()
+    race_blocks = re.split(r'(?m)^(?=mission ")', race_text)[1:]
+    race_kinds = []
+    race_legs = 0
+    for block in race_blocks:
+        race_kinds.append(classify(block))
+        if re.search(r"(?m)^\t(waypoint|stopover|npc )", block):
+            race_legs += 1
+        # A routing leg plus a generic "Mission Supplies" cargo is the Round 159
+        # defect: the mission looks paced but is still scored as a bare fetch run.
+        if re.search(r"(?m)^\t(waypoint|stopover)", block) and re.search(
+                r'(?m)^\tcargo "[^"]*Mission Supplies"', block):
+            key = re.search(r'(?m)^mission "([^"]+)"', block)
+            problems.append("%s: routing leg still carries artificial Mission Supplies cargo"
+                            % (key.group(1) if key else "?"))
+    if len(race_blocks) != 106:
+        problems.append("expected 106 race-arc missions, found %d" % len(race_blocks))
+    if race_legs < 30:
+        problems.append("only %d of 106 race-arc missions have an escort or routing leg" % race_legs)
+    if len(set(race_kinds)) < 3:
+        problems.append("race arcs have only %d objective class(es)" % len(set(race_kinds)))
+    run = 1
+    for a, b in zip(race_kinds, race_kinds[1:]):
+        run = run + 1 if a == b else 1
+        if run == 6:
+            problems.append("race arcs have six consecutive %r missions" % b)
+
     legs = sum(1 for k in kinds if k[2] or k[3])
     print("campaign missions: %d" % len(blocks))
     print("chapters with legs: %d" % legs)

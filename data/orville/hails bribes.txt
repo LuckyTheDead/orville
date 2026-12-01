@@ -25,6 +25,7 @@
 
 
 # ---- PLANETARY UNION ------------------------------------------------------
+# Bribe rejection only: the post-scarcity Union has no corruptible office.
 # Post-scarcity, Council model: the Union has no prisons and takes no bribes.
 # A bribe is not wicked, it is simply not something a Union officer is
 # permitted to do. Misconduct is referred to the Union Council for
@@ -74,11 +75,15 @@ phrase "union planet bribe rejection"
 		"attempt has been noted for a rehabilitation review."
 		"solicitation has been referred to the Union Council for rehabilitation."
 
+# ---- MOCLAN -------------------------------------------------------------
+# Moclan crews treat a disabled hull as a setback, never a surrender;
+# a stopped ship is still a Moclan ship under its own command.
+
 phrase "friendly moclan disabled"
 	word
 		"We are"
 		"A Moclan ship is"
-		"The Moclus's"
+		"Our yard's"
 	word
 		" not"
 		""
@@ -122,7 +127,7 @@ phrase "hostile moclan disabled"
 		" expect mercy."
 		" be forgiven for this."
 	word
-		" The Moclus"
+		" The Moclus courts"
 		" My"
 		" Your"
 	word
@@ -131,10 +136,10 @@ phrase "hostile moclan disabled"
 		"name is now on a list."
 
 
-# ---- KRILL THEOCRACY -----------------------------------------------------
-# The crusade does not have a price. Rejection is not refusal so much as
-# offense that you assumed it did. (Acceptance phrase deliberately omitted:
-# the Krill cannot be bribed at all.)
+# ---- CALIVON -------------------------------------------------------------
+# The Calivon do not bargain; they classify. A disabled vessel is a data
+# point, and its crew a specimen to be observed rather than a party to
+# a transaction. (Krill bribe and mercy phrases live in hails.txt.)
 
 phrase "friendly calivon disabled"
 	word
@@ -266,68 +271,37 @@ phrase "hostile kaylon disabled"
 		" iterations will correct it."
 
 
-# ---- RETEPSIAN (former Wanderers) ----------------------------------------
-# Ascetic warriors who measure worth in discipline. Money offends them, but
-# a demonstration of strength earns their blessing.
+# ---- UNREGISTERED RAIDERS ------------------------------------------------
+# crews, not a navy. They survive on hull salvage and cargo claims, and
+# even disabled they negotiate in freight and passage, never in idiom.
 
 phrase "friendly raider disabled"
 	word
-		"Ah,"
-		"Not"
-		"Splash"
-		"Brilliant."
-	word
-		" cripes."
-		" again?"
-		" in the pan."
-	word
-		" Any"
-		"Don't"
-		"We're"
-	word
-		" chance in hell"
-		" leave us"
-		" drifting"
-	word
-		" you'd"
-		" here."
-		" now."
-	word
-		" spare"
-		" tow"
-		" Consider"
-	word
-		" us?"
-		" us and we square up."
-		" it a trade."
+		"All right. You got us. Call it a salvage claim and we will drift quiet."
+		"Engines are gone. Our hold is open. Take what you came for."
+		"We yield the cargo. The crew goes free. Those are our terms."
+		"No tricks left in us. You won this lane."
+		"Fine. We are disabled, not dead. Remember that when you tally the salvage."
+		"We will not fire again. Haul us aboard if you must, but log it honest."
+		"Our transponder is off. Our licence is worth nothing now. Just let us limp home."
+		"You have our word. A raider's word is worth exactly what is left of our hull."
+		"Call it a rescue and we will not argue the price."
+		"We are done running. Take the freight and leave us the air."
+		"No more chasing. We are out of engines and out of arguments."
+		"Score your salvage. Do not score our names."
 
 phrase "hostile raider disabled"
 	word
-		"Fine."
-		"Good."
-		"All"
-	word
-		" Well played."
-		" You win this round."
-		" right then."
-	word
-		" But"
-		" We'll"
-		"Next"
-	word
-		" we meet,"
-		" remember"
-		" time"
-	word
-		" I'll"
-		" this."
-		" we're"
-	word
-		" not be so generous."
-		" bringing a bigger gun."
-		" armed."
-
-
-# ---- INDEPENDENT CONTRACTORS (bounty hunters) -------------------------
-# Freelancers with invoices. Utterly unbothered about which side pays them.
+		"Disabled. Not defeated. We will rebuild and we will remember your registry."
+		"You broke our drive. You did not break the lane. We work it anyway."
+		"Our hull is open. Our grudge is not."
+		"Mark this one down. The next crossing will not be so easy."
+		"We do not surrender. We wait for the tow we know is coming."
+		"Salvage us and you will find nothing but our crew's resentment."
+		"Our guns are silent. Our ledger is not."
+		"Take the cargo. Leave the names. We will be back with both."
+		"This is a setback, not a sentence. Raiders do not retire."
+		"You have disabled a ship. You have not bought the lane."
+		"We will sell scrap to whoever asks. We will not sell you our route."
+		"Fine. You won the exchange. Try it again when our drive is warm."
 

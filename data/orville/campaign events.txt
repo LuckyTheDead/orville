@@ -12,6 +12,9 @@
 # this program. If not, see <https://www.gnu.org/licenses/>.
 
 # The Orville: campaign events rewritten for Planetary Union / Krill / Kaylon / etc.
+# Every event in this file is dated and fires on schedule. Kaylon first contact,
+# the incursion and the invasion belong to orville campaign.txt (ch5-ch20) and
+# the post-war depth to kaylon arc.txt; duplicate retellings were retired.
 
 event "Krill border raid"
 	date 10 12 2419
@@ -47,15 +50,20 @@ mission "Krill border raid"
 			`"Defensive posture. Protect the colony, drive them off. If you succeed, the Moclans have signaled interest in a research cooperation treaty. If you fail... we prepare for a Krill counterstrike."`
 			choice
 				`"I'll engage the Krill task force immediately."`
+					goto krill_engage
 				`"What about the Moclan outpost on Ekos?"`
+					goto moclan_concern
 				`"I'll brief the Union Science Council first."`
+					goto union_response
 
 			label krill_engage
 			`You give the order to engage before the last of Halsey's instructions has finished.`
 			`Scanning the battle map, you see three Krill destroyers engaging the Union patrol near Ekos. The battle is evenly matched, but reinforcements are two hours out.`
 			choice
 				`"Push the attack -- destroy the Krill formation."`
+					goto krill_destroy
 				`"Break off and retreat to Union lines."`
+					goto krill_retreat
 
 			label krill_destroy
 			`Your fighters score direct hits on all three Krill destroyers. The lead ship explodes in a fireball, and the other two break retreat toward Krill space. The Ekos system is secure, but the victory comes at a cost -- your ship's shields are at 15%.`
@@ -109,8 +117,11 @@ mission "Moclan schism resolution"
 			`"We want you to mediate. Accompany Topa to the Council and protect the Sanctuary female colony charter. Moclus will not abide by Council rulings."`
 			choice
 				`"Support the reformists -- share the evidence with the Union."`
+					goto reformist_path
 				`"Expel Moclus and admit Sanctuary."`
+					goto council_path
 				`"Remain neutral -- let the Moclans work it out themselves."`
+					goto neutral_path
 
 			label reformist_path
 			`You escort Topa and the charter to the Council floor. The vote is unanimous: Moclus is expelled, and the Sanctuary female colony is acknowledged as a sovereign state under Union protection, not admitted as a Council member. Every Moclan national withdraws -- except the colony itself and those who renounce citizenship.`
@@ -120,10 +131,10 @@ mission "Moclan schism resolution"
 			decline
 
 			label council_path
-			`You side with Moclus. The Council's ruling goes unenforced: the surgeries continue behind closed doors, Sanctuary's charter is left undefended, and Moclan envoys begin taking calls from the Krill theocracy.`
+			`You put the Council record on the floor yourself. Moclus walks out before the tally: expelled, with Sanctuary acknowledged as a sovereign state under Union protection rather than seated at the Council. The reformists you bypassed will remember who carried their evidence.`
 			action
 				set "moclan schism: suppressed"
-				set "moclan standing: improved"
+				set "moclan standing: worsened"
 			`Halsey turns from the display. "The vote was unanimous. Moclus is already reaching for Teleya, and the Union will watch them both."`
 			decline
 
@@ -132,62 +143,6 @@ mission "Moclan schism resolution"
 			action
 				set "moclan schism: unresolved"
 			`Admiral Halsey understands but is disappointed. "The Epsilon frontier just got more dangerous."`
-			decline
-
-# DORMANT (continuity): the incursion is told by the main arc at ch15-ch16, and
-# this event also removes the Kaylon system's fleet line. It therefore has no
-# date and never fires; restore one to re-enable it.
-event "Kaylon incursion"
-	system "Kaylon"
-		government "Kaylon"
-		remove fleet "Small Kaylon Ship"
-		remove fleet "Large Kaylon Ship"
-		fleet "Kaylon Vessel" 1000
-
-mission "Kaylon incursion"
-	landing
-	non-blocking
-	source
-		government "Kaylon"
-		attributes "spaceport"
-	destination
-		distance 1 4
-	to offer
-		has "event: Kaylon incursion"
-	on offer
-		log "Factions" "Kaylon" `Kaylon vessels have crossed the Union border near the Kaylon system. Their signature is unmistakable -- synthetic, efficient, and utterly without mercy. The Planetary Union has declared a state of emergency.`
-		conversation
-			`Urgent priority transmission from Union Command. Kaylon vessels have crossed the border. They're not hailing, not negotiating -- just advancing.`
-			`"What are our orders, Admiral?"`
-			`"Engage at will. The Kaylon must not penetrate Union space. Use maximum force."`
-			choice
-				`"Understood. I'll engage the Kaylon vessels."`
-				`"Can we attempt communication first?"`
-				`"Recommend full fleet mobilization before engagement."`
-
-			label kaylon_engage
-			`You engage the Kaylon vessels. They fight with ruthless efficiency, adapting to your tactics within minutes. Your ship takes heavy damage, but you drive them back to the border.`
-			action
-				set "kaylon incursion: repelled"
-				set "union standing: improved"
-			`Admiral Halsey allows himself a thin smile. "Well done, Captain. The Kaylon have been repelled -- for now. But they are learning from every encounter."`
-			decline
-
-			label kaylon_comm
-			`You attempt to hail the Kaylon lead vessel. No response. They continue advancing, scanning your ship with clinical precision. Without warning, they open fire. You have no choice but to engage.`
-			action
-				set "kaylon incursion: repelled"
-			`The Kaylon are repelled, but their silence speaks volumes. They don't negotiate. They don't surrender. They only compute.`
-			decline
-
-			label kaylon_mobilize
-			`You recommend full fleet mobilization. Admiral Halsey agrees, but the nearest Union fleet is four hours away. By the time they arrive, the Kaylon will have penetrated deep into Union space.`
-			action
-				set "kaylon incursion: delayed"
-			`You engage the Kaylon alone to buy time. The battle is desperate, but you hold them long enough for the Union fleet to arrive. The Kaylon withdraw, calculating the odds are no longer in their favor.`
-			action
-				set "union standing: improved"
-			`"You saved the sector, Captain," Halsey says. "The Union owes you one."`
 			decline
 
 event "Calivon zoo incident"
@@ -215,8 +170,11 @@ mission "Calivon zoo incident"
 			`"They consider us animals, Captain. The crew is now exhibits in a Calivon zoo. We need you to retrieve them -- discreetly. The Calivon don't take kindly to rescue missions."`
 			choice
 				`"I'll infiltrate Calivon space and rescue the crew."`
+					goto calivon_rescue
 				`"Can we negotiate their release?"`
+					goto calivon_negotiate
 				`"Too risky. Recommend abandoning the crew."`
+					goto calivon_abandon
 
 			label calivon_rescue
 			`You slip past Calivon sensors using a stealth approach. The crew is held in a display habitat, observed by Calivon researchers who treat them like curiosities. You extract the crew without detection, but not before the Calivon record your ship's signature.`
@@ -259,18 +217,21 @@ mission "Crildari diplomatic mission"
 	to offer
 		has "event: Crildari diplomatic mission"
 	on offer
-		log "Factions" "Crildari" `A Crildari trade delegation requests Union escort through Krill space. The Krill theocracy has raided transports under the divine fight of Avis; Crildari ships must not be treated as heretics. The Union must decide whether to protect the delegation or risk a diplomatic incident.`
+		log "Factions" "Kamalid" `A Kamalid trade delegation requests Union escort through Krill space. The Krill Theocracy has raided transports under the divine fight of Avis; Kamalid ships must not be treated as heretics. The Union must decide whether to protect the delegation or risk a diplomatic incident.`
 		conversation
-			`Priority transmission from Admiral Halsey. The Crildari freighter Farrier is waiting in orbit, and Krill ships have been harassing its route.`
+			`Priority transmission from Admiral Halsey. The Kamalid freighter Farrier is waiting in orbit, and Krill ships have been harassing its route.`
 			`"What's our standing orders, Admiral?"`
 			`"Escort the Farrier through Krill space with all available firepower. Do not engage unless fired upon."`
 			choice
 				`"Understood. I'll escort the Farrier through."`
+					goto crildari_escort
 				`"I'll try to negotiate safe passage first."`
+					goto crildari_negotiate
 				`"Let the Farrier run the gauntlet alone."`
+					goto crildari_alone
 
 			label crildari_escort
-			`You escort the Farrier through Krill space. The Krill challenge you at the system boundary, but your escort group drives them off. The Farrier reaches Union space safely, and the Crildari thank you.`
+			`You escort the Farrier through Krill space. The Krill challenge you at the system boundary, but your escort group drives them off. The Farrier reaches Union space safely, and the Kamalid thank you.`
 			action
 				set "crildari conflict: escorted"
 				set "union standing: improved"
@@ -284,59 +245,10 @@ mission "Crildari diplomatic mission"
 			decline
 
 			label crildari_alone
-			`You leave the Farrier to its fate. The Krill seize the vessel and its cargo. The Crildari are furious, and Union standing suffers.`
+			`You leave the Farrier to its fate. The Krill seize the vessel and its cargo. The Kamalid are furious, and Union standing suffers.`
 			action
 				set "crildari conflict: lost"
 			`Admiral Halsey is angered. "The Krill have overstepped, but we cannot be everywhere."`
-			decline
-
-
-# DORMANT (continuity): this event fires first contact with the Kaylon in 2420,
-# before the main arc reaches the tribunal and the invasion (ch5-ch19), and it
-# permanently swaps the Kaylon system's fleets for observers. First contact and
-# the incursion belong to the main campaign; without a date the event never
-# fires. Restore a `date` line to re-enable it as an ambient incident.
-event "Kaylon diplomatic thaw"
-	system "Kaylon"
-		government "Kaylon"
-		remove fleet "Small Kaylon Ship"
-		fleet "Kaylon Observer" 600
-
-mission "Kaylon diplomatic thaw"
-	landing
-	non-blocking
-	source
-		government "Kaylon"
-		attributes "spaceport"
-	destination
-		distance 1 4
-	to offer
-		has "event: Kaylon diplomatic thaw"
-	on offer
-		log "Factions" "Kaylon" `The Kaylon collective has transmitted a mathematical sequence that appears to be a greeting. Though they do not speak, Union xenolinguists have analyzed the patterns and believe it may be an overture for diplomatic contact. The Kaylon rarely initiate such contact, and the offer must be evaluated carefully.`
-		conversation
-			`Union xenolinguists have decoded the Kaylon signal. It's a sequence of prime numbers and geometric shapes -- clearly intentional.`
-			`"We cannot interpret semantic meaning, Admiral. But the Kaylon have not fired on us. For the first time, communication is possible."`
-			choice
-				`"We should respond with our own mathematical sequence."`
-				`"Hail them on open frequencies -- attempt simple concepts."`
-				`"Maintain defensive posture and monitor only."`
-
-			label kaylon_math_response
-			`You transmit the Kaylon's prime-number sequence back. They respond with a longer pattern -- complex mathematical truths. The Kaylon are communicating, however limited.`
-			action
-				set "kaylon diplomatic status: communicating"
-				set "union standing: improved"
-			decline
-
-			label kaylon_simple_hail
-			`You hail the Kaylon vessel on open frequencies. They respond with a simple "recognize" pattern -- a basic acknowledgment. No semantic content, but the channel is open.`
-			action
-				set "kaylon diplomatic status: hailing"
-			decline
-
-			label kaylon_defensive
-			`You decline and maintain defensive posture. The Kaylon transmit nothing further. The opportunity for diplomacy is postponed.`
 			decline
 
 
@@ -364,8 +276,11 @@ mission "Calivon artifact retrieval"
 			`"The Council has forbidden entry into Calivon space, Captain. Whatever you decide, it stays quiet."`
 			choice
 				`"Retrieve the module with the Calivon's permission."`
+					goto calivon_assist
 				`"Decline. The Council's ban stands."`
+					goto calivon_decline
 				`"Recover it without their permission."`
+					goto calivon_independent
 
 			label calivon_assist
 			`You take the module from the derelict station while Calivon keepers watch and record the transfer as a routine exhibit exchange. The survey data is back in Union hands, and Union standing improves.`

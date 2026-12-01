@@ -28,12 +28,13 @@ mission "Xelayan Heritage"
 	on offer
 		conversation
 			`The Xelayan delegate is tall even for a Xelayan, and she has brought a case. "Xelaya does not sell its heirlooms. It does not sell its prototypes. It entrusts them."`
-			`	"You are asking me to carry them."`
-				goto carry
-			`	"I am a captain, not a courier."`
-				decline
+			choice
+				`	"You are asking me to carry them."`
+					goto carry
+				`	"I am a captain, not a courier."`
+					decline
 			label carry
-				`	"A pair of heritage cooling and power units, and we do not build them any more. They should be somewhere the Union will use them. That is not a purchase, Captain. That is a trust."`
+				`The delegate opens the case. "A pair of heritage cooling and power units, and we do not build them any more. They should be somewhere the Union will use them. That is not a purchase, Captain. That is a trust."`
 					accept
 	on complete
 		outfit "Heirloom Cooling"

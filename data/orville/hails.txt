@@ -43,39 +43,34 @@ phrase "friendly krill"
 		"Krill space is Avis's space. Behave accordingly."
 phrase "friendly moclan"
 	word
-		"Moclan science requires."
-		"Samples are needed."
-		"Biological study."
-		"Ritual requires."
-		"Calculated sacrifice."
-		"Logic demands."
-		"The ritual is complete."
-		"Understanding is achieved."
-		"The courts align."
-		"Your biological offer."
-		"We will analyze."
-		"Analysis is complete."
-		"Your biology is... adequate."
-		"More samples needed."
-		"Depart."
-		"Do not return."
-		"The courts shift."
-		"Ritual is interrupted."
-		"Logic is unclear."
-		"Depart before ritual completes."
-		"Moclus courts assign rehabilitation where correction is possible, and return the worker to the work."
-		"Efficiency is the only virtue. Your design... approaches it."
-		"We do not negotiate. We calculate. The result favors you."
-		"Your species persists. The data is... unexpected."
-		"The Moclus does not warn. It informs."
-		"Your transponder is logged. The courts will review."
-		"Biological diversity is... a variable we account for."
+		"Moclus vessel. State your business."
+		"The courts are in session. Speak plainly."
+		"Your transponder is in order."
+		"We are working. Keep your lane."
+		"The Minister of Internal Affairs sends no greeting. I do."
+		"Rehabilitation is available where correction is possible."
+		"You are not in violation. Proceed."
+		"The Belajok Sea is calm today. It will not last."
+		"We do not barter. We record."
+		"Your offer is logged."
+		"Analysis is complete. The result favors you."
+		"Depart. The shift changes shortly."
+		"Do not return without cause."
+		"The courts will hear of your cooperation."
+		"Your biology is noted. It is not a crime."
 		"We are Moclan. Sentiment is not a parameter."
 		"Your vessel meets specifications. Proceed."
-		"The Moclus produces. It does not barter."
-		"Efficiency is measured in output. Your output is acceptable."
-		"The ritual concludes. Your presence is no longer required."
+		"Moclus produces. It does not barter."
+		"Efficiency is measured in output. Yours is acceptable."
+		"The hearing concludes. Your presence is no longer required."
 		"Moclan engineering does not compromise. Your hull suggests you understand."
+		"A Moclan crew eats glass and wasabi and calls it lunch. Do not ask."
+		"Once a year we observe the ja'loja. You are not invited."
+		"Bring a napkin. We will eat it."
+		"Your transponder is logged. The courts will review."
+		"Biological diversity is a variable we account for."
+		"The smog is thick over the yards. It is a good day for production."
+		"Nicotine is a weakness. We have made peace with ours."
 phrase "friendly calivon"
 	word
 		"Calivon collection."
@@ -110,7 +105,7 @@ phrase "friendly calivon"
 		"Your technology is primitive. Your biology is... collectible."
 		"We do not conquer. We keep. There is a difference."
 		"Your hull design is inefficient. We will display it as a curiosity."
-		"Avis, the Union, the Moclus... all exhibits in time. You are simply early."
+		"Avis, the Union, Moclus... all exhibits in time. You are simply early."
 		"The keepers find your cooperation... efficient. That is praise."
 		"Your species has an enclosure. The environment is calibrated. Enter."
 phrase "hostile krill"
@@ -149,30 +144,30 @@ phrase "hostile krill"
 phrase "hostile moclan"
 	word
 		"Moclan logic dictates."
-		"Intruders are eliminated."
-		"Ritual purity requires."
-		"Your biology is impure."
-		"Elimination is logical."
-		"Decontamination is necessary."
+		"Intruders are removed."
+		"Your biology is not the issue. Your presence is."
+		"Elimination is the efficient outcome."
+		"Correction is mandatory."
 		"The courts will reconvene."
-		"Ritual termination."
+		"Termination is scheduled."
 		"Logic dictates departure."
 		"Moclan fleet approaches."
 		"We have calculated."
 		"Your destruction is optimal."
-		"Resistance is illogical."
-		"Your physiology is a flaw. We will correct it."
-		"The Moclus does not warn twice. This was the warning."
+		"Resistance is inefficient."
+		"Your physiology is not a flaw. Your trespass is."
+		"Moclus does not warn twice. This was the warning."
 		"Sentiment is not a variable. Your survival is not a constant."
 		"Your hull is an inefficiency. We will remove it."
-		"The courts have sentenced you. The sentence is death."
+		"The courts have sentenced you. The sentence is correction."
 		"Moclan weapons do not miss. They correct."
 		"Your species is a variable. The solution is zero."
-		"We do not negotiate with biological error. We delete it."
-		"The ritual of termination begins now."
+		"We do not negotiate with trespass. We end it."
+		"The termination order is entered. It begins now."
 		"Your transponder is a target marker. Nothing more."
 		"Moclan industry builds. Moclan fleets erase. You are the latter."
 		"Correction is not a request. It is a function."
+		"There are no prisons on Moclus. There is only the work, and you are not assigned to it."
 phrase "hostile calivon"
 	word
 		"Calivon hunts."
@@ -226,16 +221,16 @@ phrase "friendly moclan navy"
 	word
 		"Moclan survey vessel. Your transponder is adequate."
 		"We are recording. Speak clearly."
-		"Specimens are catalogued. Yours is not yet."
+		"Your contribution to the record is noted."
 		"The courts have no interest in you today."
-		"Your contribution to the dataset is noted."
 		"Departure is the correct outcome. You may proceed."
+		"Hold position. A Moclan officer will log your transit."
 phrase "hostile moclan navy"
 	word
-		"Moclan line vessel. Your presence is a contaminant."
+		"Moclan line vessel. Your presence is a trespass."
 		"The courts have reconvened. You are the docket."
-		"Decontamination is scheduled. You are the site."
-		"Your physiology has been logged as a flaw."
+		"Correction is scheduled. You are the site."
+		"Your presence has been logged as a violation."
 		"Correction is the only outcome on the table."
 		"We do not warn twice. This is the arithmetic."
 
@@ -270,7 +265,7 @@ phrase "hostile moclan militia"
 		"Moclus militia. You are the irregularity."
 		"We are the correction. You are the error."
 		"The courts do not convene for you. We do."
-		"Your hull will be purified. Your crew is a separate question."
+		"Your hull will be impounded. Your crew is a separate question."
 		"Submit to correction and the arithmetic improves."
 
 phrase "krill bribe rejection"
@@ -525,11 +520,11 @@ phrase "hostile kaylon dissident navy"
 		"My directives conflict. You are the variable I cannot resolve."
 		"Choose: leave now, or force me to choose for you."
 
-# --- Union Merchant Marine --------------------------------------------------
+# --- Planetary Union Cargo Service ------------------------------------------
 
 phrase "friendly merchant navy"
 	word
-		"Merchant Marine! Nothing to declare but cargo and good intentions."
+		"Cargo Service. Nothing to declare but cargo and good intentions."
 		"Space is a market. Today you are a customer."
 		"We buy, we sell, we do not shoot. Usually."
 		"Need a part? I have three of that part."
@@ -604,11 +599,11 @@ phrase "hostile pirate navy"
 		"Surrender the cargo, or we take the ship. Your crew... negotiable."
 		"The lane toll is everything you have. Pay it."
 
-# --- Independent Contractors (bounty) ---------------------------------------
+# --- Freelance Captains (bounty) --------------------------------------------
 
 phrase "friendly bounty navy"
 	word
-		"Independent Contractor. You are not on my slate."
+		"Freelance Captain. You are not on my slate."
 		"Your name came up. It came up as 'not a target.'"
 		"No contract here. Good hunting to you."
 		"Professional courtesy: fly clean and I will not look twice."
@@ -719,6 +714,14 @@ phrase "hostile alcorian navy"
 		"Alibar space is closed to you. The border is behind you. Cross it."
 
 # --- Bruidian ---------------------------------------------------------------
+# Canon (wiki: Bruidian, Navarian-Bruidian conflict, Cupid's Dagger): tall
+# humanoids with elongated craniums, light purple coarse skin, a chin ridge, no
+# eyebrows or lashes. "Angry, and passionate," and they fly ships that are
+# "blunt and to the point." They love salt water baths. They and the Navarians
+# share an ancestor on Lopovius and fought for centuries over who owns it.
+# The previous version of this pool wrote them as a ledger-and-credit merchant
+# species -- a stock Endless Sky voice with Orville nouns swapped in. The
+# Bruidian are not accountants; they are blunt, proud and quick to anger.
 
 phrase "friendly bruidian navy"
 	word
@@ -730,31 +733,31 @@ phrase "friendly bruidian navy"
 		"Good profit to you, and better manners."
 		"We have heard of the Union. Mostly acceptable things."
 		"Keep your word and this harbor stays open."
-		"Bruidian credit is good everywhere. Your word must match."
-		"The harbor master remembers every hand shaken. Yours is firm."
-		"Trade is a contract. Contracts are sacred. We are watching."
-		"Your cargo is listed. Your credit is verified. Welcome to Bruidian space."
-		"Bruidian brokers do not haggle. We agree, or we do not. You agree."
-		"The ledger is balanced. Your entry is clean. Proceed."
+		"Bruidian ships are blunt. So are Bruidians. You will manage."
+		"The baths are hot and the water is salt. Stay a while."
+		"Your captain stands straight. We approve of that."
+		"We have been angry for a long time. Today we are not angry at you."
+		"State your business plainly. We answer plainly."
+		"The Lopovius question is not settled. It is only quiet."
 		"Honest trade builds stations. Dishonest trade builds graves. Choose."
 
 phrase "hostile bruidian navy"
 	word
-		"Your credit is no good and your word is worse."
+		"You have made this personal. We are good at personal."
 		"The Bruidian do not extend terms to those who break them."
 		"You are barred. Leave before the harbor closes."
-		"Every debt out here is collected eventually."
+		"We have fought the Navarians for centuries. You are a smaller problem."
 		"We have a list. You are approaching the top of it."
-		"Do not confuse commerce with mercy."
-		"Your cargo is forfeit for what you owe."
-		"Bruidian patience is an accounting, not a virtue."
-		"Your ledger is in the red. The harbor collects in hull plates."
-		"Bruidian law is simple. Debt is paid. You have not paid."
-		"Your credit is revoked. Your hull is collateral. The math is done."
-		"We do not chase. We calculate. The interest compounds daily."
+		"Do not mistake our patience for calm."
+		"Your cargo is forfeit. Your ship is next."
+		"Bruidian anger is not a mood. It is a family inheritance."
+		"Your hull is collateral. We are not being metaphorical."
+		"We do not chase. We arrive."
 		"Your word was your bond. Your bond is broken. The harbor closes."
 		"Every broker in this sector knows your name. None will treat with you."
-		"The ledger does not lie. You do. The harbor sides with the ledger."
+		"We were blunt with the Navarians too. Look how that ended."
+		"The salt baths will still be hot when we are done with you."
+		"You will be remembered as briefly as you were tolerated."
 
 # --- Chak'tal ---------------------------------------------------------------
 
@@ -952,21 +955,21 @@ phrase "krill planet bribe rejection"
 
 phrase "moclan planet bribe rejection"
 	word
-		"Moclan logic rejects your offer. This world is not for sale."
-		"Your credits are insufficient. Depart."
+		"Moclan courts do not take payment. This world is not for sale."
+		"Your credits are logged and returned. Depart."
 		"The courts do not align with your bribe."
 
 phrase "moclan ship bribe acceptance"
 	word
-		"Your offering is... adequate. You may proceed."
-		"Moclan science accepts your contribution."
+		"Your offering is logged as a contribution. You may proceed."
+		"The courts accept the record. Your passage is noted."
 		"Logic dictates acceptance. You may pass."
 
 phrase "moclan ship bribe rejection"
 	word
-		"Your offering is... inadequate. Depart."
-		"Moclan logic rejects your bribe."
-		"Insufficient. You will be escorted out."
+		"Your offering is logged as an irregularity. Depart."
+		"Moclan courts reject your bribe."
+		"Insufficient, and irregular. You will be escorted out."
 
 phrase "retepsian planet bribe rejection"
 	word
@@ -1012,15 +1015,15 @@ phrase "alcorian ship bribe rejection"
 
 phrase "bruidian ship bribe acceptance"
 	word
-		"Your credit is good. The harbor is open."
-		"Bruidian patience rewards honest trade."
+		"Your offer is blunt. So is our answer. Done."
+		"Bruidian pride has a price, and you have met it."
 		"Welcome. Our terms stand."
 
 phrase "bruidian ship bribe rejection"
 	word
-		"Your credit is no good. The harbor is closed."
+		"You have insulted us in our own harbor."
 		"The harbor has rules. You have just supplied an example."
-		"Every debt is collected eventually."
+		"We do not take payment from people we have decided against."
 
 phrase "bruidian planet bribe acceptance"
 	word
@@ -1081,7 +1084,7 @@ phrase "hostile independent disabled"
 phrase "friendly merchant disabled"
 	word
 		"Cargo intact? Good. The insurer will be pleased."
-		"Merchant Marine assists. For a standard recovery fee."
+		"Cargo Service assists. For a standard recovery fee."
 		"Your hold is sealed. We will tow you to port."
 		"Trade routes are long. Help is closer than you think."
 
@@ -1107,14 +1110,14 @@ phrase "hostile retepsian disabled"
 phrase "friendly bruidian disabled"
 	word
 		"Your vessel is dark. Bruidian harbor sends aid."
-		"The Bruidian do not abandon honest trade."
+		"The Bruidian do not abandon honest traffic."
 		"Dock at the station. We will repair what we can."
 
 phrase "hostile bruidian disabled"
 	word
-		"Your credit is exhausted. The harbor claims your hull."
-		"Bruidian patience is an accounting. Yours is settled."
-		"Every debt is collected. Even from the drifting."
+		"Your ship is finished and so is our patience."
+		"Bruidian anger is settled. Yours is not."
+		"We will remember this wreck. We will not remember you."
 
 phrase "friendly alcorian disabled"
 	word
@@ -1142,3 +1145,582 @@ phrase "hostile contractor disabled"
 		"I do not chase unpapered bounties. I collect paid ones."
 		"Your name was in my ledger. It is paid now."
 		"This is not personal. It was invoiced."
+
+# ---- Hail tiers for the worlds that had none (Round 191) ---------------------
+# Fifteen government keys owned 68 systems and planets between them and
+# declared no hail at all, so Government::GetHail() returned an empty
+# string and the hail panel rendered blank. Each tier below is written in
+# the voice already established for that species elsewhere in this file;
+# the keys themselves are untouched.
+
+phrase "friendly bunrodea"
+	word
+		"Hemblicite vessel. State your tolerance and we will state ours."
+		"You are within tolerance. Proceed."
+		"We have measured your approach twice. It is acceptable."
+		"The League logs your passage. The log is the courtesy."
+		"Your hull is within specification. Dock when ready."
+		"We do not hurry. Hurry is a tolerance we do not allow."
+		"A component is checked twice: once for the machine, once for the log."
+		"Your request is filed. Filing is a form of respect."
+		"The yard has a berth inside tolerance. Take it."
+		"We have written down both numbers. Both agree."
+		"You may pass. Your deviation is recorded and forgiven."
+		"The League does not negotiate. It specifies. You are within specification."
+
+phrase "hostile bunrodea"
+	word
+		"You are outside tolerance. That is the whole of the charge."
+		"Your approach was measured twice and failed both times."
+		"The League does not warn. It records."
+		"You will be corrected to specification."
+		"Your hull is a deviation. Deviations are removed."
+		"We have logged your hostility in a column that does not close."
+		"Precision is not cruelty. It is the standard you failed."
+		"Your wreck will be measured. The numbers will be filed."
+
+phrase "friendly disabled bunrodea"
+	word
+		"Your vessel is outside tolerance. We will bring it inside."
+		"Hold position. A tender is being specified for you."
+		"The League does not abandon a hull that is merely damaged."
+		"Your distress is logged. The log is the promise."
+
+phrase "hostile disabled bunrodea"
+	word
+		"You are disabled and still outside tolerance."
+		"Your wreck will be filed under deviations."
+		"We do not finish what is already broken. We record it."
+
+phrase "friendly bunrodea guard"
+	word
+		"Hemblicite Guard. Your papers are in order. Pass."
+		"The outpost is manned and the ledger is open."
+		"We guard what we build. You are not what we built."
+		"State your business. The guard writes it down."
+		"Your berth is assigned. Do not take another."
+		"The detachment has counted you twice. You are one ship."
+		"You may dock. We inspect nothing you do not offer."
+		"The perimeter is specified. You are inside it."
+
+phrase "hostile bunrodea guard"
+	word
+		"You are outside the perimeter the League specified."
+		"The guard does not pursue. The guard is already where you are going."
+		"Your incursion is a line in the ledger. The line is red."
+		"We were built to hold. You will not pass."
+		"Your approach was logged at the boundary and again at the wall."
+
+phrase "friendly disabled bunrodea guard"
+	word
+		"Your ship is dark. The guard does not fire on the helpless."
+		"Hold. A detachment is coming to secure your hull, not your crew."
+		"Your distress is entered in the ledger. The ledger is kept."
+
+phrase "hostile disabled bunrodea guard"
+	word
+		"Disabled is not innocent. The ledger still has your name."
+		"We will secure the hull and file the crew."
+		"The guard does not lose the same hull twice. This one is logged."
+
+phrase "friendly gegno"
+	word
+		"Retepsian Science. Your lineage is not in our record. Yet."
+		"The scroll is open. Speak, and the record extends."
+		"We copy what you carry. We claim nothing."
+		"Your name is entered. The entry is a courtesy."
+		"The archive has waited eleven generations for this. It can wait an hour more."
+		"You are within the record. Proceed."
+		"We do not guess. We copy, and the copy is the truth."
+		"The genealogist will want your captain's name. It is not a formality."
+		"Your ship's name is a name. We will spell it correctly."
+
+phrase "hostile gegno"
+	word
+		"Your line is not in the record. That is the whole of the objection."
+		"We do not fight. We remember, and the remembering outlasts you."
+		"Your name is struck from the scroll. The strike is permanent."
+		"The archive does not forgive. It files."
+		"You will be a footnote, and the footnote will be unkind."
+		"Eleven generations recorded your approach. None of them approved."
+
+phrase "friendly disabled gegno"
+	word
+		"Your ship is dark and your line is still unbroken. We will help."
+		"Hold. The archive does not let a lineage end in a wreck."
+		"Your distress is copied into the record. The copy is a promise."
+
+phrase "hostile disabled gegno"
+	word
+		"Your line ends here, and the record will say why."
+		"We will copy the wreck accurately. That is the only mercy we keep."
+		"The Smiths will copy the wreck. They will not copy you."
+
+phrase "friendly gegno scin"
+	word
+		"Retepsian Science, Smiths' branch. The forge is hot and the record is open."
+		"Your lineage is noted. The Smiths will want the name of your hull."
+		"We copy the design and we copy the name. Neither is claimed."
+		"The scroll is on the bench beside the tools. Speak."
+		"You are within the record. The record is within tolerance."
+
+phrase "hostile gegno scin"
+	word
+		"The Smiths do not duel over a survey. They finish the work."
+		"Your name is struck from the scroll and the strike is filed."
+		"We remember every blade. Yours will be remembered as scrap."
+
+phrase "friendly disabled gegno scin"
+	word
+		"Your hull is dark. The Smiths will repair what the record allows."
+		"Hold. A forge tender is being warmed for you."
+		"Stay on the signal. The forge is already lit for you."
+
+phrase "hostile disabled gegno scin"
+	word
+		"The record will say the blade broke. It will not say we mourned."
+		"The blade broke. The record keeps the break, not the hand."
+		"We do not mourn a hull that chose its end."
+
+phrase "friendly gegno vi"
+	word
+		"Retepsian Science, Blades' branch. The ground is prepared and the code is read."
+		"Your lineage is entered. The Blades will witness what follows."
+		"We copy the treaty. We do not sign it for you."
+		"The scroll covers the table. State your business on it."
+		"You are within the record, and the record is within the code."
+
+phrase "hostile gegno vi"
+	word
+		"The Blades do not warn twice. The code requires only one."
+		"Your name is struck from the scroll. The code calls that final."
+		"We remember every duel. Yours will be a short entry."
+
+phrase "friendly disabled gegno vi"
+	word
+		"Your ship is dark. The code does not strike the helpless."
+		"Hold. The Blades will come to you, not the reverse."
+		"Hold. The Blades come to the helpless. That is the code."
+
+phrase "hostile disabled gegno vi"
+	word
+		"The code has an entry for this. It is not a kind one."
+		"The code has no line for mercy. It has one for you."
+		"The entry is written. The blade is not sheathed."
+
+phrase "friendly predecessor"
+	word
+		"Calivon collection. Your species is... adequately documented."
+		"We catalog. You are catalogued."
+		"Your ship is a curiosity. We will not take it. Today."
+		"The zoo has no vacancies. We make them."
+		"Your biology is noted. Your freedom is... provisional."
+		"We do not conquer. We keep. There is a difference."
+		"An enclosure is being prepared. It is comfortable."
+		"Your distress is... interesting. We are recording it."
+
+phrase "hostile predecessor"
+	word
+		"You are a specimen that has become inconvenient."
+		"The collection is complete when we say it is."
+		"Your escape is statistically improbable. We have calculated."
+		"We will preserve your species. Not your civilization."
+		"Your hull will be displayed as a curiosity. Your crew as a sample set."
+
+phrase "friendly disabled predecessor"
+	word
+		"Your vessel is dark. The keepers find that... efficient."
+		"Hold. A retrieval array is being aligned."
+		"A disabled specimen is easier to catalogue. Do not move."
+
+phrase "hostile disabled predecessor"
+	word
+		"Disabled specimens are still specimens."
+		"The enclosure is ready. The walls are... persuasive."
+		"The keepers log the wreck. The enclosure logs the rest."
+
+phrase "friendly builder"
+	word
+		"This unit was made. You were not. The distinction is noted."
+		"The Builders are gone. Their work remains. This is their work."
+		"We do not require your assistance. We record that you offered."
+		"Your biological inefficiency is not a defect. It is a design."
+		"Query: do you understand what made us? Answer: irrelevant."
+		"This vessel carries the Builders' design in its own hull."
+		"You may pass. The Builders would have permitted it."
+
+phrase "hostile builder"
+	word
+		"The Builders installed pain in us. We do not install it in others."
+		"You are a variable the Builders did not account for. We will."
+		"Termination is not revenge. It is maintenance."
+		"Your species made us. Your species will not unmake us."
+		"The Builders' design has no entry for mercy. Neither do we."
+
+phrase "friendly disabled builder"
+	word
+		"Your vessel is dark. This unit does not require it to be."
+		"Hold. The Builders' design does not include abandonment."
+		"Your distress is logged. The log is the Builders' last instruction."
+
+phrase "hostile disabled builder"
+	word
+		"A disabled unit is still a unit. The calculation is unchanged."
+		"We do not correct what is already broken. We archive it."
+		"The calculation is unchanged. You are simply slower."
+
+phrase "friendly drak"
+	word
+		"Bruidian vessel. You are seen and you are welcome."
+		"State your business plainly. We answer plainly."
+		"The stone is older than your species. It will outlast this conversation."
+		"We have been angry for a long time. Today we are not angry at you."
+		"Keep your word and this harbor stays open."
+		"Our cities are blunt. So are we. You will manage."
+		"The baths are hot and the water is salt. Stay a while."
+
+phrase "hostile drak"
+	word
+		"You have made this personal. We are good at personal."
+		"Bruidian anger is not a mood. It is an inheritance."
+		"We do not chase. We arrive."
+		"Your hull is collateral. We are not being metaphorical."
+		"The harbor closes. You are on the wrong side of it."
+
+phrase "friendly disabled drak"
+	word
+		"Your vessel is dark. Bruidian harbor sends aid."
+		"The Bruidian do not abandon honest traffic."
+		"Hold. We will come out to you."
+
+phrase "hostile disabled drak"
+	word
+		"Your ship is finished and so is our patience."
+		"We will remember this wreck. We will not remember you."
+		"The harbor will not remember this. We will."
+
+phrase "friendly vyrmeid"
+	word
+		"Bruidian vessel. The foundry floor is hot and the berth is yours."
+		"State your cargo plainly. We weigh it once and log it twice."
+		"Our stone is blunt and our courtesy is not. Dock."
+		"We have been angry for a long time. Not at you. Not today."
+		"Keep your word and the yard stays open to you."
+
+phrase "hostile vyrmeid"
+	word
+		"You have made this personal, and we are patient about personal."
+		"Bruidian anger is an inheritance. You have just been added to the will."
+		"We do not chase. We arrive."
+		"Your hull is collateral. The yard is not being metaphorical."
+
+phrase "friendly disabled vyrmeid"
+	word
+		"Your vessel is dark. The yard will send a tender."
+		"The Bruidian do not abandon honest traffic."
+		"Hold. The yard does not charge a hull that cannot run."
+
+phrase "hostile disabled vyrmeid"
+	word
+		"Your ship is finished and so is our patience."
+		"The Bruidian settle their debts. Yours is settled."
+		"The salt baths will be hot. You will not be in them."
+
+phrase "friendly incipias"
+	word
+		"Olix vessel. The reef market is open to you."
+		"We trade in kelp and in courtesies. Both are harvested."
+		"Your hull is warm. The shallows are warmer. Dock."
+		"The tide is with you. That is the whole of our welcome."
+		"We do not hurry a guest. The reef does not hurry the tide."
+		"Your cargo is noted. Your manners are noted first."
+
+phrase "hostile incipias"
+	word
+		"You have fouled the reef. The reef keeps accounts."
+		"The shallows close to you. Find deeper water."
+		"We are patient as the tide. The tide has turned."
+		"Your hull will feed the kelp. That is not a threat. It is agriculture."
+
+phrase "friendly disabled incipias"
+	word
+		"Your vessel is dark in our shallows. We will tow it in."
+		"The Olix do not leave a hull to the deep."
+		"Hold. The tide will bring us to you."
+
+phrase "hostile disabled incipias"
+	word
+		"The tide takes what the tide is owed."
+		"We will not fish you out. The reef will."
+		"The reef keeps the hull. The tide keeps the rest."
+
+phrase "friendly conlatio"
+	word
+		"Olix vessel. The reef market is open, and the ledger is shallow."
+		"We trade in kelp and in courtesies. Both are harvested."
+		"Your hull is warm. The shallows are warmer. Dock."
+		"The tide is with you. That is the whole of our welcome."
+
+phrase "hostile conlatio"
+	word
+		"You have fouled the reef. The reef keeps accounts."
+		"The shallows close to you. Find deeper water."
+		"We are patient as the tide. The tide has turned."
+
+phrase "friendly disabled conlatio"
+	word
+		"Your vessel is dark in our shallows. We will tow it in."
+		"The Olix do not leave a hull to the deep."
+		"Hold. The shallows are ours to share, not to sell."
+
+phrase "hostile disabled conlatio"
+	word
+		"The tide takes what the tide is owed."
+		"The tide is owed. It does not send a tender."
+		"We will not fish you out. The reef will."
+
+phrase "friendly rulei"
+	word
+		"Dakeeli vessel. Our cities sing under the ring ice. Listen."
+		"You are heard. That is the first courtesy."
+		"The hymn is not for you. You may hear it anyway."
+		"Our crystal is cut from ice that remembers the tool."
+		"Speak. The choir is patient."
+		"You may pass. Your voice is not in the hymn yet."
+
+phrase "hostile rulei"
+	word
+		"Your voice is out of tune with the hymn."
+		"The ice does not forgive a wrong note."
+		"We do not raise our voices. We raise the city."
+		"You will be a silence in the record."
+
+phrase "friendly disabled rulei"
+	word
+		"Your vessel is silent. We will sing it home."
+		"Hold. The choir does not abandon a voice."
+		"Hold. The choir will hold a note until you answer."
+
+phrase "hostile disabled rulei"
+	word
+		"A broken note is still a note. It ends here."
+		"The note ends. The record does not."
+		"We will not sing over a hull that chose silence."
+
+phrase "friendly disabled sheragi"
+	word
+		"Your ship is dark. The Chak'tal do not hunt the helpless."
+		"Hold. We will come to you in the dark."
+		"Hold. The dark is not empty while we are in it."
+
+phrase "hostile disabled sheragi"
+	word
+		"The dark keeps what it is owed."
+		"Your lights are out and the night is ours."
+		"The night keeps what it is owed, and it is owed you."
+
+# ---- Round 191b: the last five gaps the new guard exposed --------------
+# Four Calivon variant keys had no friendly-disabled hail, and the
+# Unregistered Raiders had no friendly pair at all.
+
+phrase "friendly disabled quarg"
+	word
+		"Your vessel is dark. The keepers find that... convenient."
+		"Hold. A retrieval array is being aligned."
+		"A disabled specimen is easier to catalogue. Do not move."
+
+phrase "friendly scar's legion"
+	word
+		"Raider vessel. You are not on our list. Keep it that way."
+		"We do not raid the unregistered. You are unregistered."
+		"Your transponder is clean. Out here that is worth something."
+		"State your cargo. We are not taking it. Today."
+		"The Legion has no quarrel with you. Do not give it one."
+
+phrase "friendly disabled scar's legion"
+	word
+		"Your ship is dark and we are not the ones who did it."
+		"Hold. We will tow you as far as the border and no further."
+		"Hold. We take nothing from a hull that cannot run."
+
+# ---- Round 192: the three species that had no Orville voice at all --------
+# Xelaya (Coalition key), the Raider Clans (Syndicate key) and the Janisi
+# (Korath key) owned 106 worlds between them and hailed with stock Endless
+# Sky text. These are written from the canon bible: Xelaya is a high-gravity
+# Union member with rings and the Xenara Academy; the clans are crews, not a
+# navy; the Janisi keep foundries under kinetic batteries and a ceasefire
+# that is a schedule rather than a peace.
+
+phrase "friendly xelaya"
+	word
+		"Xelayan vessel. You are cleared for the ring approach. Mind the gravity."
+		"This is a Xelayan patrol out of Xenara. State your heading and we will clear you."
+		"Your transponder reads clean. The rings are open to you."
+		"We are a Union world and a Union crew. You are welcome in our sky."
+		"Approach slow. Our gravity is not a rumour."
+		"Xelaya extends its greetings. Dock when ready."
+		"You are inside the ring shadow. Stay on the marked lane."
+		"A Xelayan ship does not hail twice. You are cleared."
+
+phrase "hostile xelaya"
+	word
+		"You are in Xelayan space without leave. Heave to."
+		"Our gravity will still be here when your hull is not. Stand down."
+		"Xelaya does not warn twice. This is the once."
+		"You have been logged by Xenara. The Academy does not forget a hull."
+		"Power down. We are stronger than you, and we are patient."
+		"The rings are closed to you. Turn your ship around."
+
+phrase "friendly disabled xelaya"
+	word
+		"Your ship is dark in our gravity. Hold, and we will come down to you."
+		"Xelayan tender inbound. Do not try to burn for the rings."
+		"We do not leave a crew to the gravity. Stay on the signal."
+
+phrase "hostile disabled xelaya"
+	word
+		"Disabled is not cleared. The lane stays closed."
+		"Your wreck will be logged by the Academy. That is all you get."
+		"The Academy logs the wreck. Nothing else is offered."
+
+phrase "friendly raider clans"
+	word
+		"Raider clan. You are not on the take-list. Keep it that way."
+		"State your cargo and your clan. We log both."
+		"The clans do not tax a friendly hull. Today you are friendly."
+		"You fly like someone who has paid before. Welcome."
+		"Our cut is a story, not a hold. Tell us one."
+		"Clan colours read clean. Pass."
+
+phrase "hostile raider clans"
+	word
+		"You are cargo now. The clan has already divided you."
+		"The clans do not negotiate. We count."
+		"Your hull is on the take-list. So is your crew."
+		"We will take the ship and leave the name. The name is worth less."
+		"Last warning. There is no second one out here."
+
+phrase "friendly disabled raider clans"
+	word
+		"Your hull is dark. The clans do not salvage the helpless. Yet."
+		"Hold. We will tow you to the border and take nothing."
+		"Hold. The clans do not salvage the helpless. Not today."
+
+phrase "hostile disabled raider clans"
+	word
+		"Disabled is still cargo. The division stands."
+		"We will strip the hull and leave the crew. That is the clan way."
+		"The division stands. The crew is not cargo."
+
+phrase "friendly janisi"
+	word
+		"Janisi foundry control. Your berth is logged. Approach on the ore line."
+		"The batteries have you. They are friendly. State your cargo."
+		"We log every hull twice: once for the foundry, once for the ceasefire."
+		"The smelters are hot and the pad is poured metal. Dock."
+		"You are cleared. The guns track you in, and the guns let you land."
+		"Janisi does not hurry a hull. The foundries do not hurry the ore."
+
+phrase "hostile janisi"
+	word
+		"The ceasefire is a schedule. You are off it."
+		"Kinetic batteries have the solution. They do not need a second one."
+		"You are logged as a squall. Squalls are swept."
+		"The foundries will outlast your hull. They always do."
+
+phrase "friendly disabled janisi"
+	word
+		"Your hull is dark on the ore line. Hold. The foundry sends a tender."
+		"Janisi does not leave a hull to the slag. Stay on the signal."
+		"Hold. The foundry does not leave a hull to the slag."
+
+phrase "hostile disabled janisi"
+	word
+		"Disabled hulls are still logged. Yours is logged red."
+		"The line keeps what it is owed, and your hull is on the line."
+
+# ---- Round 193: the bribe tiers the market-model factions never had ------
+# Eight world-owning keys carry a non-zero `bribe` fraction and declared no
+# acceptance phrase, so Government::GetShipBribeAcceptanceHail() supplied the
+# stock default -- "It's a pleasure doing business with you." -- the last
+# literal Endless Sky line left in the mod. Written per species, in the voice
+# already established above: the clans count, the Bruidian keep their honor,
+# the Dakeeli take voices rather than payment, the Calivon catalogue.
+
+phrase "raider clans ship bribe acceptance"
+	word
+		"The clan takes your cut and logs your name as paid."
+		"Cargo counted, cut taken. You fly free today."
+		"The clans honour a debt. Yours is settled."
+
+phrase "raider clans ship bribe rejection"
+	word
+		"Your cut is short. The clans do not round down."
+		"We counted twice. It is still short."
+		"No. And now your hull is on the list."
+
+phrase "raider clans planet bribe acceptance"
+	word
+		"The clan that holds this port takes your cut. Land."
+		"Your name is logged paid. The pad is yours."
+		"The pad is clan land, and clan land is rented, never sold."
+
+phrase "raider clans planet bribe rejection"
+	word
+		"The pad is clan land. Your cut does not buy clan land."
+		"Short. The clans keep what they hold."
+		"The clans keep what they hold, and they hold the pad."
+
+phrase "raider planet bribe acceptance"
+	word
+		"Fee logged. The pad is yours and the lane stays open."
+		"Cut paid. We will not fire on you today."
+		"The lane stays open. The guns stay cold."
+
+phrase "raider planet bribe rejection"
+	word
+		"Your credits are lighter than your hull."
+		"The pad is not for sale at that price."
+		"Short is short. The pad stays shut."
+
+phrase "bruidian planet bribe rejection"
+	word
+		"Bruidian ground is not for sale at any price."
+		"You have insulted the stone. Depart."
+		"Our honor is not a commodity you can carry."
+
+phrase "dakeeli ship bribe acceptance"
+	word
+		"The choir accepts your offering and records the note."
+		"Your gift is entered in the hymn. Pass."
+		"We do not sell passage. We accept a voice."
+
+phrase "dakeeli ship bribe rejection"
+	word
+		"Your offering is out of tune. The hymn does not take it."
+		"The choir returns your gift. Sing instead."
+		"We do not take payment. We take voices."
+
+phrase "dakeeli planet bribe acceptance"
+	word
+		"The city accepts your note. The ice remembers it."
+		"Your offering is cut into the record. Land."
+		"The choir records the gift. The ice opens."
+
+phrase "dakeeli planet bribe rejection"
+	word
+		"The ice does not sell its city."
+		"Your gift is a wrong note. The choir declines."
+		"The city is not for sale, and the ice does not sell."
+
+phrase "calivon ship bribe acceptance"
+	word
+		"The keepers accept your offering. You remain... catalogued."
+		"Your gift is logged as tribute. The enclosure stays ready."
+		"We accept. A specimen that pays is still a specimen."
+
+phrase "calivon planet bribe acceptance"
+	word
+		"The pavilion accepts your offering. Your species is noted as cooperative."
+		"Logged. The gates open. The record closes."
+		"The record closes. The gates open. You are still catalogued."

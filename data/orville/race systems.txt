@@ -111,14 +111,14 @@ planet "Xelaya"
 	attributes "coalition urban"
 	landscape land/city1
 	description `Xelaya / Xelayah is a post-scarcity Union member world, home to the Xelayan people (high gravity many times Earth; visitors need enviro suits/gravity shields). Purple-blue sky, Saturn-like rings, forests/beaches/oceans, Xenara university, eevak mounts. Defended 2422 by Isaac/Burke interlink weapon vs 61 Kaylon Spheres.`
-	spaceport `The spaceport is built into the wall of a canyon, its docking arms reinforced for ships that land twice as heavy as they were built to be.`
+	spaceport `The canyon wall holds the pads, and the arms are braced for hulls that land twice as heavy as they were built to be.`
 	shipyard "Basic Ships"
 	outfitter "Planetary Union Fabricator"
 	bribe 0
 	security 0.7
 
 system "Meridian Collective"
-	"display name" "Thetan Reach"
+	"display name" "Thetan Expanse"
 	government "Gegno"
 	trade Food 231
 	trade "Retepsian Relics" 300
@@ -169,14 +169,14 @@ planet "Meridian"
 	attributes "gegno urban research"
 	landscape land/city2
 	description `Thetan is a world of amphitheatres and genealogical archives, where the local councils record every decision back eleven generations.`
-	spaceport `The spaceport is decorated with the genealogies of the local councils, and the officials will ask about yours.`
+	spaceport `Local council genealogies cover the walls; the officials will ask about yours.`
 	shipyard "Basic Ships"
 	outfitter "Planetary Union Fabricator"
 	bribe 0
 	security 0.7
 
 system "Orfan Tribes"
-	"display name" "Navidian Drift"
+	"display name" "Navidian Expanse"
 	government "Avgi"
 	trade Clothing 251
 	trade Electronics 831
@@ -229,7 +229,7 @@ planet "Orfan Drift"
 	attributes "avgi farming frontier"
 	landscape land/city3
 	description `Navidian Drift is a river-delta world the Navidian tribes cross and recross with the seasons. Nothing the Navidian build is meant to last, and nothing they carry is meant to be left behind.`
-	spaceport `The spaceport is a temporary structure of fabric and tensioned cable, and the Navidian will take it down and move it within the season.`
+	spaceport `Tensioned cable and cloth, struck and relocated each season by the Navidian.`
 	shipyard "Basic Ships"
 	outfitter "Planetary Union Fabricator"
 	bribe 0
@@ -402,7 +402,7 @@ planet "Kael"
 	attributes "pug urban"
 	landscape land/dune1
 	description `Dorahlian is a world of towers and loud arguments, governed by houses that settle their disputes by lot and their trade by volume. The Dorahlian have opinions about everything and will share them at length.`
-	spaceport `The spaceport is a place of constant negotiation, and the officials here will talk you into a deal you did not come for.`
+	spaceport `Every arrival opens a negotiation the officials intend to win.`
 	shipyard "Basic Ships"
 	outfitter "Planetary Union Fabricator"
 	bribe 0
@@ -581,7 +581,7 @@ planet "Siluria"
 	security 0.7
 
 system "Bender"
-	"display name" "Sargun"
+	"display name" "Sargun Prime"
 	government "Vyrmeid"
 	trade "Medical Supplies" 250
 	trade "Bioluminescent Algae" 200
@@ -689,7 +689,7 @@ planet "Tzenketh Prime"
 	attributes "korath factory volcanic"
 	landscape land/fog1
 	description `Janisi Prime is a forge world of ash and slag, where the Janisi have smelted metal since before the Union existed. The sky is permanently hazed by the exhaust of the industrial complexes that cover the equator.`
-	spaceport `The spaceport is built into the wall of a slag canyon, its docking arms hanging over a furnace that has been burning for a century.`
+	spaceport `A century-old furnace burns below the docking arms in the slag canyon; the heat is the whole point.`
 	shipyard "Basic Ships"
 	outfitter "Planetary Union Fabricator"
 	bribe 0
@@ -699,7 +699,7 @@ system "Successor Houses"
 	government "Successor"
 	trade "Drive Components" 300
 	trade "Kaylon Processors" 350
-	"display name" "Calivon"
+	"display name" "Calivon Fringe"
 	pos 18.125 258.304
 	link Almach
 	link Velos
@@ -743,8 +743,8 @@ system "Successor Houses"
 planet "Successor Seat"
 	attributes "calivon urban"
 	landscape land/city5
-	description `Calivon Seat is a Calivon zoo world, off-limits to the Union Council (Admiral Tucker). Small red-skinned yellow-eyed Calivon use teleportation and holographic generators and regard inferior species as animals in the Calivon Zoo. Kaylon regard Calivon as equals.`
-	spaceport `The spaceport is a flat terrace above the zoo; Calivon teleportation arrays keep the habitats in view. Union entry is forbidden by Council order (Admiral Tucker).`
+	description `Calivon Seat is a Calivon zoo world, off-limits to the Union Council (Admiral Tucker). Small red-skinned yellow-eyed Calivon use teleportation and holographic generators and regard inferior species as animals in the Calivon Zoo. The Kaylon treat them as equals, which the Calivon find interesting.`
+	spaceport `The spaceport is a flat terrace above the zoo; Calivon teleportation arrays keep the habitats in view. The Council's ban on entry is absolute, and the Calivon enforce it with courtesy.`
 	shipyard "Basic Ships"
 	outfitter "Planetary Union Fabricator"
 	bribe 0

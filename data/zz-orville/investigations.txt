@@ -92,6 +92,7 @@ mission "Union Survey Anomaly"
 		not "discovery: kaylon anomaly"
 	on offer
 		conversation
+			`The long-range array has held the same unclassified return for three nights. Isaac will not call it a transmission, and he has stopped calling it noise.`
 			branch anomaly_burned_echo anomaly_ok_path
 				has "orville: anomaly burned"
 			label anomaly_ok_path

@@ -13,7 +13,7 @@ Questline matching show air order, not invented parallel arcs.
 | 6 | S1E5 Pria | The Ship from Tomorrow |
 | 7 | S1E6 Krill | The Anhkana |
 | 8 | S1E7 Majority Rule | The Number of Us |
-| 9 | S1E8 Into the Fold | The Weight of Home |
+| 9 | S1E8 Into the Fold | Into the Fold: The Gravity Shear |
 | 10 | S1E9 Cupid's Dagger | The Dagger |
 | 11 | S1E10 Firestorm | The Storm Inside |
 | 12 | S1E11 New Dimensions | The Flat World |

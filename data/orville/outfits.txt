@@ -248,12 +248,6 @@ outfit "Impala Plasma Steering"
 outfit "Impala Plasma Thruster"
 	"display name" "Krill Plasma Thruster (Impala)"
 
-outfit "Aluminum"
-	"display name" "Union Duratanium (Raw)"
-
-outfit "Copper"
-	"display name" "Union Duratanium Alloy (Copper)"
-
 outfit "Gold"
 	"display name" "Duratanium Ore (Gold)"
 	plural "Duratanium Ore (Gold)"
@@ -301,9 +295,6 @@ outfit "Neodymium"
 outfit "Uranium"
 	"display name" "Duratanium Ore (Uranium)"
 	plural "Duratanium Ore (Uranium)"
-
-outfit "Lead"
-	"display name" "Duratanium Ore (Lead)"
 
 outfit "D14-RN Shield Generator"
 	"display name" "Union Deflector Shield (Light)"
@@ -597,10 +588,10 @@ outfit "Chameleon Anti-Missile Turret"
 	"display name" "Union Anti-Missile Turret (Light)"
 
 outfit "Nettle Magazine"
-	"display name" "Union Sealant Magazine (Nettle)"
+	"display name" "Union Sealant Magazine"
 
 outfit "Orchid Magazine"
-	"display name" "Union Guidance Magazine (Orchid)"
+	"display name" "Union Guidance Magazine"
 
 outfit "Nanotech Battery"
 	"display name" "Union Nanotech Cell"

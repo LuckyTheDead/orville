@@ -91,5 +91,5 @@ outfit "Voidfish"
 	"display name" "Retepsian Voidfish"
 
 outfit "Void Orchid"
-	"display name" "Retepsian Void Orchid"
+	"display name" "Retepsian Void Bloom"
 

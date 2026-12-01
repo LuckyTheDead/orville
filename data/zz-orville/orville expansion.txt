@@ -695,7 +695,7 @@ planet "Lak'vai IV a"
 planet "Lak'vai IV b"
 	attributes "uninhabited" "moon"
 	landscape land/moon0
-	description `Moon where the Pact's witness-cairn stands. Stones from eight Krill worlds, stacked by the High Priest. The Union survey counted them. The number matches the scripture.`
+	description `Moon where the Pact's witness-cairn stands. Stones from eight Krill worlds, stacked by the chaplains. The Union survey counted them. The number matches the scripture.`
 
 planet "Lak'vai V"
 	attributes "uninhabited"

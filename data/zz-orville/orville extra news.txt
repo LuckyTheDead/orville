@@ -180,7 +180,7 @@ news "unn extra calivon off limits"
 
 news "unn extra retepsian exchange"
 	location
-		government "Retepsian"
+		government "Wanderer"
 	name
 		phrase
 			"union anchors"

@@ -57,7 +57,7 @@ mission "Rescue: Krill Captive Transport"
 	non-blocking
 	name "The Captive Transport"
 	description "A Krill transport has been caught in a navigational error near a Union system. The crew broadcasts a distress call using the old Avis phrases — respectful, urgent, and final. They do not ask for mercy; they ask for passage."
-	cargo "Union Mission Supplies" 3 10
+	cargo "Krill Mission Supplies" 3 10
 	source
 		government "Krill"
 		attributes "spaceport"
@@ -133,7 +133,7 @@ mission "Tribunal: Moclan Refusal"
 	landing
 	non-blocking
 	name "The Refusal"
-	description "A Moclan officer stands accused of refusing a lawful order, and the tribunal wants a Union witness. Carry the citation to <destination>."
+	description "A Moclan officer stands accused of refusing a lawful order, and the tribunal wants a Union witness; the refusal was the transport, and everyone in the room knows it. Take the citation to <destination> and be precise about what you saw."
 	cargo "Moclan Mission Supplies" 2 10
 	source
 		government "Moclan"
@@ -167,7 +167,7 @@ mission "Shield Test: Xelayan Trial"
 	landing
 	non-blocking
 	name "The Trial"
-	description "A Xelayan liaison invites your ship to a shield trial under high gravity. Carry the trial instruments to <destination>."
+	description "A Xelayan liaison invites your ship to a shield trial under high gravity, where the ground itself objects to being stood upon. Take the trial instruments to <destination> and keep the shields honest."
 	cargo "Xelayan Mission Supplies" 2 10
 	source
 		government "Coalition"
@@ -251,7 +251,7 @@ mission "Migration: Retepsian Flock"
 			`Gordon: "So we're... chaperones? For space birds? I have a degree, you know."`
 			`The elder does not look up. "The young ones like the engine noise. It keeps them together. Your degree is noted. Your engine is preferred."`
 			choice
-				`	"I'll fly the migration."`
+				`	"Set a course along the migration."`
 					accept
 				`	"What does the flock need from us?"`
 					goto explain
@@ -270,7 +270,7 @@ mission "Observer: Kaylon Witness"
 	landing
 	non-blocking
 	name "The Witness"
-	description "A Kaylon tribunal has asked for a Union observer. Carry the observer's credentials to <destination>."
+	description "A Kaylon tribunal has asked for a Union observer and intends to record the remainder accurately, whether or not anyone else does. Take the observer's credentials to <destination>."
 	cargo "Kaylon Mission Supplies" 2 10
 	source
 		government "Kaylon"
@@ -285,7 +285,7 @@ mission "Observer: Kaylon Witness"
 			`Kelly: "You are asking the captain to sit in judgement on you." Isaac: "Yes. That is why it must be him."`
 			`Gordon: "Okay, but if the collective decides to delete him, do we... intervene? Asking for a friend. The friend is him."`
 			choice
-				`	"I'll carry the credentials."`
+				`	"If it must be me, then it must be me. I will witness it."`
 					accept
 				`	"What can't they compute?"`
 					goto explain
@@ -309,7 +309,7 @@ mission "Survey: Gendel 3 Non-Interference"
 	landing
 	non-blocking
 	name "Leave Nothing Claimed"
-	description "A survey team has found a pre-contact civilization rimward of Ekos: signal fires, crop geometry, no spaceflight. The order after Gendel 3 is to chart it and leave the choice to them. Carry the survey kit to <destination>."
+	description "A survey team has found a pre-contact civilization rimward of Ekos: signal fires, crop geometry, no spaceflight. The order after Gendel 3 is to chart it and leave the choice to them; what the crew leaves behind is a decision they must make on the ground. Take the survey kit to <destination>."
 	cargo "Site Survey Kit" 1 1
 	source
 		government "Republic"
@@ -778,3 +778,128 @@ mission "Survey: Isaac Forgiveness"
 		set "survey: isaac complete"
 		log "Isaac's transfer surveyed and the tribunal's bar tested. The record states plainly whether he woke as a person or an instrument."
 
+
+# --- LATE-CAMPAIGN CALLBACK: THE FRONTIER FILES ------------------------------
+# The six dated incident events in campaign events.txt set outcome flags that
+# previously had no reader. This debrief, offered only after the finale, echoes
+# every one of those choices so the frontier incidents have lasting consequence.
+# Each branch is a plain `has` read; no event flag is renamed or re-set.
+
+mission "Union Service Record: The Frontier Files"
+	landing
+	non-blocking
+	name "The Frontier Files"
+	description "Admiral Halsey wants the six frontier incidents closed out before your service record is sealed, with each choice still legible in the margins. Take the record to <destination> and sign where the six decisions are written."
+	cargo "Union Mission Supplies" 1 1
+	source
+		government "Republic"
+		attributes "spaceport"
+	destination
+		distance 1 4
+	to offer
+		has "orville arc: ch34"
+		not "frontier files reviewed"
+	on offer
+		conversation
+			`A Union intelligence officer lays six thin files on the table, one for each frontier incident the Council logged while the war was fought and settled. "Admiral Halsey asked me to close these before your record is sealed," she says. "He wants your own account of what you decided."`
+			`Kelly, from the door: "Six incidents. Six choices. He kept every one of them, Captain."`
+			branch ia_krill_engaged ia_c2
+				has "krill conflict: engaged"
+			label ia_krill_engaged
+				`The officer taps the Ekos file. "At Ekos you pushed the attack and broke the Krill formation. Halsey wrote that the theocracy thought twice before testing another Union outpost."`
+				goto ia_c2
+			label ia_c2
+			branch ia_krill_avoided ia_c3
+				has "krill conflict: avoided"
+			label ia_krill_avoided
+				`The Ekos file is marked differently. "You broke off and fell back to Union lines," she says. "Halsey called it a hard call made well. The colony kept its charter."`
+				goto ia_c3
+			label ia_c3
+			branch ia_moclan_resolved ia_c4
+				has "moclan schism: resolved"
+			label ia_moclan_resolved
+				`"You carried Topa's evidence to the Council floor yourself," the officer says. "The reformists' work was heard. Moclus was expelled and Sanctuary acknowledged under protection."`
+				goto ia_c4
+			label ia_c4
+			branch ia_moclan_suppressed ia_c5
+				has "moclan schism: suppressed"
+			label ia_moclan_suppressed
+				`"You put the record on the floor over the reformists' heads," she says. "The vote went the same way, but Moclus walked out reaching for Teleya. The reformists remember who carried their evidence."`
+				goto ia_c5
+			label ia_c5
+			branch ia_moclan_unresolved ia_c6
+				has "moclan schism: unresolved"
+			label ia_moclan_unresolved
+				`"You declined to intervene," she says, reading evenly. "Moclus settled it internally and took Topa again. Halsey marked the frontier more dangerous from that day."`
+				goto ia_c6
+			label ia_c6
+			branch ia_moclan_worsened ia_c7
+				has "moclan standing: worsened"
+			label ia_moclan_worsened
+				`A small red mark sits beside the Moclan file. "They have not forgotten the Council floor," she says. "Your standing there never recovered. It is in the record."`
+				goto ia_c7
+			label ia_c7
+			branch ia_calivon_rescued ia_c8
+				has "calivon incident: rescued"
+			label ia_calivon_rescued
+				`"You went in after the science crew," she says. "They came home. The Calivon recorded your ship's signature, and they have been watching ever since."`
+				goto ia_c8
+			label ia_c8
+			branch ia_calivon_negotiated ia_c9
+				has "calivon incident: negotiated"
+			label ia_calivon_negotiated
+				`"You opened a channel," she says. "They wanted your quantum drive for the crew. You refused. The crew stayed, and the incident stayed open."`
+				goto ia_c9
+			label ia_c9
+			branch ia_calivon_abandoned ia_c10
+				has "calivon incident: abandoned"
+			label ia_calivon_abandoned
+				The officer's voice softens. "You recommended listing the crew as missing in action. Relations stayed quiet. The crew's families did not."
+				goto ia_c10
+			label ia_c10
+			branch ia_calivon_worsened ia_c11
+				has "calivon standing: worsened"
+			label ia_calivon_worsened
+				Another red mark. "The Calivon know what the Orville can do now," she says. "Every later contact with them carried your name."
+				goto ia_c11
+			label ia_c11
+			branch ia_crildari_escorted ia_c12
+				has "crildari conflict: escorted"
+			label ia_crildari_escorted
+				`"You escorted the Farrier through Krill space," she says. "The Krill challenged you at the boundary and you drove them off. The Kamalid still speak well of it."`
+				goto ia_c12
+			label ia_c12
+			branch ia_crildari_negotiated ia_c13
+				has "crildari conflict: negotiated"
+			label ia_crildari_negotiated
+				`"You hailed the Krill first," she says. "They demanded submission in Avis's name. You refused, the Farrier passed, and they marked your ship for inspection."`
+				goto ia_c13
+			label ia_c13
+			branch ia_crildari_lost ia_c14
+				has "crildari conflict: lost"
+			label ia_crildari_lost
+				`"You left the Farrier to run alone," she says. "The Krill took the vessel and its cargo. Halsey was angry, and the Kamalid have not forgotten."`
+				goto ia_c14
+			label ia_c14
+			branch ia_artifact_retrieved ia_c15
+				has "calivon artifact: retrieved"
+			label ia_artifact_retrieved
+				The last file holds a survey image. "The probe module came home either way," she says. "The Council's ban on Calivon space was never lifted, and the record notes how you handled it."
+				goto ia_c15
+			label ia_c15
+			branch ia_union_improved ia_done
+				has "union standing: improved"
+			label ia_union_improved
+				`"And here," she says, turning the last page, "Halsey's own note: standing improved, more than once, by a captain who kept her word. He asked me to say that before the record is sealed."`
+				goto ia_done
+			label ia_done
+			`She closes the files and stacks them in order. "None of these changed the war, Captain. They changed what the Union thinks of the ship that fought it."`
+			choice
+				`	"Seal it. The record should say what happened."`
+					accept
+				`	"Leave the files open. Some decisions stay with us."`
+					accept
+	on complete
+		"reputation: Republic" += 10
+		set "frontier files reviewed"
+		log "The six frontier incidents were closed out at Halsey's request. The record keeps each choice -- Ekos, Topa and Sanctuary, the Calivon crew and the probe, the Farrier's passage -- beside the standing the ship earned. Nothing in the file was rewritten."

@@ -67,6 +67,10 @@
 
 government "Builder"
 	"display name" "Kaylon Builders"
+	"friendly hail" "friendly builder"
+	"friendly disabled hail" "friendly disabled builder"
+	"hostile hail" "hostile builder"
+	"hostile disabled hail" "hostile disabled builder"
 
 # ---- THE PLAYER'S OWN GOVERNMENT -------------------------------------------
 # Stock Endless Sky gives the player's ships the "Escort" government key: it is
@@ -644,7 +648,7 @@ government "Planetary Union Corporate (Extremist)"
 	"planet bribe rejection hail" "krill planet bribe rejection"
 
 government "Merchant"
-	"display name" "Union Merchant Marine"
+	"display name" "Planetary Union Cargo Service"
 	"friendly hail" "friendly merchant navy"
 	"hostile hail" "hostile merchant navy"
 	"friendly disabled hail" "friendly merchant disabled"
@@ -653,7 +657,7 @@ government "Merchant"
 	"ship bribe rejection hail" "merchant ship bribe rejection"
 
 government "Merchant (Hostile)"
-	"display name" "Union Merchant Marine"
+	"display name" "Planetary Union Cargo Service"
 	"friendly hail" "friendly merchant navy"
 	"hostile hail" "hostile merchant navy"
 	"friendly disabled hail" "friendly merchant disabled"
@@ -690,6 +694,8 @@ government "Marauder"
 
 government "Scar's Legion"
 	"display name" "Unregistered Raiders"
+	"friendly hail" "friendly scar's legion"
+	"friendly disabled hail" "friendly disabled scar's legion"
 	"hostile hail" "hostile pirate navy"
 	"hostile disabled hail" "hostile raider disabled"
 	"ship bribe rejection hail" "raider ship bribe rejection"
@@ -700,7 +706,7 @@ government "Scar's Legion (Killable)"
 	"hostile disabled hail" "hostile raider disabled"
 
 government "Bounty"
-	"display name" "Independent Contractors"
+	"display name" "Freelance Captains"
 	"friendly hail" "friendly bounty navy"
 	"hostile hail" "hostile bounty navy"
 	"friendly disabled hail" "friendly contractor disabled"
@@ -709,7 +715,7 @@ government "Bounty"
 	"ship bribe rejection hail" "contractor ship bribe rejection"
 
 government "Bounty (Disguised)"
-	"display name" "Independent Contractors"
+	"display name" "Freelance Captains"
 	"friendly hail" "friendly bounty navy"
 	"hostile hail" "hostile bounty navy"
 	"friendly disabled hail" "friendly contractor disabled"
@@ -718,7 +724,7 @@ government "Bounty (Disguised)"
 	"ship bribe rejection hail" "contractor ship bribe rejection"
 
 government "Bounty Hunter"
-	"display name" "Independent Contractors"
+	"display name" "Freelance Captains"
 	"friendly hail" "friendly bounty navy"
 	"hostile hail" "hostile bounty navy"
 	"hostile disabled hail" "hostile contractor disabled"
@@ -766,6 +772,7 @@ government "Quarg (Gegno)"
 	"hostile hail" "hostile calivon navy"
 	"ship bribe rejection hail" "calivon ship bribe rejection"
 	"hostile disabled hail" "hostile calivon disabled"
+	"friendly disabled hail" "friendly disabled quarg"
 
 government "Quarg (Hai)"
 	"display name" "Calivon"
@@ -773,6 +780,7 @@ government "Quarg (Hai)"
 	"hostile hail" "hostile calivon navy"
 	"ship bribe rejection hail" "calivon ship bribe rejection"
 	"hostile disabled hail" "hostile calivon disabled"
+	"friendly disabled hail" "friendly disabled quarg"
 
 government "Quarg (Incipias)"
 	"display name" "Calivon"
@@ -780,6 +788,7 @@ government "Quarg (Incipias)"
 	"hostile hail" "hostile calivon navy"
 	"ship bribe rejection hail" "calivon ship bribe rejection"
 	"hostile disabled hail" "hostile calivon disabled"
+	"friendly disabled hail" "friendly disabled quarg"
 
 government "Quarg (Kor Efret)"
 	"display name" "Calivon"
@@ -787,6 +796,7 @@ government "Quarg (Kor Efret)"
 	"hostile hail" "hostile calivon navy"
 	"ship bribe rejection hail" "calivon ship bribe rejection"
 	"hostile disabled hail" "hostile calivon disabled"
+	"friendly disabled hail" "friendly disabled quarg"
 
 # Wanderer (singular key, not "Wanderers") is the honour-bound warrior race
 # that holds the Hai to account for old debts: the Retepsians, Darulio's people.
@@ -857,7 +867,12 @@ government "Hicemus"
 	"ship bribe rejection hail" "alcorian ship bribe rejection"
 
 # Kor Efret is the pacifist, trade-and-logistics sect of the exiled Korath.
-# The Bruidian are The Orville's merchant species.
+# The Bruidian are The Orville's blunt, passionate warrior species -- tall,
+# elongated craniums, coarse light-purple skin, salt water baths, and a
+# centuries-long war with the Navarians over Lopovius. They are one people, so
+# every key that carries them displays "Bruidian"; the invented sub-polities
+# (Conglomerate / Expeditionaries / Traders / Interregnum / Engineers) were
+# stock Endless Sky institutions with the species name pasted on.
 government "Kor Efret"
 	"display name" "Bruidian"
 	"friendly hail" "friendly bruidian navy"
@@ -993,15 +1008,31 @@ government "Bunrodea"
 
 government "Bunrodea"
 	"display name" "Hemblicite"
+	"friendly hail" "friendly bunrodea"
+	"friendly disabled hail" "friendly disabled bunrodea"
+	"hostile hail" "hostile bunrodea"
+	"hostile disabled hail" "hostile disabled bunrodea"
 
 government "Bunrodea (Erabu)"
 	"display name" "Hemblicite Forgeholds"
+	"friendly hail" "friendly bunrodea"
+	"friendly disabled hail" "friendly disabled bunrodea"
+	"hostile hail" "hostile bunrodea"
+	"hostile disabled hail" "hostile disabled bunrodea"
 
 government "Bunrodea (Guard)"
 	"display name" "Hemblicite Guard"
+	"friendly hail" "friendly bunrodea guard"
+	"friendly disabled hail" "friendly disabled bunrodea guard"
+	"hostile hail" "hostile bunrodea guard"
+	"hostile disabled hail" "hostile disabled bunrodea guard"
 
 government "Bunrodea (Megasa)"
 	"display name" "Hemblicite Keepers"
+	"friendly hail" "friendly bunrodea"
+	"friendly disabled hail" "friendly disabled bunrodea"
+	"hostile hail" "hostile bunrodea"
+	"hostile disabled hail" "hostile disabled bunrodea"
 
 government "Coalition"
 	# Xelaya is a Planetary Union member under the Union Council: same
@@ -1018,6 +1049,10 @@ government "Coalition"
 
 government "Conlatio"
 	"display name" "Olix"
+	"friendly hail" "friendly conlatio"
+	"friendly disabled hail" "friendly disabled conlatio"
+	"hostile hail" "hostile conlatio"
+	"hostile disabled hail" "hostile disabled conlatio"
 
 government "Deep"
 	"display name" "Planetary Union Fleet Command"
@@ -1031,6 +1066,10 @@ government "Drak"
 
 government "Drak"
 	"display name" "Bruidian"
+	"friendly hail" "friendly drak"
+	"friendly disabled hail" "friendly disabled drak"
+	"hostile hail" "hostile drak"
+	"hostile disabled hail" "hostile disabled drak"
 
 government "Drak (Hostile)"
 	"display name" "Bruidian"
@@ -1046,9 +1085,17 @@ government "Gegno"
 
 government "Gegno"
 	"display name" "Retepsian Science"
+	"friendly hail" "friendly gegno"
+	"friendly disabled hail" "friendly disabled gegno"
+	"hostile hail" "hostile gegno"
+	"hostile disabled hail" "hostile disabled gegno"
 
 government "Gegno Scin"
 	"display name" "Retepsian Science"
+	"friendly hail" "friendly gegno scin"
+	"friendly disabled hail" "friendly disabled gegno scin"
+	"hostile hail" "hostile gegno scin"
+	"hostile disabled hail" "hostile disabled gegno scin"
 
 government "Gegno Scin (Combative)"
 	"display name" "Retepsian Science"
@@ -1058,6 +1105,10 @@ government "Gegno Scin (Neutral)"
 
 government "Gegno Vi"
 	"display name" "Retepsian Science"
+	"friendly hail" "friendly gegno vi"
+	"friendly disabled hail" "friendly disabled gegno vi"
+	"hostile hail" "hostile gegno vi"
+	"hostile disabled hail" "hostile disabled gegno vi"
 
 government "Gegno Vi (Combative)"
 	"display name" "Retepsian Science"
@@ -1072,37 +1123,37 @@ government "Gegno Vi (Neutral)"
 	"display name" "Retepsian Science"
 
 government "Hai"
-	"display name" "Bruidian Conglomerate"
+	"display name" "Bruidian"
 
 government "Hai (Unfettered Challenger)"
-	"display name" "Bruidian Expeditionaries"
+	"display name" "Bruidian"
 
 government "Hai (Unfettered Civilians)"
-	"display name" "Bruidian Expeditionaries"
+	"display name" "Bruidian"
 
 government "Hai (Unfettered Wanderer Tribute)"
-	"display name" "Bruidian Expeditionaries"
+	"display name" "Bruidian"
 
 government "Hai (Unfettered)"
-	"display name" "Bruidian Expeditionaries"
+	"display name" "Bruidian"
 
 government "Hai (Wormhole Access)"
-	"display name" "Bruidian Conglomerate"
+	"display name" "Bruidian"
 
 government "Hai Merchant"
-	"display name" "Bruidian Traders"
+	"display name" "Bruidian"
 
 government "Hai Merchant (Human)"
-	"display name" "Bruidian Traders"
+	"display name" "Bruidian"
 
 government "Hai Merchant (Sympathizers)"
-	"display name" "Bruidian Traders"
+	"display name" "Bruidian"
 
 government "Heliarch"
-	"display name" "Bruidian Interregnum"
+	"display name" "Bruidian"
 
 government "Heliarch Test Dummy"
-	"display name" "Bruidian Interregnum"
+	"display name" "Bruidian"
 
 government "High Houses (Unknown)"
 	"display name" "Calivon (Off-Limits)"
@@ -1161,6 +1212,10 @@ government "People's Houses (Hostile)"
 
 government "Predecessor"
 	"display name" "Calivon (Off-Limits)"
+	"friendly hail" "friendly predecessor"
+	"friendly disabled hail" "friendly disabled predecessor"
+	"hostile hail" "hostile predecessor"
+	"hostile disabled hail" "hostile disabled predecessor"
 
 government "Pug"
 	economy "market"
@@ -1176,6 +1231,10 @@ government "Rulei"
 
 government "Rulei"
 	"display name" "Dakeeli"
+	"friendly hail" "friendly rulei"
+	"friendly disabled hail" "friendly disabled rulei"
+	"hostile hail" "hostile rulei"
+	"hostile disabled hail" "hostile disabled rulei"
 
 government "Sheragi"
 	economy "market"
@@ -1184,6 +1243,8 @@ government "Sheragi"
 	"display name" "Chak'tal"
 	"friendly hail" "friendly chak'tal navy"
 	"hostile hail" "hostile chak'tal navy"
+	"friendly disabled hail" "friendly disabled sheragi"
+	"hostile disabled hail" "hostile disabled sheragi"
 
 
 government "Successor"
@@ -1203,10 +1264,699 @@ government "Incipias"
 
 government "Incipias"
 	"display name" "Olix"
+	"friendly hail" "friendly incipias"
+	"friendly disabled hail" "friendly disabled incipias"
+	"hostile hail" "hostile incipias"
+	"hostile disabled hail" "hostile disabled incipias"
 
 government "Vyrmeid"
 	economy "state-controlled"
 		price multiplier 1.2
 
 government "Vyrmeid"
-	"display name" "Bruidian Engineers"
+	"display name" "Bruidian"
+	"friendly hail" "friendly vyrmeid"
+	"friendly disabled hail" "friendly disabled vyrmeid"
+	"hostile hail" "hostile vyrmeid"
+	"hostile disabled hail" "hostile disabled vyrmeid"
+
+# ---- Round 192: every world-owning government hails in Orville voice ----
+# 22 keys owned ~190 worlds and pointed their four hail states at STOCK
+# Endless Sky phrases; 28 declared a `language` the player is never taught,
+# so Ship::CanSendHail() (Ship.cpp:2045) blocked the hail entirely and
+# HailPanel rendered "(An alien voice says something in a language you
+# do not recognize.)". Both are fixed here; no key is renamed.
+
+government "Coalition"
+	remove language
+	"friendly hail" "friendly xelaya"
+	"hostile hail" "hostile xelaya"
+	"friendly disabled hail" "friendly disabled xelaya"
+	"hostile disabled hail" "hostile disabled xelaya"
+
+government "Syndicate"
+	remove language
+	"friendly hail" "friendly raider clans"
+	"hostile hail" "hostile raider clans"
+	"friendly disabled hail" "friendly disabled raider clans"
+	"hostile disabled hail" "hostile disabled raider clans"
+
+government "Syndicate (Extremist)"
+	remove language
+	"friendly hail" "friendly raider clans"
+	"hostile hail" "hostile raider clans"
+	"friendly disabled hail" "friendly disabled raider clans"
+	"hostile disabled hail" "hostile disabled raider clans"
+
+government "Korath"
+	remove language
+	"friendly hail" "friendly janisi"
+	"hostile hail" "hostile janisi"
+	"friendly disabled hail" "friendly disabled janisi"
+	"hostile disabled hail" "hostile disabled janisi"
+
+government "Korath (Civilian)"
+	remove language
+	"friendly hail" "friendly janisi"
+	"hostile hail" "hostile janisi"
+	"friendly disabled hail" "friendly disabled janisi"
+	"hostile disabled hail" "hostile disabled janisi"
+
+government "Hai"
+	remove language
+	"friendly hail" "friendly bruidian navy"
+	"hostile hail" "hostile bruidian navy"
+	"friendly disabled hail" "friendly bruidian disabled"
+	"hostile disabled hail" "hostile bruidian disabled"
+
+government "Hai (Unfettered)"
+	remove language
+	"friendly hail" "friendly bruidian navy"
+	"hostile hail" "hostile bruidian navy"
+	"friendly disabled hail" "friendly bruidian disabled"
+	"hostile disabled hail" "hostile bruidian disabled"
+
+government "Heliarch"
+	remove language
+	"friendly hail" "friendly bruidian navy"
+	"hostile hail" "hostile bruidian navy"
+	"friendly disabled hail" "friendly bruidian disabled"
+	"hostile disabled hail" "hostile bruidian disabled"
+
+government "Kor Efret"
+	remove language
+	"friendly hail" "friendly bruidian navy"
+	"hostile hail" "hostile bruidian navy"
+	"friendly disabled hail" "friendly bruidian disabled"
+	"hostile disabled hail" "hostile bruidian disabled"
+
+government "Drak"
+	remove language
+	"friendly hail" "friendly drak"
+	"hostile hail" "hostile drak"
+	"friendly disabled hail" "friendly disabled drak"
+	"hostile disabled hail" "hostile disabled drak"
+
+government "Vyrmeid"
+	remove language
+	"friendly hail" "friendly vyrmeid"
+	"hostile hail" "hostile vyrmeid"
+	"friendly disabled hail" "friendly disabled vyrmeid"
+	"hostile disabled hail" "hostile disabled vyrmeid"
+
+government "Avgi"
+	remove language
+	"friendly hail" "friendly rulei"
+	"hostile hail" "hostile rulei"
+	"friendly disabled hail" "friendly disabled rulei"
+	"hostile disabled hail" "hostile disabled rulei"
+
+government "Avgi (Consonance)"
+	remove language
+	"friendly hail" "friendly rulei"
+	"hostile hail" "hostile rulei"
+	"friendly disabled hail" "friendly disabled rulei"
+	"hostile disabled hail" "hostile disabled rulei"
+
+government "Avgi (Dissonance)"
+	remove language
+	"friendly hail" "friendly rulei"
+	"hostile hail" "hostile rulei"
+	"friendly disabled hail" "friendly disabled rulei"
+	"hostile disabled hail" "hostile disabled rulei"
+
+government "Avgi (Dissonance Angry)"
+	remove language
+	"friendly hail" "friendly rulei"
+	"hostile hail" "hostile rulei"
+	"friendly disabled hail" "friendly disabled rulei"
+	"hostile disabled hail" "hostile disabled rulei"
+
+government "Avgi (Twilight Guard)"
+	remove language
+	"friendly hail" "friendly rulei"
+	"hostile hail" "hostile rulei"
+	"friendly disabled hail" "friendly disabled rulei"
+	"hostile disabled hail" "hostile disabled rulei"
+
+government "Avgi (Wandering Fleet)"
+	remove language
+	"friendly hail" "friendly rulei"
+	"hostile hail" "hostile rulei"
+	"friendly disabled hail" "friendly disabled rulei"
+	"hostile disabled hail" "hostile disabled rulei"
+
+government "Wanderer"
+	remove language
+	"friendly hail" "friendly retepsian navy"
+	"hostile hail" "hostile retepsian navy"
+	"friendly disabled hail" "friendly retepsian disabled"
+	"hostile disabled hail" "hostile retepsian disabled"
+
+government "Successor"
+	remove language
+	"friendly hail" "friendly calivon navy"
+	"hostile hail" "hostile calivon navy"
+	"friendly disabled hail" "friendly calivon disabled"
+	"hostile disabled hail" "hostile calivon disabled"
+
+government "Old Houses"
+	remove language
+	"friendly hail" "friendly calivon navy"
+	"hostile hail" "hostile calivon navy"
+	"friendly disabled hail" "friendly calivon disabled"
+	"hostile disabled hail" "hostile calivon disabled"
+
+government "New Houses"
+	remove language
+	"friendly hail" "friendly calivon navy"
+	"hostile hail" "hostile calivon navy"
+	"friendly disabled hail" "friendly calivon disabled"
+	"hostile disabled hail" "hostile calivon disabled"
+
+government "People's Houses"
+	remove language
+	"friendly hail" "friendly calivon navy"
+	"hostile hail" "hostile calivon navy"
+	"friendly disabled hail" "friendly calivon disabled"
+	"hostile disabled hail" "hostile calivon disabled"
+
+government "People's Houses (Hostile)"
+	remove language
+	"friendly hail" "friendly calivon navy"
+	"hostile hail" "hostile calivon navy"
+	"friendly disabled hail" "friendly calivon disabled"
+	"hostile disabled hail" "hostile calivon disabled"
+
+government "House Aqrabe"
+	remove language
+	"friendly hail" "friendly predecessor"
+	"hostile hail" "hostile predecessor"
+	"friendly disabled hail" "friendly disabled predecessor"
+	"hostile disabled hail" "hostile disabled predecessor"
+
+government "House Chydiyi"
+	remove language
+	"friendly hail" "friendly predecessor"
+	"hostile hail" "hostile predecessor"
+	"friendly disabled hail" "friendly disabled predecessor"
+	"hostile disabled hail" "hostile disabled predecessor"
+
+government "House Kaatrij"
+	remove language
+	"friendly hail" "friendly predecessor"
+	"hostile hail" "hostile predecessor"
+	"friendly disabled hail" "friendly disabled predecessor"
+	"hostile disabled hail" "hostile disabled predecessor"
+
+government "House Myurej"
+	remove language
+	"friendly hail" "friendly predecessor"
+	"hostile hail" "hostile predecessor"
+	"friendly disabled hail" "friendly disabled predecessor"
+	"hostile disabled hail" "hostile disabled predecessor"
+
+government "House Seineq"
+	remove language
+	"friendly hail" "friendly predecessor"
+	"hostile hail" "hostile predecessor"
+	"friendly disabled hail" "friendly disabled predecessor"
+	"hostile disabled hail" "hostile disabled predecessor"
+
+government "House Sioeora"
+	remove language
+	"friendly hail" "friendly predecessor"
+	"hostile hail" "hostile predecessor"
+	"friendly disabled hail" "friendly disabled predecessor"
+	"hostile disabled hail" "hostile disabled predecessor"
+
+government "High Houses (Unknown)"
+	remove language
+	"friendly hail" "friendly predecessor"
+	"hostile hail" "hostile predecessor"
+	"friendly disabled hail" "friendly disabled predecessor"
+	"hostile disabled hail" "hostile disabled predecessor"
+
+government "Solitude Enforcer"
+	remove language
+	"friendly hail" "friendly predecessor"
+	"hostile hail" "hostile predecessor"
+	"friendly disabled hail" "friendly disabled predecessor"
+	"hostile disabled hail" "hostile disabled predecessor"
+
+government "Pug"
+	remove language
+	"friendly hail" "friendly incipias"
+	"hostile hail" "hostile incipias"
+	"friendly disabled hail" "friendly disabled incipias"
+	"hostile disabled hail" "hostile disabled incipias"
+
+government "Pug (Wanderer)"
+	remove language
+	"friendly hail" "friendly incipias"
+	"hostile hail" "hostile incipias"
+	"friendly disabled hail" "friendly disabled incipias"
+	"hostile disabled hail" "hostile disabled incipias"
+
+government "Incipias"
+	remove language
+	"friendly hail" "friendly incipias"
+	"hostile hail" "hostile incipias"
+	"friendly disabled hail" "friendly disabled incipias"
+	"hostile disabled hail" "hostile disabled incipias"
+
+government "Incipias Civilian"
+	remove language
+	"friendly hail" "friendly incipias"
+	"hostile hail" "hostile incipias"
+	"friendly disabled hail" "friendly disabled incipias"
+	"hostile disabled hail" "hostile disabled incipias"
+
+government "Conlatio"
+	remove language
+	"friendly hail" "friendly conlatio"
+	"hostile hail" "hostile conlatio"
+	"friendly disabled hail" "friendly disabled conlatio"
+	"hostile disabled hail" "hostile disabled conlatio"
+
+government "Hicemus"
+	remove language
+	"friendly hail" "friendly incipias"
+	"hostile hail" "hostile incipias"
+	"friendly disabled hail" "friendly disabled incipias"
+	"hostile disabled hail" "hostile disabled incipias"
+
+government "Bunrodea"
+	remove language
+	"friendly hail" "friendly bunrodea"
+	"hostile hail" "hostile bunrodea"
+	"friendly disabled hail" "friendly disabled bunrodea"
+	"hostile disabled hail" "hostile disabled bunrodea"
+
+government "Bunrodea (Erabu)"
+	remove language
+	"friendly hail" "friendly bunrodea"
+	"hostile hail" "hostile bunrodea"
+	"friendly disabled hail" "friendly disabled bunrodea"
+	"hostile disabled hail" "hostile disabled bunrodea"
+
+government "Bunrodea (Guard)"
+	remove language
+	"friendly hail" "friendly bunrodea guard"
+	"hostile hail" "hostile bunrodea guard"
+	"friendly disabled hail" "friendly disabled bunrodea guard"
+	"hostile disabled hail" "hostile disabled bunrodea guard"
+
+government "Bunrodea (Megasa)"
+	remove language
+	"friendly hail" "friendly bunrodea"
+	"hostile hail" "hostile bunrodea"
+	"friendly disabled hail" "friendly disabled bunrodea"
+	"hostile disabled hail" "hostile disabled bunrodea"
+
+government "Gegno"
+	remove language
+	"friendly hail" "friendly gegno"
+	"hostile hail" "hostile gegno"
+	"friendly disabled hail" "friendly disabled gegno"
+	"hostile disabled hail" "hostile disabled gegno"
+
+government "Gegno Scin"
+	remove language
+	"friendly hail" "friendly gegno scin"
+	"hostile hail" "hostile gegno scin"
+	"friendly disabled hail" "friendly disabled gegno scin"
+	"hostile disabled hail" "hostile disabled gegno scin"
+
+government "Gegno Scin (Combative)"
+	remove language
+	"friendly hail" "friendly gegno scin"
+	"hostile hail" "hostile gegno scin"
+	"friendly disabled hail" "friendly disabled gegno scin"
+	"hostile disabled hail" "hostile disabled gegno scin"
+
+government "Gegno Scin (Neutral)"
+	remove language
+	"friendly hail" "friendly gegno scin"
+	"hostile hail" "hostile gegno scin"
+	"friendly disabled hail" "friendly disabled gegno scin"
+	"hostile disabled hail" "hostile disabled gegno scin"
+
+government "Gegno Vi"
+	remove language
+	"friendly hail" "friendly gegno vi"
+	"hostile hail" "hostile gegno vi"
+	"friendly disabled hail" "friendly disabled gegno vi"
+	"hostile disabled hail" "hostile disabled gegno vi"
+
+government "Gegno Vi (Combative)"
+	remove language
+	"friendly hail" "friendly gegno vi"
+	"hostile hail" "hostile gegno vi"
+	"friendly disabled hail" "friendly disabled gegno vi"
+	"hostile disabled hail" "hostile disabled gegno vi"
+
+government "Gegno Vi (Duelist A)"
+	remove language
+	"friendly hail" "friendly gegno vi"
+	"hostile hail" "hostile gegno vi"
+	"friendly disabled hail" "friendly disabled gegno vi"
+	"hostile disabled hail" "hostile disabled gegno vi"
+
+government "Gegno Vi (Duelist B)"
+	remove language
+	"friendly hail" "friendly gegno vi"
+	"hostile hail" "hostile gegno vi"
+	"friendly disabled hail" "friendly disabled gegno vi"
+	"hostile disabled hail" "hostile disabled gegno vi"
+
+government "Gegno Vi (Neutral)"
+	remove language
+	"friendly hail" "friendly gegno vi"
+	"hostile hail" "hostile gegno vi"
+	"friendly disabled hail" "friendly disabled gegno vi"
+	"hostile disabled hail" "hostile disabled gegno vi"
+
+government "Builder"
+	remove language
+	"friendly hail" "friendly builder"
+	"hostile hail" "hostile builder"
+	"friendly disabled hail" "friendly disabled builder"
+	"hostile disabled hail" "hostile disabled builder"
+
+government "Kor Sestor"
+	remove language
+	"friendly hail" "friendly kaylon navy"
+	"hostile hail" "hostile kaylon navy"
+	"friendly disabled hail" "friendly kaylon disabled"
+	"hostile disabled hail" "hostile kaylon disabled"
+
+government "Kor Mereti"
+	remove language
+	"friendly hail" "friendly kaylon navy"
+	"hostile hail" "hostile kaylon navy"
+	"friendly disabled hail" "friendly kaylon disabled"
+	"hostile disabled hail" "hostile kaylon disabled"
+
+government "Kor Mereti (Hostile)"
+	remove language
+	"friendly hail" "friendly kaylon navy"
+	"hostile hail" "hostile kaylon navy"
+	"friendly disabled hail" "friendly kaylon disabled"
+	"hostile disabled hail" "hostile kaylon disabled"
+
+government "Ka'sei"
+	remove language
+	"friendly hail" "friendly kaylon navy"
+	"hostile hail" "hostile kaylon navy"
+	"friendly disabled hail" "friendly kaylon disabled"
+	"hostile disabled hail" "hostile kaylon disabled"
+
+government "Ka'sei (12.2)"
+	remove language
+	"friendly hail" "friendly kaylon navy"
+	"hostile hail" "hostile kaylon navy"
+	"friendly disabled hail" "friendly kaylon disabled"
+	"hostile disabled hail" "hostile kaylon disabled"
+
+government "Ka'sei (Patir 18)"
+	remove language
+	"friendly hail" "friendly kaylon navy"
+	"hostile hail" "hostile kaylon navy"
+	"friendly disabled hail" "friendly kaylon disabled"
+	"hostile disabled hail" "hostile kaylon disabled"
+
+# ---- Round 193: bribe tiers for the factions that charge one ----
+# Eight world-owning keys carry a non-zero `bribe` fraction and declared no
+# acceptance phrase, so GetShipBribeAcceptanceHail() supplied the stock
+# default ("It's a pleasure doing business with you."). No key renamed.
+
+government "Syndicate"
+	"ship bribe acceptance hail" "raider clans ship bribe acceptance"
+	"ship bribe rejection hail" "raider clans ship bribe rejection"
+	"planet bribe acceptance hail" "raider clans planet bribe acceptance"
+	"planet bribe rejection hail" "raider clans planet bribe rejection"
+
+government "Syndicate (Extremist)"
+	"ship bribe acceptance hail" "raider clans ship bribe acceptance"
+	"ship bribe rejection hail" "raider clans ship bribe rejection"
+	"planet bribe acceptance hail" "raider clans planet bribe acceptance"
+	"planet bribe rejection hail" "raider clans planet bribe rejection"
+
+government "Hai"
+	"ship bribe acceptance hail" "bruidian ship bribe acceptance"
+	"ship bribe rejection hail" "bruidian ship bribe rejection"
+	"planet bribe acceptance hail" "bruidian planet bribe acceptance"
+	"planet bribe rejection hail" "bruidian planet bribe rejection"
+
+government "Hai (Unfettered)"
+	"ship bribe acceptance hail" "bruidian ship bribe acceptance"
+	"ship bribe rejection hail" "bruidian ship bribe rejection"
+	"planet bribe acceptance hail" "bruidian planet bribe acceptance"
+	"planet bribe rejection hail" "bruidian planet bribe rejection"
+
+government "Pirate"
+	"ship bribe acceptance hail" "raider ship bribe acceptance"
+	"ship bribe rejection hail" "raider ship bribe rejection"
+	"planet bribe acceptance hail" "raider planet bribe acceptance"
+	"planet bribe rejection hail" "raider planet bribe rejection"
+
+government "Pirate (Rival)"
+	"ship bribe acceptance hail" "raider ship bribe acceptance"
+	"ship bribe rejection hail" "raider ship bribe rejection"
+	"planet bribe acceptance hail" "raider planet bribe acceptance"
+	"planet bribe rejection hail" "raider planet bribe rejection"
+
+government "Avgi"
+	"ship bribe acceptance hail" "dakeeli ship bribe acceptance"
+	"ship bribe rejection hail" "dakeeli ship bribe rejection"
+	"planet bribe acceptance hail" "dakeeli planet bribe acceptance"
+	"planet bribe rejection hail" "dakeeli planet bribe rejection"
+
+government "Avgi (Consonance)"
+	"ship bribe acceptance hail" "dakeeli ship bribe acceptance"
+	"ship bribe rejection hail" "dakeeli ship bribe rejection"
+	"planet bribe acceptance hail" "dakeeli planet bribe acceptance"
+	"planet bribe rejection hail" "dakeeli planet bribe rejection"
+
+government "Avgi (Dissonance)"
+	"ship bribe acceptance hail" "dakeeli ship bribe acceptance"
+	"ship bribe rejection hail" "dakeeli ship bribe rejection"
+	"planet bribe acceptance hail" "dakeeli planet bribe acceptance"
+	"planet bribe rejection hail" "dakeeli planet bribe rejection"
+
+government "Avgi (Dissonance Angry)"
+	"ship bribe acceptance hail" "dakeeli ship bribe acceptance"
+	"ship bribe rejection hail" "dakeeli ship bribe rejection"
+	"planet bribe acceptance hail" "dakeeli planet bribe acceptance"
+	"planet bribe rejection hail" "dakeeli planet bribe rejection"
+
+government "Avgi (Twilight Guard)"
+	"ship bribe acceptance hail" "dakeeli ship bribe acceptance"
+	"ship bribe rejection hail" "dakeeli ship bribe rejection"
+	"planet bribe acceptance hail" "dakeeli planet bribe acceptance"
+	"planet bribe rejection hail" "dakeeli planet bribe rejection"
+
+government "Avgi (Wandering Fleet)"
+	"ship bribe acceptance hail" "dakeeli ship bribe acceptance"
+	"ship bribe rejection hail" "dakeeli ship bribe rejection"
+	"planet bribe acceptance hail" "dakeeli planet bribe acceptance"
+	"planet bribe rejection hail" "dakeeli planet bribe rejection"
+
+government "People's Houses"
+	"ship bribe acceptance hail" "calivon ship bribe acceptance"
+	"ship bribe rejection hail" "calivon ship bribe rejection"
+	"planet bribe acceptance hail" "calivon planet bribe acceptance"
+	"planet bribe rejection hail" "calivon planet bribe rejection"
+
+government "People's Houses (Hostile)"
+	"ship bribe acceptance hail" "calivon ship bribe acceptance"
+	"ship bribe rejection hail" "calivon ship bribe rejection"
+	"planet bribe acceptance hail" "calivon planet bribe acceptance"
+	"planet bribe rejection hail" "calivon planet bribe rejection"
+
+# ---- Round 194: fleet keys that still hailed in stock voice ----
+# Six keys that own fleets but no world resolved their hail states to
+# phrases defined outside data/orville/. All six display as Planetary
+# Union Security or Bruidian, so they take that species' Orville tier.
+# No key renamed.
+
+government "Deep Security"
+	"friendly hail" "friendly union navy"
+	"hostile hail" "hostile union navy"
+	"friendly disabled hail" "friendly union disabled"
+	"hostile disabled hail" "hostile union disabled"
+
+government "Hai (Unfettered Civilians)"
+	"friendly hail" "friendly bruidian navy"
+	"hostile hail" "hostile bruidian navy"
+	"friendly disabled hail" "friendly bruidian disabled"
+	"hostile disabled hail" "hostile bruidian disabled"
+
+government "Hai (Unfettered Wanderer Tribute)"
+	"friendly hail" "friendly bruidian navy"
+	"hostile hail" "hostile bruidian navy"
+	"friendly disabled hail" "friendly bruidian disabled"
+	"hostile disabled hail" "hostile bruidian disabled"
+
+government "Hai Merchant"
+	"friendly hail" "friendly bruidian navy"
+	"hostile hail" "hostile bruidian navy"
+	"friendly disabled hail" "friendly bruidian disabled"
+	"hostile disabled hail" "hostile bruidian disabled"
+
+government "Hai Merchant (Human)"
+	"friendly hail" "friendly bruidian navy"
+	"hostile hail" "hostile bruidian navy"
+	"friendly disabled hail" "friendly bruidian disabled"
+	"hostile disabled hail" "hostile bruidian disabled"
+
+government "Hai Merchant (Sympathizers)"
+	"friendly hail" "friendly bruidian navy"
+	"hostile hail" "hostile bruidian navy"
+	"friendly disabled hail" "friendly bruidian disabled"
+	"hostile disabled hail" "hostile bruidian disabled"
+
+
+# ---- Round 195: the fleet tier that still hailed in stock voice -----------
+# Rounds 192-194 swept every key that owns a WORLD and every key that owns a
+# FLEET. Extending the same audit one tier further -- to every key whose
+# DISPLAY NAME was re-themed to an Orville name -- found 19 more that the
+# player can still hear speaking stock Endless Sky, or that cannot hail at
+# all. Each block below is additive: it merges into the existing key, so no
+# save, fleet, mission, person or condition reference is disturbed and no
+# `government` key line is removed or renamed.
+#
+# Three defect shapes, all invisible to --parse-assets:
+#   (a) all four hail states point at a STOCK phrase (Deep, the two Drak
+#       variants, Hai (Wormhole Access), Hai (Unfettered Challenger),
+#       Lunarium (Hidden), Heliarch Test Dummy);
+#   (b) the key declares NO hail states, so Government::GetHail()
+#       (Government.cpp:727) returns "" and the hail panel renders blank
+#       (Drak (Hostile), Drak (Incipias), Korath Nanobots, Ember Waste);
+#   (c) the key charges a non-zero `bribe` but declares no acceptance line,
+#       so GetShipBribeAcceptanceHail() serves the stock default
+#       (Bounty Hunter, Hai Merchant x3, Hai (Wormhole Access),
+#       Hai (Unfettered Challenger), Hai (Unfettered Civilians), Marauder,
+#       Militia).
+# Two keys (Ka'het, Ka'het (Infighting)) also carried a `language` the player
+# is never taught -- Ship::CanSendHail() (Ship.cpp:2045) therefore blocked the
+# hail and HailPanel printed "(An alien voice says something...)". `remove
+# language` clears it, exactly as Round 192 did for the world-owning keys.
+
+# Planetary Union Fleet Command: the Union navy tier, same as Republic.
+government "Deep"
+	"friendly hail" "friendly union navy"
+	"hostile hail" "hostile union navy"
+	"friendly disabled hail" "friendly union disabled"
+	"hostile disabled hail" "hostile union disabled"
+
+# Bruidian tier for the Drak variants and the test hull that display as Bruidian.
+government "Drak (Hostile)"
+	"friendly hail" "friendly bruidian navy"
+	"hostile hail" "hostile bruidian navy"
+	"friendly disabled hail" "friendly bruidian disabled"
+	"hostile disabled hail" "hostile bruidian disabled"
+
+government "Drak (Incipias)"
+	"friendly hail" "friendly bruidian navy"
+	"hostile hail" "hostile bruidian navy"
+	"friendly disabled hail" "friendly bruidian disabled"
+	"hostile disabled hail" "hostile bruidian disabled"
+
+government "Heliarch Test Dummy"
+	"friendly hail" "friendly bruidian navy"
+	"hostile hail" "hostile bruidian navy"
+	"friendly disabled hail" "friendly bruidian disabled"
+	"hostile disabled hail" "hostile bruidian disabled"
+
+# Bruidian keys that charge a bribe: the four hail states plus the acceptance
+# and rejection lines the HailPanel acceptance branch reads.
+government "Hai (Wormhole Access)"
+	"friendly hail" "friendly bruidian navy"
+	"hostile hail" "hostile bruidian navy"
+	"friendly disabled hail" "friendly bruidian disabled"
+	"hostile disabled hail" "hostile bruidian disabled"
+	"ship bribe acceptance hail" "bruidian ship bribe acceptance"
+	"ship bribe rejection hail" "bruidian ship bribe rejection"
+
+government "Hai (Unfettered Challenger)"
+	"friendly hail" "friendly bruidian navy"
+	"hostile hail" "hostile bruidian navy"
+	"friendly disabled hail" "friendly bruidian disabled"
+	"hostile disabled hail" "hostile bruidian disabled"
+	"ship bribe acceptance hail" "bruidian ship bribe acceptance"
+	"ship bribe rejection hail" "bruidian ship bribe rejection"
+
+government "Hai (Unfettered Civilians)"
+	"ship bribe acceptance hail" "bruidian ship bribe acceptance"
+	"ship bribe rejection hail" "bruidian ship bribe rejection"
+
+government "Hai Merchant"
+	"ship bribe acceptance hail" "bruidian ship bribe acceptance"
+	"ship bribe rejection hail" "bruidian ship bribe rejection"
+
+government "Hai Merchant (Human)"
+	"ship bribe acceptance hail" "bruidian ship bribe acceptance"
+	"ship bribe rejection hail" "bruidian ship bribe rejection"
+
+government "Hai Merchant (Sympathizers)"
+	"ship bribe acceptance hail" "bruidian ship bribe acceptance"
+	"ship bribe rejection hail" "bruidian ship bribe rejection"
+
+# Freelance Captains: the contractor tier was missing its friendly-disabled
+# line and its acceptance line, so a disabled Freelance hull hailed blank and
+# a bribed one answered with the stock default.
+government "Bounty Hunter"
+	"friendly disabled hail" "friendly contractor disabled"
+	"ship bribe acceptance hail" "contractor ship bribe acceptance"
+
+# Moclus Ember Fleet: the Ember Waste fleets are mute harvesters, but the key
+# displays as Moclus and carried an unlearnable language, so any hailable hull
+# in it rendered the alien-voice fallback. Moclus tier, language cleared.
+government "Ember Waste"
+	remove language
+	"friendly hail" "friendly moclan navy"
+	"hostile hail" "hostile moclan navy"
+	"friendly disabled hail" "friendly moclan disabled"
+	"hostile disabled hail" "hostile moclan disabled"
+
+# Janisi Nanobots: no hail states at all -- the panel rendered blank.
+government "Korath Nanobots"
+	"friendly hail" "friendly janisi"
+	"hostile hail" "hostile janisi"
+	"friendly disabled hail" "friendly disabled janisi"
+	"hostile disabled hail" "hostile disabled janisi"
+
+# Olix (hidden): stock Lunarium lines plus an unlearnable Coalition language.
+government "Lunarium (Hidden)"
+	remove language
+	"friendly hail" "friendly incipias"
+	"hostile hail" "hostile incipias"
+	"friendly disabled hail" "friendly disabled incipias"
+	"hostile disabled hail" "hostile disabled incipias"
+
+# Marauder Fleet and Moclus Militia charge a bribe with no acceptance line.
+government "Marauder"
+	"ship bribe acceptance hail" "raider ship bribe acceptance"
+
+government "Militia"
+	"ship bribe acceptance hail" "moclan ship bribe acceptance"
+	"ship bribe rejection hail" "moclan ship bribe rejection"
+
+# Krill Theocracy (extremist) declared no friendly hail at all.
+government "Planetary Union Corporate (Extremist)"
+	"friendly hail" "friendly krill navy"
+
+# Unregistered Raiders (killable) declared no friendly pair.
+government "Scar's Legion (Killable)"
+	"friendly hail" "friendly scar's legion"
+	"friendly disabled hail" "friendly disabled scar's legion"
+
+# Ka'het are the Kaylon: their language is never taught, so the hail was
+# blocked. Clear it and the Kaylon tier written in Round 192 becomes reachable.
+government "Ka'het"
+	remove language
+
+government "Ka'het (Infighting)"
+	remove language

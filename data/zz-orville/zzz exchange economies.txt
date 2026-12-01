@@ -1,91 +1,342 @@
 # Exchange economies for every Orville government that trades with the player.
 #
-# There is no universal credit balance in The Orville. Each government that
-# trades uses its own exchange resource, stored as the player condition
-# "<name> exchange" and earned by completing commissions issued by that
-# government (see Mission::Do and GameAction::Do). It is spent at that
-# government's own outfitter, shipyard and commodity market.
+# There is no universal credit balance. Each government that trades uses its own
+# exchange resource, stored as the player condition "<name> exchange" and earned
+# by completing commissions issued by that government (see Mission::Do and
+# GameAction::Do). It is spent at that government's own outfitter, shipyard and
+# commodity market.
 #
-# Republic (Union) and Kaylon are excluded: they are post-scarcity /
-# central-allocation and issue equipment by requisition instead of selling it.
-# Coalition (Xelaya) is post-scarcity but uses a bequest model (see
-# post-scarcity bequests.txt).
+# Republic (Union) and Kaylon are excluded from this file's "one resource per
+# species" rule only in the sense that they run their own models: the Union is
+# post-scarcity and issues equipment by Council requisition against
+# "union allocation"; the Kaylon collective is central-allocation and issues
+# against "kaylon allocation". Both names are declared in
+# data/orville/governments.txt, not here.
+#
+# ROUND 182 -- WHY EVERY KEY BELOW IS A REAL ONE.
+#
+# `Set<T>::Get` (Set.h:31) returns &data[name], so a root-level `government "X"`
+# CREATES an empty Government for X whether or not X exists anywhere else.
+# Government::Load then sets trueName from the node (Government.cpp:152), so the
+# parser stays silent and the block looks healthy. But no planet, fleet or
+# mission ever resolves to that key, so the allocation it declares is
+# unreachable: the resource is never earned and never spent.
+#
+# ROUND 183 -- THE INVERSE DEFECT: REAL KEYS WITH NO RESOURCE AT ALL.
+#
+# Round 182 fixed eight blocks that named a species DISPLAY name instead of the
+# key carrying it. The opposite defect was left behind and is larger: 33 keys
+# that DO own systems or planets declared no `allocation name` anywhere, so
+# `EconomyPolicy::TradesWithPlayer()` (Economy.h:123) was false at every one of
+# their ports. TradingPanel refused both sales and purchases, OutfitterPanel and
+# ShipyardPanel priced everything against a zero balance, and `Mission::Do`
+# (Mission.cpp:1374) skipped the `Earn()` call, so serving those governments
+# paid nothing at all. The species were reachable; their economies were not.
+#
+# Round 183 also fixes three display names that were each served by TWO different
+# resources, which split one species' balance across two conditions:
+#   Bruidian         -> Bruidian exchange + Vyrmeid exchange
+#   Krill Theocracy  -> Krill exchange + Planetary Union Corporate exchange
+#   Olix             -> Olix exchange + Incipias exchange
+# One display name now maps to exactly one resource, so a captain who serves any
+# of a species' keys spends the same balance at any of its ports.
+#
+# `economy` is in Government::shouldOverwrite (Government.cpp:160), so each block
+# below REPLACES any earlier economy for that key. Values that were already live
+# are repeated here so nothing is silently reset; keys that never had a block
+# take the model shown, which is the model the game already ran (MARKET default
+# unless the species is state-controlled or allocation-based).
 
-government "Krill"
+# ---- BRUIDIAN ---------------------------------------------------------------
+# One people, one purse. Keys `Kor Efret` and `Drak` already carried
+# "Bruidian exchange" at state-controlled / 1.5; `Vyrmeid` carried its own
+# "Vyrmeid exchange" while displaying "Bruidian", which split the balance.
+# `Hai`, `Hai (Unfettered)` and `Heliarch` are the same species and had no
+# resource at all (25 systems and planets between them).
+government "Kor Efret"
 	economy "state-controlled"
-		allocation name "Krill exchange"
+		price multiplier 1.5
+		allocation name "Bruidian exchange"
 
-government "Moclan"
+government "Drak"
 	economy "state-controlled"
-		allocation name "Moclan exchange"
-
-government "Calivon"
-	economy "market"
-		allocation name "Calivon exchange"
-
-government "Crildari"
-	economy "state-controlled"
-		allocation name "Crildari exchange"
-
-government "Olix"
-	economy "state-controlled"
-		allocation name "Olix exchange"
-
-government "Incipias"
-	economy "market"
-		allocation name "Incipias exchange"
+		price multiplier 1.5
+		allocation name "Bruidian exchange"
 
 government "Vyrmeid"
 	economy "state-controlled"
 		price multiplier 1.2
-		allocation name "Vyrmeid exchange"
+		allocation name "Bruidian exchange"
 
-government "Dakeeli"
+government "Hai"
+	economy "market"
+		allocation name "Bruidian exchange"
+
+government "Hai (Unfettered)"
+	economy "market"
+		allocation name "Bruidian exchange"
+
+government "Heliarch"
+	economy "market"
+		allocation name "Bruidian exchange"
+
+# ---- KAMALID ----------------------------------------------------------------
+# Key `Crildari` displays "Kamalid" and already carried this allocation; the
+# separate `government "Kamalid"` block was a phantom duplicate of it.
+government "Crildari"
+	economy "state-controlled"
+		allocation name "Kamalid exchange"
+
+# ---- ALIBAR -----------------------------------------------------------------
+# Key `Hicemus` displays "Alibar Republic" and owns the Alibar system.
+government "Hicemus"
+	economy "state-controlled"
+		allocation name "Alibar exchange"
+
+# ---- CHAK'TAL ---------------------------------------------------------------
+# Key `Sheragi` displays "Chak'tal"; market was already live.
+government "Sheragi"
+	economy "market"
+		allocation name "Chak'tal exchange"
+
+# ---- DAKEELI ----------------------------------------------------------------
+# Four keys display "Dakeeli" and are all reachable as mission sources.
+# `Avgi`, `Avgi (Consonance)`, `Avgi (Twilight Guard)` and `Rulei` were already
+# market; `Avgi (Dissonance)` (3 systems) had no resource.
+government "Avgi"
 	economy "market"
 		allocation name "Dakeeli exchange"
 
-government "Bunrodea"
+government "Avgi (Consonance)"
 	economy "market"
-		allocation name "Hemblicite exchange"
+		allocation name "Dakeeli exchange"
+
+government "Avgi (Dissonance)"
+	economy "market"
+		allocation name "Dakeeli exchange"
+
+government "Avgi (Twilight Guard)"
+	economy "market"
+		allocation name "Dakeeli exchange"
+
+government "Rulei"
+	economy "market"
+		allocation name "Dakeeli exchange"
+
+# ---- OLI ------------------------------------------------------------------
+# Every key that displays "Olix" shares one purse. `Olix` already carried
+# "Olix exchange"; `Incipias` carried a rival "Incipias exchange" under the
+# same display, and `Pug`, `Pug (Wanderer)` and `Conlatio` (all "Olix" /
+# "Olix Traders") had none.
+government "Olix"
+	economy "market"
+		allocation name "Olix exchange"
+
+government "Incipias"
+	economy "market"
+		allocation name "Olix exchange"
+
+government "Pug"
+	economy "market"
+		allocation name "Olix exchange"
+
+government "Pug (Wanderer)"
+	economy "market"
+		allocation name "Olix exchange"
+
+government "Conlatio"
+	economy "market"
+		allocation name "Olix exchange"
+
+# ---- RAIDERS ----------------------------------------------------------------
+# Key `Pirate` displays "Raiders" and is the most-used mission source in the
+# mod (70 commissions). `Scar's Legion` displays "Unregistered Raiders" and
+# had no economy block at all, so its single port ran on the bare MARKET
+# default with no exchange resource.
+government "Pirate"
+	economy "state-controlled"
+		allocation name "Raider exchange"
+
+government "Scar's Legion"
+	economy "state-controlled"
+		allocation name "Raider exchange"
+
+# `Syndicate` displays "Raider Clans" and owns 30 stock pirate systems and
+# planets; it had no economy block, so every one of those ports was a dead
+# market. The raider clans and the raiders are one purse.
+government "Syndicate"
+	economy "state-controlled"
+		allocation name "Raider exchange"
+
+government "Syndicate (Extremist)"
+	economy "state-controlled"
+		allocation name "Raider exchange"
+
+# ---- RETEPSIAN -------------------------------------------------------------- 
+# Key `Wanderer` displays "Retepsian" (43 mission sources, the Retepsia and
+# Orville Space systems).
+government "Wanderer"
+	economy "state-controlled"
+		allocation name "Retepsian exchange"
+
+# ---- RETEPSIAN SCIENCE ------------------------------------------------------
+# Key `Gegno` displays "Retepsian Science"; market was already live.
+# `Gegno Vi` (7 systems) and `Gegno Scin` (5) had no resource.
+government "Gegno"
+	economy "market"
+		allocation name "Retepsian Science exchange"
+
+government "Gegno Vi"
+	economy "market"
+		allocation name "Retepsian Science exchange"
+
+government "Gegno Scin"
+	economy "market"
+		allocation name "Retepsian Science exchange"
+
+# ---- KAYLON -----------------------------------------------------------------
+# The collective and its castes are central-allocation: they issue equipment
+# against "kaylon allocation" and never sell. `Kaylon` declares that name in
+# data/orville/governments.txt; the caste keys that own systems
+# (`Kor Mereti` Primary, `Kor Sestor` Secondary) and the `Builder` caste had no
+# economy block, so their ports neither traded nor issued.
+government "Kor Mereti"
+	economy "central-allocation"
+		allocation name "kaylon allocation"
+
+government "Kor Sestor"
+	economy "central-allocation"
+		allocation name "kaylon allocation"
+
+government "Builder"
+	economy "central-allocation"
+		allocation name "kaylon allocation"
+
+# The dissidents are a separate polity: they rejected the collective's
+# allocation and keep their own, so serving them does not pay into the
+# collective's balance.
+government "Remnant"
+	economy "central-allocation"
+		allocation name "Kaylon Dissident exchange"
+
+# ---- CALIVON ----------------------------------------------------------------
+# Every key that displays "Calivon" or one of its zoo pavilions shares one
+# purse. `Calivon` and `Successor` were market; the six House pavilions, the
+# `Quarg` variants and `Old Houses` / `New Houses` / `People's Houses` /
+# `Predecessor` had no resource at all (18 systems and planets).
+government "Calivon"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "Successor"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "Old Houses"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "New Houses"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "People's Houses"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "Predecessor"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "Quarg"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "Quarg (Gegno)"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "Quarg (Hai)"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "Quarg (Incipias)"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "Quarg (Kor Efret)"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "House Aqrabe"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "House Chydiyi"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "House Kaatrij"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "House Myurej"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "House Seineq"
+	economy "market"
+		allocation name "Calivon exchange"
+
+government "House Sioeora"
+	economy "market"
+		allocation name "Calivon exchange"
+
+# ---- KRILL THEOCRACY --------------------------------------------------------
+# One theocracy, one purse. `Krill` already carried "Krill exchange";
+# `Planetary Union Corporate` and its extremist splinter displayed
+# "Krill Theocracy" but carried a rival corporate resource.
+government "Krill"
+	economy "state-controlled"
+		allocation name "Krill exchange"
+
+government "Planetary Union Corporate"
+	economy "state-controlled"
+		allocation name "Krill exchange"
+
+government "Planetary Union Corporate (Extremist)"
+	economy "state-controlled"
+		allocation name "Krill exchange"
+
+# ---- XELAYA -----------------------------------------------------------------
+# Xelaya is a Planetary Union member world: post-scarcity, and it sells Union
+# issue from the Planetary Union Fabricator like any other member world (see
+# post-scarcity bequests.txt). Its 26 shop ports had no resource, so the
+# Fabricator priced everything against a zero balance; they now spend the
+# Union's own allocation, which is what "Union issue" means.
+government "Coalition"
+	economy "post-scarcity"
+		necessities free
+		repairs free
+		fuel free
+		allocation name "union allocation"
+
+# ---- GOVERNMENTS THAT ALREADY CARRY THEIR OWN ALLOCATION -------------------
+# These keys were correct before Round 183 and are unchanged; they are listed
+# here only so the file remains the single place to look for who trades in what.
+government "Moclan"
+	economy "state-controlled"
+		allocation name "Moclan exchange"
 
 government "Korath"
 	economy "state-controlled"
 		price multiplier 1.3
 		allocation name "Janisi exchange"
 
-government "Kamalid"
-	economy "state-controlled"
-		allocation name "Kamalid exchange"
-
-government "Bruidian"
-	economy "state-controlled"
-		price multiplier 1.5
-		allocation name "Bruidian exchange"
-
-government "Retepsian Science"
-	economy "state-controlled"
-		allocation name "Retepsian Science exchange"
-
-government "Alibar"
-	economy "state-controlled"
-		allocation name "Alibar exchange"
-
-government "Chak'tal"
+government "Bunrodea"
 	economy "market"
-		allocation name "Chak'tal exchange"
+		allocation name "Hemblicite exchange"
 
-government "Retepsian"
-	economy "state-controlled"
-		allocation name "Retepsian exchange"
-
-government "Raider"
-	economy "state-controlled"
-		allocation name "Raider exchange"
-
-government "Planetary Union Corporate"
-	economy "state-controlled"
-		allocation name "Planetary Union Corporate exchange"
-
-government "Planetary Union Corporate (Extremist)"
-	economy "state-controlled"
-		allocation name "Planetary Union Corporate (Extremist) exchange"
+government "Bunrodea (Guard)"
+	economy "market"
+		allocation name "Hemblicite exchange"

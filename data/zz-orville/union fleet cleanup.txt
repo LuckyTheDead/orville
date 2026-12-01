@@ -254,7 +254,7 @@ system "Fala"
 	remove fleet "Large Northern Pirates"
 
 system "Fingol"
-	"display name" "Kaelea"
+	"display name" "Union Frontier"
 	government "Republic"
 	remove fleet "Small Northern Pirates"
 
@@ -264,7 +264,7 @@ system "Fomalhaut"
 	remove fleet "Large Syndicate"
 
 system "Gacrux"
-	"display name" "Kaelun"
+	"display name" "Union Patrol"
 	government "Republic"
 	remove fleet "Small Southern Pirates"
 	remove fleet "Large Southern Pirates"

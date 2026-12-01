@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Focused regressions for Orville mission flow, routing, and display names."""
 from pathlib import Path
+import collections
 import math
 import re
 import shlex
@@ -11,6 +12,11 @@ CANON_PLANETS = {
     "Earth", "Moclus", "Xelaya", "Kaylon", "Calivon", "Retepsia", "Navidia",
     "Them", "Lak'vai", "Epsilon 2", "Kastra 4", "Tarazed 3", "Anhkana",
     "Midgard Prime", "Union Point", "Sanctuary", "Dorahl", "Chak'tal", "Alibar",
+    # The Sol system's own bodies are canon in this setting and deliberately
+    # display under their real names. They must not be read as "unnamed"
+    # merely because the player-facing value equals the engine key -- that
+    # equation is exactly what a bulk rename pass used to overwrite them.
+    "Luna", "Mars", "Jupiter",
 }
 
 
@@ -148,6 +154,68 @@ def effective_display_names(kind: str):
     return names
 
 
+def effective_allocations():
+    """Map each government key to the exchange/allocation resources it declares.
+
+    A government's `economy` block is replaced wholesale by the last file that
+    defines one (Government.cpp:160), so the last `allocation name` wins -- which
+    is exactly the merge the engine performs.
+    """
+    allocations = {}
+    for path in sorted((ROOT / "data").rglob("*.txt")):
+        active = None
+        for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            text = raw.strip()
+            if not text or text.startswith("#"):
+                continue
+            level = indent(raw)
+            try:
+                tokens = shlex.split(text, comments=True)
+            except ValueError:
+                continue
+            if not tokens:
+                continue
+            if level == 0:
+                active = tokens[1] if tokens[0] == "government" and len(tokens) > 1 else None
+                if active is not None:
+                    allocations.setdefault(active, set())
+            elif level >= 2 and active is not None and tokens[0] == "allocation" and len(tokens) > 2 \
+                    and tokens[1] == "name":
+                allocations[active].add(tokens[2])
+    return allocations
+
+
+def government_owners():
+    """Count the systems and planets each government key is the government of.
+
+    Both `system` and `planet` blocks may carry a `government` child; a planet
+    without one inherits its system's. Only explicit declarations are counted
+    here, which is enough to prove a key is reachable.
+    """
+    counts = collections.Counter()
+    for path in sorted((ROOT / "data").rglob("*.txt")):
+        active = None
+        kind = None
+        for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            text = raw.strip()
+            if not text or text.startswith("#"):
+                continue
+            level = indent(raw)
+            try:
+                tokens = shlex.split(text, comments=True)
+            except ValueError:
+                continue
+            if not tokens:
+                continue
+            if level == 0:
+                kind = tokens[0] if tokens[0] in ("system", "planet") and len(tokens) > 1 else None
+                active = kind
+            elif level == 1 and active is not None and tokens[0] == "government" and len(tokens) > 1:
+                counts[tokens[1]] += 1
+                active = None
+    return counts
+
+
 def effective_planet_wormhole_links():
     """Read final planet-to-wormhole assignments in data-file load order."""
     planet_wormholes = {}
@@ -193,6 +261,180 @@ def stock_definition_keys(path: Path, kind: str):
         if not raw.startswith("\t") and len(tokens) > 1 and tokens[0] == kind:
             keys.add(tokens[1])
     return keys
+
+
+def effective_government_hails():
+    """Resolve each government key's four hail states in data-file load order.
+
+    Returns {key: {state: phrase name}} plus the effective `language` per key.
+    A later block may clear a state with `remove <state>`; a bare
+    `remove language` clears the language so the ship will actually hail.
+    """
+    hails = collections.defaultdict(dict)
+    languages = {}
+    active = None
+    kind = None
+    for path in sorted((ROOT / "data").rglob("*.txt")):
+        if path.name.endswith(".backup"):
+            continue
+        active = None
+        kind = None
+        for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            text = raw.strip()
+            if not text or text.startswith("#"):
+                continue
+            try:
+                tokens = shlex.split(text, comments=True)
+            except ValueError:
+                continue
+            if not tokens:
+                continue
+            level = indent(raw)
+            if level == 0:
+                kind = tokens[0]
+                active = tokens[1] if kind == "government" and len(tokens) > 1 else None
+                continue
+            if level != 1 or not active or kind != "government":
+                continue
+            remove = tokens[0] == "remove"
+            add = tokens[0] == "add"
+            key = tokens[1] if (remove or add) else tokens[0]
+            value = tokens[2] if (remove or add) and len(tokens) > 2 else (
+                tokens[1] if not (remove or add) and len(tokens) > 1 else None)
+            if key in HAIL_STATES or key in BRIBE_HAIL_STATES:
+                if remove and value is None:
+                    hails[active].pop(key, None)
+                elif value:
+                    hails[active][key] = value
+            elif key == "language":
+                if remove and value is None:
+                    languages[active] = ""
+                elif value:
+                    languages[active] = value
+    return hails, languages
+
+
+def fleet_owning_governments():
+    """Which government keys appear in a fleet block's `government` child.
+
+    A key that puts ships in space is hailable even if it owns no world, so
+    the hail-voice guards have to cover it too.
+    """
+    keys = set()
+    for path in sorted((ROOT / "data").rglob("*.txt")):
+        if path.name.endswith(".backup"):
+            continue
+        active = None
+        kind = None
+        for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            text = raw.strip()
+            if not text or text.startswith("#"):
+                continue
+            try:
+                tokens = shlex.split(text, comments=True)
+            except ValueError:
+                continue
+            if not tokens:
+                continue
+            level = indent(raw)
+            if level == 0:
+                kind = tokens[0]
+                active = tokens[1] if kind in ("fleet", "government") and len(tokens) > 1 else None
+                continue
+            if level == 1 and kind == "fleet" and active and tokens[0] == "government" and len(tokens) > 1:
+                keys.add(tokens[1])
+                active = None
+    return keys
+
+
+def effective_bribe_fractions():
+    """Resolve each government key's `bribe` fraction in data-file load order.
+
+    HailPanel::SetBribe() multiplies this by the fleet value; a zero fraction
+    means the government cannot be bribed at all and the acceptance branch of
+    HailPanel::KeyDown is unreachable for it.
+    """
+    fractions = {}
+    active = None
+    kind = None
+    for path in sorted((ROOT / "data").rglob("*.txt")):
+        if path.name.endswith(".backup"):
+            continue
+        active = None
+        kind = None
+        for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            text = raw.strip()
+            if not text or text.startswith("#"):
+                continue
+            try:
+                tokens = shlex.split(text, comments=True)
+            except ValueError:
+                continue
+            if not tokens:
+                continue
+            level = indent(raw)
+            if level == 0:
+                kind = tokens[0]
+                active = tokens[1] if kind == "government" and len(tokens) > 1 else None
+                continue
+            if level != 1 or not active or kind != "government":
+                continue
+            remove = tokens[0] == "remove"
+            add = tokens[0] == "add"
+            key = tokens[1] if (remove or add) else tokens[0]
+            has_value = len(tokens) > (2 if (remove or add) else 1)
+            value = tokens[2] if (remove or add) and has_value else (
+                tokens[1] if not (remove or add) and has_value else None)
+            if key != "bribe":
+                continue
+            if remove and value is None:
+                fractions[active] = 0.
+            elif value is not None:
+                try:
+                    fractions[active] = float(value)
+                except ValueError:
+                    pass
+    return fractions
+
+
+def phrase_source_files():
+    """Map every phrase name to the data files that define it."""
+    sources = collections.defaultdict(set)
+    for path in sorted((ROOT / "data").rglob("*.txt")):
+        if path.name.endswith(".backup"):
+            continue
+        for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            if not raw.startswith("phrase "):
+                continue
+            try:
+                tokens = shlex.split(raw.strip(), comments=True)
+            except ValueError:
+                continue
+            if len(tokens) > 1:
+                sources[tokens[1]].add(path)
+    return sources
+
+
+HAIL_STATES = (
+    "friendly hail", "hostile hail",
+    "friendly disabled hail", "hostile disabled hail",
+)
+
+BRIBE_HAIL_STATES = (
+    "ship bribe acceptance hail", "ship bribe rejection hail",
+    "planet bribe acceptance hail", "planet bribe rejection hail",
+)
+
+# Display names that are still stock Endless Sky words. A key showing one of
+# these was never re-themed, so its stock hail voice is correct for what it is
+# and the Orville-voice guards correctly skip it.
+STOCK_DISPLAY_NAMES = {
+    "???", "Aberrant", "Author", "Derelict", "Escort (Betraying)",
+    "Hai (Unfettered)", "Heliarch", "Indigenous Lifeform", "Independent",
+    "Korath", "Magic Asteroid", "Merchant", "Neutral", "Parrot", "Pirate",
+    "Quarg", "Remnant", "Scar's Legion", "Syndicate", "Test Dummy",
+    "Uninhabited", "Wormhole Alpha",
+}
 
 
 def mission_blocks(path: Path):
@@ -509,6 +751,123 @@ class OrvilleDataRegression(unittest.TestCase):
             "wormhole planets must display their Orville planet aliases, not stock wormhole keys",
         )
 
+    def test_every_orville_planet_has_a_display_name(self):
+        # Round 179: 115 planets in data/orville/planets.txt carried no
+        # "display name", so the map and the planet card showed the raw engine
+        # key ("Midgard System II", "Successor Houses IV a", "Tzenketh IV a").
+        # Keys stay byte-identical; only the player-visible value is required.
+        displays = effective_planet_display_names()
+        text = (ROOT / "data/orville/planets.txt").read_text(encoding="utf-8")
+        keys = re.findall(r'(?m)^planet "([^"]+)"', text)
+        self.assertGreater(len(keys), 700, "orville planet count changed unexpectedly")
+        unnamed = sorted(
+            key for key in keys
+            if key not in CANON_PLANETS and displays.get(key, key) == key
+        )
+        self.assertEqual(
+            unnamed, [],
+            "every Orville planet needs a display name, not a raw engine key",
+        )
+
+        # Round 179: two systems both displayed "Calivon" and three planet
+        # pairs shared a value, which reads as two worlds with one name.
+        values = collections.Counter(displays[key] for key in keys)
+        duplicates = sorted(value for value, count in values.items() if count > 1)
+        self.assertEqual(
+            duplicates, [],
+            "no two Orville planets may share a display name",
+        )
+
+    def test_every_orville_planet_key_has_a_display_name(self):
+        """Round 185: the Round 179 guard only read data/orville/planets.txt.
+
+        Eighty-seven planets defined elsewhere under data/orville/ and
+        data/zz-orville/ still carried no "display name" line: the whole
+        generated expansion tier (Epsilon Reach, Jintann Prime/Gate, Gendel 3,
+        Union Point, Tarazed Reach, Lak'vai, Kastra Reach), the Anhkana border
+        march, the race homeworlds (Kael, Gothar, Them Hold, Bender, Botwin,
+        Tzenketh Prime, Tandoga Prime, Successor Seat, Calivon Reach), the
+        faction-outfitter worlds (Calivon Prime, Dakeel II, Kamalid II,
+        Alibar II, Retepsia II, Otranta II, Meridian), and Earth and Xelaya.
+        The map and the planet card showed the raw key for all of them.
+
+        The check is "a mod block declares a display name", not "the value
+        differs from the key": Earth's intended display is "Earth", so a
+        value-based test would flag a correct entry.
+        """
+        mod_files = sorted((ROOT / "data/orville").rglob("*.txt")) + sorted(
+            (ROOT / "data/zz-orville").rglob("*.txt")
+        )
+        declared = set()
+        keys = set()
+        for path in mod_files:
+            if path.name.endswith(".backup"):
+                continue
+            text = path.read_text(encoding="utf-8")
+            keys.update(re.findall(r'(?m)^planet "([^"]+)"', text))
+            for block in re.split(r'(?m)^(?=planet ")', text)[1:]:
+                key = re.match(r'planet "([^"]+)"', block).group(1)
+                if re.search(r'(?m)^\t"display name" "[^"]+"', block):
+                    declared.add(key)
+        self.assertGreater(len(keys), 800, "orville planet count changed unexpectedly")
+        unnamed = sorted(keys - declared)
+        self.assertEqual(
+            unnamed, [],
+            "every Orville planet key needs a display name, not a raw engine key",
+        )
+
+        # One value per world: a shared label reads as two worlds with one name.
+        displays = effective_planet_display_names()
+        values = collections.Counter(displays[key] for key in keys)
+        duplicates = sorted(value for value, count in values.items() if count > 1)
+        self.assertEqual(
+            duplicates, [],
+            "no two Orville planets may share a display name",
+        )
+
+    def test_every_orville_system_has_a_display_name(self):
+        """Round 185: 59 systems under data/orville/ and data/zz-orville/ had
+        no "display name" line, so the jump overlay and the map labelled them
+        with the raw key ("Midgard System", "Deep Space", "Frontier Zone",
+        "Orville Space", "Otranta", "Ekos", "Velos", "Kaylon", "Calivon",
+        "Retepsia", "Kamalid", "Alibar", "Sanctuary", "Dakeel", "Anhkana",
+        "Kael", "Goth", "Them", "Xelaya", "Calivon Reach", and every expansion
+        system).
+
+        A handful of stock keys are deliberately reused as Union space and
+        already carry a display name from
+        data/zz-orville/system governments.txt; the requirement is that some
+        mod block declares one, not that the value differs from the key.
+        """
+        mod_files = sorted((ROOT / "data/orville").rglob("*.txt")) + sorted(
+            (ROOT / "data/zz-orville").rglob("*.txt")
+        )
+        declared = set()
+        keys = set()
+        for path in mod_files:
+            if path.name.endswith(".backup"):
+                continue
+            text = path.read_text(encoding="utf-8")
+            keys.update(re.findall(r'(?m)^system "([^"]+)"', text))
+            for block in re.split(r'(?m)^(?=system ")', text)[1:]:
+                key = re.match(r'system "([^"]+)"', block).group(1)
+                if re.search(r'(?m)^\t"display name" "[^"]+"', block):
+                    declared.add(key)
+        self.assertGreater(len(keys), 60, "orville system count changed unexpectedly")
+        unnamed = sorted(keys - declared)
+        self.assertEqual(
+            unnamed, [],
+            "every Orville system key needs a display name, not a raw engine key",
+        )
+
+        displays = effective_display_names("system")
+        values = collections.Counter(displays[key] for key in keys)
+        duplicates = sorted(value for value, count in values.items() if count > 1)
+        self.assertEqual(
+            duplicates, [],
+            "no two Orville systems may share a display name",
+        )
+
     def test_renamed_wormhole_key_is_not_repeated_in_planet_prose(self):
         text = (ROOT / "data/orville/planets.txt").read_text(encoding="utf-8")
         block = re.search(
@@ -517,6 +876,197 @@ class OrvilleDataRegression(unittest.TestCase):
         self.assertIsNotNone(block, "the wormhole's planet block must remain addressable by its key")
         if block is not None:
             self.assertNotIn("Successor Wormhole", block.group(1))
+
+        # Round 168: no templated stock filler may return to planet spaceports.
+        self.assertNotIn(
+            "fused regolith", text,
+            "spaceports must be distinct, in-voice prose, not a shared template",
+        )
+        spaceports = [
+            line.strip() for line in text.splitlines()
+            if line.strip().startswith("spaceport ")
+        ]
+        self.assertEqual(
+            len(spaceports), len(set(spaceports)),
+            "no two planet spaceports may share identical text",
+        )
+
+        # Round 169: the same must hold for planet descriptions.
+        descriptions = [
+            line.strip() for line in text.splitlines()
+            if line.strip().startswith("description `")
+        ]
+        for phrase in ("Ice sheets hundreds of meter", "Ice sheets hundreds of metre",
+                       "canyons that remember water", "grey lakes that freeze again"):
+            self.assertNotIn(phrase, text, f"templated description phrase survived: {phrase}")
+        self.assertEqual(
+            len(descriptions), len(set(descriptions)),
+            "no two planet descriptions may share identical text",
+        )
+
+        # Round 170: the remaining generated skeleton families were rewritten;
+        # ban their openers and any new first-six-word template family of 4+.
+        prose_lines = [
+            line.strip().split("`", 1)[1].lstrip('"')
+            for line in text.splitlines()
+            if line.strip().startswith(("spaceport `", "description `"))
+        ]
+        for phrase in (
+            "Dunes of rust-coloured sand march", "Dunes run to every horizon",
+            "The spaceport is a temporary structure", "The spaceport is quiet and cool",
+            "The spaceport is a place of", "The sky is a black vault",
+            "Lighted pads, working cranes", "The spaceport is a model of",
+            "The fuelling rigs never rest", "An ancient moon, airless",
+            "Two shifts, one pad", "The spaceport is precise to the centimetre",
+            "The spaceport is grown rather than built",
+            "The spaceport is decorated with the genealogies",
+            "The spaceport is built into the wall", "The authority logs every arrival",
+            "Small, dark and frozen", "Loads go one way, stories the other",
+            "Cramped, busy and calm", "Berths are scarce, ships are patient",
+            "A practical port that has grown", "A brisk commercial port that moves",
+            "A ball of rock and water-ice",
+        ):
+            self.assertFalse(
+                any(body.startswith(phrase) for body in prose_lines),
+                f"templated planet prose opener survived: {phrase}",
+            )
+
+        skeletons = collections.Counter()
+        for prose_file in ("data/orville/planets.txt", "data/orville/race systems.txt",
+                           "data/orville/systems.txt"):
+            for line in (ROOT / prose_file).read_text(encoding="utf-8").splitlines():
+                s = line.strip()
+                if not (s.startswith("description `") or s.startswith("spaceport `")):
+                    continue
+                body = s.split("`", 1)[1].rsplit("`", 1)[0].strip('"')
+                words = re.findall(r"[A-Za-z']+", body.lower())
+                if len(words) >= 6:
+                    skeletons[" ".join(words[:6])] += 1
+        # Round 171: finish the category — no first-six-word skeleton may
+        # reach 3 lines across the three prose files either.
+        worst = skeletons.most_common(1)
+        self.assertLess(
+            worst[0][1] if worst else 0, 3,
+            "planet prose must not collapse into a 3+ line template family: %s" % (worst[:1],),
+        )
+
+        # Round 176: canned lore sentences reused verbatim across many worlds
+        # are filler; no full sentence (25+ chars) may repeat 5+ times across
+        # the three prose files. each world's lore sentence must be its own.
+        sentence_counts = collections.Counter()
+        for prose_file in ("data/orville/planets.txt", "data/orville/race systems.txt",
+                           "data/orville/systems.txt"):
+            for line in (ROOT / prose_file).read_text(encoding="utf-8").splitlines():
+                m = re.match(r'^\s*(description|spaceport)\s+`(.*)`\s*$', line)
+                if not m:
+                    continue
+                for part in re.split(r'(?<=[.!?])\s+', m.group(2)):
+                    part = part.strip()
+                    if len(part) >= 25:
+                        sentence_counts[part] += 1
+        repeated = [(s, c) for s, c in sentence_counts.items() if c >= 5]
+        self.assertEqual(
+            repeated, [], "canned prose sentence reused 5+ times: %s" % (repeated[:3],),
+        )
+
+        # Round 177: the 5+ threshold still left 45 families at 3-4 uses. No
+        # full sentence (25+ chars) may now repeat 3+ times across the prose
+        # files — every world's lore sentence must be its own.
+        # Round 178: the 3+ threshold still left 69 families at exactly twice.
+        # No full sentence (25+ chars) may now repeat 2+ times across the prose
+        # files — every world's lore sentence must be entirely its own.
+        repeated2 = [(s, c) for s, c in sentence_counts.items() if c >= 2]
+        self.assertEqual(
+            repeated2, [], "canned prose sentence reused 2+ times: %s" % (repeated2[:3],),
+        )
+
+        # Round 172: a canonised display name must not be contradicted by the
+        # prose lead in the same planet block. Walk planets.txt with explicit
+        # top-level scoping so a renamed key cannot leak back in as a lead.
+        displays = effective_planet_display_names()
+        active_key = None
+        stale = []
+        for raw in text.splitlines():
+            header = re.match(r'^planet "([^"]+)"', raw)
+            if header:
+                active_key = header.group(1)
+                continue
+            if raw and not raw.startswith(("\t", " ", "#")):
+                active_key = None
+                continue
+            match = re.match(r'^\s*(description|spaceport) `(.+)`\s*$', raw)
+            if not match or active_key is None:
+                continue
+            display = displays.get(active_key, active_key)
+            if display == active_key:
+                continue
+            body = match.group(2)
+            for old in (active_key, re.split(r"[\s'’]", active_key)[0]):
+                if not old or old.lower() in display.lower():
+                    continue
+                if re.match(r'^' + re.escape(old), body, re.IGNORECASE):
+                    stale.append((active_key, display, match.group(1), body[:48]))
+                    break
+        self.assertEqual(
+            stale, [],
+            "planet prose must open with the effective display name, not the stock key",
+        )
+
+        # Round 174: mission descriptions must not fall back on the generic
+        # "Carry the ... to <destination>." fetch-quest closer; each mission
+        # states its own in-character stake instead (keys/logs untouched).
+        generic_closer = re.compile(
+            r'^\s*description "[^"]*Carry (?:the|a|an) [^.]{0,60} to <destination>\.\s*"\s*$'
+        )
+        templated = []
+        for name in (
+            "kaylon arc.txt", "orville campaign.txt", "race arcs.txt",
+            "encounters_storytelling.txt",
+        ):
+            path = ROOT / "data/orville" / name
+            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                if generic_closer.match(line):
+                    templated.append(f"{name}:{number}")
+        self.assertEqual(
+            templated, [],
+            "mission descriptions must close on an in-character beat, not the generic carry-to token",
+        )
+        # Round 175: no mission description may open with the bare imperative
+        # "Carry ..." receipt that replaced a scene in the stock renderer.
+        receipt_openers = []
+        for name in (
+            "kaylon arc.txt", "orville campaign.txt", "race arcs.txt",
+            "encounters_storytelling.txt",
+        ):
+            path = ROOT / "data/orville" / name
+            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                if re.match(r'^\s*description "Carry\b', line):
+                    receipt_openers.append(f"{name}:{number}")
+        self.assertEqual(
+            receipt_openers, [],
+            "mission descriptions must open on the situation, not a Carry imperative",
+        )
+        # Round 177: the last shared dialogue frames in race arcs -- seven
+        # "The warning is about ..." explain payoffs, three "The envoy has come
+        # to ask ..." payoffs and two editorial survey-contact leads. Each is
+        # now voiced from its own mission; keep the templates from returning.
+        arc = (ROOT / "data/orville/race arcs.txt").read_text(encoding="utf-8")
+        templates = {
+            "The warning is about the Kaylon": r'^\t\t\t`The warning is about\b',
+            "The warning is about what the Nyxian": r'^\t\t\t`The warning is about what\b',
+            "The envoy has come to ask": r'^\t\t\t`The envoy has come to ask\b',
+            "editorial survey-contact lead": r'^\tdescription "Union survey contact \(',
+        }
+        offenders = []
+        for label, pattern in templates.items():
+            for number, line in enumerate(arc.splitlines(), 1):
+                if re.match(pattern, line):
+                    offenders.append(f"{label} at line {number}")
+        self.assertEqual(
+            offenders, [],
+            "race-arc payoffs must be voiced per species, not from a shared frame: "
+            + "; ".join(offenders),
+        )
 
     def test_exposed_legacy_faction_labels_use_orville_display_names(self):
         displays = effective_display_names("government")
@@ -553,6 +1103,143 @@ class OrvilleDataRegression(unittest.TestCase):
                 self.assertIn(f'economy "{model}"', match.group(1))
                 self.assertIn(f'allocation name "{allocation}"', match.group(1))
 
+    def test_exchange_economies_are_wired_to_real_government_keys(self):
+        """Round 182: an exchange block must name a key that actually exists.
+
+        `Set<T>::Get` (Set.h:31) returns &data[name], so a root-level
+        `government "X"` creates an empty Government for X whether or not X is
+        defined anywhere else, and Government::Load stamps trueName from the
+        node (Government.cpp:152) -- so the parser stays silent. But no planet,
+        fleet or mission resolves to a phantom key, so the allocation it
+        declares is never earned and never spent. Eight blocks (Bruidian,
+        Kamalid, Alibar, Chak'tal, Dakeeli, Raider, Retepsian, Retepsian
+        Science) named a species DISPLAY name instead of the key carrying it.
+        """
+        exchange = ROOT / "data/zz-orville/zzz exchange economies.txt"
+        # A key defined only inside the exchange file is a phantom by definition.
+        phantom_only = set()
+        for line in exchange.read_text(encoding="utf-8").splitlines():
+            m = re.match(r'^government "([^"]+)"', line)
+            if m:
+                phantom_only.add(m.group(1))
+        defined_elsewhere = set()
+        for path in sorted(ROOT.glob("data/**/*.txt")):
+            if path == exchange:
+                continue
+            for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+                m = re.match(r'^government "([^"]+)"', line)
+                if m:
+                    defined_elsewhere.add(m.group(1))
+        phantoms = sorted(phantom_only - defined_elsewhere)
+        self.assertEqual(
+            phantoms, [],
+            "exchange economies must name real government keys, not display names: "
+            + ", ".join(phantoms),
+        )
+
+        # The retired allocation names must not come back as orphans either.
+        # "Crildari exchange" was renamed to "Kamalid exchange" (same key, canon
+        # display); "Bruidian exchange" stays live on Kor Efret/Drak.
+        text = exchange.read_text(encoding="utf-8")
+        self.assertNotIn('allocation name "Crildari exchange"', text)
+
+    def test_no_location_filter_names_a_phantom_government(self):
+        """Round 182: a news/mission location filter on a phantom key never matches.
+
+        LocationFilter::Matches compares the planet's government pointer against
+        the set it holds (LocationFilter.cpp:360). A filter naming a key that no
+        planet uses can therefore never fire, and the news item carrying it is
+        silently dead -- `unn extra retepsian exchange` was exactly that.
+        """
+        defined = set()
+        for path in sorted(ROOT.glob("data/**/*.txt")):
+            for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+                m = re.match(r'^government "([^"]+)"', line)
+                if m:
+                    defined.add(m.group(1))
+        offenders = []
+        for path in sorted(ROOT.glob("data/**/*.txt")):
+            in_location = False
+            depth = 0
+            for number, line in enumerate(
+                path.read_text(encoding="utf-8", errors="replace").splitlines(), 1
+            ):
+                text = line.strip()
+                if not text or text.startswith("#"):
+                    continue
+                level = indent(line)
+                if level == 0:
+                    in_location = False
+                    continue
+                if text == "location":
+                    in_location, depth = True, level
+                    continue
+                if in_location and level <= depth:
+                    in_location = False
+                if in_location:
+                    m = re.match(r'^"?government"? "([^"]+)"', text)
+                    if m and m.group(1) not in defined:
+                        offenders.append(f"{path.relative_to(ROOT)}:{number}: {m.group(1)}")
+        self.assertEqual(
+            offenders, [],
+            "location filters must name a government key some planet actually uses: "
+            + "; ".join(offenders),
+        )
+
+    def test_every_government_owning_a_system_or_planet_has_an_exchange(self):
+        """Round 183: the inverse of the phantom-key defect.
+
+        Round 182 removed blocks naming keys that owned nothing. The opposite
+        defect was larger and survived it: 33 keys that DO own systems or
+        planets declared no `allocation name` anywhere, so
+        `EconomyPolicy::TradesWithPlayer()` (Economy.h:123) was false at every
+        one of their ports -- TradingPanel refused sales and purchases,
+        Outfitter/Shipyard priced against a zero balance, and `Mission::Do`
+        (Mission.cpp:1374) skipped `Earn()`, so serving those governments paid
+        nothing. A reachable government with no resource is a dead market.
+        """
+        allocations = effective_allocations()
+        owners = government_owners()
+        # Stock bodies with no economy at all: uninhabited space, the derelict
+        # asteroid, and the wormhole marker. They own no port that trades.
+        exempt = {"Uninhabited", "Magic Asteroid", "Wormhole Alpha"}
+        offenders = [
+            f"{key} ({count} systems/planets)"
+            for key, count in sorted(owners.items(), key=lambda item: -item[1])
+            if key not in exempt and not allocations.get(key)
+        ]
+        self.assertEqual(
+            offenders, [],
+            "governments that own systems or planets must declare an exchange "
+            "resource, or their ports never trade: " + "; ".join(offenders),
+        )
+
+    def test_one_exchange_resource_per_display_name(self):
+        """Round 183: a species' balance must not be split across two conditions.
+
+        Three display names were each served by two resources (Bruidian by
+        "Bruidian exchange" and "Vyrmeid exchange", Krill Theocracy by "Krill
+        exchange" and "Planetary Union Corporate exchange", Olix by "Olix
+        exchange" and "Incipias exchange"), so a captain who served one key of a
+        species could not spend the balance earned serving another.
+        """
+        displays = effective_display_names("government")
+        allocations = effective_allocations()
+        by_display = collections.defaultdict(set)
+        for key, resources in allocations.items():
+            if resources:
+                by_display[displays.get(key, key)].update(resources)
+        offenders = [
+            f"{display}: {', '.join(sorted(resources))}"
+            for display, resources in sorted(by_display.items())
+            if len(resources) > 1
+        ]
+        self.assertEqual(
+            offenders, [],
+            "one display name must map to exactly one exchange resource: "
+            + "; ".join(offenders),
+        )
+
     def test_rethemed_governments_use_the_species_shown_in_their_systems(self):
         displays = effective_display_names("government")
         expected = {
@@ -568,21 +1255,124 @@ class OrvilleDataRegression(unittest.TestCase):
             with self.subTest(government=key):
                 self.assertEqual(displays.get(key), value)
 
+        # Round 173: no player-visible display name in the mod may carry a
+        # stock-franchise noun. Engine keys are deliberately unchanged; only
+        # the values are swept, so this cannot orphan a reference.
+        banned = re.compile(
+            r"\b(?:Nettle|Orchid|Ophrys|Sestor|Mereti|Arach|Heliarch|Kimek|"
+            r"Saryd|Wanderer|Successor|Coalition|Hai|Korath|Pug|Goth|Silurian|"
+            r"Bender|Tzenketh|Motilali|Moritali|Crildari|Quarg|Navarian|"
+            r"Meridian|Orfan|Botwin|Tandoga|Kael\w*)\b", re.IGNORECASE,
+        )
+        offenders = []
+        for mod_root in ("data/orville", "data/zz-orville"):
+            for path in sorted((ROOT / mod_root).glob("*.txt")):
+                for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                    match = re.match(r'^\s*"display name" "([^"]*)"', line)
+                    if match and banned.search(match.group(1)):
+                        offenders.append(f"{path.name}:{number}: {match.group(1)}")
+        self.assertEqual(offenders, [], "stock-franchise nouns survived in display names")
+
     def test_choice_flags_are_read_somewhere(self):
-        """Every 'orville: <flag>' set by a choice must be read by a later
-        branch/condition, or the choice has no consequence."""
+        """Every choice flag set in the mod -- campaign `orville: *` outcomes
+        and the dated incident events' faction outcomes -- must be read by a
+        later branch/condition, or the choice has no consequence."""
         mod_files = list((ROOT / "data/orville").rglob("*.txt")) + list(
             (ROOT / "data/zz-orville").rglob("*.txt")
         )
         set_flags, read_flags = set(), set()
         for path in mod_files:
             text = path.read_text(encoding="utf-8")
-            set_flags.update(re.findall(r'set "(orville: [^"]+)"', text))
+            flag_re = r'((?:orville:|krill conflict:|moclan schism:|moclan standing:|calivon incident:|calivon standing:|crildari conflict:|calivon artifact:|union standing:) [^"]+)'
+            set_flags.update(re.findall(r'set "' + flag_re + r'"', text))
             # Flag reads are `has`/`if`/`not` conditions, including the condition
             # child under a `branch` node.
-            read_flags.update(re.findall(r'(?:if|not|has) "(orville: [^"]+)"', text))
+            read_flags.update(re.findall(r'(?:if|not|has) "' + flag_re + r'"', text))
         unread = sorted(set_flags - read_flags)
         self.assertEqual(unread, [], f"choice flags set but never read: {unread}")
+
+        # A callback that echoes an earlier choice must open *after* the
+        # scene it comments on. A conversation that starts on a branch/label
+        # shows the echo before the scene exists; worse, a branch that jumps
+        # back to a label above itself loops forever and skips every later
+        # condition. Scan every mod conversation: the first node must be
+        # narrative, not a condition/callback node.
+        for path in mod_files:
+            text = path.read_text(encoding="utf-8")
+            for match in re.finditer(r"(?m)^(\s*)conversation\s*$", text):
+                level = len(match.group(1))
+                for node in text[match.end():].splitlines():
+                    stripped = node.strip()
+                    if not stripped:
+                        continue
+                    if len(node) - len(node.lstrip("\t")) <= level:
+                        break
+                    if stripped.startswith("`"):
+                        break  # narrative opener reached
+                    self.assertNotRegex(
+                        stripped,
+                        r"^(branch|label|has|if|not|or|and|set|action|goto)\b",
+                        f"{path.relative_to(ROOT)}: conversation opens on a "
+                        f"consequence callback before the scene: {stripped}",
+                    )
+
+        # Narrative pacing: a consequence callback may only echo a beat the
+        # player has already played. Campaign labels (`orville arc: <name>`)
+        # are set on mission completion; a branch reading one in an earlier
+        # step is always false and silently collapses to its default. Round
+        # 166 relocated three such forward echoes; keep the audit permanent.
+        campaign_lines = (ROOT / "data/orville/orville campaign.txt").read_text(
+            encoding="utf-8").splitlines()
+        starts = [i for i, line in enumerate(campaign_lines)
+                  if line.startswith('mission "')]
+        spans = list(zip(starts, starts[1:] + [len(campaign_lines)]))
+
+        def step_for(a, b):
+            for line in campaign_lines[a:b]:
+                m = re.search(r'set "orville arc: step(\d+)"', line)
+                if m:
+                    return int(m.group(1))
+            return None
+
+        label_set_steps = {}
+        for a, b in spans:
+            step = step_for(a, b)
+            for line in campaign_lines[a:b]:
+                for name in re.findall(r'set "(orville arc: [^"]+)"', line):
+                    label_set_steps.setdefault(name, set()).add(step)
+        for i, line in enumerate(campaign_lines):
+            if not line.strip().startswith("branch ") or i + 1 >= len(campaign_lines):
+                continue
+            read = re.search(r'has "(orville arc: [^"]+)"', campaign_lines[i + 1])
+            if not read:
+                continue
+            source = next((step_for(a, b) for a, b in spans if a <= i < b), None)
+            set_steps = {s for s in label_set_steps.get(read.group(1), set())
+                         if s is not None}
+            if source is not None and set_steps and min(set_steps) > source:
+                self.fail(
+                    f"orville campaign.txt:{i + 1}: step {source} echoes "
+                    f"{read.group(1)!r}, set only at step(s) {sorted(set_steps)}"
+                )
+
+        # The final "accept" option of a chapter is the captain's voice. The
+        # "I'll take/carry the ..." opener is logistics filler: it reads
+        # identically on dozens of unrelated episodes and erases the scene
+        # that came before it, even when a second clause follows. Every such
+        # opener was rewritten in Round 165; ban the whole template so it
+        # cannot creep back in through a generated option.
+        for path in mod_files:
+            text = path.read_text(encoding="utf-8")
+            for lineno, line in enumerate(text.splitlines(), 1):
+                m = re.match(r'^\t{4}`\t"([^"]+)"`$', line)
+                if not m:
+                    continue
+                option = m.group(1)
+                if re.match(r"^I'll (?:take|carry|fly the)\b", option):
+                    self.fail(
+                        f"{path.relative_to(ROOT)}:{lineno}: mechanical accept "
+                        f"option instead of an in-character one: {option!r}"
+                    )
 
     def test_jobs_award_service_not_just_credits(self):
         """In the Union's post-scarcity economy credits buy almost nothing, so
@@ -672,6 +1462,1087 @@ class OrvilleDataRegression(unittest.TestCase):
                 f"government {key} has no reputation max anywhere; "
                 "standing can be farmed past the rank ladder",
             )
+
+    def test_campaign_chapters_open_with_a_scene_not_a_callback(self):
+        """Round 180: the pacing rule that a chapter must open on narrative.
+
+        A conversation whose first body node is `branch`/`has`/`label` shows a
+        consequence echo before the scene it comments on exists. This walks
+        every campaign conversation and asserts the first node is a backtick
+        line, and that no chapter's opening beat is a bare callback.
+        """
+        path = ROOT / "data/orville/orville campaign.txt"
+        lines = path.read_text(encoding="utf-8").splitlines()
+        starts = [i for i, l in enumerate(lines) if l.startswith('mission "')]
+        spans = list(zip(starts, starts[1:] + [len(lines)]))
+        self.assertEqual(len(spans), 50, "campaign must hold 50 chapters")
+        for a, b in spans:
+            block = lines[a:b]
+            name = next(
+                (re.match(r'\tname "(.+?)"', l).group(1)
+                 for l in block if l.startswith('\tname "')),
+                "<unnamed>",
+            )
+            try:
+                ci = block.index("\t\tconversation")
+            except ValueError:
+                self.fail(f"{name}: no conversation block")
+            body = [l for l in block[ci + 1:] if l.strip()]
+            self.assertTrue(body, f"{name}: empty conversation")
+            self.assertTrue(
+                body[0].strip().startswith("`"),
+                f"{name}: conversation opens on a consequence callback "
+                f"before the scene: {body[0].strip()!r}",
+            )
+
+    def test_outfit_display_names_are_unique_per_key(self):
+        """Round 181: one display name per outfit key, and no shared values.
+
+        `data/zz-orville/outfit display names.txt` sorts last, so its blocks
+        silently won 66 keys that `data/orville/faction names.txt` and
+        `data/orville/outfits.txt` already named -- the earlier, faction-correct
+        names were dead. A second copy is not a second opinion: it is a shadow
+        that hides the name the item's origin actually calls for.
+        """
+        seen = {}
+        mod_files = sorted((ROOT / "data/orville").rglob("*.txt")) + sorted(
+            (ROOT / "data/zz-orville").rglob("*.txt")
+        )
+        for path in mod_files:
+            active = None
+            for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+                text = raw.strip()
+                if not text or text.startswith("#"):
+                    continue
+                level = indent(raw)
+                try:
+                    tokens = shlex.split(text, comments=True)
+                except ValueError:
+                    continue
+                if not tokens:
+                    continue
+                if level == 0:
+                    active = tokens[1] if tokens[0] == "outfit" and len(tokens) > 1 else None
+                elif level == 1 and active and tokens[0] == "display name" and len(tokens) > 1:
+                    seen.setdefault(active, []).append(
+                        (str(path.relative_to(ROOT)), tokens[1])
+                    )
+        conflicts = {
+            key: values
+            for key, values in seen.items()
+            if len({value for _, value in values}) > 1
+        }
+        self.assertEqual(
+            conflicts, {},
+            "an outfit key must carry one display name, not one per file: "
+            + "; ".join(f"{key} -> {values}" for key, values in sorted(conflicts.items())),
+        )
+        by_value = {}
+        for key, values in seen.items():
+            for _, value in values:
+                by_value.setdefault(value, []).append(key)
+        shared = {value: keys for value, keys in by_value.items() if len(keys) > 1}
+        self.assertEqual(
+            shared, {},
+            "two outfit keys must not share one display name: "
+            + "; ".join(f"{value!r} -> {keys}" for value, keys in sorted(shared.items())),
+        )
+
+    def test_every_mission_cargo_is_a_defined_commodity(self):
+        """Round 181: no mission may carry a cargo name the game cannot price.
+
+        Nine episode cargoes (`Union Temporal Survey`, `Ceasefire Terms`, ...)
+        were referenced by `cargo` lines but never defined as commodities, so
+        Mission::Instantiate left them as raw special-cargo labels. Worse, the
+        same code path indexes `commodity->items` unconditionally -- a defined
+        commodity with no synonym children is a segfault inside
+        PlayerInfo::Land, which `--parse-assets` cannot see.
+        """
+        defined = {}
+        for path in sorted((ROOT / "data").rglob("*.txt")):
+            active_trade = False
+            current = None
+            for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+                text = raw.strip()
+                if not text or text.startswith("#"):
+                    continue
+                level = indent(raw)
+                try:
+                    tokens = shlex.split(text, comments=True)
+                except ValueError:
+                    continue
+                if not tokens:
+                    continue
+                if level == 0:
+                    active_trade = tokens[0] == "trade"
+                    current = None
+                    continue
+                if not active_trade:
+                    continue
+                if level == 1 and tokens[0] == "commodity" and len(tokens) > 1:
+                    current = tokens[1]
+                    defined.setdefault(current, [0, len(tokens) >= 4])
+                elif level == 2 and current and tokens[0] != "replicable":
+                    defined[current][0] += 1
+        used = set()
+        undefined = []
+        for path in sorted((ROOT / "data/orville").rglob("*.txt")) + sorted(
+            (ROOT / "data/zz-orville").rglob("*.txt")
+        ):
+            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                m = re.match(r'\t*cargo "([^"]+)"', line)
+                if m:
+                    used.add(m.group(1))
+                    if m.group(1) not in defined:
+                        undefined.append(f"{path.name}:{number} {m.group(1)}")
+        self.assertEqual(
+            undefined, [],
+            "every mission cargo must be a defined commodity: " + "; ".join(undefined),
+        )
+        childless = sorted(
+            name
+            for name, (children, _priced) in defined.items()
+            if children == 0 and name in used
+        )
+        self.assertEqual(
+            childless, [],
+            "a commodity with no synonym children crashes PlayerInfo::Land: "
+            + ", ".join(childless),
+        )
+
+    def test_race_arc_mission_names_are_unique(self):
+        """Two missions with the same `name` are indistinguishable on the job
+        board: the player sees two identical rows and cannot tell the Thetan
+        contract from the Sargun one. Keys stay unique by construction; the
+        display name is the only handle the player gets.
+
+        Swept across every mod mission tier, not just the race arcs: the
+        original defect was 50 of 106 race-arc missions sharing 17 names
+        (7x "The Warning"), and a cross-tier collision with the Moclan
+        tribunal story survived the first pass.
+        """
+        seen = collections.Counter()
+        owners = collections.defaultdict(list)
+        for path in sorted((ROOT / "data/orville").glob("*.txt")) + sorted(
+            (ROOT / "data/zz-orville").glob("*.txt")
+        ):
+            if path.name.endswith(".backup"):
+                continue
+            text = path.read_text(encoding="utf-8")
+            for block in re.split(r'(?m)^(?=mission ")', text)[1:]:
+                key_match = re.match(r'mission "(.+?)"', block)
+                name = re.search(r'(?m)^\tname "(.+?)"', block)
+                if not (key_match and name):
+                    continue
+                seen[name.group(1)] += 1
+                owners[name.group(1)].append(f"{path.name}:{key_match.group(1)}")
+        dupes = {n: owners[n] for n, c in seen.items() if c > 1}
+        if dupes:
+            self.fail(
+                "missions share a display name: "
+                + "; ".join(f"{n!r} -> {', '.join(v)}" for n, v in sorted(dupes.items()))
+            )
+        # The race-arc tier alone is 17 races x 6 chapters + 4 survey codas; a
+        # collapse to a handful of names means a template was pasted over it.
+        self.assertGreaterEqual(len(seen), 150, f"only {len(seen)} distinct mission names")
+
+    def test_mission_cargo_matches_its_source_faction(self):
+        """Round 180: a faction's stores must not ride a foreign courier.
+
+        `Home: Xelaya Visit` shipped `Kaylon Mission Supplies` on a Xelayan
+        home visit. The Union courier run is allowed to carry another
+        faction's stores, but stores named for a faction must belong to the
+        government the mission is sourced on.
+        """
+        path = ROOT / "data/orville/orville campaign.txt"
+        text = path.read_text(encoding="utf-8")
+        blocks = re.split(r'(?m)^(?=mission ")', text)[1:]
+        gov_to_good = {
+            "Republic": "Union", "Krill": "Krill", "Moclan": "Moclan",
+            "Kaylon": "Kaylon", "Coalition": "Xelayan",
+            "Wanderer": "Retepsian", "Successor": "Calivon",
+        }
+        # Round 181: the same rule now covers the standalone encounter file,
+        # where `Rescue: Krill Captive Transport` shipped Union stores on a
+        # Krill distress call.
+        for path in sorted((ROOT / "data/orville").glob("*.txt")):
+            if path.name.endswith(".backup"):
+                continue
+            text = path.read_text(encoding="utf-8")
+            for block in re.split(r'(?m)^(?=mission ")', text)[1:]:
+                key = re.match(r'mission "(.+?)"', block).group(1)
+                name = re.search(r'(?m)^\tname "(.+?)"', block)
+                cargo = re.search(r'(?m)^\tcargo "([^"]+?) Mission Supplies"', block)
+                src = re.search(r'(?ms)^\tsource\n(.*?)(?=^\t[a-z]|\Z)', block)
+                if not (cargo and src):
+                    continue
+                gov = re.search(r'government "([^"]+)"', src.group(1))
+                if not gov:
+                    continue
+                expected = gov_to_good.get(gov.group(1))
+                # A Union courier may carry any faction's stores; a faction
+                # planet may only carry its own.
+                if gov.group(1) == "Republic" or expected is None:
+                    continue
+                if cargo.group(1) != expected:
+                    self.fail(
+                        f"{path.name} {name.group(1) if name else key}: source "
+                        f"government {gov.group(1)!r} carries {cargo.group(1)!r} "
+                        f"stores; expected {expected!r}"
+                    )
+
+
+    def test_moclan_hails_speak_canon_moclus_not_the_removed_fanon(self):
+        """Round 187: the Moclan hail tier still spoke the register the canon
+        bible deleted -- "ritual purity", "calculated sacrifice", "specimens",
+        "decontamination", "the ritual of termination". That is the inverted
+        Moclus (a Hegemony of ritual sacrifice) the conversion was supposed to
+        have removed, and it is player-facing text on every Moclan contact.
+
+        Canon Moclus (bible section 5): an industrialised planet under a
+        Minister of Internal Affairs, public courts, eggs and the 21-day
+        gestation, kodashik/gomaskah, ja'loja once a year, latchkum, an
+        inorganic diet, nicotine as the acknowledged weakness, and correction
+        by rehabilitation with no prisons.
+
+        The guard reads only the `moclan` phrase blocks, so the Calivon zoo
+        register ("specimens", "keepers", "collection") is untouched.
+        """
+        files = [
+            ROOT / "data/orville/hails.txt",
+            ROOT / "data/orville/hails bribes.txt",
+        ]
+        fanon = re.compile(
+            r"ritual|sacrific|specimen|decontaminat|purif|the moclus's",
+            re.IGNORECASE,
+        )
+        blocks = []
+        for path in files:
+            text = path.read_text(encoding="utf-8")
+            for block in re.split(r"(?m)^(?=phrase \")", text)[1:]:
+                name = re.match(r'phrase "([^"]+)"', block).group(1)
+                if "moclan" in name:
+                    blocks.append((path.name, name, block))
+        self.assertGreaterEqual(
+            len(blocks), 9, "the Moclan hail tier lost blocks unexpectedly"
+        )
+
+        offenders = []
+        for filename, name, block in blocks:
+            for line in block.splitlines():
+                stripped = line.strip()
+                # Only quoted `word` lines are player-facing; comments and the
+                # phrase header are not, and the final block runs to EOF.
+                if not stripped.startswith('"'):
+                    continue
+                if fanon.search(stripped):
+                    offenders.append(f"{filename} phrase {name!r}: {stripped}")
+        self.assertEqual(
+            offenders, [], "Moclan hails must speak canon Moclus, not the fanon"
+        )
+
+        # The canon texture must actually be present, not merely absent of fanon.
+        joined = " ".join(block for _, _, block in blocks)
+        for anchor in ("court", "Moclus"):
+            self.assertIn(
+                anchor.lower(), joined.lower(),
+                "the Moclan hails lost their canon anchor",
+            )
+
+    def test_no_system_shares_a_display_name_with_its_planet(self):
+        """Round 186: the map, the jump overlay and the planet card all label a
+        world by `System::DisplayName()` / `Planet::DisplayName()`. When a star
+        and a planet in the SAME system carry the same value, the player sees
+        one name for two objects: the jump overlay says "Midgard" for the star
+        while the landing card says "Midgard" for the garden colony below it.
+
+        Eight systems had drifted onto their own planet's label (Midgard
+        System/Midgard Prime, Deep Region/Deep Region Prime, Deep Space/
+        Mainsail Prime, Gendel 3/Gendel 3, Orville Space/Orville World,
+        Bender/Bender, Orfan Tribes/Orfan Drift, Meridian Collective/Ef Osch).
+        Round 185's guards only checked "a display name exists" and "no two
+        planets share a value" -- neither looks across object kinds, and
+        neither looks inside one system.
+
+        Keys are untouched: only the star's player-facing value moved.
+        """
+        systems = effective_display_names("system")
+        planets = effective_planet_display_names()
+
+        # Which system each planet orbits, from every `object "<planet>"` node.
+        orbit = collections.defaultdict(set)
+        for path in sorted((ROOT / "data").rglob("*.txt")):
+            if path.name.endswith(".backup"):
+                continue
+            current = None
+            for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+                text = raw.strip()
+                if not text or text.startswith("#"):
+                    continue
+                level = indent(raw)
+                try:
+                    tokens = shlex.split(text, comments=True)
+                except ValueError:
+                    continue
+                if not tokens:
+                    continue
+                if level == 0:
+                    current = tokens[1] if tokens[0] == "system" and len(tokens) > 1 else None
+                elif level >= 1 and current and tokens[0] == "object" and len(tokens) > 1:
+                    orbit[tokens[1]].add(current)
+
+        collisions = []
+        for planet, planet_name in planets.items():
+            for system in orbit.get(planet, ()):
+                if systems.get(system, system) == planet_name:
+                    collisions.append(
+                        f"system {system!r} and planet {planet!r} both display "
+                        f"{planet_name!r}"
+                    )
+        self.assertEqual(
+            sorted(collisions), [],
+            "a star and its own planet must not share a display name",
+        )
+
+    def test_no_star_shares_a_display_name_with_any_planet(self):
+        """Round 187: Round 186's guard only looks *inside* one system, so a
+        star that had drifted onto a planet's label in a DIFFERENT system
+        passed it. `Mirfak` displayed "Lorea" while the Janisi smelting world
+        `Sessiliki Far` (in Kor Tar'bei) also displayed "Lorea": the jump
+        overlay named the star after a world two jumps away.
+
+        The map, the jump overlay and the planet card are three separate
+        surfaces reading one flat namespace, so the check is global across
+        kinds: no system value may equal any planet value.
+        """
+        systems = effective_display_names("system")
+        planets = effective_planet_display_names()
+
+        planet_values = collections.defaultdict(list)
+        for key, value in planets.items():
+            planet_values[value].append(key)
+
+        collisions = sorted(
+            f"system {key!r} displays {value!r}, already used by planet(s) "
+            f"{', '.join(sorted(planet_values[value]))}"
+            for key, value in systems.items()
+            if value in planet_values
+        )
+        self.assertEqual(
+            collisions, [],
+            "a star and a planet anywhere on the map must not share a name",
+        )
+
+    # Worlds the conversion must never rename: the Sol system's own bodies are
+    # the cradle of the setting, and Earth's job board still runs contracts to
+    # them by name ("Transport farmers to Mars", "Transport tourists to Luna").
+    SOL_CORE_WORLDS = {
+        "Earth": "Earth",
+        "Luna": "Luna",
+        "Mars": "Mars",
+        "Jupiter": "Jupiter",
+    }
+
+    def test_sol_core_worlds_keep_their_names_and_their_prose(self):
+        """Round 188: a bulk "name every unnamed planet" pass walked
+        `data/orville/planets.txt` and treated *any* planet whose display
+        equalled its key as unnamed. Earth's own neighbours fell in: Luna
+        became "Lene", Mars "Leta", Jupiter "Lise", and their descriptions
+        were replaced with generated filler -- Mars read as an agricultural
+        world with a cruiser line, Jupiter as a world that "has never been
+        settled". The planet card, the map and the existing
+        `destination "Mars"` / `destination "Luna"` job contracts then named
+        two different places, and nothing in the parser or the structure
+        checker can see it: the keys are stable and every reference resolves.
+
+        The guard pins the player-facing value AND requires each block to
+        still carry prose, so the tier cannot be emptied to satisfy it.
+        """
+        planets = effective_planet_display_names()
+        for key, value in self.SOL_CORE_WORLDS.items():
+            self.assertEqual(
+                planets.get(key), value,
+                f"the Sol system's {key} must display {value!r}",
+            )
+
+        text = (ROOT / "data/orville/planets.txt").read_text(encoding="utf-8")
+        for key, value in self.SOL_CORE_WORLDS.items():
+            block = re.search(
+                r'(?ms)^planet "%s"\n((?:\t[^\n]*\n)*)' % re.escape(key), text
+            )
+            self.assertIsNotNone(block, f"planet {key!r} must stay addressable")
+            body = block.group(1)
+            self.assertIn(
+                f'"display name" "{value}"', body,
+                f"{key}'s display line must read {value!r}",
+            )
+            self.assertRegex(
+                body, r'(?m)^\tdescription `[^`]{80,}`',
+                f"{key} must keep real prose, not a name-only stub",
+            )
+            # The generated filler this round removed must not come back.
+            for filler in (
+                "never been settled",
+                "built around a deep natural harbour",
+                "cruiser line",
+                "old quarters",
+            ):
+                self.assertNotIn(
+                    filler, body,
+                    f"{key} carries generated filler prose ({filler!r})",
+                )
+
+    def test_union_core_systems_do_not_use_invented_catalog_syllables(self):
+        """Round 188: twenty-nine Union core systems carried display names that
+        were neither canon nor derived from their own prose -- `Pelane`,
+        `Heseth`, `Aerar`, `Jasath`, `Zehath`, `Briane`, `Rinora`, `Gorald`,
+        `Joror`, `Hesis`, `Sarek`, `Dorik`, `Briora`, `Dorea`, `Veyora`,
+        `Selolan`, `Goreth`, `Delesh`, `Torande`, `Darnax`, `Wesande`,
+        `Tovuri`, `Veleon`, `Kesira`, `Rhoeth`, `Ireyra`, `Torun`, `Wesun`.
+        Each is a two-syllable invention applied to a star with no
+        relationship to its neighbours, so the map reads as a random name
+        generator rather than a place.
+
+        The guard is deliberately narrow: it names the thirty keys and their
+        replacement values, so a future pass that legitimately renames one of
+        them must update this test in the same change. Keys are untouched --
+        only the player-facing value moved.
+        """
+        expected = {
+            "Acamar": "Nepadew", "Achernar": "Tarkas", "Al Dhanab": "Boseman",
+            "Alderamin": "Caven", "Algol": "Dorado", "Alnair": "Florence",
+            "Alpha Hydri": "Ephraim", "Alpheratz": "Sarius", "Ankaa": "Talun",
+            "Bellatrix": "Maret", "Caph": "Kryll",
+            "Delta Capricorni": "Vandicon", "Diphda": "Ithaca",
+            "Fomalhaut": "Jintann Verge", "Gamma Cassiopeiae": "Kasara",
+            "Hamal": "Lak'vai Gate", "Kugel": "Moclus Reach",
+            "Markab": "Navidia", "Matar": "Olix",
+            "Menkar": "Union Relay Station", "Mirach": "Retepsia Gate",
+            "Moktar": "Sanctuary Gate", "Persian": "Tarazed Gate",
+            "Polaris": "Velos Gate", "Ruchbah": "Xelaya Gate",
+            "Scheat": "Yardarm", "Schedar": "Zehra",
+            "Sheratan": "Anhkana Gate", "Zaurak": "Ekos Gate",
+        }
+        systems = effective_display_names("system")
+        self.assertEqual(len(expected), 29, "the target tier must stay at 29")
+        wrong = {
+            key: systems.get(key) for key, value in expected.items()
+            if systems.get(key) != value
+        }
+        self.assertEqual(
+            wrong, {},
+            "Union core systems must not carry invented catalog syllables",
+        )
+
+
+    def test_moons_do_not_use_generated_catalog_labels(self):
+        """Round 189: twenty-eight moons still carried labels of the form
+        `<System> IV a` / `<System> IV b` -- `Sargun IV a`, `Moclus IV b`,
+        `Janisi IV a`. They are unique and they parse, but they read as
+        catalogue rows rather than places, and the player meets them in the
+        jump overlay and on the planet card.
+
+        Each value is now drawn from that moon's own description (Ringsong
+        for the ground that rings under a boot, Coldkeep for the Otranta
+        dead, Halfsky for the banded bulk that fills half a black sky).
+        The guard names every key and value so a future legitimate rename
+        must update this test in the same change. Keys are untouched.
+        """
+        expected = {
+            "Bender IV a": "Ringsong", "Bender IV b": "Plumelight",
+            "Botwin League IV a": "Slowfall", "Botwin League IV b": "Flourfrost",
+            "Goth IV a": "Hardline", "Goth IV b": "Stillstar",
+            "Kael IV a": "Ringfrost", "Kael IV b": "Sheets",
+            "Meridian Collective IV a": "Hardmark",
+            "Meridian Collective IV b": "Unjudged",
+            "Midgard System IV a": "Clanmark", "Midgard System IV b": "Frostmark",
+            "Orfan Tribes IV a": "Waymark", "Orfan Tribes IV b": "Bearing",
+            "Orville Space IV a": "Capsule", "Orville Space IV b": "Terrible Beauty",
+            "Otranta IV a": "Coldkeep", "Otranta IV b": "Last Breath",
+            "Silurians IV a": "Claimstone", "Silurians IV b": "Ironfrost",
+            "Successor Houses IV a": "Greydeep",
+            "Successor Houses IV b": "Dustcloak",
+            "Tandoga IV a": "Stormwatch", "Tandoga IV b": "Halfsky",
+            "Them IV a": "Termline", "Them IV b": "Longprint",
+            "Tzenketh IV a": "Hollowfrost", "Tzenketh IV b": "Scrapline",
+        }
+        displays = effective_planet_display_names()
+        wrong = {
+            key: displays.get(key) for key, value in expected.items()
+            if displays.get(key) != value
+        }
+        self.assertEqual(
+            wrong, {},
+            "moons must not carry generated `<System> IV a` catalog labels",
+        )
+
+        # The general form must be gone map-wide, not just in the named tier:
+        # no planet may display a `<word> <roman|number> <letter>` row label.
+        pattern = re.compile(r"^.* (?:[IVX]+|[0-9]+) [a-z]$")
+        offenders = sorted(
+            (key, value)
+            for key, value in displays.items()
+            if pattern.match(value or "")
+        )
+        self.assertEqual(
+            offenders, [],
+            "no planet may display a generated catalog row label",
+        )
+
+
+    # Non-canon invented government keys that a re-theme pass replaced with a
+    # canon display name. The key stays (systems, fleets, missions, saves all
+    # reference it); the player-facing string must not.
+    RENAMED_GOVERNMENT_KEYS = (
+        "Crildari", "Korath", "Quarg", "Successor", "Syndicate", "Heliarch",
+        "Lunarium", "Remnant", "Ka'het", "Ka'sei", "Kor Mereti", "Kor Sestor",
+        "Kor Efret", "Pug", "Avgi", "Bunrodea", "Gegno", "Conlatio",
+        "Incipias", "Drak", "Sheragi", "Vyrmeid", "Rulei", "Hicemus",
+        "Marauder", "Predecessor", "New Houses", "Old Houses",
+        "People's Houses", "High Houses",
+    )
+
+    def test_mod_prose_does_not_speak_in_a_renamed_government_key(self):
+        """Round 189: the display name is the player-facing name; the key is an
+        engine ID. A re-theme pass that changes only `display name` leaves the
+        old invented noun in dialog, descriptions and log headings, so the
+        player reads `Crildari` in a transmission while the government card
+        says `Kamalid`.
+
+        Four Crildari prose lines in the diplomatic-mission event and one
+        `log "Factions"` heading were the live cases. This guard covers every
+        mod prose file so the next re-theme cannot leave the same hole.
+        """
+        mod_files = sorted((ROOT / "data/orville").rglob("*.txt")) + sorted(
+            (ROOT / "data/zz-orville").rglob("*.txt")
+        )
+        offenders = []
+        for path in mod_files:
+            if path.name.endswith(".backup"):
+                continue
+            for lineno, raw in enumerate(
+                path.read_text(encoding="utf-8", errors="replace").splitlines(), 1
+            ):
+                text = raw.strip()
+                if not text or text.startswith("#") or "`" not in text:
+                    continue
+                for key in self.RENAMED_GOVERNMENT_KEYS:
+                    if re.search(r"\b%s\b" % re.escape(key), text):
+                        offenders.append(
+                            (path.name, lineno, key, text[:100])
+                        )
+        self.assertEqual(
+            offenders, [],
+            "mod prose must use the canon display name, not the engine key",
+        )
+
+    def test_no_planet_or_system_display_embeds_a_renamed_government_key(self):
+        """Round 189: `New Houses Landing` was the last place a renamed
+        government key survived in a player-facing value -- the government
+        displays `Calivon (Off-Limits)`, so the landing field named for houses
+        that were never built read as a faction that no longer exists. The
+        world is `Staker's Landing` now, named for the claim-stakers its
+        berths actually serve.
+        """
+        mod_files = sorted((ROOT / "data/orville").rglob("*.txt")) + sorted(
+            (ROOT / "data/zz-orville").rglob("*.txt")
+        )
+        offenders = []
+        for path in mod_files:
+            if path.name.endswith(".backup"):
+                continue
+            key = None
+            for lineno, raw in enumerate(
+                path.read_text(encoding="utf-8", errors="replace").splitlines(), 1
+            ):
+                text = raw.strip()
+                if not text or text.startswith("#"):
+                    continue
+                if not raw.startswith("\t"):
+                    m = re.match(r'(planet|system) "([^"]+)"', text)
+                    key = m.group(2) if m else None
+                elif key:
+                    m = re.match(r'"display name" "([^"]*)"', text)
+                    if not m:
+                        continue
+                    for renamed in self.RENAMED_GOVERNMENT_KEYS:
+                        if re.search(r"\b%s\b" % re.escape(renamed), m.group(1)):
+                            offenders.append(
+                                (path.name, lineno, key, m.group(1), renamed)
+                            )
+        self.assertEqual(
+            offenders, [],
+            "no display name may embed a renamed government key",
+        )
+
+
+    def test_no_two_worlds_share_a_description_body(self):
+        """Round 190: seventy-six worlds shared twenty cloned description
+        bodies -- fourteen worlds all read `X is a <kind> world, its economy
+        built on the shipyard that dominates the northern continent and on the
+        farms that supply it`, five all read `its cities built underground to
+        escape the heat of the furnaces above`, and so on. Each was unique
+        enough to parse and to pass every display-name check, so the player
+        met the same paragraph on a dozen worlds and the map read as filler.
+
+        Every body is now grounded in that world's own name, system and
+        government. The guard is structural: no description body may appear
+        twice, and no body may be shorter than 80 characters (the four Sol
+        bodies are exempt because they are canon and already carry prose).
+        """
+        text = (ROOT / "data/orville/planets.txt").read_text(encoding="utf-8")
+        blocks = re.split(r'(?m)^(?=planet ")', text)[1:]
+        self.assertGreater(len(blocks), 700, "orville planet count changed")
+        bodies = []
+        for block in blocks:
+            key = re.match(r'planet "([^"]+)"', block).group(1)
+            m = re.search(r"(?m)^\tdescription `([^`]*)`", block)
+            self.assertIsNotNone(m, "planet %s has no description" % key)
+            if key not in CANON_PLANETS:
+                bodies.append((key, m.group(1)))
+        counts = collections.Counter(body for _, body in bodies)
+        duplicates = sorted(
+            (body, count) for body, count in counts.items() if count > 1
+        )
+        self.assertEqual(
+            duplicates, [],
+            "no two worlds may share a description body",
+        )
+
+        # The subtler form: a template body with the world's own name swapped
+        # into the first clause. Fourteen worlds read `<name> is a <kind>
+        # world, its economy built on the shipyard that dominates the northern
+        # continent and on the farms that supply it` -- distinct strings, one
+        # paragraph. Compare with the leading name and the leading predicate
+        # stripped, so a re-cloned template cannot pass on a technicality.
+        def skeleton(body: str) -> str:
+            text = re.sub(r"^[^ ]+(?: [^ ]+)? is (?:a|an) ", "", body)
+            return re.sub(r"\s+", " ", text).strip().lower()
+
+        skel = collections.Counter(skeleton(body) for _, body in bodies)
+        cloned = sorted(
+            (body, count) for body, count in skel.items() if count > 1
+        )
+        self.assertEqual(
+            cloned, [],
+            "no two worlds may share a template description body",
+        )
+
+        thin = sorted(
+            (key, len(body)) for key, body in bodies if len(body) < 80
+        )
+        self.assertEqual(
+            thin, [],
+            "every world needs a description of at least 80 characters",
+        )
+
+    def test_every_government_owning_a_world_has_a_full_hail_tier(self):
+        """Round 191: fifteen government keys owned 68 systems and planets
+        between them and declared no `friendly hail` / `hostile hail` pair at
+        all. `Government::GetHail()` (Government.cpp:727) returns
+        `phrase ? phrase->Get() : ""`, so hailing a ship of those factions
+        rendered an empty panel -- no greeting, no warning, nothing. The
+        parser cannot see it: an absent optional attribute is valid data, and
+        every one of those worlds parsed clean at 0E/0W.
+
+        The guard requires all four states (friendly, friendly disabled,
+        hostile, hostile disabled) for every key that owns at least one
+        system or planet, and it exempts only the bodies that own no port a
+        captain can hail: uninhabited space, the derelict asteroid, and the
+        wormhole marker. Bribe hails stay optional -- a post-scarcity Union
+        government has nothing to accept, and `GetShipBribeRejectionHail()`
+        already supplies a default.
+        """
+        required = (
+            "friendly hail", "friendly disabled hail",
+            "hostile hail", "hostile disabled hail",
+        )
+        declared = collections.defaultdict(set)
+        for path in sorted((ROOT / "data").rglob("*.txt")):
+            if path.name.endswith(".backup"):
+                continue
+            active = None
+            for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+                text = raw.strip()
+                if not text or text.startswith("#"):
+                    continue
+                level = indent(raw)
+                try:
+                    tokens = shlex.split(text, comments=True)
+                except ValueError:
+                    continue
+                if not tokens:
+                    continue
+                if level == 0:
+                    active = tokens[1] if tokens[0] == "government" and len(tokens) > 1 else None
+                elif level == 1 and active and tokens[0] in required and len(tokens) > 1:
+                    declared[active].add(tokens[0])
+
+        exempt = {"Uninhabited", "Magic Asteroid", "Wormhole Alpha"}
+        owners = government_owners()
+        offenders = [
+            f"{key} ({owners[key]} worlds) missing {', '.join(sorted(set(required) - declared[key]))}"
+            for key in sorted(owners)
+            if key not in exempt and owners[key] and set(required) - declared[key]
+        ]
+        self.assertEqual(
+            offenders, [],
+            "every government that owns a world needs all four hail states, "
+            "or hailing its ships renders a blank panel",
+        )
+
+        # The tiers this round added must actually be present, not merely
+        # absent of gaps -- a future sweep that deletes them has to fail here.
+        for key, stem in (
+            ("Bunrodea", "bunrodea"), ("Bunrodea (Guard)", "bunrodea guard"),
+            ("Gegno", "gegno"), ("Gegno Scin", "gegno scin"),
+            ("Gegno Vi", "gegno vi"), ("Predecessor", "predecessor"),
+            ("Builder", "builder"), ("Drak", "drak"), ("Vyrmeid", "vyrmeid"),
+            ("Incipias", "incipias"), ("Conlatio", "conlatio"),
+            ("Rulei", "rulei"), ("Sheragi", "sheragi"),
+        ):
+            with self.subTest(government=key):
+                self.assertEqual(
+                    declared.get(key), set(required),
+                    f"{key} must keep its four hail phrases ({stem})",
+                )
+
+
+    def test_world_governments_hail_in_orville_voice_and_are_understandable(self):
+        """Round 192: two defects the parser cannot see.
+
+        (1) 22 government keys owning ~190 worlds between them pointed their
+        four hail states at STOCK Endless Sky phrases -- Coalition's
+        "longcow ranch" lines, the human Syndicate set, the Successor house
+        set, Avgi, Pug, untranslated Korath. The phrases resolve, so nothing
+        is "referred to, but not fully defined" and the parser stays clean.
+
+        (2) 28 world-owning keys declared a non-empty `language` that the
+        player is never taught (no `set "language: X"` exists in the tree),
+        so Ship::CanSendHail() (Ship.cpp:2045) returned false and HailPanel
+        rendered "(An alien voice says something in a language you do not
+        recognize.)" -- the Orville tiers written in Round 191 were
+        unreachable for Bunrodea, Gegno and Builder.
+
+        The guard requires every world-owning key to (a) resolve all four
+        hail states to a phrase defined under data/orville/, and (b) have an
+        empty effective language. Bribe hails stay optional.
+        """
+        hails, languages = effective_government_hails()
+        sources = phrase_source_files()
+        owners = government_owners()
+        exempt = {"Uninhabited", "Magic Asteroid", "Wormhole Alpha"}
+
+        stock_voiced = []
+        for key in sorted(owners):
+            if key in exempt or not owners[key]:
+                continue
+            for state in HAIL_STATES:
+                phrase = hails[key].get(state)
+                if not phrase:
+                    continue
+                where = sources.get(phrase, set())
+                if where and not any(p.is_relative_to(ROOT / "data/orville") for p in where):
+                    stock_voiced.append(f"{key} {state}={phrase}")
+
+        self.assertEqual(
+            stock_voiced, [],
+            "every world-owning government must hail with a phrase defined "
+            "under data/orville/, not a stock Endless Sky phrase",
+        )
+
+        unlearnable = [
+            f"{key} ({owners[key]} worlds) language={languages[key]!r}"
+            for key in sorted(owners)
+            if key not in exempt and owners[key] and languages.get(key)
+        ]
+        self.assertEqual(
+            unlearnable, [],
+            "a world-owning government with a non-empty `language` can never "
+            "be hailed: the player is taught no language anywhere in the tree",
+        )
+
+        # The three tiers written this round must stay, not merely be absent
+        # of stock phrases -- a later sweep that deletes one fails here.
+        for phrase in (
+            "friendly xelaya", "hostile xelaya",
+            "friendly disabled xelaya", "hostile disabled xelaya",
+            "friendly raider clans", "hostile raider clans",
+            "friendly disabled raider clans", "hostile disabled raider clans",
+            "friendly janisi", "hostile janisi",
+            "friendly disabled janisi", "hostile disabled janisi",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(
+                    phrase, sources,
+                    f"{phrase} must stay defined under data/orville/",
+                )
+                self.assertTrue(
+                    any(p.is_relative_to(ROOT / "data/orville") for p in sources[phrase]),
+                    f"{phrase} must be defined in data/orville/, not stock data",
+                )
+
+        # And the keys that were rewired must point at them.
+        for key, phrase in (("Coalition", "friendly xelaya"),
+                            ("Syndicate", "friendly raider clans"),
+                            ("Korath", "friendly janisi")):
+            with self.subTest(government=key):
+                self.assertEqual(hails[key].get("friendly hail"), phrase)
+
+
+    def test_paying_governments_have_orville_bribe_tiers(self):
+        """Round 193: the last literal stock line in the mod.
+
+        Eight world-owning keys carry a NON-ZERO `bribe` fraction, so
+        HailPanel::KeyDown (HailPanel.cpp:362-398) takes the acceptance
+        branch and Government::GetShipBribeAcceptanceHail()
+        (Government.cpp:745) supplies the stock default
+        "It's a pleasure doing business with you." unless the key declares
+        its own phrase -- a credit line in a post-scarcity setting, and the
+        only bribe text still literally Endless Sky.
+
+        The guard requires every world-owning key with `bribe > 0` to
+        declare both a ship acceptance and a ship rejection phrase, and
+        every bribe phrase any world-owning key resolves to be defined
+        under data/orville/. `bribe 0` keys are exempt: they can never
+        reach the acceptance branch, and a post-scarcity Union government
+        has nothing to accept.
+        """
+        hails, _ = effective_government_hails()
+        bribes = effective_bribe_fractions()
+        sources = phrase_source_files()
+        owners = government_owners()
+        exempt = {"Uninhabited", "Magic Asteroid", "Wormhole Alpha"}
+
+        missing = []
+        for key in sorted(owners):
+            if key in exempt or not owners[key] or bribes.get(key, 0.) <= 0.:
+                continue
+            for state in ("ship bribe acceptance hail", "ship bribe rejection hail"):
+                if state not in hails[key]:
+                    missing.append(f"{key} ({owners[key]} worlds) missing {state}")
+        self.assertEqual(
+            missing, [],
+            "a government that charges a bribe needs its own acceptance and "
+            "rejection lines, or the engine serves the stock default",
+        )
+
+        stock = []
+        for key in sorted(owners):
+            if key in exempt or not owners[key]:
+                continue
+            for state, phrase in hails[key].items():
+                where = sources.get(phrase, set())
+                if where and not any(p.is_relative_to(ROOT / "data/orville") for p in where):
+                    stock.append(f"{key} {state}={phrase}")
+        self.assertEqual(
+            stock, [],
+            "bribe hails must be Orville lines, not stock Endless Sky text",
+        )
+
+        # The tiers written this round must stay -- a later sweep that
+        # deletes one fails here rather than silently restoring the default.
+        for phrase in ("raider clans ship bribe acceptance",
+                       "raider clans ship bribe rejection",
+                       "raider planet bribe acceptance",
+                       "bruidian planet bribe rejection",
+                       "dakeeli ship bribe acceptance",
+                       "dakeeli planet bribe rejection",
+                       "calivon ship bribe acceptance",
+                       "calivon planet bribe acceptance"):
+            with self.subTest(phrase=phrase):
+                self.assertTrue(
+                    any(p.is_relative_to(ROOT / "data/orville") for p in sources.get(phrase, set())),
+                    f"{phrase} must stay defined under data/orville/",
+                )
+
+        for key, phrase in (("Syndicate", "raider clans ship bribe acceptance"),
+                            ("Avgi", "dakeeli ship bribe acceptance"),
+                            ("People's Houses", "calivon ship bribe acceptance")):
+            with self.subTest(government=key):
+                self.assertEqual(hails[key].get("ship bribe acceptance hail"), phrase)
+
+
+    def test_fleet_keys_hail_in_orville_voice(self):
+        """Round 194: the same defect one tier down.
+
+        Round 192/193 covered keys that own WORLDS. Six keys own fleets but no
+        world and still resolved their hail states to stock Endless Sky
+        phrases (Deep Security -> "friendly deep", the Hai merchant and
+        Unfettered keys -> "friendly hai" / "friendly unfettered" /
+        "friendly civilian"). They are hailable in space, so the player hears
+        stock text. The guard requires every key that owns a fleet to resolve
+        its four hail states to a phrase defined under data/orville/.
+        """
+        hails, _ = effective_government_hails()
+        sources = phrase_source_files()
+        fleet_keys = fleet_owning_governments()
+        exempt = {"Uninhabited", "Magic Asteroid", "Wormhole Alpha"}
+
+        stock = []
+        for key in sorted(fleet_keys):
+            if key in exempt:
+                continue
+            for state in HAIL_STATES:
+                phrase = hails[key].get(state)
+                if not phrase:
+                    continue
+                where = sources.get(phrase, set())
+                if where and not any(p.is_relative_to(ROOT / "data/orville") for p in where):
+                    stock.append(f"{key} {state}={phrase}")
+        self.assertEqual(
+            stock, [],
+            "a key that puts ships in space must hail with an Orville phrase, "
+            "not a stock Endless Sky one",
+        )
+
+        for key, phrase in (("Deep Security", "friendly union navy"),
+                            ("Hai Merchant", "friendly bruidian navy")):
+            with self.subTest(government=key):
+                self.assertEqual(hails[key].get("friendly hail"), phrase)
+
+
+    def test_rethemed_keys_hail_in_orville_voice(self):
+        """Round 195: the same defect one tier further out.
+
+        Rounds 192-194 covered keys that own WORLDS and keys that own FLEETS.
+        Extending the audit to every key whose DISPLAY NAME was re-themed to an
+        Orville name found 19 more the player can still hear speaking stock End
+        Sky, or that cannot hail at all:
+
+          (a) all four hail states point at a STOCK phrase (Deep, Drak
+              (Hostile), Drak (Incipias), Heliarch Test Dummy,
+              Hai (Wormhole Access), Hai (Unfettered Challenger),
+              Lunarium (Hidden));
+          (b) the key declares NO hail states, so Government::GetHail()
+              (Government.cpp:727) returns "" and the panel renders blank
+              (Korath Nanobots, Ember Waste);
+          (c) the key charges a non-zero `bribe` but declares no acceptance
+              line, so GetShipBribeAcceptanceHail() serves the stock default
+              (Bounty Hunter, Hai Merchant x3, Marauder, Militia, ...);
+          (d) the key carries a `language` the player is never taught, so
+              Ship::CanSendHail() (Ship.cpp:2045) blocks the hail entirely
+              (Ka'het, Ka'het (Infighting), Ember Waste, Lunarium (Hidden)).
+
+        The guard requires every re-themed key to resolve all four hail states
+        to a phrase defined under data/orville/, to declare both ship bribe
+        lines when it charges a bribe, and to have an empty effective
+        language. Keys whose display name is still a stock Endless Sky word
+        (Aberrant, Derelict, Pirate, ...) are out of scope -- they were never
+        re-themed and their stock voice is correct for what they are.
+        """
+        hails, languages = effective_government_hails()
+        sources = phrase_source_files()
+        displays = effective_display_names("government")
+        bribes = effective_bribe_fractions()
+
+        def orville(phrase):
+            where = sources.get(phrase, set())
+            return bool(where) and any(
+                p.is_relative_to(ROOT / "data/orville") for p in where)
+
+        offenders = []
+        for key in sorted(displays):
+            display = displays[key]
+            if display == key or display in STOCK_DISPLAY_NAMES:
+                continue
+            states = hails.get(key, {})
+            for state in HAIL_STATES:
+                phrase = states.get(state)
+                if phrase is None:
+                    offenders.append(f"{key} ({display}) missing {state}")
+                elif not orville(phrase):
+                    offenders.append(f"{key} ({display}) {state}={phrase}")
+            if bribes.get(key, 0.) > 0.:
+                for state in ("ship bribe acceptance hail",
+                              "ship bribe rejection hail"):
+                    phrase = states.get(state)
+                    if phrase is None:
+                        offenders.append(
+                            f"{key} ({display}) missing {state} "
+                            f"(bribe={bribes[key]})")
+                    elif not orville(phrase):
+                        offenders.append(
+                            f"{key} ({display}) {state}={phrase} "
+                            f"(bribe={bribes[key]})")
+            if languages.get(key):
+                offenders.append(
+                    f"{key} ({display}) language={languages[key]!r}")
+
+        self.assertEqual(
+            offenders, [],
+            "a key that shows an Orville name in the HUD must hail with an "
+            "Orville phrase, charge no bribe it cannot answer, and speak a "
+            "language the player can actually be taught",
+        )
+
+        # The tiers written this round must stay -- a later sweep that
+        # deletes one fails here rather than silently restoring stock text.
+        for key, state, phrase in (
+            ("Deep", "friendly hail", "friendly union navy"),
+            ("Drak (Hostile)", "hostile hail", "hostile bruidian navy"),
+            ("Korath Nanobots", "friendly hail", "friendly janisi"),
+            ("Ember Waste", "friendly hail", "friendly moclan navy"),
+            ("Lunarium (Hidden)", "friendly hail", "friendly incipias"),
+            ("Bounty Hunter", "ship bribe acceptance hail",
+             "contractor ship bribe acceptance"),
+            ("Militia", "ship bribe acceptance hail",
+             "moclan ship bribe acceptance"),
+            ("Hai (Wormhole Access)", "ship bribe acceptance hail",
+             "bruidian ship bribe acceptance"),
+        ):
+            with self.subTest(government=key, state=state):
+                self.assertEqual(hails[key].get(state), phrase)
+
+        # And the languages that blocked the hail must stay cleared.
+        for key in ("Ka'het", "Ka'het (Infighting)", "Ember Waste",
+                    "Lunarium (Hidden)"):
+            with self.subTest(language=key):
+                self.assertFalse(
+                    languages.get(key),
+                    f"{key} must not declare a language the player is never "
+                    f"taught, or its hail is replaced by the alien-voice line",
+                )
+
+
+    def test_hail_phrases_speak_at_least_three_times(self):
+        """Round 196: a one-line hail tier reads as a placeholder.
+
+        `Phrase::Get()` (Phrase.cpp) picks one of the block's `word` lines at
+        random, so a tier with a single line says the same thing every time --
+        and the disabled tiers are the ones a player hears most, because they
+        follow every fight. 31 Orville tiers shipped with one or two lines.
+        The guard requires every phrase defined under data/orville/ to carry at
+        least three `word` lines, so a future trim that leaves a tier with one
+        line fails here rather than shipping a placeholder.
+        """
+        text = (ROOT / "data/orville/hails.txt").read_text(encoding="utf-8")
+        thin = []
+        for match in re.finditer(r'(?ms)^phrase "([^"]+)"\n(.*?)(?=^phrase "|\Z)', text):
+            name = match.group(1)
+            count = len(re.findall(r'"([^"]*)"', match.group(2)))
+            if count < 3:
+                thin.append(f"{name} ({count} lines)")
+        self.assertEqual(
+            thin, [],
+            "every Orville hail phrase needs at least three `word` lines, or "
+            "the tier repeats itself and reads as a placeholder",
+        )
+
+        # The tiers rewritten this round must keep their new lines.
+        for phrase in ("hostile disabled gegno scin", "hostile disabled rulei",
+                       "hostile disabled janisi", "raider clans planet bribe acceptance",
+                       "calivon planet bribe acceptance"):
+            with self.subTest(phrase=phrase):
+                match = re.search(
+                    r'(?ms)^phrase "%s"\n(.*?)(?=^phrase "|\Z)' % re.escape(phrase),
+                    text)
+                self.assertIsNotNone(match, f"{phrase} must stay defined")
+                assert match is not None
+                self.assertGreaterEqual(
+                    len(re.findall(r'"([^"]*)"', match.group(1))), 3,
+                    f"{phrase} must keep at least three lines",
+                )
 
 
 if __name__ == "__main__":

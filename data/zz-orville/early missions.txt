@@ -281,7 +281,7 @@ mission "Union: Diplomatic Pouch"
 			choice
 				`	"What is the question?"`
 					goto question
-				`	"I'll carry it."`
+				`	"The pouch comes along, and I'll answer the question."`
 					accept
 			label question
 			`"Whether the Union is still a place a person can leave," she says. "Answer honestly. That is the whole mission."`

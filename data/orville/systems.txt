@@ -653,7 +653,7 @@ planet "Orville World"
 	attributes "wanderer"
 	landscape land/city5
 	description `Orville World is a Retepsian world with a rich and mixed culture thanks to its climate. Humans are welcome here alongside the Retepsian, and the spaceport is a meeting ground for traders from both sides of the border.`
-	spaceport `The spaceport is built into the edge of a sprawling port city, its towers climbing toward a sky the colour of an old rose.`
+	spaceport `Port towers climb the edge of a sprawling city toward a sky the colour of an old rose.`
 	shipyard "Basic Ships"
 	outfitter "Retepsian Foundry"
 	bribe 0
@@ -728,7 +728,7 @@ planet Retepsia
 	attributes "wanderer"
 	landscape land/city5
 	description `Retepsia is the homeworld of the Retepsians, a Planetary Union member species and home world of forensic archaeologist Darulio.`
-	spaceport `The spaceport is quiet and cool, its halls lit by light that filters through the reef above.`
+	spaceport `The reef above shades the port and lights it at once.`
 	shipyard "Basic Ships"
 	outfitter "Retepsian Foundry"
 	outfitter "Planetary Union Fabricator"
@@ -787,7 +787,7 @@ planet Kamalid
 	attributes "crildari"
 	landscape land/city5
 	description `Kamalid is the homeworld of the Kamalid, a Planetary Union member species known for its textiles.`
-	spaceport `The spaceport is a working facility, busy and unglamorous, and the officials here are interested in your cargo manifest and nothing else.`
+	spaceport `The port is a working facility, all business, and the officials want your manifest and no conversation.`
 	shipyard "Basic Ships"
 	outfitter "Planetary Union Fabricator"
 	outfitter "Union Advanced"
@@ -845,8 +845,8 @@ system "Alibar"
 planet Alibar
 	attributes "hicemus"
 	landscape land/city5
-	description `Alibar is an Earthlike world whose elected government once held Planetary Union membership before seceding in 2400.`
-	spaceport `The spaceport is crowded with ships of every description, and the landing pads are lit all night.`
+	description `Alibar is an Earthlike world that held Planetary Union membership until its elected government seceded in 2400.`
+	spaceport `The port is packed with hulls of every class and the pads burn all night.`
 	shipyard "Basic Ships"
 	outfitter "Planetary Union Fabricator"
 	outfitter "Union Advanced"
@@ -909,7 +909,7 @@ planet Sanctuary
 	attributes "union"
 	landscape land/fields7
 	description `Sanctuary is the refuge colony for Moclan females founded after the Moclus expulsion, a Union-protected world where residents choose their own lives.`
-	spaceport `The spaceport is crowded with ships of every description, and the landing pads are lit all night.`
+	spaceport `Every pad is taken and the lights stay on until morning.`
 	shipyard "Basic Ships"
 	outfitter "Planetary Union Fabricator"
 	outfitter "Union Advanced"
@@ -970,7 +970,7 @@ planet Dakeel
 	attributes "avgi"
 	landscape land/fields1
 	description `Dakeel is the homeworld of the Dakeeli, a Planetary Union member species.`
-	spaceport `The spaceport is a working facility, busy and unglamorous, and the officials here are interested in your cargo manifest and nothing else.`
+	spaceport `A working port with no gloss on it; the officials read your manifest and wave you through.`
 	shipyard "Basic Ships"
 	outfitter "Planetary Union Fabricator"
 	bribe 0

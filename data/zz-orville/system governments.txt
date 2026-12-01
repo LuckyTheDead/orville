@@ -6,121 +6,121 @@
 # raider governments; the systems themselves are Union.
 
 system "Acamar"
-	"display name" "Pelane"
+	"display name" "Nepadew"
 	government "Republic"
 
 system "Achernar"
-	"display name" "Heseth"
+	"display name" "Tarkas"
 	government "Republic"
 
 system "Al Dhanab"
-	"display name" "Aerar"
+	"display name" "Boseman"
 	government "Republic"
 
 system "Alderamin"
-	"display name" "Zehath"
+	"display name" "Caven"
 	government "Republic"
 
 system "Algol"
-	"display name" "Jasath"
+	"display name" "Dorado"
 	government "Republic"
 
 system "Alnair"
-	"display name" "Briane"
+	"display name" "Florence"
 	government "Republic"
 
 system "Alpha Hydri"
-	"display name" "Rinora"
+	"display name" "Ephraim"
 	government "Republic"
 
 system "Alpheratz"
-	"display name" "Gorald"
+	"display name" "Sarius"
 	government "Republic"
 
 system "Ankaa"
-	"display name" "Joror"
+	"display name" "Talun"
 	government "Republic"
 
 system "Bellatrix"
-	"display name" "Hesis"
+	"display name" "Maret"
 	government "Republic"
 
 system "Caph"
-	"display name" "Sarek"
+	"display name" "Kryll"
 	government "Republic"
 
 system "Delta Capricorni"
-	"display name" "Dorik"
+	"display name" "Vandicon"
 	government "Republic"
 
 system "Diphda"
-	"display name" "Briora"
+	"display name" "Ithaca"
 	government "Republic"
 
 system "Fomalhaut"
-	"display name" "Dorea"
+	"display name" "Jintann Verge"
 	government "Republic"
 
 system "Gamma Cassiopeiae"
-	"display name" "Veyora"
+	"display name" "Kasara"
 	government "Republic"
 
 system "Hamal"
-	"display name" "Selolan"
+	"display name" "Lak'vai Gate"
 	government "Republic"
 
 system "Kugel"
-	"display name" "Goreth"
+	"display name" "Moclus Reach"
 	government "Republic"
 
 system "Markab"
-	"display name" "Delesh"
+	"display name" "Navidia"
 	government "Republic"
 
 system "Matar"
-	"display name" "Torande"
+	"display name" "Olix"
 	government "Republic"
 
 system "Menkar"
-	"display name" "Kaelal"
+	"display name" "Union Relay Station"
 	government "Republic"
 
 system "Mirach"
-	"display name" "Darnax"
+	"display name" "Retepsia Gate"
 	government "Republic"
 
 system "Mirfak"
-	"display name" "Lorea"
+	"display name" "Krul Reach"
 	government "Republic"
 
 system "Moktar"
-	"display name" "Wesande"
+	"display name" "Sanctuary Gate"
 	government "Republic"
 
 system "Persian"
-	"display name" "Tovuri"
+	"display name" "Tarazed Gate"
 	government "Republic"
 
 system "Polaris"
-	"display name" "Veleon"
+	"display name" "Velos Gate"
 	government "Republic"
 
 system "Ruchbah"
-	"display name" "Kesira"
+	"display name" "Xelaya Gate"
 	government "Republic"
 
 system "Scheat"
-	"display name" "Rhoeth"
+	"display name" "Yardarm"
 	government "Republic"
 
 system "Schedar"
-	"display name" "Ireyra"
+	"display name" "Zehra"
 	government "Republic"
 
 system "Sheratan"
-	"display name" "Torun"
+	"display name" "Anhkana Gate"
 	government "Republic"
 
 system "Zaurak"
-	"display name" "Wesun"
+	"display name" "Ekos Gate"
 	government "Republic"

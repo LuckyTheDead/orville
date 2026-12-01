@@ -1,0 +1,441 @@
+# Player-visible names for Orville worlds and systems that carried only an
+# engine key.
+#
+# Round 185 audit: 87 planets and 59 systems defined under data/orville/ and
+# data/zz-orville/ had no "display name" line, so the map, the planet card and
+# the jump overlay showed the raw key -- "Earth", "Xelaya", "Lak'vai", "Union
+# Point", "Epsilon Reach IV b", "Kael", "Gothar", "Midgard Prime". The keys are
+# engine IDs that systems, missions, fleets and pilot saves reference; not one
+# of them is renamed here. Only the player-facing value is added.
+#
+# Every name below is derived from that world's own description or spaceport
+# text, so the label and the paragraph agree. This file sorts after every other
+# data directory (zz-), which is what makes the override land last.
+#
+# Sol keeps its stock key and takes an Orville display name: Earth is the Union
+# capital here, so the star it orbits is shown as the cradle system rather than
+# the stock name. Luna, Mars and Jupiter already carry Orville display names in
+# data/orville/planets.txt and are untouched.
+
+
+# ---- Sol: the cradle system ------------------------------------------------
+
+system "Sol"
+	"display name" "Sol Standard"
+
+
+# ---- Earth: Planetary Union Central ---------------------------------------
+
+planet "Earth"
+	"display name" "Earth"
+
+
+# ---- Epsilon frontier: Ekos -----------------------------------------------
+
+system "Ekos"
+	"display name" "Ekos Frontier"
+
+planet "Ekos Prime"
+	"display name" "Ekos"
+
+
+# ---- Otranta: the Moclan industrial homeworld -----------------------------
+
+system "Otranta"
+	"display name" "Moclus Prime"
+
+planet "Otranta II"
+	"display name" "Moclus Forge"
+
+
+# ---- Kaylon: the collective's home system ---------------------------------
+
+system "Kaylon"
+	"display name" "Kaylon Prime"
+
+
+# ---- Calivon: the zoo system ----------------------------------------------
+
+system "Calivon"
+	"display name" "Calivon Prime"
+
+planet "Calivon Prime"
+	"display name" "Calivon Alpha"
+
+
+# ---- Velos: the frontier landing field ------------------------------------
+
+system "Velos"
+	"display name" "Velos Verge"
+
+planet "Velos Station"
+	"display name" "Velos Landing"
+
+
+# ---- Midgard: the garden colony at the heart of the Union -----------------
+
+system "Midgard System"
+	"display name" "Midgard"
+
+planet "Midgard Prime"
+	"display name" "Midgard Prime"
+
+
+# ---- Deep Region: the Jintann 8/9 commissioning colony ---------------------
+
+system "Deep Region"
+	"display name" "Jintann Reach"
+
+planet "Deep Region Prime"
+	"display name" "Jintann Deep"
+
+
+# ---- Deep Space: the resort colony ---------------------------------------
+
+system "Deep Space"
+	"display name" "Mainsail Verge"
+
+planet "Mainsail Prime"
+	"display name" "Mainsail"
+
+
+# ---- Frontier Zone: the last port with a shipyard -------------------------
+
+system "Frontier Zone"
+	"display name" "Frontier Verge"
+
+planet "Frontier Outpost"
+	"display name" "Frontier Gate"
+
+
+# ---- Orville Space: the Retepsian meeting ground --------------------------
+
+system "Orville Space"
+	"display name" "Orville Haven"
+
+planet "Orville World"
+	"display name" "Orville"
+
+
+# ---- Retepsia: the Retepsian homeworld ------------------------------------
+
+system "Retepsia"
+	"display name" "Retepsia Prime"
+
+planet "Retepsia II"
+	"display name" "Retepsia Rise"
+
+
+# ---- Kamalid: the Kamalid guild world -------------------------------------
+
+system "Kamalid"
+	"display name" "Kamalid Prime"
+
+planet "Kamalid II"
+	"display name" "Kamalid Terrace"
+
+
+# ---- Alibar: the seceded member world -------------------------------------
+
+system "Alibar"
+	"display name" "Alibar Prime"
+
+planet "Alibar II"
+	"display name" "Alibar Rise"
+
+
+# ---- Sanctuary: the female colony under Union protection ------------------
+
+system "Sanctuary"
+	"display name" "Sanctuary Reach"
+
+planet "Sanctuary II"
+	"display name" "Sanctuary Refuge"
+
+
+# ---- Dakeel: the Dakeeli homeworld ---------------------------------------
+
+system "Dakeel"
+	"display name" "Dakeel Prime"
+
+planet "Dakeel II"
+	"display name" "Dakeel Verge"
+
+
+# ---- Race homeworld systems ------------------------------------------------
+
+system "Calivon Reach"
+	"display name" "Calivon Fringe Approach"
+
+system "Xelaya"
+	"display name" "Xelaya Prime"
+
+planet "Xelaya"
+	"display name" "Xelaya"
+
+planet "Kael"
+	"display name" "Dorahl"
+
+planet "Gothar"
+	"display name" "Nyx"
+
+planet "Them Hold"
+	"display name" "Eldor"
+
+planet "Bender"
+	"display name" "Sargun"
+
+planet "Tzenketh Prime"
+	"display name" "Janisi Prime"
+
+planet "Botwin"
+	"display name" "Hemblicite"
+
+planet "Meridian"
+	"display name" "Thetan Prime"
+
+planet "Tandoga Prime"
+	"display name" "Regulus"
+
+planet "Successor Seat"
+	"display name" "Calivon Seat World"
+
+
+# ---- Anhkana: the Krill border march --------------------------------------
+
+system "Anhkana"
+	"display name" "Anhkana March"
+
+planet "Anhkana Prime"
+	"display name" "Anhkana"
+
+planet "Anhkana III"
+	"display name" "Anhkana Dunes"
+
+planet "Anhkana IV"
+	"display name" "Anhkana Broad"
+
+planet "Anhkana IV a"
+	"display name" "Anhkana Inner"
+
+planet "Anhkana IV b"
+	"display name" "Anhkana Outer"
+
+planet "Anhkana V"
+	"display name" "Anhkana Far"
+
+
+# ---- Expansion: Kastra Reach ----------------------------------------------
+
+system "Kastra Reach"
+	"display name" "Kastra Border"
+
+planet "Kastra Reach"
+	"display name" "Kastra Reach"
+
+planet "Kastra Reach II"
+	"display name" "Kastra Cinder"
+
+planet "Kastra Reach III"
+	"display name" "Kastra Dunes"
+
+planet "Kastra Reach IV"
+	"display name" "Kastra Broad"
+
+planet "Kastra Reach IV a"
+	"display name" "Kastra Inner"
+
+planet "Kastra Reach IV b"
+	"display name" "Kastra Outer"
+
+planet "Kastra Reach V"
+	"display name" "Kastra Far"
+
+
+# ---- Expansion: Epsilon Reach ---------------------------------------------
+
+system "Epsilon Reach"
+	"display name" "Epsilon Watch"
+
+planet "Epsilon Reach"
+	"display name" "Epsilon Reach"
+
+planet "Epsilon Reach II"
+	"display name" "Epsilon Cinder"
+
+planet "Epsilon Reach III"
+	"display name" "Epsilon Waste"
+
+planet "Epsilon Reach IV"
+	"display name" "Epsilon Broad"
+
+planet "Epsilon Reach IV a"
+	"display name" "Epsilon Inner"
+
+planet "Epsilon Reach IV b"
+	"display name" "Epsilon Outer"
+
+planet "Epsilon Reach V"
+	"display name" "Epsilon Far"
+
+
+# ---- Expansion: Jintann Prime ---------------------------------------------
+
+system "Jintann Prime"
+	"display name" "Jintann Basin"
+
+planet "Jintann Prime"
+	"display name" "Jintann Prime"
+
+planet "Jintann Prime II"
+	"display name" "Jintann Cinder"
+
+planet "Jintann Prime III"
+	"display name" "Jintann Waste"
+
+planet "Jintann Prime IV"
+	"display name" "Jintann Broad"
+
+planet "Jintann Prime IV a"
+	"display name" "Jintann Inner"
+
+planet "Jintann Prime IV b"
+	"display name" "Jintann Outer"
+
+planet "Jintann Prime V"
+	"display name" "Jintann Far"
+
+
+# ---- Expansion: Jintann Gate ----------------------------------------------
+
+system "Jintann Gate"
+	"display name" "Jintann Forest"
+
+planet "Jintann Gate"
+	"display name" "Jintann Gate"
+
+planet "Jintann Gate II"
+	"display name" "Jintann Gate Cinder"
+
+planet "Jintann Gate III"
+	"display name" "Jintann Gate Waste"
+
+planet "Jintann Gate IV"
+	"display name" "Jintann Gate Broad"
+
+planet "Jintann Gate IV a"
+	"display name" "Jintann Gate Inner"
+
+planet "Jintann Gate IV b"
+	"display name" "Jintann Gate Outer"
+
+planet "Jintann Gate V"
+	"display name" "Jintann Gate Far"
+
+
+# ---- Expansion: Gendel 3 --------------------------------------------------
+
+system "Gendel 3"
+	"display name" "Gendel Prime"
+
+planet "Gendel 3"
+	"display name" "Gendel"
+
+planet "Gendel 3 II"
+	"display name" "Gendel Cinder"
+
+planet "Gendel 3 III"
+	"display name" "Gendel Waste"
+
+planet "Gendel 3 IV"
+	"display name" "Gendel Broad"
+
+planet "Gendel 3 IV a"
+	"display name" "Gendel Shrine"
+
+planet "Gendel 3 IV b"
+	"display name" "Gendel Witness"
+
+planet "Gendel 3 V"
+	"display name" "Gendel Far"
+
+
+# ---- Expansion: Union Point -----------------------------------------------
+
+system "Union Point"
+	"display name" "Union Academy"
+
+planet "Union Point"
+	"display name" "Union Point"
+
+planet "Union Point II"
+	"display name" "Cadet Rock"
+
+planet "Union Point III"
+	"display name" "Cadet Sands"
+
+planet "Union Point IV"
+	"display name" "Cadet Broad"
+
+planet "Union Point IV a"
+	"display name" "Cadet Inner"
+
+planet "Union Point IV b"
+	"display name" "Cadet Far"
+
+planet "Union Point V"
+	"display name" "Cadet Verge"
+
+
+# ---- Expansion: Tarazed Reach ---------------------------------------------
+
+system "Tarazed Reach"
+	"display name" "Tarazed Crossroads"
+
+planet "Tarazed Reach"
+	"display name" "Tarazed Reach"
+
+planet "Tarazed Reach II"
+	"display name" "Tarazed Cinder"
+
+planet "Tarazed Reach III"
+	"display name" "Tarazed Waste"
+
+planet "Tarazed Reach IV"
+	"display name" "Tarazed Broad"
+
+planet "Tarazed Reach IV a"
+	"display name" "Tarazed Inner"
+
+planet "Tarazed Reach IV b"
+	"display name" "Tarazed Outer"
+
+planet "Tarazed Reach V"
+	"display name" "Tarazed Far"
+
+
+# ---- Expansion: Lak'vai ---------------------------------------------------
+
+system "Lak'vai"
+	"display name" "Lak'vai Mission"
+
+planet "Lak'vai"
+	"display name" "Lak'vai"
+
+planet "Lak'vai II"
+	"display name" "Lak'vai Cinder"
+
+planet "Lak'vai III"
+	"display name" "Lak'vai Waste"
+
+planet "Lak'vai IV"
+	"display name" "Lak'vai Broad"
+
+planet "Lak'vai IV a"
+	"display name" "Lak'vai Chapel"
+
+planet "Lak'vai IV b"
+	"display name" "Lak'vai Cairn"
+
+planet "Lak'vai V"
+	"display name" "Lak'vai Vault"

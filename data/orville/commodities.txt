@@ -340,3 +340,66 @@ trade
 		"probe launcher"
 		"sensor drone"
 
+	# ---- EPISODE CARGO -----------------------------------------------------
+	# One-off cargoes carried by the campaign's episode chapters. Each is a
+	# special commodity (no price range) with its own synonym list, because
+	# Mission::Instantiate expands `cargo` through
+	# `commodity->items[Random::Int(items.size())]` -- a priced or bare
+	# commodity with no children indexes an empty vector and crashes
+	# PlayerInfo::Land. Before this block the nine names below were undefined,
+	# so the missions degraded to a raw special-cargo label.
+
+	commodity "Union Temporal Survey"
+		"temporal survey"
+		"chronometer readings"
+		"displacement log"
+		"future-file seal"
+
+	commodity "Union Damage Report"
+		"damage report"
+		"storm assessment"
+		"hull-loss ledger"
+		"repair priority list"
+
+	commodity "Union Dimensional Survey"
+		"dimensional survey"
+		"flat-world recording"
+		"plane geometry set"
+		"observation cylinder"
+
+	commodity "Union Counseling Log"
+		"civilian consultation record"
+		"counseling log"
+		"crew statement"
+		"simulation transcript"
+
+	commodity "Union Comparative Record"
+		"comparative record"
+		"parallel-timeline file"
+		"divergence index"
+		"survey annex"
+
+	commodity "Union Observation Kit"
+		"observation kit"
+		"child governance file"
+		"ballot sample case"
+		"quiet-world survey"
+
+	commodity "Union Counseling Kit"
+		"marriage dissolution file"
+		"counseling kit"
+		"gomaskah record"
+		"family statement"
+
+	commodity "Union Defence File"
+		"court file"
+		"defence record"
+		"tribunal transcript"
+		"relationship charge sheet"
+
+	commodity "Ceasefire Terms"
+		"sealed terms"
+		"armistice draft"
+		"corridor map"
+		"staff answer"
+
