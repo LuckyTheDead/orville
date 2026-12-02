@@ -83,9 +83,9 @@ HailPanel::HailPanel(PlayerInfo &player, const shared_ptr<Ship> &ship, function<
 	}
 	else if(ship->IsDisabled())
 	{
-		const Ship *flagship = player.Flagship();
-		if(flagship->NeedsFuel(false) || flagship->IsDisabled() || flagship->NeedsEnergy())
-			SetMessage("Sorry, we can't help you, because our ship is disabled.");
+		// A disabled friendly ship cannot rescue anyone; speak through the
+		// government's disabled hail phrase (or its regular hail) instead of a
+		// hardcoded line, so every faction keeps its own voice.
 	}
 	else
 	{

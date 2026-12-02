@@ -157,10 +157,10 @@ def main():
             key = re.search(r'(?m)^mission "([^"]+)"', block)
             problems.append("%s: routing leg still carries artificial Mission Supplies cargo"
                             % (key.group(1) if key else "?"))
-    if len(race_blocks) != 106:
-        problems.append("expected 106 race-arc missions, found %d" % len(race_blocks))
+    if len(race_blocks) != 100:
+        problems.append("expected 100 race-arc missions, found %d" % len(race_blocks))
     if race_legs < 30:
-        problems.append("only %d of 106 race-arc missions have an escort or routing leg" % race_legs)
+        problems.append("only %d of 100 race-arc missions have an escort or routing leg" % race_legs)
     if len(set(race_kinds)) < 3:
         problems.append("race arcs have only %d objective class(es)" % len(set(race_kinds)))
     run = 1

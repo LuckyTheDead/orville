@@ -134,7 +134,7 @@ person "Topa"
 	phrase
 		word
 			"I am female. I choose. I am my papa's child."
-			"I do not share with females. My papa says females are weak."
+			"I choose who I am. No one else gets to choose for me."
 	ship "Boxwing"
 
 person "Heveena"

@@ -742,7 +742,7 @@ string Government::GetHail(bool isDisabled) const
 
 string Government::GetShipBribeAcceptanceHail() const
 {
-	return shipBribeAcceptanceHail ? shipBribeAcceptanceHail->Get() : "It's a pleasure doing business with you.";
+	return shipBribeAcceptanceHail ? shipBribeAcceptanceHail->Get() : "Understood. We will not attack.";
 }
 
 
@@ -756,7 +756,7 @@ string Government::GetShipBribeRejectionHail() const
 
 string Government::GetPlanetBribeAcceptanceHail() const
 {
-	return planetBribeAcceptanceHail ? planetBribeAcceptanceHail->Get() : "It's a pleasure doing business with you.";
+	return planetBribeAcceptanceHail ? planetBribeAcceptanceHail->Get() : "Understood. We will not attack.";
 }
 
 

@@ -36,10 +36,10 @@ ship "Auxiliary"
 	plural "Olympus-class Survey Vessels"
 
 ship "Bactrian"
-	"display name" "Yakar-class Battle Cruiser"
+	"display name" "Krill Yakar-class Battle Cruiser"
 	engine 4 53
 	engine -4 55
-	plural "Yakar-class Battle Cruisers"
+	plural "Krill Yakar-class Battle Cruisers"
 
 ship "Barb"
 	"display name" "Kakov-class Scout"

@@ -41,5 +41,7 @@ persons only).
 Voice lines: each person's hail `phrase` in `persons-orville.txt` is a
 canon-anchored one-liner (see that file). Do not add `portrait`,
 `"display name"`, or `description` to a person block — the parser drops
-them with a warning and the warning count must stay at the 187 sound-only
-baseline.
+them with a warning. The parser gate is `0 errors / 0 warnings`
+(`endless-sky --parse-assets`, isolated config); any new warning is a
+regression. (Historical "187 sound-only" baselines in older audit notes
+predate the current clean run.)

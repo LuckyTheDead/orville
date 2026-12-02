@@ -3494,3 +3494,28 @@ outfit "Astral Mouth"
 outfit "Nano Strike"
 	"display name" "Planetary Union Survey Nano Strike"
 	plural "Planetary Union Survey Nano Strikes"
+
+# Kaylon ships are numbered/designated by the collective, not named for Union
+# rivers; fleets referencing `names "kaylon"` draw from this list.
+phrase "kaylon"
+	word
+		"Kaylon Sphere "
+		"Kaylon Unit "
+		"Kaylon Construct "
+	word
+		"Primary "
+		"Secondary "
+		"Tertiary "
+	word
+		"K-"
+	word
+		"0"
+		"1"
+		"2"
+		"3"
+		"4"
+		"5"
+		"6"
+		"7"
+		"8"
+		"9"

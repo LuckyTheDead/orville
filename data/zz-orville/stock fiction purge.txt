@@ -779,6 +779,11 @@ disable mission
 	"Wanted Passengers [2]"
 	"Wanted Passengers [3]"
 	"Waste recycling on <planet>"
+	# Deprecated-tree leftovers that are not stock-purge listed above but still
+	# load; none belong in a standalone Orville game.
+	"HR Removed"
+	"Navy Cruiser License Compatibility"
+	"Navy Carrier License Compatibility"
 	"Wealthy Hai [1]"
 	"Wealthy Hai [2]"
 	"Wealthy tourist group back [0]"

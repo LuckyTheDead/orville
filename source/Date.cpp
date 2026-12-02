@@ -40,6 +40,11 @@ namespace {
 Date::Date(int day, int month, int year)
 	: date(day + (month << 5) + (year << 9))
 {
+	// Clamp malformed months (e.g. from data files) so downstream
+	// day-of-year tables are never indexed out of range.
+	int clamped = month < 1 ? 1 : (month > 12 ? 12 : month);
+	if(clamped != month)
+		date = day + (clamped << 5) + (year << 9);
 }
 
 

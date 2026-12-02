@@ -6,7 +6,7 @@ Questline matching show air order, not invented parallel arcs.
 |---|---|---|
 | 0 | S1E1 Old Wounds | Old Wounds |
 | 1 | S1E1 coda | The Emissary (Isaac's provisional commission) |
-| 2 | S1E2 Command Performance | Calivon: Human Zoo II |
+| 2 | S1E2 Command Performance | Command Performance |
 | 3 | S1E3 About a Girl | About a Girl: The Egg |
 | 4 | S1E3 About a Girl | About a Girl: The Council |
 | 5 | S1E4 If the Stars Should Appear | If the Stars Should Appear: Dorahl |
@@ -25,7 +25,7 @@ Questline matching show air order, not invented parallel arcs.
 | 18 | S2E4 Nothing Left on Earth Excepting Fishes | The Perfect Record |
 | 19 | S2E5 All the World Is Birthday Cake | The Children's World |
 | 20 | S2E6 A Happy Refrain | The Uncoupling |
-| 21 | S2E7 Deflectors | The Moclan Court |
+| 21 | S2E7 Deflectors | The Deflector |
 | 22 | S2E8 Identity | Identity Pt I: The Tribunal |
 | 23 | S2E9 Identity, Part II | Identity Pt II: The Takeover |
 | 24 | S2E10 Blood of Patriots (prelude) | The Krill Offensive |
@@ -56,8 +56,10 @@ Questline matching show air order, not invented parallel arcs.
 | 49 | S3E10 close | New Horizons: Sympathy |
 
 **Kaylon depth arcs (not re-tellings):**
-- `kaylon campaign.txt` (kaylon arc:) gated at **orville ch12** (post-Burke): Vandicon/Yan, pain simulators, Primary doctrine, mobilization consequences. Header states post-war depth, not second invasion.
-- `kaylon arc.txt` (kaylon arc 2:) gated at **orville ch20** (post-war): census study, Vandicon, Primary/Secondary/Tertiary hierarchy, post-war study. No second invasion/coalition tell; Xelayan siege/armistice-line text removed or corrected to Xelaya 2422 defence.
+- `kaylon campaign.txt` (kaylon arc:) gated on **orville arc** Kaylon-war flags (ch15-19, during and immediately after the war): material-recovery and salvage encounters, not a second invasion. Header says the file does not retell first contact, invasion, coalition or provisional membership; the war fleets stand down on 1 January 2423.
+- `kaylon arc.txt` (kaylon arc 2:) gated at **orville arc: ch30** + event `kaylon arc 2 begins` (post-war): census study, Vandicon, Primary/Secondary/Tertiary hierarchy, post-war study. No second invasion/coalition tell; Xelayan siege/armistice-line text removed or corrected to Xelaya 2422 defence.
 
-**What was fixed this round:** order inversions (Home/Ja'loja/Deflectors moved before Identity; Quantum Weapon moved before Xelaya/Domino; Electric Sheep split duplicated name), parallel gating added (triplicate removed), observer/commission resolution corrected (Isaac never recommissioned). Parser: 0E/187W.
-**What remains documented:** Race arcs (102 missions) are non-canon contact stories, not Orville episodes; systems/planets filler remains stock-tile geography. The playable questline spine (orville ch0-34) now matches show order.
+**What was fixed this round:** order inversions (Home/Ja'loja/Deflectors moved before Identity; Quantum Weapon moved before Xelaya/Domino; Electric Sheep split duplicated name), parallel gating added (triplicate removed), observer/commission resolution corrected (Isaac never recommissioned). Parser: 0E/0W.
+
+**2026-12-02 canon pass:** Identity Pt I/II now follow the observer reveal, the Builders' slavery/pain-simulator history, and the takeover; the 13-button salute is Directive 98, the Primary knows it, and two Spheres destroy the Roosevelt. Isaac is ordered to kill Ty, kills Primary/Secondary/Tertiary instead, gives Ty the shuttle codes, and EMP-pulses every Kaylon aboard including himself; Yaphit reboots him, and Kelly/Gordon bring Krill reinforcements that break the invasion at Earth. `Electric Sheep` now matches canon: self-deactivation, MURDERER graffiti, and restoration by Charly Burke and Dr. Finn's team from a backup. Non-canon remote-deactivation, EM-weakness broadcast, Spheres-retreat, and upper-quantum-ring-loss beats were removed. Kaylon war fleets stand down on 1 January 2423.
+**What remains documented:** Race arcs (100 missions) are non-canon contact stories, not Orville episodes; systems/planets filler remains stock-tile geography. The playable questline spine (orville ch0-49) now matches show order.

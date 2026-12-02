@@ -13,25 +13,27 @@
 # The Orville: Kaylon recovery encounters.
 #
 # The first contact, invasion, coalition and provisional-membership story is
-# told by the main campaign (orville campaign.txt, steps 43-47 / ch15-ch20).
-# Its post-war consequences are told by the depth arc (kaylon arc.txt,
-# "kaylon arc 2: *"). This file deliberately does NOT retell either: it holds
-# only the material-recovery encounters that neither other file covers.
+# told by the main campaign (orville campaign.txt, Kaylon war steps 22-23 &
+# 43-47; `orville arc` steps 42-47 on the Kaylon spine). Its post-war
+# consequences are told by the depth arc (kaylon arc.txt, "kaylon arc 2: *").
+# This file deliberately does NOT retell either: it holds only the
+# material-recovery encounters that neither other file covers.
 #
 # The five missions below are non-blocking landing jobs gated on the live
-# `orville arc: chN` spine chapters, so they unlock one at a time during and
+# `orville arc` story-beat flags (ch15-19 set at main-campaign Kaylon-war /
+# Xelaya / provisional chapters), so they unlock one at a time during and
 # immediately after the war. Each requires destroying a Kaylon recovery or
 # denial force before the salvage can be secured -- the collective does not
 # sell and does not gift; what a captain can do is take it off the wreck.
 #
 # The 16-chapter duplicate war campaign and its undated "Kaylon signal
-# detected" start event were removed in Round 150 (promote, do not duplicate);
-# the archived text is kept at /home/lucky/.hermes/cache/scratch/
-# kaylon_campaign_prefix_150.txt. The dated 2421 "Kaylon advance" world-state
-# event below is retained unchanged.
+# detected" start event were removed in Round 150 (promote, do not duplicate).
+# The dated "Kaylon advance" world-state event below adds the invasion
+# fleets; it is a world-state tick, not a re-telling. (Canon Battle of Earth
+# 1 2421.)
 
 event "Kaylon advance"
-	date 1 15 2421
+	date 1 1 2421
 	system "Kaylon"
 		government "Kaylon"
 		fleet "Kaylon Invasion Force" 1200
@@ -39,6 +41,18 @@ event "Kaylon advance"
 		fleet "Kaylon Vessel" 900
 	system "Velos"
 		fleet "Kaylon Vessel" 700
+
+# The invasion fleets stand down when the provisional membership begins. The
+# salvage missions are gated on the war chapters, so this is a world-state
+# cleanup rather than a second telling of the peace.
+event "Kaylon advance ends"
+	date 1 1 2423
+	system "Kaylon"
+		remove fleet "Kaylon Invasion Force"
+	system "Ekos"
+		remove fleet "Kaylon Vessel"
+	system "Velos"
+		remove fleet "Kaylon Vessel"
 
 # ---------------------------------------------------------------------------
 # Kaylon recovery side quests.
@@ -81,7 +95,7 @@ mission "Kaylon: Wreck on the Border"
 				`	"Take me there."`
 					accept
 			label catch
-			`The broker does not look up from the salvage manifest. "The collective logged the loss and then sent a detail out to the same coordinates. They are not salvaging it, Captain. They are making sure nobody does. Two ships, maybe three. You will have to go through them."`
+			`The broker keeps his eyes on the manifest. "The collective logged the loss and sent a denial detail to the same coordinates. They are not salvaging it, Captain. They are making sure nobody else does. Two ships, maybe three. If you want what is left, you will have to go through them."`
 				accept
 	on complete
 		outfit "Ka'het Machinery"
@@ -89,12 +103,12 @@ mission "Kaylon: Wreck on the Border"
 		"kaylon allocation" += 10
 		"reputation: Republic" += 8
 		log "Beat a Kaylon denial detail to a drifting hull and stripped its machinery. Recovered, not given -- and not bought."
-	npc
+	npc kill
 		government "Kaylon"
 		personality nemesis staying
 		system destination
 		fleet
-			names "union small"
+			names "kaylon"
 			variant
 				"Splinter" 2
 
@@ -130,12 +144,12 @@ mission "Kaylon: Decommissioned Hardware"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		log "Ran a Kaylon decommissioning team off a wreck and took a cloak-checking unit and a weapon the collective itself classed as waste."
-	npc
+	npc kill
 		government "Kaylon"
 		personality nemesis staying
 		system destination
 		fleet
-			names "union capital"
+			names "kaylon"
 			variant
 				"Skein"
 				"Splinter" 2
@@ -172,12 +186,12 @@ mission "Kaylon: Salvage Charter"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		log "Cut a Kaylon fuel siphon out of a hauler falling through a gravity well, under a posted Kaylon guard."
-	npc
+	npc kill
 		government "Kaylon"
 		personality nemesis staying
 		system destination
 		fleet
-			names "union capital"
+			names "kaylon"
 			variant
 				"Skein" 2
 				"Surveillance Drone" 2
@@ -213,12 +227,12 @@ mission "Kaylon: Derelict Hull"
 		"kaylon allocation" += 20
 		"reputation: Republic" += 12
 		log "Towed a Splinter out from under a Kaylon recovery team. The collective left it once; it should not have come back for it."
-	npc
+	npc kill
 		government "Kaylon"
 		personality nemesis staying
 		system destination
 		fleet
-			names "union capital"
+			names "kaylon"
 			variant
 				"Berserker"
 				"Splinter" 2
@@ -259,12 +273,12 @@ mission "Kaylon: The Breakup Yard"
 		"kaylon allocation" += 35
 		"reputation: Republic" += 15
 		log "Broke a Kaylon wing off a breakup field and recovered a Skein and a Fury. Hardest recovery of the war, and the only one that needed a fleet."
-	npc
+	npc kill
 		government "Kaylon"
 		personality nemesis staying
 		system destination
 		fleet
-			names "union capital"
+			names "kaylon"
 			variant
 				"Behemoth"
 				"Skein"

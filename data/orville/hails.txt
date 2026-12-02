@@ -916,6 +916,22 @@ phrase "hostile crildari navy"
 
 # ---- ADDITIONAL MISSING PHRASES (referenced by governments.txt) ------------
 
+# Player-side escorts speak as colleagues, not as Union patrols.
+phrase "friendly escort disabled"
+	word
+		"We are disabled. Cover us while we reset."
+		"Ship is down. Escort protocol: hold formation and guard the gap."
+		"Taking fire. We cannot help you until our systems are back."
+		"We are out of the fight for a moment. Watch our six."
+		"Holding position. Clear the area so we can reboot."
+
+phrase "hostile escort disabled"
+	word
+		"This ship is disabled. Your move."
+		"Systems down. Finish it or let it go; your call."
+		"We are out of commission. Do not board unless you mean to."
+		"Disabled. The fight is yours now."
+
 phrase "friendly union disabled"
 	word
 		"This is a Planetary Union vessel. We see you are disabled."

@@ -17,6 +17,7 @@ ship "Kestrel"
 	plural "Planetary Union Kestrels"
 ship "Korath Chaser"
 	"display name" "Janisi Chaser"
+	description `A small carrier-launched fighter in Janisi service. Fighters carry no quantum drive; they cannot operate unless a ship in the fleet provides a fighter bay.`
 	engine -4 23
 	engine 3 25
 	plural "Janisi Chasers"
@@ -73,6 +74,8 @@ ship "Marauder Firebird"
 	plural "Union Firebirds"
 ship "Marauder Fury"
 	"display name" "Union Fury"
+	plural "Union Furies"
+	description `A reworked strike interceptor, rebuilt and rebadged for Union service. Beneath the extra plating is a sound survey-grade hull fitted out for demanding work.`
 	engine -12 90 0.6
 	engine 11 86 0.6
 	engine -9 79 0.45

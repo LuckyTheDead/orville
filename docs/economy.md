@@ -68,15 +68,16 @@ government "Republic"
   military gated on `orville arc: ch2` + reputation, Hyperdrive/Fusion Reactor).
 - **Kaylon**: central-allocation. No consumer market, no sales; requisition
   catalog gated on Kaylon arc progress.
-- **Krill Imperium**: state-controlled, prices ×1.25.
-- **Moclan Hegemony**: state-controlled, prices ×1.15.
-- **Motilali** (`Wanderer`): state-controlled, prices ×1.1.
-- **Xelayan Union** (`Coalition`): post-scarcity (free necessities/repairs/fuel, market still open for non-necessities).
-- **Calivon** (`Calivon`, `Successor`), **Meridian** (`Gegno`), **Orfan** (`Avgi`), **Botwin** (`Bunrodea`), **Tandoga** (`Incipias`), **Kael** (`Pug`), **Goth** (`Sheragi`), **Silurians** (`Rulei`): market (explicit, defaults documented).
-- **Them** (`Drak`): state-controlled, prices ×1.5.
-- **Bender** (`Vyrmeid`): state-controlled, prices ×1.2.
-- **Tzenketh** (`Korath`): state-controlled, prices ×1.3.
-- **Pirates** (`Pirate`): barter.
+- **Krill Theocracy** (`Krill`): state-controlled, prices ×1.25.
+- **Moclus** (`Moclan`): state-controlled, prices ×1.15.
+- **Retepsian** (`Wanderer`): state-controlled, prices ×1.1.
+- **Xelaya** (`Coalition`): post-scarcity (free necessities/repairs/fuel, market still open for non-necessities).
+- **Calivon** (`Calivon`, `Successor`), **Retepsian Science** (`Gegno`), **Dakeeli** (`Avgi`), **Bruidian** (`Bunrodea`), **Olix** (`Incipias`, `Pug`), **Dakeeli** (`Rulei`), **Chak'tal** (`Sheragi`), **Kaylon (Dissident)** (`Remnant`), **Moclus**, **Alibar**, **Kamalid**, **Navarian**: market (explicit, defaults documented).
+  (Retained stock keys are renamed to canon Orville factions; see `docs/orville-canon-bible.md`. Stock `Motilali/Meridian/Orfan/Botwin/Tandoga/Kael/Goth/Silurians/Bender` names were removed.)
+- **Bruidian** (`Drak`): state-controlled, prices ×1.5.
+- **Bruidian** (`Vyrmeid`): state-controlled, prices ×1.2.
+- **Janisi** (`Korath`): state-controlled, prices ×1.3.
+- **Raiders** (`Pirate`): barter.
 
 ## Transaction coverage
 

@@ -1,0 +1,340 @@
+# Orville conversion — evaluation and improvement log
+
+Date: 2026-12-01; updated 2026-12-02. Scope: does this Endless Sky project
+embody the television show **The Orville**, and what should change to make it
+do so better?
+
+## Method
+
+* Rebuilt from source (`make -C build -j`) — clean.
+* Parser gate: `endless-sky -r <root> -c <isolated> --parse-assets` →
+  **0 errors / 0 warnings**, exit 0. (Historical "187 sound-only" baselines in
+  older audit notes predate this clean run; see `docs/orville-philosophy.md`.)
+* Unit tests: `build/tests/endless-sky-tests` → **all passed**
+  (78936 assertions, 151 cases).
+* Conversion checks: `tests/orville_data_regression.py` (**55 passed**),
+  `tests/campaign_structure_check.py`, `tests/crew_check.py`,
+  `tests/investigation_check.py` → all pass.
+* Read `docs/orville-*.md`, `docs/economy*.md`, `docs/EXPERIMENT_LOG.md`,
+  `data/orville/`, `data/zz-orville/`, stock `data/`, and `source/`.
+* Cross-checked canon The Orville (timeline 2419–2423, S1/S2/S3) against the
+  repo's own canon bible and external sources.
+
+## What this project already is (strengths)
+
+The conversion is far more than renames; it has a coherent design and a
+verified evidence trail.
+
+* **Canon identity.** Planetary Union (not "Republic" in prose; engine key
+  `Republic` kept for save compatibility, display `Planetary Union`), Earth /
+  Union Central on Midgard, Union Council democracy, 300+ member governments,
+  ~3000-ship fleet, no prisons (rehab since 2215), no loans/mortgages,
+  Gendel 3 non-interference, timeline **2419–2423**. See
+  `docs/orville-canon-bible.md`, `data/orville/governments.txt`, `starts.txt`.
+* **Faithful factions.** Kaylon (Primary/Secondary/Tertiary exterminationists;
+  Builders pain-simulator genocide; Vandicon/Yan; provisional membership 2422;
+  `Ka'het`/`Kor *`/`Remnant` keys remapped to `Kaylon*` displays); Krill
+  (theocracy, god Avis, Anhkana, Davoro'kos, Lak'vai → `kaylon`/`krill` arcs;
+  `Krill Theocracy`; no "Krill Imperium"); Moclus/Moclan (all-male, eggs,
+  kodashik/gomaskah/ja'loja/latchkum, sex-change mandate, Topa, Kaybrak,
+  Sanctuary, expulsion 2422; `Moclus`, no "Moclan Hegemony"); Xelaya (high
+  gravity, Union member; no separate joint command); Calivon (zoo, off-limits,
+  teleportation, Kaylon-equals; no collector houses); canon Union members
+  (Xelayan, Moclan, Gelatin, Alibar, Retepsian, Kamalid, Olix, Dakeeli,
+  Bruidian, Navarian…); Chak'tal; survey contacts re-framed; stock
+  Star-Trek/Hai/Korath/Pug/Quarg/Remnant/Wanderer crossovers renamed; stock
+  fiction purge (`zz-orville/stock fiction purge.txt`); stock news purged;
+  187→0 warning baseline.
+* **Canon campaign.** `data/orville/orville campaign.txt` `orville ch0–ch49`
+  re-tells S1E1→S3E10 in order with inter-character dialog and persistent
+  flags; Kaylon spine (Isaac observer reveal/shutdown, Kaylon takeover, Burke
+  heroic core overload, Draconis 427, Battle of Xelaya + quantum interlink
+  weapon, Kaylon provisional membership, Isaac's Yaphit/Burke restorations +
+  marriage to Claire Finn); Moclan/Topa + Sanctuary + expulsion; Krill S1E6 + Blood of
+  Patriots + Lak'vai + Teleya + Krill-Moclan; `kaylon campaign.txt` +
+  `kaylon arc.txt` post-war depth; `docs/orville-questline-canon.md`.
+* **Found family.** `persons-orville.txt` + crew system
+  (`source/Crew.*`, `CrewPanel`, `tests/crew_check.py`): named crew (Ed/Kelly,
+  Bortus/Klyden, Alara/Talla, Gordon, Claire/Isaac, Topa, Heveena…), bonds,
+  morale, fatigue, incidents, rehabilitation not prison, no profit from
+  suffering, no bribes for freedom; `docs/orville-philosophy.md`.
+* **Show ethos as mechanics.** Mercy/second chances; democracy (Council
+  votes); science > war (every war mission has combat AND a non-combat
+  resolution per `orville-philosophy` rule 3); post-scarcity economy
+  (`source/Economy.*`, `RequisitionPanel`, `docs/economy*.md`); commissions/
+  stipends/allocations/requisitions, not cash; `orville-ranks`, quartermaster;
+  exchange-resource economies (`zz-orville/zzz exchange economies.txt`,
+  `Economy::Exchange`); faction dynamics (`source/GalaxyPolitics.*`,
+  `source/OrvilleDynamics.*`, `docs/orville-galaxy-stage-a.md`); Union hails in
+  Orville voice (`data/orville/hails.txt`, `hails bribes.txt`); canon
+  artwork/labels preserved.
+* **Honest engineering.** A huge `docs/EXPERIMENT_LOG.md` round history,
+  explicit verification, known-gap notes, key-stability (display-name-only
+  renaming for save compatibility), and an extensive test suite.
+
+## What I verified is NOT broken
+
+* Build clean; parser 0E/0W; all unit + conversion + regression checks pass.
+* No disabled stock mission/event/person leaks (purge lists are complete and
+  re-checked); stock news purged; effective display names are Orville-facing;
+  stock lore keywords remain only in hidden engine keys.
+* `orville campaign` parallel-gating and ordering largely match
+  `docs/orville-questline-canon.md`; crew/campaign/investigation structure is
+  consistent and test-guarded.
+
+## Improvements applied in this pass (2026-12-01, backlog/quality)
+
+### 2026-12-01 de-templating/canon batch
+- **Race arcs**: continued voice de-templating in `data/orville/race arcs.txt` (openers/explains across Union/Moclan/Krill/Calivon/Retepsian/Xelayan/Thetan/Navidian/Hemblicite/Regorian/Dorahlian/Nyxian/Eldorian/Frizzian/Sargun/Janisi). All 100 missions remain; keys/`has`/`set`/cargo/payment/structure preserved.
+- **Kaylon arc**: removed remaining generic `A Union ...` openers in touched lines; mission keys/conditions/cargo/payment/structure preserved.
+- **Campaign canon**: Identity Pt I/II corrected to canon. Pt I: Isaac shut down before the trip and was repaired on Kaylon 1; he was the Kaylon observer; the tribunal reveals the Builders' slavery and pain simulators, then the Kaylon seize the Orville. Pt II: the 13-button salute is Directive 98, the covert seizure code the Primary already knows, and two Spheres destroy the Roosevelt; Claire shields Marcus and Ty; Isaac is ordered to kill Ty, kills Primary/Secondary/Tertiary instead, gives Ty the shuttle bay codes, says "Tell your mother I am sorry", and EMP-pulses every Kaylon aboard including himself; Yaphit reboots him; Kelly and Gordon bring Krill reinforcements that break the invasion at Earth. Non-canon beats were removed: remote deactivation on Kaylon 1, the EM-weakness broadcast and Spheres retreat, upper quantum-ring loss, and the pre-takeover Yaphit reactivation. `Electric Sheep` now matches canon (self-deactivation, MURDERER graffiti, Charly Burke and Dr. Finn's team restore him from a backup). Pt II `ch22` collision fixed to `ch8`. Kaylon provisional-membership year wording reconciled (2422 admission, 2423 crusade ebb). Keys/step order preserved.
+- **Docs**: reconciled `docs/orville-evaluation.md` Identity/S2E8-S2E9 status and this pass summary.
+
+### 2026-12-02 de-templating/canon batch
+- **Kaylon arc**: all 30 missions now use varied 2-4 choice conversations instead of the accept/explain/decline template. Scene detail was added for the Vandicon ledger, Isaac's civilian registry, the grammar/first-person study, asylum, joint patrol, doctrine survey, garrison return, salvage certification, relay shutdown, outage record, joint watch, casualty roll, tribunal summons, Primary doctrine, census, Isaac's testimony, provisional terms, covenant obligations, biological study, and the final grant. Keys/conditions/cargo/payment/structure preserved.
+- **Race arcs**: 49 missions across Union, Moclan, Krill, Calivon, Retepsian, Xelayan, Thetan, Navidian, and Hemblicite rewritten with scene-specific openers and varied 2-4 choice counts. Continuity mismatches corrected: Xelayan Ring (interpreter line), Xelayan Shipyard (cadet line), Xelayan Homeworld (answer-direction line), Hemblicite Guard/Keepers/Forgeholds/Contract (component template), Regorian Pact (artifact line), and the Navidian Wounded description typo. All 100 missions remain.
+- **Canon/hygiene**: removed leftover `successor_houses arc begins`; added `Kaylon advance ends` (1 January 2423); Calivon zoo encounter now `npc evade`; fixed Isaac "reinstated" wording and clarified Yaphit vs Charly Burke restorations.
+
+## Earlier 2026-12-01 pass (kept for history)
+
+### Data / campaign / writing
+
+1. **Campaign choice consequences wired.** Previously-unread decline flags now have in-story callbacks: `orville: orrin handed over` (Kelly objection in Blood of Patriots/Lak'vai coda), `orville: locar declined` reused as Midnight Blue/Sanctuary-decline echo in quantum-weapon briefing, `orville: domino aftermath declined` (Halsey rebuke at Kaylon ratification), `orville: wedding declined` (Gordon callback in finale).
+2. **Midnight Blue canon rewrite (S3E8).** `Orville New Horizons 27` rewritten from incorrect Locar-court framing to canon Midnight Blue: Topa/Heveena/Sanctuary, Halsey armistice-risk warning, Kelly/Bortus rescue, Klyden apology. Mission key/step/order/choice-flag compatibility preserved.
+3. **Deflectors canon cleanup (S2E7).** Added Locar/Talla attraction, Klyden discovery, fake death/frame, Talla discovery, and Locar choosing Moclus sentence over exile; removed court-trial fanon framing.
+4. **Blood of Patriots / Lak'vai continuity.** Leyna is Envall (not Orrin's daughter); Orrin used her blood weapon and died in shuttle; removed duplicate Davoro'kos/Leyna retelling in step26; pacing tightened.
+5. **Dorahl/Hamelac/Jahavus canon.** Hamelac is male authoritarian First Guardian; Jahavus Dorahl is captain/message source; removed incorrect "preach outside" phrasing.
+6. **Player-voice cleanup.** Replaced hardcoded player-facing `Captain Mercer`/`Ed` address lines with `Captain <last>` / `<first>` / neutral phrasing where appropriate.
+7. **Topa/Primal Urges voice.** Corrected speaker/voice so Klyden expresses "females are weak" prejudice and Bortus corrects it.
+8. **Kaylon arc de-templating (targeted).** Rewrote templated explain/opening beats in `data/orville/kaylon arc.txt` for clearer voice; preserved keys/chains/cargo/payment/structure.
+9. **Race arcs quality pass (targeted).** Replaced pseudo-speaker `The X:` conversation labels, generic "waits on the other end/requires this carried" explains, and several "You will carry this..." boilerplate lines in `data/orville/race arcs.txt`; fixed parser-indentation regressions introduced during edits. Keys/chains/cargo/payment/structure preserved.
+10. **Docs refreshed.** `docs/orville-canon-bible.md` Deflectors/Midnight Blue notes updated; `docs/orville-questline-canon.md` Deflectors name corrected.
+
+### Verification (this pass)
+
+* `make -C build -j$(nproc)` clean.
+* Parser gate: `endless-sky -r . -c /tmp/opencode/es-config2 --parse-assets` → **0 errors / 0 warnings**.
+* `build/tests/endless-sky-tests` → **78936 assertions, 151 cases, all passed**.
+* `python3 tests/campaign_structure_check.py` pass.
+* `python3 tests/crew_check.py` pass.
+* `python3 tests/investigation_check.py` pass.
+* `python3 tests/orville_data_regression.py` → **55/55 OK**.
+
+## Improvements applied in prior passes (incl. second canon + writing pass)
+
+### Engine (C++; rebuilt + re-tested)
+
+1. **Disabled-ship hail no longer hardcoded.** `source/HailPanel.cpp` stops
+   forcing the stock line *"Sorry, we can't help you, because our ship is
+   disabled."*; a disabled friendly ship now uses its government's
+   `friendly disabled hail` (or `friendly hail`) phrase. Closes Round-196's
+   known engine gap. New `friendly escort disabled` / `hostile escort disabled`
+   phrases + `Escort` repointing separate player-side escorts from Union
+   patrols (previously `friendly union disabled`/`hostile union disabled` were
+   shared with `Republic`).
+2. **Bribe acceptance no longer a stock credit line.** `source/Government.cpp`
+   default `GetShipBribeAcceptanceHail()` / `GetPlanetBribeAcceptanceHail()`
+   fallback changed from *"It's a pleasure doing business with you."* to a
+   canon-neutral, non-post-scarcity-contradicting *"Understood. We will not
+   attack."*; governments with custom acceptance phrases still win. Closes
+   Round-195's known gap for un-wired keys.
+3. **Robust date parsing.** `source/Date.cpp` clamps out-of-range months so a
+   malformed `date` (e.g. month 15) can never index day tables out of bounds.
+
+### Data / canon
+
+4. **`outfit "Armageddon Core"` display-name bug.** It is a stock **Power**
+   reactor; it was mislabeled *"Kaylon Interlink Targeter (Primary)"* (the
+   Isaac/Burke quantum weapon, which has no actual outfit). Renamed
+   *"Union Reactor Core (High-Output)"*. No duplicate display name introduced.
+5. **Krill hull naming consistency.** `ship "Bactrian"` →
+   *"Krill Yakar-class Battle Cruiser"* (+plural), matching every other Krill
+   `Yakar-class` hull; previously the `Krill ` prefix was missing.
+6. **`Syndicate (Hostile)` renamed.** This stock government (`data/human/free
+   worlds 2 middle.txt`) was not covered by the `Syndicate`→`Raider Clans`
+   rename and would display **"Syndicate"**. Added a conversion block
+   (`display name "Raider Clans"`, raider hails, `remove language`).
+7. **Stock `_deprecated` leaks closed.** `data/zz-orville/stock fiction
+   purge.txt` now also disables `_deprecated` `mission "HR Removed"`
+   (Hai-Reveal text), `Navy Cruiser License Compatibility`, `Navy Carrier
+   License Compatibility`, and `event "wanderer technology available"`;
+   `data/orville/outfits.txt` overrides `Cruiser License`/`Carrier License`
+   `description` (stock **Navy/Republic** prose removed); `Union Fury`
+   (`Marauder Fury`) `description` no longer says **"Southbound Shipyards"**;
+   `Janisi Chaser` (`Korath Chaser`) `description` no longer says **Korath**.
+8. **Canon S1E1 "Old Wounds" correction.** `orville ch0` Krill scene now
+   matches canon: false resupply request hiding a **quantum accelerator /
+   temporal-field device**, **Dr. Aronov**, physicist **Dr. Janice Lee**,
+   station-technician spy **Derek** (not invented "Ashton"), Krill destroyer;
+   supplies-not-needed framing. (Canon also has Janice Lee killed; not forced
+   as a gameplay outcome.)
+9. **Invalid event date fixed.** `kaylon campaign.txt` `event "Kaylon advance"`
+   `date 1 15 2421` (month 15) → `1 1 2421`, matching canon Battle of Earth
+   **1 2421** and the repo's own canon note; backed by (3).
+10. **Stale docs synced.** `docs/economy.md` uses canon names (`Krill
+    Theocracy`, `Moclus`, `Xelaya`, `Janisi`, `Bruidian`, `Dakeeli`);
+    `docs/orville-philosophy.md` parser baseline corrected to **0E/0W**.
+
+## Evaluation findings (still open) and recommended next steps
+
+The conversion is strong; the residual issues are canon-depth and hygiene, not
+plumbing. Ranked by value. (Full evidence was gathered; only low-risk fixes
+were applied in this pass to keep the tree verified.)
+
+### Canon fidelity — highest value (second pass addressed ch5, ch13, Kaylon hygiene, ordering docs, non-canon arc removal; remaining items listed below)
+
+1. **Isaac status (resolved 2026-12-02).** `ch35` now says Isaac "returned
+   to the bridge" rather than "reinstated"; the core in that scene is tended
+   by **Charly Burke**, and the mission description names both Dr. Finn and
+   Burke. The campaign and `kaylon arc` consistently say he was never
+   officially recommissioned and serves as a civilian. The two restorations
+   are distinct and both canon: **Yaphit** reboots him after the Identity
+   Pt II EMP pulse, and **Charly Burke** restores him from a backup after his
+   self-deactivation in `Electric Sheep`. The canon bible's "suicide" wording
+   is corrected to self-deactivation.
+2. **S2E8/S2E9 canon depth (corrected 2026-12-02; still thin in places).** Identity Pt I now includes Isaac shut down before the trip and repaired on Kaylon 1, his role as the Kaylon observer, the Builders/pain-simulator history, and the takeover. Pt II now includes the 13-button salute as Directive 98 (the Primary knows the code and has two Spheres destroy the Roosevelt), Claire shielding Marcus and Ty, the decompression threat, Isaac ordered to kill Ty, Isaac killing Primary/Secondary/Tertiary instead, Ty receiving the shuttle bay codes, "Tell your mother I am sorry", the self-EMP pulse, Yaphit rebooting Isaac, and Kelly/Gordon bringing Krill reinforcements that break the invasion at Earth. Non-canon beats were removed rather than deepened. Still thin: Roosevelt 29/31 and Dalak-Sphere 15 naming detail, Tertiary's test-kill of Ty on screen, and the temporary Krill-Union alliance setup. Keep keys/step order stable when deepening.
+4. **Kaylon ordering vs provisional peace (addressed 2026-12-02).** The
+   war-event fleets now stand down on 1 January 2423 via `event "Kaylon
+   advance ends"`, matching the `kaylon arc 2 begins` date and the
+   provisional-membership timeline (2422 admission, 2423 crusade ebb). The
+   remaining `npc kill Kaylon` nodes in `kaylon campaign.txt` are the
+   war-gated salvage encounters (ch15-19), not post-war patrols; the post-war
+   `kaylon arc` uses escort/observer NPCs and contains no `npc kill Kaylon`.
+   The Calivon zoo encounter now uses `npc evade` instead of killing a
+   Calivon cruiser, consistent with the off-limits/no-first-strike canon.
+   Remaining work is depth, not ordering: keep the salvage missions clearly
+   framed as wartime recovery and avoid implying the collective gifted its
+   technology.
+5. **Dorahl rendition.** ch5 calls it a **generation ship** with a painted
+   star ceiling; canon S1E4 is a **2,000-year biological ship**, 3-generation,
+   artificial ecosystem, "Word of Dorahl", **Hamelac = First Guardian**,
+   creator **Jahavus Dorahl**, **Reformers**, Krill B-plot. Repo docs already
+   call it a bio-ship. `docs/orville-canon-bible.md`.
+6. **Moclan canon depth.** Klyden **supports** conversion canon (and is born
+   female; disowns; renounces citizenship) vs mod Klyden opposes; canon S1E3
+   tribunal **favors conversion + surgery** vs mod defers; S2E12 kidnapping
+   detail + **Korick/Toren**; S3E5 canon "A Tale of Two Topas" (Isaac performs,
+   one-parent consent, Lak'vai hologram re-tribunal, Union order-not-to) vs
+   mod simplified. (User check stops at 2422; still inconsistent internally.)
+7. **Krill canon.** `Leyna` both "Orrin's daughter" and "not his daughter"
+   (canon: **pseudonym** for a young Envall posing as his deceased daughter);
+   canon **Lak'vai dissolved 2422** by Teleya (kills Korin) not in mod; Moclan
+   kill team **at Lak'vai signing** + pre-alliance steel reads vs canon
+   Krill-Moclan **S3E9**; **Krill-Union ceasefire → temp Kaylon alliance**
+   ordering; S2E4 **Krill/Teleya infiltration** missing; `K.T.Z.`, Kakov,
+   Dalak, Sazeron, Rechik, Anaya; canon not "Krill Imperium"; some
+   `docs/orville-canon-bible.md` overstatements vs data.
+8. **Calivon (partly addressed 2026-12-02).** The zoo encounter now uses
+   `npc evade` instead of `npc kill Calivon`, so the Union does not destroy a
+   Calivon cruiser in an off-limits system. Remaining depth issue: the race
+   arcs still frame the player as a courier for Calivon zoo acquisitions, and
+   some `government Calivon` encounters can turn hostile. Keep the zoo's
+   off-limits, no-first-strike, Kaylon-equals canon explicit; avoid stories
+   where the Union helps collect sentients.
+9. **S1E12 canon.** ch13 uses crashed **Kaylon** worshipped as god on a
+   Gendel-3-style world; canon "Mad Idolatry" is a **multiphasic planet**,
+   Kelly accidentally becomes **"Kelly" goddess**, **Kandarians**, planet
+   spacefaring in 11 days. Restore canon; don't conflate with Gendel 3.
+10. **Gendel 3.** canon = pre-spaceflight divided nations with nuclear weapons,
+    non-interference created because; mod frames it mild; canon S3E10 recount
+    (Kelly; Gendel-3 2235→2240) not reproduced. Union founded canon **2273**
+    (2423 = 150th) vs repo "before 2235". (Engine timeline 2419–2423 retained.)
+11. **Kaylon campaign hygiene (partly addressed 2026-12-02).** The dated war
+    event now has a matching 1 January 2423 stand-down (`Kaylon advance ends`),
+    and the leftover `successor_houses arc begins` event was removed. Still
+    open: reconcile the header's "dormant/not re-telling" wording with the
+    war-gated salvage missions, and either justify or replace the stock hulls
+    (`Splinter/Skein/Berserker/Behemoth/Fury`), stock outfits (`Ka'het
+    Machinery`, `Cloak Checker`, `Suicide Gun`, `Fuel Removal`), and `give
+    ship` rewards. `kaylon arc` header, `Kaylon Coalition`, `orville arc ch30`,
+    and `kaylon arc 2 begins 1 1 2423` are now date-consistent. `race arcs.txt`
+    (100 missions) still has canon-named fanon chapters and `government
+    Coalition` stock-ES leftovers; the invented Calivon "Successor Houses" arc
+    is gone.
+12. **Doc accuracy.** `docs/orville-questline-canon.md` claims vs data: chN
+    scrambling (50 steps ch0–49, `chN` sets beyond, "ch0-34" in docs),
+    kaylon gating `ch12→15-19`, `ch20→30`, `kaylon arc 2`, step naming
+    ("Calivon: Human Zoo II"→data `Command Performance`; S1E3→"The Egg" vs
+    ch2 name), `orville arc: ch18`/`ch19` reuse, "no coalition", etc.; mission
+    counts; timeline notes. `orville campaign.txt` header comment lists order
+    that doesn't match `set`s.
+13. **Orville ship canon.** reused stock sprite keys; canon plasma cannons/
+    deflectors/tractor/super-quantum-core vs stock stats; commissioned **2417/
+    2419**, **George Griffith** previous captain, ~300 crew + families, **Steve
+    Newton** chief engineer, **USS Roosevelt** sister; homeworld naming
+    (Midgard Prime vs Earth line). (Display-name policy intentional.)
+
+### Second pass applied (lore-accurate + better writing + pacing)
+
+* **S1E4 Dorahl restored to canon + rewritten.** ch5: Dorahl is a **2,000-year
+  biological ship** (3 generations, millions inside an artificial ecosystem,
+  sealed off from outside; drive damaged, drifting toward a star), **Hamelac =
+  First Guardian of the Word of Dorahl**, creator **Captain Jahavus Dorahl**,
+  **Word of Dorahl**, **Reformers** (**Tomilin**, Kemka), Krill B-plot;
+  removed invented "generation ship + painted star ceiling + walled stars +
+  keep Sundays + fusion torch retired + four hundred years + Kaylon observer +
+  Union logistics." Better pacing/writing; war+non-combat preserved (Krill).
+* **S1E12 Mad Idolatry restored to canon + rewritten.** ch13: **multiphasic**
+  planet; accidental healing → **"Kelly" goddess** (Kelly Grayson name reuse);
+  **Kandarians**; high-priest killing; Union charter; three outcomes
+  (leave / don't feed idolatry / scan-no-trace); removed invented crashed
+  **Kaylon** god + beacon + planting-calendar + Kaylon combat. Non-interference
+  kept; "we didn't interfere but were changed."
+* **Isaac status reconciled wording.** Canon: Isaac deactivated himself, was reactivated by Charly Burke (S3E5), served through the war, and was **never officially recommissioned** as a Union officer; he remains on the bridge as a civilian. Campaign text now states this consistently; `orville arc chN` remains non-show-order (read `orville arc: stepN`).
+* **Kaylon arc/campaign hygiene + writing.** `kaylon campaign.txt`: `npc`→
+  **`npc kill`** (matches "fight, not pickup" claim + Kaylon no-sell/no-gift);
+  Kaylon **own naming** (`names "kaylon"`, new `phrase "kaylon"`; not Union
+  rivers); corrected header claims (steps 42-47, gating ch15-19, dated
+  "Kaylon advance" world-state not duplicate war; canon Battle of Earth 1
+  2421); reconciled `kaylon arc` (Kaylon Coalition = non-canon key label on
+  *peace tribunal* missions, `npc` not `npc kill`, `orville arc ch30`, `kaylon
+  arc 2 begins`, no second invasion); `docs/orville-questline-canon.md`
+  gating/count fixes. (Kaylon war ordering + salvage-canon tension noted
+  below as remaining.)
+* **Ordering/pacing docs.** `orville campaign.txt` header: 36 episodes / 50
+  chapters; `orville arc: stepN` ordering; canon air-order list; corrected
+  "36 vs 50", scrambled chN note, kaylon dormant note; `S2E4` section title
+  canon "Nothing Left on Earth". Mission *keys* unchanged (stable ids);
+  players see `name`.
+* **Non-canon invented arc removed.** `race arcs.txt`: invented Calivon
+  **"Successor Houses"** arc removed (canon Calivon has no houses + off-limits);
+  header corrected (non-canon; `government Successor`→Calivon off-limits; no
+  sovereign powers); count **106→100** + test + docs.
+* **Canon `orville arc` numbering claims** in docs no longer imply chN=stepN.
+
+### Economy vs show ethos
+
+14. **Bribery + tribute.** conversion re-voiced bribes ("no bribes",
+    rehab-referral) and exchange spend, but `bribe` fractions on renamed stock
+    keys remain and engine **tribute** (`Planet.cpp`, default message "pay you
+    <credits> per day", `government->tribute`, stock `tribute N` on worlds)
+    pays credits — reads against "no profit from suffering / no tribute
+    economy / Union has no prisons". Recommend disabling tribute for
+    Union/canon worlds and/or Orville-voicing it; custom `"tribute surrendered"`
+    hails already supported. (Bribe-acceptance stock default fixed above.)
+15. **Post-scarcity vs credits.** Union is post-scarcity + requisition, but
+    core Endless Sky credits trading, `tribute`, `surrender`, hire-crew costs,
+    `<credits>`, etc. persist for non-Union factions; `docs/economy.md`
+    documents this honestly. Fine for non-Union; clarify in-prose.
+
+### Known gaps already recorded by the project
+
+* No live gameplay/UI smoke test (`orville-bug-audit-handoff.md`); exchange
+  **spend** path verified by source + graph audit, not a played pilot.
+* Remaining stock-Engine hail strings (`source/HailPanel.cpp` other hardcoded
+  lines e.g. `"Hang on, we'll be there in a minute."`, `"We surrender..."`),
+  two stock idioms historically noted; disabled-tier now data-driven.
+* 600+ stock-geography planets/ systems retained with display overrides;
+  `docs/orville-questline-canon.md` admits "systems/planets filler remains
+  stock-tile geography"; `_deprecated` tree retained; `187`→`0W` history.
+* `docs/economy-plan.md` older draft vs implemented `docs/economy.md`;
+  `docs/orville-dynamics-plan.md` "recommended, not executed" vs now-implemented
+  `GalaxyPolitics`/`OrvilleDynamics`; `docs/orville-audit-*` historical.
+
+## Verification for this pass
+
+* `make -C build -j` clean; `build/tests/endless-sky-tests` all pass.
+* `endless-sky --parse-assets` (isolated config) **0E/0W**.
+* `tests/orville_data_regression.py` 55 passed; campaign/crew/investigation
+  checks pass. No stock-lore keyword introduced in player-visible names;
+  no duplicate display names created; engine keys unchanged.

@@ -18,7 +18,7 @@
 # storyline independently of the main campaign.
 #
 # Canon chapters (Union, Moclan, Krill, Calivon, Retepsian,
-# Xelayan, Successor Houses) are sovereign powers in the story. The ten
+# Xelayan) are sovereign powers in the story. The ten
 # non-canon chapters below (Thetan, Navidian, Hemblicite, Regorian, Dorahlian,
 # Nyxian, Eldorian, Frizzian, Sargun, Janisi) are Union survey contacts,
 # NOT sovereign powers: they hold no recognized state, treaty, or seat.
@@ -62,7 +62,7 @@ mission "Union The Home Front 0"
 		has "orville arc: ch4"
 	on offer
 		conversation
-			`A Union colonial administrator looks up from a requisition list that has already been triaged twice.`
+			`The colonial administrator has a requisition list triaged twice and still too long. "Hospital roof is gone," she says. "We've been stitching people under open sky."`
 			`Claire, reading the manifest: "They need surgical kits, not another survey. Captain, I can be there in two days if somebody drives."`
 			`Gordon, already at the helm: "Somebody is always already at the helm."`
 			`The colony's hospital was damaged in a storm, and the nearest supply ship is three weeks out.`
@@ -120,18 +120,20 @@ mission "Union The Recruiter 1"
 		has "union arc: ch0"
 	on offer
 		conversation
-			`A Union Navy recruiting officer is waiting at the spaceport with a list of names and no transport.`
-			`"You flew the border run," she says. "The Navy needs pilots, and the outer colonies have them. Carry me and my list."`
+			`A Union recruiting officer paces the spaceport with a datapad full of names. "Pilots ready to sign," she says. "No shuttle to carry them."`
+			`She turns the datapad so you can see the list: names, colonies, and a column of waivers half filled in. "The outer colonies would rather be asked than drafted. I am asking."`
 			choice
 				`	"You have a list and I have a ship. Come aboard."`
 					accept
 				`	"Why does the Navy need a dock escort for one recruiting officer?"`
 					goto explain
+				`	"The list comes with us. A draft notice can wait; a request cannot."`
+					accept
 				`	"Ask the recruiter to wait for a Navy transport. My route is charted."`
 					decline
 			label explain
-				`The Navy needs pilots. The outer colonies have them, and the colonies would rather the Navy asked than drafted.`
-					accept
+			`The Navy needs pilots, and the outer colonies have them. A request beats a draft notice, but only if someone shows up to ask.`
+				accept
 	on complete
 		"reputation: Republic" += 10
 		"union allocation" += 10
@@ -154,18 +156,20 @@ mission "Union The Shipyard 2"
 		has "union arc: ch1"
 	on offer
 		conversation
-			`A shipyard foreman meets you with a manifest and a grimace.`
-			`"Quantum drive housings," he says. "We have the drives. We do not have the alloy. The fleet has neither."`
+			`The shipyard foreman shoves a manifest at you, grease up to his elbows. "Quantum drive housings," he says. "Every yard on the rim is waiting, and I'm out of excuses."`
+			`"We have the drives," he says. "We do not have the alloy. The fleet has neither, and the rim is not going to mine it for us."`
 			choice
-				`	"I'll haul it."`
+				`	"Load the alloy. The fleet can wait on its excuses, not its drives."`
 					accept
-				`	"Why the shortage in a post-scarcity economy?"`
+				`	"Why is a post-scarcity fleet short of alloy?"`
 					goto explain
+				`	"Load it, but log the yard's shortfall under my name."`
+					accept
 				`	"The fleet can wait on its alloy as long as I wait on my orders."`
 					decline
 			label explain
-				`The alloy is used in quantum drive housings and there is a shortage across the fleet. Every yard on the rim is waiting on the same shipment.`
-					accept
+			`The alloy is the housing grade for quantum drives. The rim's foundries are behind, the yards are idle, and every hull on the line is waiting on the same hold. The foreman needs a captain who will carry the shortage instead of explaining it.`
+				accept
 	on complete
 		"reputation: Republic" += 10
 		"union allocation" += 10
@@ -188,18 +192,13 @@ mission "Union The Families 3"
 		has "union arc: ch2"
 	on offer
 		conversation
-			`A dock clerk flags you down before you have finished refueling.`
-			`"The crew's families," she says. "Two days at the dock, and the colony transport is not coming."`
+			`The dock clerk catches you before the fuel lines disconnect. "Crew families have been on that dock two days," she says. "Their transport broke down. Nobody told them anything."`
+			`"The colony transport is not coming," she says. "The quartermaster logged it as a delay. The families logged it as being forgotten."`
 			choice
-				`	"They can ride with me."`
+				`	"They can ride with me. Tell them to bring what they can carry."`
 					accept
-				`	"Why the delay? The Union moves people, not paper."`
-					goto explain
 				`	"I'll log it for the quartermaster. I can't take a dock full of families."`
 					decline
-			label explain
-				`The crew's families have been waiting at the dock for two days. The colony's transport broke down and nobody has told them yet.`
-					accept
 	on complete
 		"reputation: Republic" += 10
 		"union allocation" += 10
@@ -230,7 +229,7 @@ mission "Union The Memorial 4"
 		has "union arc: ch3"
 	on offer
 		conversation
-			`A young ensign waits by the landing pad holding a plaque wrapped in a coat.`
+			`The young ensign keeps a plaque wrapped in her coat, close to her chest. "He deserved better than a cargo manifest," she says. "Take it home."`
 			`Gordon, quietly, from the back of the deck: "I flew with three of these names. You want the short version or the true one?"`
 			`"My crew," she says. "The Krill war. The cemetery on the colony has a row for them, and no one to carry it."`
 			choice
@@ -238,11 +237,13 @@ mission "Union The Memorial 4"
 					accept
 				`	"What happened to them?"`
 					goto explain
+				`	"Gordon, ride with her. She should not carry the plaque alone."`
+					accept
 				`	"Somebody else can carry the plaque. I have a launch window."`
 					decline
 			label explain
-				`The plaque is for a Union crew lost in the Krill war. The ensign was the only one who came home, and she has been carrying it ever since.`
-					accept
+			`The plaque is for a Union crew lost in the Krill war. The ensign was the only one who came home, and she has been carrying the names ever since. Gordon knows three of them; he does not say which three.`
+				accept
 	on complete
 		"reputation: Republic" += 10
 		"union allocation" += 10
@@ -273,18 +274,20 @@ mission "Union The Promise 5"
 		has "union arc: ch4"
 	on offer
 		conversation
-			`A colonial delegate all but falls into step beside you.`
-			`"Three requests," she says. "Three. The colony asked for a garrison and the Union answered with surveys. This time the answer is yes, and I would like to be the one who brings it."`
+			`The colonial delegate falls into step beside you, breathless. "Three requests, three years," she says. "Tell me the Union finally said yes."`
+			`She has the answer folded in her coat, but she does not take it out. "The colony asked for a garrison and the Union answered with surveys. This time the answer is yes, and I would like to be the one who brings it."`
 			choice
-				`	"Then let's bring it."`
+				`	"Then let's bring it. The colony has waited long enough."`
 					accept
 				`	"What changed? The Council doesn't usually say yes."`
 					goto explain
+				`	"Three requests is three too many. Get aboard."`
+					accept
 				`	"A permanent garrison is the Council's call, not a captain's."`
 					decline
 			label explain
-				`The colony has asked three times. The answer is finally yes -- a permanent garrison, and the ships to hold it.`
-					accept
+			`Three requests, three years of waiting. This time the answer is yes: a permanent garrison, and ships to make the promise real.`
+				accept
 	on complete
 		"reputation: Republic" += 10
 		"union allocation" += 10
@@ -312,23 +315,25 @@ mission "Union The Survey Aftermath S1"
 		not "union: survey aftermath"
 	on offer
 		conversation
-			`The survey team is still aboard, and the leader has been waiting for you.`
-			`"The storm damage," she says. "The relief file needs the coast charted. The colony keeps its own triage; we only chart."`
+			`The survey team leader is waiting by the airlock, mud still on her boots. "Damage charted, no flags planted," she says. "The colony keeps its own triage."`
+			`She unrolls a coast map with the storm track still wet on it. "The relief file needs this coast surveyed. We chart; we do not claim. The colony decides what gets rebuilt."`
 			choice
 				`	"Fly the survey then. The coast gets charted from a shuttle, not a cargo run."`
 					accept
-				`	"What are we up against?"`
+				`	"What are we up against on that coast?"`
 					goto explain
+				`	"Chart it, claim nothing, and leave the colony its own triage."`
+					accept
 				`	"Chart it from orbit. I am not putting this ship on that coast."`
 					goto survey_aftermath_declined
 			label explain
-				`The survey charts the damage for the relief file; it claims nothing and the colony keeps its own triage.`
-					accept
+			`The survey team will chart the damage for relief, not plant a flag. The colony keeps its own triage and its own dignity.`
+				accept
 			label survey_aftermath_declined
 				action
 					set "union: survey aftermath declined"
 			`The survey team stays aboard. The coast goes uncharted one more week.`
-					decline
+				decline
 	on complete
 		"reputation: Republic" += 10
 		"union allocation" += 10
@@ -365,9 +370,9 @@ mission "Moclan The Refusal 0"
 		has "orville arc: ch5"
 	on offer
 		conversation
-			`A Moclan squad commander stands at attention in the hangar, his uniform pressed as if it had been ironed by a machine.`
+			`Boots polished to mirror shine, the Moclan squad commander does not blink. "Moclus requires inspection," he says. "You will permit it."`
 			`Bortus, on the charge: "The order was unlawful. I would not give it to a recruit, and I will not fly it for a commander."`
-			`The Refusal: You will carry this as the Moclus directs. The form is the decision.`
+			`"The form is the decision," the inspector says. "Moclus does not argue with its own paperwork."`
 			choice
 				`	"Carry the team with respect. Honor the form, protect the people."`
 					goto refusal_mercy
@@ -393,7 +398,7 @@ mission "Moclan The Refusal 0"
 				`	"Another captain can inspect a colony that has refused inspection."`
 					goto refusal_declined
 			label explain
-			`The Moclans say inspection is a prelude to occupation.`
+			`"Inspection is the word they use before occupation," the Moclan officer says. "We have heard it before."`
 					accept
 			label refusal_declined
 				action
@@ -421,18 +426,20 @@ mission "Moclan The Officer 1"
 		has "moclan arc: ch0"
 	on offer
 		conversation
-			`The Moclan officer's uniform is pressed to regulation and then past it.`
-			`The Officer: The Moclus requires this carried in triplicate.`
+			`A Moclan officer presents a transfer order folded with surgical precision. "Stamped, sealed, and not open for discussion," he says.`
+			`The order is triplicate. "Moclus trusts paper more than memory," he says. "Twenty years of service, and the paper is the only thing that will remember I asked."`
 			choice
 				`	"The transfer order is stamped. The officer can tell his crew himself."`
 					accept
-				`	"Why would a Moclan officer request transfer?"`
+				`	"Why would a Moclan officer request transfer after twenty years?"`
 					goto explain
+				`	"Twenty years is enough. Get aboard; the paper can follow."`
+					accept
 				`	"A transfer request is not an order. I will not enforce it."`
 					decline
 			label explain
-			`He has served twenty years and he wants to see his family before he dies. The Moclus does not grant leave; it grants assignments.`
-					accept
+			`Twenty years of service, and he asks for one thing: to see his family before his posting kills him. Moclus does not grant leave; it grants assignments.`
+				accept
 	on complete
 		payment 29000
 		set "moclan arc: ch1"
@@ -454,18 +461,20 @@ mission "Moclan The Foundry 2"
 		has "moclan arc: ch1"
 	on offer
 		conversation
-			`The Moclan squad commander has not moved since you came in.`
-			`The Foundry: The foundry waits on the other end.`
+			`Heat rolls out of the foundry bay. "The forge is waiting," the Moclan weapons specialist says. "Do not keep it waiting."`
+			`The forge master does not look up from the mold. "The alloy cools on its own schedule," she says. "Be there when it does."`
 			choice
-				`	"The weapons specialist goes to the forge. I'll fly him."`
+				`	"The weapons specialist goes to the forge. I will fly him."`
 					accept
 				`	"What does a weapons specialist want on a forge world?"`
 					goto explain
+				`	"The pour waits for no one. Get him to the forge."`
+					accept
 				`	"The forge has its specialist. I have my own posting."`
 					decline
 			label explain
-			`The forges are the only place in the Moclus that can cast the alloy he needs. The ja'loja ceremony was three weeks ago; the foundry runs on its own schedule.`
-					accept
+			`Moclus forges are the only ones that can cast that alloy. The specialist missed ja'loja for this; he is not going to miss the pour.`
+				accept
 	on complete
 		payment 33000
 		set "moclan arc: ch2"
@@ -487,18 +496,20 @@ mission "Moclan The Dispute 3"
 		has "moclan arc: ch2"
 	on offer
 		conversation
-			`A Moclan officer waits with the stillness of a man who has never been offered a chair.`
-			`The Dispute: You will carry this. The Moclus does not repeat itself.`
+			`A Moclan officer remains standing, hands locked behind his back. "There is a dispute," he says. "Moclus expects it carried to the proper authority."`
+			`The petition has two names on it, each crossed out and written above the other. "Two houses claim the same seam," the commander says. "Neither will put its name second. The adjudicator is the only neutral party either will accept."`
 			choice
 				`	"Seat the adjudicator. Let the houses argue in front of him."`
 					accept
 				`	"Does the adjudicator have authority, or only a ticket?"`
 					goto explain
+				`	"A verdict needs a neutral chair. The adjudicator has one."`
+					accept
 				`	"Two houses want a verdict, not a witness. Find another adjudicator."`
 					decline
 			label explain
-			`The adjudicator is the only neutral party either house will accept. The Moclus recognizes no appeal.`
-					accept
+			`Both Moclan houses hate the adjudicator less than they hate each other. Moclus will accept the ruling; nobody said they would like it.`
+				accept
 	on complete
 		payment 37000
 		set "moclan arc: ch3"
@@ -528,18 +539,13 @@ mission "Moclan The Deserter 4"
 		has "moclan arc: ch3"
 	on offer
 		conversation
-			`The hangar guard is Moclan, and the man at attention does not blink.`
-			`The Deserter: The form is the decision; the decision is the form.`
+			`The Moclan hangar guard does not blink. "Deserter asked for asylum," he says flatly. "Moclus calls it treason. He calls it breathing."`
+			`"Desertion is the one crime the Moclus will not forgive," the officer says. "Heveena's sanctuary exists. The hunters do not know it, and they are not here to learn."`
 			choice
 				`	"The hunters come with us. The deserter gets what the Moclus calls due process."`
 					accept
-				`	"You have not said what the soldier did to earn hunters."`
-					goto explain
 				`	"Hunters are the registrar's business. My authority ends at the border."`
 					decline
-			label explain
-			`Desertion is the one crime the Moclus will not forgive. Heveena's sanctuary exists, but the hunters do not know it.`
-					accept
 	on complete
 		payment 41000
 		set "moclan arc: ch4"
@@ -569,18 +575,20 @@ mission "Moclan The Change 5"
 		has "moclan arc: ch4"
 	on offer
 		conversation
-			`A Moclan commander stands so straight his shadow looks inspected.`
-			`The Change: The deserter's papers are the Moclus's business, not yours.`
+			`The Moclan commander's posture could pass inspection by itself. "Doctor requested, doctor coming," he says, as if the words taste strange.`
+			`"The colony asked for help," he adds. "That means the sickness outran pride. The doctor is Moclan, female, and inconvenient to officials who pretend she has no rank."`
 			choice
-				`	"The papers are theirs. The deserter is not."`
+				`	"The doctor and her mandate go aboard. The colony asked; that is enough."`
 					accept
 				`	"Is the doctor asking to leave, or is the colony asking her to stay?"`
 					goto explain
+				`	"She goes aboard, but the commander signs for the mandate."`
+					accept
 				`	"The colony asked for a doctor. I did not agree to carry one who has stopped asking."`
 					decline
 			label explain
-			`The colony has a sickness it cannot treat and it has asked the Union for help. The doctor is female; the Moclus does not acknowledge her rank.`
-					accept
+			`The colony asked for help, which means the sickness outran pride. The doctor is Moclan, female, and inconvenient to officials who pretend she has no rank. The mandate is the only thing keeping the colony's request from being filed as a rumor.`
+				accept
 	on complete
 		payment 45000
 		set "moclan arc: ch5"
@@ -607,8 +615,8 @@ mission "Moclan The Mercy Ledger S1"
 		not "moclan: mercy ledger"
 	on offer
 		conversation
-			`The Moclan registrar sets a blank ledger on the table, its first page ruled for an account nobody has taken down yet.`
-			`The Mercy Ledger: The directive is absolute, and the form is the directive.`
+			`The Moclan registrar opens a blank ledger, first page ruled and empty. "Mercy has no column in Moclan law," she says. "We're making one."`
+			`"The directive is absolute," the registrar says. "Mercy has to fit in the margin."`
 			choice
 				`	"Set the registrar down. A refused colony is entitled to its own account."`
 					accept
@@ -617,7 +625,7 @@ mission "Moclan The Mercy Ledger S1"
 				`	"A registrar can record a refusal without me. My rank ends at this dock."`
 					goto mercy_ledger_declined
 			label explain
-			`The registrar files the colony's account beside the refusal form; no occupation prelude is recorded.`
+			`The registrar files the colony's account next to the refusal form, word for word. No occupation, no editorializing, just a record that can survive politics.`
 				accept
 			label mercy_ledger_declined
 				action
@@ -659,9 +667,9 @@ mission "Krill The Chapel 0"
 		has "orville arc: ch6"
 	on offer
 		conversation
-			`A Krill chaplain speaks quietly, the way men do in temples that have not yet decided whether to burn.`
+			`Rain darkens the Krill chaplain's robe through the broken chapel roof. "The faithful still pray here," he says quietly. "They need shelter, not sermons."`
 			`Gordon, eyeing the chapel plate: "Captain, their god wants a tenth of everything we have. My god wants a sandwich. I like my god better."`
-			`The Chapel: Carry this for the faithful. Avis will remember the gesture.`
+			`"Carry it for the faithful," the chaplain says. "Avis remembers who showed up when the roof was gone."`
 			choice
 				`	"Repair the roof first. Faith before schedule."`
 					goto chapel_mercy
@@ -687,7 +695,7 @@ mission "Krill The Chapel 0"
 				`	"Let the Council argue about a roof. I have a ship to fly."`
 					goto chapel_declined
 			label explain
-			`The chapel is the centre of the colony and it has no roof.`
+			`Rain falls straight through the chapel rafters onto the altar. The faithful still show up; faith is easier to find than lumber.`
 				accept
 			label chapel_declined
 				action
@@ -715,18 +723,20 @@ mission "Krill The Scripture 1"
 		has "krill arc: ch0"
 	on offer
 		conversation
-			`The Krill chaplain has been waiting for an hour and has not sat down.`
-			`The Scripture: The chapel requires this carried in silence.`
+			`A Krill chaplain holds a sealed scripture case against his chest. "The only copy in this arm," he says. "Teleya's followers would burn it. I would rather die."`
+			`The case is warm from his hands. "The scripture travels in silence," he says. "So should you. No hymn, no announcement, no name on the manifest."`
 			choice
-				`	"I'll recover the Anhkana. Teleya's followers do not get to burn it."`
+				`	"I will recover the Anhkana. Teleya's followers do not get to burn it."`
 					accept
 				`	"Where is the scripture, and who means to burn it?"`
 					goto explain
+				`	"The case stays sealed. The scripture goes home."`
+					accept
 				`	"I will not steal a scripture, even from those who would burn it."`
 					decline
 			label explain
-			`It is the only copy of the Anhkana in this arm. Teleya's followers would burn it; the faithful would die for it.`
-					accept
+			`It is the only Anhkana copy in this arm. Teleya's followers would burn it to ash; the faithful would die protecting it. Silence is not an option.`
+				accept
 	on complete
 		payment 29000
 		set "krill arc: ch1"
@@ -748,18 +758,20 @@ mission "Krill The Chaplain 2"
 		has "krill arc: ch1"
 	on offer
 		conversation
-			`The Krill chaplain keeps his voice low, as if the walls were listening.`
-			`The Chaplain: The scripture is sealed, and so is the faithful's trust.`
+			`A Krill chaplain glances at the corridor before speaking. "The faithful need a chaplain," he whispers. "Not a soldier. Not a spy. A chaplain."`
+			`He carries no weapon, only a worn copy of the Anhkana and a list of names. "The frontier colony is dying," he says. "I go to bury them and to argue with them about the war. Lak'vai demands presence, not prayer alone."`
 			choice
 				`	"The chaplain can ride to the frontier. His flock can wait for him there."`
 					accept
 				`	"Why does a chaplain need a Union ship to reach his own colony?"`
 					goto explain
+				`	"Bury the dead first. Argue with the living after."`
+					accept
 				`	"A chaplain can find his own frontier. This is not my divine fight."`
 					decline
 			label explain
 			`He goes where the Krill are dying, to bury them and to argue with them. Lak'vai demands presence, not prayer alone.`
-					accept
+				accept
 	on complete
 		payment 33000
 		set "krill arc: ch2"
@@ -781,18 +793,20 @@ mission "Krill The Tribute 3"
 		has "krill arc: ch2"
 	on offer
 		conversation
-			`A Krill chaplain waits with his hands folded and his eyes on the deck.`
-			`The Tribute: Carry this for the faithful. The Theocracy will note the ship.`
+			`The Krill chaplain keeps his hands folded and his eyes on the deck plates. "The tribute is ready," he says. "Avis will know whether it arrives."`
+			`Behind him, a colony clerk counts crates that are already empty. "The faithful bring what they have," the chaplain says. "The colony has nothing left to bring but its willingness."`
 			choice
 				`	"Negotiator and sealed text both aboard. Both arrive unread."`
 					accept
 				`	"What is in the text that makes a negotiator necessary?"`
 					goto explain
+				`	"Count the offering honestly. That is all the colony has left."`
+					accept
 				`	"Carry the negotiator yourself. I have carried enough sealed texts."`
 					decline
 			label explain
-			`The faithful bring what they have, and the colony has none to spare. Avis provides; the Theocracy counts.`
-					accept
+			`The colony has nothing left to give, but the faithful still bring tribute. Avis may provide; the Theocracy definitely keeps count.`
+				accept
 	on complete
 		payment 37000
 		set "krill arc: ch3"
@@ -822,18 +836,13 @@ mission "Krill The Heretic 4"
 		has "krill arc: ch3"
 	on offer
 		conversation
-			`The chaplain's robes are plain, and his voice is plainer.`
-			`The Heretic: The tithe is not opened, and neither is the question.`
+			`The Krill chaplain wears plain robes, no temple insignia. "I spoke against the war," he says. "Now both sides want me quiet."`
+			`"His crime is saying the Krill god may not want this war," a witness says. "Orrin Channing would have called it conscience. The Theocracy calls it treason."`
 			choice
 				`	"The witnesses ride with us. A church court will hear them with or without me."`
 					accept
-				`	"Who accused the chaplain, and of what?"`
-					goto explain
 				`	"A heresy charge is for the chaplains. I will not stand witness to it."`
 					decline
-			label explain
-			`His crime is saying the Krill god may not want this war. Orrin Channing would have called it conscience; the Theocracy calls it treason.`
-					accept
 	on complete
 		payment 41000
 		set "krill arc: ch4"
@@ -863,18 +872,20 @@ mission "Krill The Truce 5"
 		has "krill arc: ch4"
 	on offer
 		conversation
-			`A Krill holy man studies you the way a text studies back.`
-			`The Truce: Carry this for the faithful. Avis sees the carrier.`
+			`The Krill holy man studies you the way scripture studies a sinner: patiently, with judgment ready. "A truce is possible," he says. "Teleya's shadow makes it dangerous."`
+			`He sets a sealed case on the table between you. "These are terms," he says. "Not a surrender. The Union has never read Krill terms before. That is either an opening or a trap. Avis will decide which."`
 			choice
-				`	"Drop the envoy at the border. I won't carry him across it."`
+				`	"The envoy gets to the border. What happens after is his to carry."`
 					accept
 				`	"What does an envoy want from a Union border that has not crossed it?"`
 					goto explain
+				`	"Terms are rare. I will carry him as far as the line."`
+					accept
 				`	"An envoy to the border is the Council's business. This ship stays neutral."`
 					decline
 			label explain
-			`The envoy carries terms. The Union has never had Krill terms before. Teleya's shadow falls across the table.`
-					accept
+			`Krill terms are rare enough to be dangerous. Teleya's shadow hangs over every word, but the envoy still came to talk.`
+				accept
 	on complete
 		payment 45000
 		set "krill arc: ch5"
@@ -906,8 +917,8 @@ mission "Krill The Survey Chapel S1"
 		not "krill: survey chapel"
 	on offer
 		conversation
-			`The Krill chaplain has laid a measuring rod on the table beside the hymn book.`
-			`The Survey Chapel: The mission waits on the other end of this.`
+			`The Krill chaplain lays a measuring rod beside the hymn book. "We will measure the damage," he says. "The prayers come after."`
+			`The chaplain taps the measuring rod against the hymn book. "Measure first. Pray after. The roof will not wait."`
 			choice
 				`	"The survey crew can ride with us. The roof frame can be measured from a shuttle."`
 					accept
@@ -916,7 +927,7 @@ mission "Krill The Survey Chapel S1"
 				`	"Measure the roof frame from orbit. I have other plans."`
 					goto survey_chapel_declined
 			label explain
-			`The crew measures the nave and roof timbers for repair; the Anhkana is copied, not claimed.`
+			`They will measure timbers, copy the Anhkana, and leave the faith where they found it. Repair is help; claiming it would be theft.`
 				accept
 			label survey_chapel_declined
 				action
@@ -958,8 +969,8 @@ mission "Calivon The Swamp 0"
 		has "orville arc: ch7"
 	on offer
 		conversation
-			`A Calivon zookeeper unlatches a specimen case with practiced care.`
-			`The Swamp: You will carry this for the collection.`
+			`A Calivon zookeeper unlatches a specimen case with the tenderness of someone handling a bomb. "Swamp specimen," he says. "Alive, valuable, bitey."`
+			`The Calivon handler snaps the case shut. "For the collection," he says. "Handle it like it bites."`
 			choice
 				`	"Carry the zookeeper's case with care. Mercy before science."`
 					goto swamp_mercy
@@ -985,7 +996,7 @@ mission "Calivon The Swamp 0"
 				`	"Survey equipment for a swamp is the quartermaster's problem, not mine."`
 					goto swamp_declined
 			label explain
-			`The Calivon are curious about their own world in a way the Union finds hard to follow.`
+			`Calivon curiosity looks like science until you notice the cages. They study their world the way a collector studies a shelf.`
 				accept
 			label swamp_declined
 				action
@@ -1013,18 +1024,20 @@ mission "Calivon The Specimen 1"
 		has "calivon arc: ch0"
 	on offer
 		conversation
-			`The Calivon's case is warm to the touch, which is not explained.`
-			`The Specimen: The collection requires this carried unopened.`
+			`A Calivon keeper taps a warm crate. "Specimen inside," he says. "Do not open it. The last curious courier is now part of an exhibit."`
+			`The crate shifts on its own. The keeper does not look at it. "Alive and unpublished," he says. "The collection prefers it that way."`
 			choice
 				`	"The case goes in the hold, unopened. The specimen does not need to like it."`
 					accept
 				`	"Why does an empty enclosure need a live specimen from this arm?"`
 					goto explain
+				`	"Seal it, log it, and do not open it. The zoo can explain itself."`
+					accept
 				`	"I do not carry sealed cases for a zoo, opened or otherwise."`
 					decline
 			label explain
-			`The specimen is alive and it does not like being moved. The zoo has an empty enclosure waiting.`
-					accept
+			`The specimen is alive, angry, and very aware of the transport crate. The Calivon zoo has an empty enclosure and no patience for excuses.`
+				accept
 	on complete
 		payment 29000
 		set "calivon arc: ch1"
@@ -1046,18 +1059,20 @@ mission "Calivon The Ancestor 2"
 		has "calivon arc: ch1"
 	on offer
 		conversation
-			`The Calivon zookeeper's case is sealed, and so is the zookeeper.`
-			`The Ancestor: The zookeeper waits on the other end.`
+			`Behind the sealed case, the Calivon zookeeper folds his arms. "Ancestor remains," he says. "You carry. You do not look. You do not ask."`
+			`The old man is already seated, a blanket over his knees. "He remembers the last Union ship," the keeper says. "Try to be worth remembering."`
 			choice
 				`	"The elder can come to the gathering. He can explain his own ancestors."`
 					accept
 				`	"What is the gathering for, and why is an elder going?"`
 					goto explain
+				`	"Put him in the chair. The record can hear him."`
+					accept
 				`	"An elder's gathering is no business of mine. Drop me at the dock."`
 					decline
 			label explain
-			`The elder is very old and remembers the last time the Union asked for help. The Council still says the Calivon are off-limits.`
-					accept
+			`The elder remembers the last time the Union asked Calivon for help. The Council still says off-limits; the elder remembers why.`
+				accept
 	on complete
 		payment 33000
 		set "calivon arc: ch2"
@@ -1087,8 +1102,8 @@ mission "Calivon The Trade 3"
 		has "calivon arc: ch2"
 	on offer
 		conversation
-			`A Calivon handler checks the seals on a case you are not meant to see inside.`
-			`The Trade: You will carry this. The collection will note the carrier.`
+			`The Calivon handler checks the case seals twice, then shifts his body to block your view of the latch. "Legal here," he says. "Not your concern elsewhere."`
+			`The broker's case is sealed and tagged. "The collection notes everything," the keeper says. "Including who carried it."`
 			choice
 				`	"I'll move it."`
 					accept
@@ -1097,7 +1112,7 @@ mission "Calivon The Trade 3"
 				`	"A broker in exotic materials can find his own ship."`
 					decline
 			label explain
-			`The materials are worth more than the broker's ship. The Calivon teleport them; we only carry the paperwork.`
+			`The materials are worth more than the broker's ship. The Calivon will teleport the goods; you're carrying the paperwork and the risk.`
 					accept
 	on complete
 		payment 37000
@@ -1128,18 +1143,20 @@ mission "Calivon The Warning 4"
 		has "calivon arc: ch3"
 	on offer
 		conversation
-			`The zookeeper unlatches the case one latch at a time, in order.`
-			`The Warning: The exhibit is the collection's memory, and the memory is never updated.`
+			`The Calivon zookeeper unlatches the case one latch at a time, deliberately. "Old warning," he says. "The collection never updated it because it never forgot."`
+			`Inside is an empty enclosure with a label older than the Union. "The Kaylon belong in the second category," the keeper says. "The one for what cannot be exhibited."`
 			choice
 				`	"The Admiralty will hear their warning. The machines stay out of the exhibits."`
 					accept
 				`	"Why do the keepers fear a machine they have not exhibited?"`
 					goto explain
+				`	"Send the empty case itself. Let the Admiralty see the label."`
+					accept
 				`	"A warning to the Admiralty can wait. I have no taste for zoo politics."`
 					decline
 			label explain
 			`The keeper does not name the machines. She slides the empty case back into its place and says the collection has a category for everything that can be exhibited, and another for what cannot. The Kaylon belong to the second; that is the whole of the warning.`
-					accept
+				accept
 	on complete
 		payment 41000
 		set "calivon arc: ch4"
@@ -1169,8 +1186,8 @@ mission "Calivon The Memory 5"
 		has "calivon arc: ch4"
 	on offer
 		conversation
-			`A Calivon zookeeper waits with a case that has never been opened for a human.`
-			`The Memory: The collection is watching, and the collection does not blink.`
+			`A Calivon zookeeper guards a case chained to the deck. "Memory archive," he says. "The collection never forgets, and never forgives."`
+			`The collection is watching, and the collection does not blink.`
 			choice
 				`	"The case goes to the Union. The keepers can watch it leave."`
 					accept
@@ -1179,7 +1196,7 @@ mission "Calivon The Memory 5"
 				`	"I will not be an exhibit's courier, even for a record of wars."`
 					decline
 			label explain
-			`The crystal contains a record of a war the Union has never heard of. The collection remembers; the Union forgets.`
+			`The crystal holds a war the Union never recorded. Calivon remember everything they collect; the Union forgets what it never bothered to name.`
 					accept
 	on complete
 		payment 45000
@@ -1216,8 +1233,8 @@ mission "Retepsian The Hearth 0"
 		has "orville arc: ch8"
 	on offer
 		conversation
-			`A Retepsian house elder stands with a ceremonial blade in one hand and a courtesy ledger in the other.`
-			`The Hearth: The house requires this carried with courtesy. The courtesy is not the cargo.`
+			`A Retepsian house elder holds a ceremonial blade low and a courtesy ledger high. "The hearth receives guests," he says. "Bring this with proper respect."`
+			`The elder's hand rests on the ledger. "The beams are the cargo," she says. "The courtesy is why you may touch them."`
 			choice
 				`	"Carry the house's courtesy first. Mercy before cargo."`
 					goto hearth_mercy
@@ -1243,7 +1260,7 @@ mission "Retepsian The Hearth 0"
 				`	"A damaged hearth-house is family business. I am not family."`
 					goto hearth_declined
 			label explain
-			`The hearth-house is a communal home, and it is failing. The reef remembers every hand that mended it.`
+			`The hearth-house is failing, and a whole community sleeps under that roof. Retepsians remember who mended it, and who walked past.`
 					accept
 			label hearth_declined
 				action
@@ -1271,8 +1288,8 @@ mission "Retepsian The Tribute 1"
 		has "retepsian arc: ch0"
 	on offer
 		conversation
-			`The Retepsian elder's ledger has more lines than your manifest.`
-			`The Exchange: The house requires this carried with courtesy.`
+			`A Retepsian elder flips through a ledger thick with debts and courtesies. "The exchange is simple," he says. "Your manners will be recorded."`
+			`The spices are packed in ceremonial cloth. "Food is the least of it," the steward says. "The house watches how it arrives."`
 			choice
 				`	"The spices ride with us. Courtesy before commerce, as the houses ask."`
 					accept
@@ -1304,8 +1321,8 @@ mission "Retepsian The Wanderer 2"
 		has "retepsian arc: ch1"
 	on offer
 		conversation
-			`The Retepsian elder's blade is ceremonial; the ledger is not.`
-			`The Company: The courtesy is not the cargo, and the cargo is not the courtesy.`
+			`A Retepsian elder sets a ceremonial blade on the table beside a ledger. "The blade is for show," he says. "The ledger is not."`
+			`The courtesy is not the cargo, and the cargo is not the courtesy.`
 			choice
 				`	"Pass along the escort offer. A fleet that asks is not a fleet that takes."`
 					accept
@@ -1345,18 +1362,13 @@ mission "Retepsian The Egg 3"
 		has "retepsian arc: ch2"
 	on offer
 		conversation
-			`A Retepsian house elder counts the lines of a courtesy ledger and does not look up.`
-			`The Reliquary: The elder waits on the other end.`
+			`The Retepsian elder runs a claw down the courtesy ledger, counting debts without looking up. "The reliquary is rare," she says. "The reason it matters is not your business."`
+			`"It carries the house's founding charter," she says. "On Retepsian that is not cargo. It is identity, and the blade stays drawn until it is home."`
 			choice
-				`	"The reliquary goes under guard. The elder can lower his blade then."`
+				`	"The reliquary goes under guard. The elder can lower her blade then."`
 					accept
-				`	"Why does a charter have to come home before a blade is sheathed?"`
-					goto explain
 				`	"A charter and a drawn blade are somebody else's quarrel."`
 					decline
-			label explain
-			`The reliquary holds the house's founding charter, and it cannot travel unguarded. The blade stays drawn until it is home.`
-					accept
 	on complete
 		payment 37000
 		set "retepsian arc: ch3"
@@ -1386,18 +1398,20 @@ mission "Retepsian The Dispute 4"
 		has "retepsian arc: ch3"
 	on offer
 		conversation
-			`The elder stands with the blade and the ledger, the two halves of a Retepsian argument.`
-			`The Dispute: The house requires this carried with courtesy. The ledger will record it.`
+			`The Retepsian elder holds blade and ledger like two halves of the same argument. "Courtesy first," he says. "Then the dispute."`
+			`The mediator carries no weapon and no rank. "Both houses chose me," he says. "That is the only authority I have. On Retepsian, it is enough."`
 			choice
 				`	"The mediator has a seat on my bridge. Two houses can settle the rest over tea."`
 					accept
 				`	"What authority does the mediator have between the houses?"`
 					goto explain
+				`	"Courtesy first. The mediator gets the bridge."`
+					accept
 				`	"Two houses can settle this over tea. I have a mediator elsewhere."`
 					decline
 			label explain
-			`The mediator is a third house both trust. The reef holds no grudges; the ledger does.`
-					accept
+			`Both houses trust the mediator just enough to hate him equally. On Retepsian, that passes for neutral ground.`
+				accept
 	on complete
 		payment 41000
 		set "retepsian arc: ch4"
@@ -1427,18 +1441,20 @@ mission "Retepsian The Alliance 5"
 		has "retepsian arc: ch4"
 	on offer
 		conversation
-			`A Retepsian elder greets you with the blade pointed at the floor.`
-			`The Alliance: You will carry this with courtesy, and the house will remember.`
+			`The Retepsian elder lowers his ceremonial blade to the floor in greeting. "An answer for the Union," he says. "Carry it with the respect it cost us."`
+			`The terms are written on good paper. "Read them slowly," the elder says. "The house will remember how you carried them."`
 			choice
 				`	"Log the conditions. The Council can decide what to answer."`
 					accept
 				`	"What terms have the houses attached to their yes?"`
 					goto explain
+				`	"The terms go to the Council with the courtesy they cost."`
+					accept
 				`	"I carry no house's terms to the Council. The houses can speak themselves."`
 					decline
 			label explain
-			`The answer is yes, with conditions the Union has never seen before. The reef extends; the ledger adapts.`
-					accept
+			`The answer is yes, but wrapped in conditions only a Retepsian lawyer could love. The reef extends, and the ledger gets another column.`
+				accept
 	on complete
 		payment 45000
 		set "retepsian arc: ch5"
@@ -1474,9 +1490,9 @@ mission "Xelayan The Cadets 0"
 		has "orville arc: ch9"
 	on offer
 		conversation
-			`A Xelayan liaison stands beneath the heavy gravity of the platform, perfectly upright.`
+			`Under crushing gravity, the Xelayan liaison stands perfectly upright. "Cadets need transport," she says. "They have never flown a Union ship."`
 			`Alara, grinning: "Under this gravity their cadets run twice as heavy as I fight. I intend to enjoy this."`
-			`The Cadets: You will carry this as the homeworld directs.`
+			`The flight instructors are already aboard, lesson kits stowed. "The homeworld expects them back able to fly," the liaison says. "Bring them back able to fly."`
 			choice
 				`	"Teach the cadets first. Mercy before gravity."`
 					goto cadets_mercy
@@ -1502,7 +1518,7 @@ mission "Xelayan The Cadets 0"
 				`	"Under this gravity those cadets could break my crew. Find another ship."`
 					goto cadets_declined
 			label explain
-			`The cadets have never flown a Union ship and the Union has never flown theirs.`
+			`The cadets have never flown a Union ship, and you have never flown under Xelayan gravity. Keep the lesson simple and nobody gets hurt.`
 				accept
 			label cadets_declined
 				action
@@ -1530,18 +1546,20 @@ mission "Xelayan The Ring 1"
 		has "xelayan arc: ch0"
 	on offer
 		conversation
-			`The Xelayan liaison greets you with a bow that defies the gravity.`
-			`The Ring: The homeworld requires this carried under its own gravity.`
+			`A Xelayan engineer bows under gravity that would flatten a human. "The ring is growing again," she says. "Slow work. Old structure, new load."`
+			`The construction load is strapped for heavy gravity. "Some of it is for the ring," the engineer says. "Some is for the eevaks. They nested here before we did."`
 			choice
-				`	"I'll haul the materials out. The eevaks can keep the rest of the ring."`
+				`	"Haul the load. The eevaks can keep the rest of the ring."`
 					accept
 				`	"What is being built on a ring that is still growing?"`
 					goto explain
+				`	"Some for the ring, some for the eevaks. Load it all."`
+					accept
 				`	"I do not haul construction material into a nest of eevaks."`
 					decline
 			label explain
 			`The ring is the oldest structure in the sector and it is still growing. Eevaks nest in the superstructure; the materials are for them too.`
-					accept
+				accept
 	on complete
 		payment 29000
 		set "xelayan arc: ch1"
@@ -1563,18 +1581,20 @@ mission "Xelayan The Interpreter 2"
 		has "xelayan arc: ch1"
 	on offer
 		conversation
-			`The Xelayan liaison does not shift her weight, even under the platform's gravity.`
-			`The Interpreter: The academy waits on the other end.`
+			`The platform's heavy pull does not sway the Xelayan liaison. "Species record must be delivered," he says. "Xelaya expects precision."`
+			`The interpreter carries four dictionaries and no sidearm. "Words first," she says. "If the delegation wants a fight, it can bring its own translator."`
 			choice
-				`	"I'll hear them out."`
+				`	"I'll hear them out. The record goes where the words go."`
 					accept
-				`	"What happens here?"`
+				`	"What happens if the four languages disagree?"`
 					goto explain
+				`	"Four dictionaries, one interpreter. I'll fly the interpreter and the record."`
+					accept
 				`	"Four languages and no interpreter of mine. Let them send their own."`
 					decline
 			label explain
-			`The delegation speaks four languages and none of them is Union standard. Alara would have translated with her fists; we use words.`
-					accept
+			`The delegation speaks four languages and none of them is Union standard. Alara would have translated with her fists; the interpreter intends to use words, and the record is the only thing all four sides have agreed to read.`
+				accept
 	on complete
 		payment 33000
 		set "xelayan arc: ch2"
@@ -1596,18 +1616,20 @@ mission "Xelayan The Species 3"
 		has "xelayan arc: ch2"
 	on offer
 		conversation
-			`A Xelayan officer stands as if the gravity were a matter of discipline.`
-			`The Species: You will carry this. The homeworld will note the name.`
+			`Gravity pulls at everything on the platform except the Xelayan officer's composure. "The mediator is late," she says. "The compact is not."`
+			`The mediator's compact is forty years old and still holding. "Three species, one gravity, one ring," the liaison says. "The homeworld watches this one. So do I."`
 			choice
 				`	"One mediator, three species. One compact is enough for one ship."`
 					accept
-				`	"What's waiting for us?"`
+				`	"What is waiting for us at the ring?"`
 					goto explain
-				`	"Three species and one mediator. I fly this one alone."`
+				`	"The compact has held forty years. It can hold one more crossing."`
+					accept
+				`	"Three species can settle their own compact. I am not a mediator."`
 					decline
 			label explain
 			`The mediator has kept the peace for forty years. Three species, one gravity, one ring -- the Xelayan compact holds because it must.`
-					accept
+				accept
 	on complete
 		payment 37000
 		set "xelayan arc: ch3"
@@ -1637,18 +1659,20 @@ mission "Xelayan The Shipyard 4"
 		has "xelayan arc: ch3"
 	on offer
 		conversation
-			`The liaison's posture is perfect, and the gravity is not an excuse.`
-			`The Shipyard: The cadets have never flown a Union ship, and the Union has never flown theirs.`
+			`Under punishing gravity, the Xelayan liaison keeps perfect posture. "The engineer has never seen a Union quantum drive," she says. "She wants to see how you build one. Not take one."`
+			`The engineer carries a notebook and no tools. "Xelayan gravity generators could change the equation," she says. "But I cannot change an equation I have not read."`
 			choice
 				`	"Run the engineer to the yards. The drives stay Union."`
 					accept
 				`	"Which part of a quantum drive does the engineer want to see?"`
 					goto explain
+				`	"Let her look. Xelaya can learn without taking the drive apart."`
+					accept
 				`	"Gravity generators are Xelayan work. I am not the engineer to carry one."`
 					decline
 			label explain
 			`The engineer wants to see how the Union builds quantum drives. Xelayan gravity generators could change the equation; Xelaya watches, and learns.`
-					accept
+				accept
 	on complete
 		payment 41000
 		set "xelayan arc: ch4"
@@ -1678,18 +1702,20 @@ mission "Xelayan The Homeworld 5"
 		has "xelayan arc: ch4"
 	on offer
 		conversation
-			`A Xelayan delegate waits, upright, under the heavy pull of the platform.`
-			`The Homeworld: The ring is the homeworld's test, and the test is the ring.`
+			`The Xelayan delegate stands upright in the platform's heavy pull, unhurried. "The homeworld has never had a bell," she says. "It has had the ring. Today it receives both."`
+			`The Union ship's bell travels under a cloth. "The ring is the homeworld's test," the delegate says. "The bell is ours to answer it."`
 			choice
 				`	"Take the bell. If the ring is a test, let it test the bell."`
 					accept
-				`	"Why come to me?"`
+				`	"Why come to me for a gift the Union could send itself?"`
 					goto explain
+				`	"Then let the homeworld hear it. The bell goes aboard."`
+					accept
 				`	"A ship's bell is a gift, not a test. I will not be weighed by it."`
 					decline
 			label explain
-			`The gift is a Union ship's bell. The Xelayan have never had a bell. The ring rings for them.`
-					accept
+			`The gift is a Union ship's bell. Xelayans have no bells of their own, but the ring carries far in thin air and heavy gravity.`
+				accept
 	on complete
 		payment 45000
 		set "xelayan arc: ch5"
@@ -1713,17 +1739,19 @@ mission "Xelayan The Mercy Cadets S1"
 		not "xelayan: mercy cadets"
 	on offer
 		conversation
-			`The Xelayan flight instructor has checked the lesson kit twice. The cadets are waiting under gravity that forgives no delay.`
-			`The Mercy Cadets: The homeworld is heavy, and so is its expectation.`
+			`The Xelayan flight instructor checks the lesson kit twice, then looks at the cadets waiting under crushing gravity. "First lesson: the sky here forgives nothing."`
+			`The kit holds soft weights and a broken control stick. "We teach them to fail safely first," the instructor says. "The flyway survey can wait until they can fly it themselves."`
 			choice
 				`	"The lesson kit comes with us. The cadets fly before the flyway survey does."`
 					accept
 				`	"Why does the lesson kit need checking twice?"`
 					goto explain
+				`	"Then teach them gently. The sky will do the rest."`
+					accept
 				`	"The lesson kit can find another pilot. The flyway survey can wait."`
 					goto mercy_cadets_declined
 			label explain
-			`The instructor teaches the first lesson under heavy gravity; the flyway survey waits for the cadets' own pilots.`
+			`Under heavy gravity, the first lesson is humility. The flyway survey waits until the cadets can fly it themselves.`
 				accept
 			label mercy_cadets_declined
 				action
@@ -1733,7 +1761,7 @@ mission "Xelayan The Mercy Cadets S1"
 	on complete
 		payment 21000
 		set "xelayan: mercy cadets"
-		log "The Mercy Cadets: The instructor teaches the first lesson under heavy gravity; the flyway survey waits for the cadets' own pilots."
+		log "The Mercy Cadets: Under heavy gravity, the first lesson is humility. The flyway survey waits until the cadets can fly it themselves."
 
 # ======================================================================
 # THETAN -- canon species, Union survey contact (not a sovereign power)
@@ -1765,8 +1793,8 @@ mission "Thetan The Lineage 0"
 		has "orville arc: ch10"
 	on offer
 		conversation
-			`A Thetan genealogist unrolls a family scroll on the table.`
-			`The Lineage: The survey charts the lineage; it claims nothing. Carry this as the survey directs, and the record extends.`
+			`A Thetan genealogist unrolls a family scroll with reverent care. "Names are law," she says. "Carry them as if they can break."`
+			`The genealogist's scroll is copied, not claimed. "Read it aloud," she says. "A lineage that is not spoken starts to fray."`
 			choice
 				`	"Carry the genealogist first. Honor the living record."`
 					goto lineage_mercy
@@ -1792,7 +1820,7 @@ mission "Thetan The Lineage 0"
 				`	"A family scroll is a constitution to you. To me it is paper."`
 					goto lineage_declined
 			label explain
-			`The genealogies are the constitution of the Thetan.`
+			`For the Thetan, a genealogy is not family history. It is law, title, and citizenship written in blood.`
 					accept
 			label lineage_declined
 				action
@@ -1822,18 +1850,13 @@ mission "Thetan The Duel 1"
 		has "meridian arc: ch0"
 	on offer
 		conversation
-			`The scroll is the Thetan's constitution, and the genealogist is its archivist.`
-			`The Duel: You will carry this as the lineage directs. The lineage will extend.`
+			`A Thetan genealogist guards a scroll like a constitution. "The lineage record is disputed," he says. "Get it to the archive before blood settles the argument."`
+			`The witnesses carry no weapons; the duel will be settled by noon. "The Smiths forged the blades," the genealogist says. "The Blades will use them. Honor keeps its own schedule."`
 			choice
 				`	"Witnesses aboard. The code can decide who was right."`
 					accept
-				`	"Two officers do not duel over nothing. What is the charge?"`
-					goto explain
 				`	"I carry no witnesses to a duel. The code can witness itself."`
 					decline
-			label explain
-			`The duel is over a point of honour and it will be settled by noon. The Smiths forged the blades; the Blades will use them.`
-					accept
 	on complete
 		payment 29000
 		set "meridian arc: ch1"
@@ -1855,18 +1878,20 @@ mission "Thetan The Assembly 2"
 		has "meridian arc: ch1"
 	on offer
 		conversation
-			`The Thetan genealogist's scroll covers the whole table and part of the floor.`
-			`The Assembly: The lineage requires this carried to the scroll.`
+			`A Thetan genealogist spreads a scroll across the table and onto the floor. "Every name here is a claim," she says. "Lose one, and you start a war."`
+			`The delegate's question is sealed in wax and lineage cord. "The assembly meets once a decade," she says. "Do not be late. Do not answer for us."`
 			choice
 				`	"Set the delegate down at the assembly. The survey stays out of the vote."`
 					accept
 				`	"What does a delegate expect the Union ship to decide?"`
 					goto explain
+				`	"The question goes to the moot. The Union does not answer for it."`
+					accept
 				`	"A delegate to an assembly can find his own transport."`
 					decline
 			label explain
 			`The assembly meets once a decade and decides the Thetan's wars. The genealogist records every vote; the lineage remembers every name.`
-					accept
+				accept
 	on complete
 		payment 33000
 		set "meridian arc: ch2"
@@ -1888,18 +1913,20 @@ mission "Thetan The Smiths 3"
 		has "meridian arc: ch2"
 	on offer
 		conversation
-			`A Thetan genealogist unrolls the scroll with both hands, as if it were a map of a country.`
-			`The Smiths: The genealogist waits on the other end.`
+			`With both hands, the Thetan genealogist unrolls the scroll like a map of contested territory. "The Smiths forged this," she says. "Every blade carries a name."`
+			`The survey team carries photographs, not blueprints. "The Smiths hold the hammer," the genealogist says. "Let them decide the pattern."`
 			choice
 				`	"The survey team goes in. The Smiths can design their own forge."`
 					accept
 				`	"What does a new forge have to do with a survey team?"`
 					goto explain
+				`	"Let the Smiths hold the hammer. The survey only carries the pictures."`
+					accept
 				`	"A forge is a survey matter. I am not the survey team."`
 					decline
 			label explain
-			`The Smiths are the Thetan's craftsmen and their forges are ancient. Every blade carries a name in the lineage.`
-					accept
+			`Thetan Smiths forge blades that carry lineage names, not serial numbers. You break one, you insult a family tree.`
+				accept
 	on complete
 		payment 37000
 		set "meridian arc: ch3"
@@ -1921,18 +1948,20 @@ mission "Thetan The Blades 4"
 		has "meridian arc: ch3"
 	on offer
 		conversation
-			`The Thetan's scroll is older than the station.`
-			`The Blades: You will carry this. The scroll will record the name.`
+			`The Thetan warrior unrolls a scroll older than the station. "Blade ground is honor ground," he says. "Step carefully."`
+			`The architect's drawings are measured in blade-reach. "The Blades will test the ground," the genealogist says. "The scroll will record who built it."`
 			choice
 				`	"The architect rides with us. The Blades can keep their own code."`
 					accept
 				`	"Why does a duelling ground need an architect from off-world?"`
 					goto explain
+				`	"Draw it at blade's reach. The Blades will test the rest."`
+					accept
 				`	"A duelling ground is the Council's problem. I don't carry architects."`
 					decline
 			label explain
-			`The Blades are the Thetan's warriors and their ground is a matter of honour. The Smiths' work is tested here.`
-					accept
+			`Blade ground is where Thetan honor gets tested, not discussed. The Smiths forged the steel; now someone has to stand behind it.`
+				accept
 	on complete
 		payment 41000
 		set "meridian arc: ch4"
@@ -1954,18 +1983,20 @@ mission "Thetan The Treaty 5"
 		has "meridian arc: ch4"
 	on offer
 		conversation
-			`A Thetan genealogist points at a name in the scroll and waits.`
-			`The Treaty: The lineage is the constitution, and the constitution is the lineage.`
+			`The Thetan genealogist taps a single name on the scroll. "This is where the treaty lives," she says. "Carry it carefully."`
+			`The treaty is written in the genealogical style and takes a full day to read. "The Council has been warned not to skim it," the genealogist says. "Every clause names an ancestor who bound their line."`
 			choice
 				`	"The proposed treaty goes to the Council. No survey claims go with it."`
 					accept
-				`	"What's the task?"`
+				`	"What does the treaty bind the Union to?"`
 					goto explain
+				`	"A day to read is a day the Council will have. Carry it."`
+					accept
 				`	"A proposed treaty goes through the Council, not through my hold."`
 					decline
 			label explain
 			`The treaty is written in the Thetan's genealogical style and it takes a day to read. Every clause names an ancestor who bound their line.`
-					accept
+				accept
 	on complete
 		payment 45000
 		set "meridian arc: ch5"
@@ -2001,8 +2032,8 @@ mission "Navidian The Camp 0"
 		has "orville arc: ch11"
 	on offer
 		conversation
-			`An Navidian guide points at the river delta outside the dugout.`
-			`The Camp: this. The survey charts the camp; it moves with the seasons.`
+			`A Navidian guide points to the river delta, where tents sit on shifting mud. "Camp moves when river moves," she says.`
+			`this. The survey charts the camp; it moves with the seasons.`
 			choice
 				`	"Carry the survey team with the river. Move with the camp."`
 					goto camp_mercy
@@ -2028,7 +2059,7 @@ mission "Navidian The Camp 0"
 				`	"A camp that moves with the river can wait. I do not chase deltas."`
 					goto camp_declined
 			label explain
-			`The camp moves with the seasons and it is never in the same place twice.`
+			`Navidian camps follow the river, not a map. If you arrive where it was yesterday, you will find mud and footprints.`
 					accept
 			label camp_declined
 				action
@@ -2058,18 +2089,20 @@ mission "Navidian The River 1"
 		has "orfan arc: ch0"
 	on offer
 		conversation
-			`The guide's canoe is loaded and waiting on the river.`
-			`The River: The camp moves with the seasons, and the river moves with the camp.`
+			`A Navidian guide loads the last crate into a canoe. "River rising," he says. "We move now, or we swim later."`
+			`The Union engineer carries a bridge design rolled in oilcloth. "It comes apart in a day," he says. "The Navidian can take it with them when the river moves."`
 			choice
 				`	"Put the engineer at the delta. The river will move him on."`
 					accept
 				`	"What is broken in the delta that an engineer can fix?"`
 					goto explain
+				`	"A bridge that comes down is still a bridge. Take him."`
+					accept
 				`	"An engineer for the delta can ride another ship. My season is full."`
 					decline
 			label explain
-			`The engineer is there to build a bridge the Navidian can take down again. The river gives; the river takes.`
-					accept
+			`Navidians need a bridge they can unbuild when the river moves. Permanent solutions are how outsiders drown here.`
+				accept
 	on complete
 		payment 29000
 		set "orfan arc: ch1"
@@ -2091,18 +2124,20 @@ mission "Navidian The Trade 2"
 		has "orfan arc: ch1"
 	on offer
 		conversation
-			`The Navidian guide has already packed for the season.`
-			`The Trade: The trade moves with the camp, and the camp moves with the seasons.`
+			`A Navidian guide shoulders a packed bundle, eyes on the waterline. "Season turns," she says. "Camp goes with it. You coming?"`
+			`The Union broker carries a sample case and a ledger. "The Navidian trade in things made that day and never made again," the guide says. "Your broker must offer something equally unrepeatable."`
 			choice
 				`	"The broker can come. The Navidian can set the season for trade."`
 					accept
-				`	"What's all this?"`
+				`	"What can a broker offer a camp that will be gone by morning?"`
 					goto explain
+				`	"Then the trade happens today. Get the broker aboard."`
+					accept
 				`	"I don't carry brokers to a camp that will be gone by morning."`
 					decline
 			label explain
 			`The Navidian trade in things they have made that day and will not make again. The river carries the goods; the camp carries the skill.`
-					accept
+				accept
 	on complete
 		payment 33000
 		set "orfan arc: ch2"
@@ -2112,7 +2147,7 @@ mission "Navidian The Wounded 3"
 	landing
 	non-blocking
 	name "The Wounded"
-	description "An Navidian settlement has wounded and has asked for help, which they do not usually do. Take a Union medical team to <destination> and leave the asking behind you."
+	description "A Navidian settlement has wounded and has asked for help, which they do not usually do. Take a Union medical team to <destination> and leave the asking behind you."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2124,18 +2159,20 @@ mission "Navidian The Wounded 3"
 		has "orfan arc: ch2"
 	on offer
 		conversation
-			`A Navidian guide points at the delta and says the camp will move by morning.`
-			`The Wounded: The wounded move with the camp, and the camp moves with the seasons.`
+			`The Navidian guide points at the delta's shifting channels. "Camp moves by morning," she says. "River decides where."`
+			`A second guide stands apart with a wound bound in river cloth. "The settlement asked," she says. "We do not usually ask."`
 			choice
 				`	"Medical team aboard. Wounds do not wait for the next season."`
 					accept
 				`	"Which settlement is wounded, and who has been treating it?"`
 					goto explain
+				`	"Then we go now. The camp can move after."`
+					accept
 				`	"A medical team can wait for the next ship. I am on a survey route."`
 					decline
 			label explain
-			`The Navidian do not usually ask for help. The river took their healers; the Union can bring new ones.`
-					accept
+			`Navidians rarely ask outsiders for help. When they do, it means the river has already taken too much.`
+				accept
 	on complete
 		payment 37000
 		set "orfan arc: ch3"
@@ -2157,18 +2194,20 @@ mission "Navidian The Map 4"
 		has "orfan arc: ch3"
 	on offer
 		conversation
-			`The Navidian's dugout is already half taken down.`
-			`The Map: The map is redrawn every spring, when the camp moves.`
+			`The Navidian guide has half the dugout packed already. "River changed course overnight," he says. "The map in my head changed with it."`
+			`The map is redrawn every spring, when the camp moves. "The cartographers can have the route," the guide says. "They cannot have the camps."`
 			choice
 				`	"The cartographers can have the migration map. The camp keeps its route."`
 					accept
 				`	"Why do cartographers need a route the Navidian already know?"`
 					goto explain
+				`	"Chart the route, not the camps. The map goes with us."`
+					accept
 				`	"A migration map goes to cartographers, not through my hold. Ask next season."`
 					decline
 			label explain
-			`The map is drawn from memory and it is accurate. The river changes; the memory does not.`
-					accept
+			`Navidian maps live in memory, not paper. Rivers change course; the directions and the grudges stay put.`
+				accept
 	on complete
 		payment 41000
 		set "orfan arc: ch4"
@@ -2190,18 +2229,20 @@ mission "Navidian The Pact 5"
 		has "orfan arc: ch4"
 	on offer
 		conversation
-			`A Navidian guide counts the tents and marks a slate.`
-			`The Pact: The pact does not move with the seasons. The camp does.`
+			`The Navidian guide counts tents, marks a slate, then recounts. "If the river takes one, I need to know before we do."`
+			`The Union offer of a permanent trading post is written on waterproof paper. "The camp answered with a lesson about seasons," the guide says. "The camp has already moved on."`
 			choice
-				`	"I'll note the lesson about seasons. A permanent post is a human idea."`
+				`	"Note the lesson about seasons. A permanent post is a human idea."`
 					accept
-				`	"What's the approach?"`
+				`	"What did the Navidian answer about a permanent post?"`
 					goto explain
+				`	"The answer is no post and a lesson. Carry both."`
+					accept
 				`	"A lesson about seasons can travel without me. The camp has moved on."`
 					decline
 			label explain
 			`The answer is that the Navidian do not have permanent anything. The river teaches impermanence; the Union teaches treaties.`
-					accept
+				accept
 	on complete
 		payment 45000
 		set "orfan arc: ch5"
@@ -2237,8 +2278,8 @@ mission "Hemblicite The Precision 0"
 		has "orville arc: ch12"
 	on offer
 		conversation
-			`A Hemblicite engineer checks a component twice, once for the machine and once for the log.`
-			`The Precision: You will carry this with the precision the survey protocol requires.`
+			`A Hemblicite engineer turns a component in her hands, checking fit, then serial, then fit again. "If it fails, I want to know which lie killed it," she says.`
+			`The component is packed in three layers of foam and one of paperwork. "Tolerance is not a suggestion," the engineer says.`
 			choice
 				`	"Deliver the component within tolerance. Mercy by accuracy."`
 					goto precision_mercy
@@ -2264,7 +2305,7 @@ mission "Hemblicite The Precision 0"
 				`	"A part inside a tolerance belongs in a checked crate, not my hold."`
 					goto precision_declined
 			label explain
-			`The component must arrive within a tolerance the Hemblicite will measure twice.`
+			`Hemblicites measure twice, then measure the tool that measured. Get the component there within tolerance or don't bother coming.`
 				accept
 			label precision_declined
 				action
@@ -2294,18 +2335,20 @@ mission "Hemblicite The Guard 1"
 		has "botwin arc: ch0"
 	on offer
 		conversation
-			`The Hemblicite's log has a column for things that are almost right.`
-			`The Guard: You will carry this with the precision the League requires.`
+			`A Hemblicite engineer closes a logbook full of red marginalia. "The outpost is a year old in the planning," he says. "Today it becomes visible."`
+			`The guard detachment boards in formation, boots measured for the deck. "A year of planning," the engineer says. "Try not to scratch the paint."`
 			choice
 				`	"Land the detachment at the outpost. The guard is theirs, not mine."`
 					accept
 				`	"Why does a new outpost need a guard detachment from off-world?"`
 					goto explain
+				`	"A year of planning deserves a guard. Land them."`
+					accept
 				`	"A guard detachment for an outpost is the Council's requisition, not mine."`
 					decline
 			label explain
-			`The Hemblicite build slowly and they guard what they build. The League's ledgers track every bolt.`
-					accept
+			`Hemblicites build slowly because they hate rebuilding. Every bolt has a ledger entry and someone watching it.`
+				accept
 	on complete
 		payment 29000
 		set "botwin arc: ch1"
@@ -2327,18 +2370,20 @@ mission "Hemblicite The Keepers 2"
 		has "botwin arc: ch1"
 	on offer
 		conversation
-			`The Hemblicite engineer's measuring tool is older than the component.`
-			`The Keepers: The League requires this carried to tolerance.`
+			`The Hemblicite archivist sets down a case labeled twice and sealed once. "The old archive is full," she says. "We do not discard a line."`
+			`Behind her, the Keepers are already carrying boxes. "Every line gets kept," the archivist says. "Even the boring ones. Especially the boring ones."`
 			choice
-				`	"I'll run it."`
+				`	"Bring the cases aboard. Every line gets kept."`
 					accept
 				`	"What does an archive need that the Keepers cannot file themselves?"`
 					goto explain
+				`	"The old archive is full. The new one needs a courier."`
+					accept
 				`	"An archivist can wait. I don't carry filing cabinets across the border."`
 					decline
 			label explain
 			`The Keepers are the Hemblicite's scholars and they record everything. The Forgeholds build; the Keepers remember the numbers.`
-					accept
+				accept
 	on complete
 		payment 33000
 		set "botwin arc: ch2"
@@ -2360,18 +2405,20 @@ mission "Hemblicite The Forgeholds 3"
 		has "botwin arc: ch2"
 	on offer
 		conversation
-			`A Hemblicite engineer measures twice and writes down both numbers.`
-			`The Forgeholds: The engineer waits on the other end.`
+			`The Hemblicite engineers carry models of an ornament they have argued about for months. "The structure is settled," one says. "The beauty is not."`
+			`Another engineer measures the model twice, writes down both numbers, then measures the pencil. "Forgeholds don't forgive drift," she says.`
 			choice
 				`	"The engineers can go. The Forgeholds can set the foundry's tolerances."`
 					accept
 				`	"Which part of the foundry are the engineers meant to design?"`
 					goto explain
+				`	"The structure is settled. Let them argue about the beauty on the way."`
+					accept
 				`	"Engineers for a foundry can book passage. My manifest is closed."`
 					decline
 			label explain
 			`The Forgeholds are the Hemblicite's builders and their foundries are works of art. Every casting is logged; every log is a contract.`
-					accept
+				accept
 	on complete
 		payment 37000
 		set "botwin arc: ch3"
@@ -2393,18 +2440,20 @@ mission "Hemblicite The Visit 4"
 		has "botwin arc: ch3"
 	on offer
 		conversation
-			`The engineer checks the component against a tolerance the Union does not use.`
-			`The Visit: You will carry this. The log will record the numbers.`
+			`The Hemblicite liaison meets you at the airlock with a measuring rod and a guest list. "You are expected," she says. "The delegation is late by four minutes. We have prepared for a year; four minutes is not going to ruin it."`
+			`The delegation carries gifts and a measuring rod of its own. "They prepared for a year," the Union liaison says. "Notice what it cost them."`
 			choice
 				`	"The delegation boards. They will check the ship twice before boarding."`
 					accept
-				`	"Walk me through it."`
+				`	"Walk me through what a year of preparation buys."`
 					goto explain
+				`	"The gifts go aboard, but the delegation leaves its measuring rod at home."`
+					accept
 				`	"A delegation that checks everything twice can check its own transport."`
 					decline
 			label explain
-			`The Hemblicite do not host often and they will have prepared for a year. The League measures guests by the same standard as components.`
-					accept
+			`The Hemblicite do not host often, and they will have prepared for a year. The League measures guests by the same standard as components: arrive right, or do not arrive. The delegation's gifts are less important than the fact that they were counted.`
+				accept
 	on complete
 		payment 41000
 		set "botwin arc: ch4"
@@ -2426,18 +2475,20 @@ mission "Hemblicite The Contract 5"
 		has "botwin arc: ch4"
 	on offer
 		conversation
-			`A Hemblicite engineer holds the component up to the light and frowns.`
-			`The Contract: The component must arrive within a tolerance the League will measure twice.`
+			`The Hemblicite engineer holds the contract to the light, frowns at a clause no one else can see, and reaches for a caliper. "The contract says perfect," she says. "I mean perfect."`
+			`The pages are bound in metal and weighed twice. "The Admiralty has been asked to read every clause before it signs," the engineer says. "Do not let them skim."`
 			choice
 				`	"The contract goes to the Admiralty. Every clause checked, twice."`
 					accept
 				`	"What does the Admiralty need in that contract?"`
 					goto explain
+				`	"Then let the Admiralty read it twice. The contract goes aboard."`
+					accept
 				`	"A contract to the Admiralty goes by courier. I'm not a courier."`
 					decline
 			label explain
-			`The contract is precise to the gram and it will be honoured to the gram. The League does not negotiate; it specifies.`
-					accept
+			`Hemblicite contracts are precise to the gram and honored to the gram. They don't negotiate; they specify, then measure.`
+				accept
 	on complete
 		payment 45000
 		set "botwin arc: ch5"
@@ -2473,8 +2524,8 @@ mission "Regorian The First Contact 0"
 		has "orville arc: ch13"
 	on offer
 		conversation
-			`A Regorian border guard salutes with open palms.`
-			`The First Contact: You will carry this beyond the border. Report what you find; the survey claims nothing and recognizes no sovereignty.`
+			`A Regorian border guard salutes with open palms, showing no weapon. "First contact means no surprises," she says.`
+			`The xenology team carries survey gear and no flag. "We look, we do not claim," the lead says. "The border decides the rest."`
 			choice
 				`	"Carry the team past the border with open palms. Mercy first."`
 					goto tandoga_mercy
@@ -2500,7 +2551,7 @@ mission "Regorian The First Contact 0"
 				`	"A xenology team can wait at the border. I have no first-contact mandate."`
 					goto tandoga_declined
 			label explain
-			`The Regorian do not explain how their equipment works.`
+			`The Regorian hand over the equipment with no manual, no labels, and no apologies. "You will learn by watching," the guard says.`
 				accept
 			label tandoga_declined
 				action
@@ -2530,8 +2581,8 @@ mission "Regorian The Artifact 1"
 		has "tandoga arc: ch0"
 	on offer
 		conversation
-			`The Regorian border guard salutes like a man who has never been attacked.`
-			`The Artifact: You will carry this beyond the border. Report what you find.`
+			`Open palms, easy stance: the Regorian border guard makes first contact look simple. "We left that artifact behind," he says. "Carry it carefully."`
+			`The artifact hums softly in its crate, still working after its makers moved on. "Report what it does," the guard says. "Not what you hope it does."`
 			choice
 				`	"The artifact crosses with us. They have moved on, but it still works."`
 					accept
@@ -2540,7 +2591,7 @@ mission "Regorian The Artifact 1"
 				`	"An artifact that still works is still owned. I don't take it."`
 					decline
 			label explain
-			`The artifact is technology the Regorian no longer use. It still functions; they simply moved on.`
+			`The artifact still works. The Regorians just stopped caring about it, which should make you more curious, not less.`
 					accept
 	on complete
 		payment 29000
@@ -2563,8 +2614,8 @@ mission "Regorian The Survey 2"
 		has "tandoga arc: ch1"
 	on offer
 		conversation
-			`The Regorian guard's palms are open, and so is the border.`
-			`The Survey: The border requires this carried through.`
+			`Hands visible at the open border, the Regorian guard states the terms plainly. "Map one world," she says. "Look, don't claim. That is the deal."`
+			`The survey equipment is older than the team using it. "The Regorians won't explain it," the lead says. "We learn by watching."`
 			choice
 				`	"The team can go through. The equipment stays unexplained to me."`
 					accept
@@ -2573,7 +2624,7 @@ mission "Regorian The Survey 2"
 				`	"Unexplained equipment is a survey problem. I only fly the team."`
 					decline
 			label explain
-			`The Regorian have agreed to let the Union map one world. Their equipment still goes unexplained.`
+			`Regorians let you map one world, on their terms. They'll share the ground, but the equipment manuals stay home.`
 					accept
 	on complete
 		payment 33000
@@ -2596,8 +2647,8 @@ mission "Regorian The Trade 3"
 		has "tandoga arc: ch2"
 	on offer
 		conversation
-			`A Regorian border guard salutes and does not ask for your papers.`
-			`The Trade: The guard waits on the other end.`
+			`The Regorian border guard salutes with open palms and waves you through. "Papers slow trust," she says.`
+			`The trade delegation carries samples and a blank price sheet. "Learn the names first," the guard says. "Then talk price."`
 			choice
 				`	"The trade delegation rides along. The border opens without a treaty."`
 					accept
@@ -2606,7 +2657,7 @@ mission "Regorian The Trade 3"
 				`	"A trade delegation needs a merchant. I'm a survey captain."`
 					decline
 			label explain
-			`The Regorian trade in things the Union does not have names for. The border is open; the ledger is not.`
+			`Regorians trade in things the Union doesn't have names for yet. The border is open; the price is understanding what you're holding.`
 					accept
 	on complete
 		payment 37000
@@ -2629,8 +2680,8 @@ mission "Regorian The Warning 4"
 		has "tandoga arc: ch3"
 	on offer
 		conversation
-			`The guard's open palms are the Regorian way, and the guard's smile is not.`
-			`The Warning: You will carry this. The report will be read.`
+			`The Regorian guard shows open palms, but the smile does not reach his eyes. "The warning is real," he says. "The border may not stay open."`
+			`The warning is short and not encouraging. "They know what the Builders made," the guard says. "Now the Admiralty will too."`
 			choice
 				`	"The Admiralty will hear the warning. Builders' work is not a guess."`
 					accept
@@ -2662,17 +2713,19 @@ mission "Regorian The Pact 5"
 		has "tandoga arc: ch4"
 	on offer
 		conversation
-			`A Regorian sentry waves you through with both hands empty.`
-			`The Pact: The artifact is the Regorian's, and the border is the Union's.`
+			`The Regorian sentry shows both empty hands before waving you through. "No weapons, no surprises," he says.`
+			`The answer is not written down. "We do not sign alliances," the sentry says. "We open borders. The border is the answer."`
 			choice
 				`	"The answer goes in the log. Neither yes nor no is still an answer."`
 					accept
-				`	"Report."`
+				`	"What does an open border commit the Regorian to?"`
 					goto explain
+				`	"Then the log records an open border. That is enough."`
+					accept
 				`	"An answer that is neither yes nor no is not a contract I can carry."`
 					decline
 			label explain
-			`The answer is not a yes and it is not a no. The Regorian do not sign treaties; they open borders.`
+			`Not yes, not no, just an open border. Regorians do not sign treaties the way the Union expects; they make room.`
 					accept
 	on complete
 		payment 45000
@@ -2691,7 +2744,7 @@ mission "Dorahlian The Offer 0"
 	landing
 	non-blocking
 	name "The Offer"
-	description "A Dorahlian house registrar has written a house opinion in every margin of the survey request. The house holds no sovereignty, but it holds opinions and will share them at length. Take the broker and the file to <destination>, and allow for the margins."
+	description "The Dorahlian registrar slides over a survey request buried under margin notes. "Every house has an opinion," she sighs. "Most of them wrote it down twice." The house holds no sovereignty, but it holds opinions and will share them at length. Take the broker and the file to <destination>, and allow for the margins."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2709,8 +2762,8 @@ mission "Dorahlian The Offer 0"
 		has "orville arc: ch14"
 	on offer
 		conversation
-			`A Dorahlian house registrar has written a house opinion in every margin of the survey request.`
-			`The Offer: You will carry this as the survey directs; the house holds no recognized sovereignty.`
+			`The Dorahlian registrar slides over a survey request buried under margin notes. "Every house has an opinion," she sighs. "Most of them wrote it down twice."`
+			`The registrar's margin notes outnumber the survey request. "Every house has an opinion," she sighs. "Mine has three."`
 			choice
 				`	"Carry the broker with patience. Mercy before paperwork."`
 					goto offer_mercy
@@ -2736,7 +2789,7 @@ mission "Dorahlian The Offer 0"
 				`	"A registrar with opinions in every margin can keep them. I have no room for paper."`
 					goto offer_declined
 			label explain
-			`The Dorahlian have opinions about everything and they will share them at length.`
+			`Dorahlian have an opinion on everything, including your opinion. Bring patience; the briefing will be longer than the flight.`
 				accept
 			label offer_declined
 				action
@@ -2766,8 +2819,8 @@ mission "Dorahlian The Dispute 1"
 		has "kael arc: ch0"
 	on offer
 		conversation
-			`Two Dorahlian registrars sit at opposite ends of the counter, each with a petition the other has already answered.`
-			`The Dispute: You will carry this as the house directs.`
+			`Two Dorahlian registrars glare across a counter, each clutching a petition marked red by the other. "Settle this before they start filing opinions about the filing," a clerk mutters.`
+			`The arbiter was chosen by lot and serves for a day. "Nightfall decides the deadline," the registrar says. "Not the houses."`
 			choice
 				`	"Two answers, one petition. I will carry both."`
 					accept
@@ -2776,7 +2829,7 @@ mission "Dorahlian The Dispute 1"
 				`	"Two houses and an arbiter. Let their own registrar write the verdict."`
 					decline
 			label explain
-			`The Dorahlian arbiter is chosen by lot and serves for a day. The paperwork outlives the decision.`
+			`Dorahlian arbiters serve for a day, chosen by lot. The decision is quick; the paperwork lives forever.`
 					accept
 	on complete
 		payment 29000
@@ -2799,8 +2852,8 @@ mission "Dorahlian The Relic 2"
 		has "kael arc: ch1"
 	on offer
 		conversation
-			`The Dorahlian registrar's file is thicker than the table.`
-			`The Relic: The house requires this carried to the Seat.`
+			`A Dorahlian registrar drops a file on the counter; it lands with a thud. "Dispute, counter-dispute, opinion on the counter-dispute," he says. "Welcome to Dorahl."`
+			`The relic is older than Dorahl and comes with three forms. "Nobody knows what it does," the registrar admits. "The forms are ready anyway."`
 			choice
 				`	"The relic goes to the Seat. Three forms are already filled out."`
 					accept
@@ -2809,7 +2862,7 @@ mission "Dorahlian The Relic 2"
 				`	"A relic nobody understands stays in its registry. I'm not carrying it."`
 					decline
 			label explain
-			`The relic is older than the Dorahlian and they do not know what it does. The registrar has three forms for it already.`
+			`Nobody knows what the relic does, and it predates Dorahlian records. The registrar has three forms ready anyway, just in case.`
 					accept
 	on complete
 		payment 33000
@@ -2832,8 +2885,8 @@ mission "Dorahlian The Ship 3"
 		has "kael arc: ch2"
 	on offer
 		conversation
-			`A Dorahlian house registrar opens a form and finds a second form inside it.`
-			`The Ship: You will carry this as the house directs, and the house remembers.`
+			`The Dorahlian registrar opens a form, finds another form inside it, and sighs. "A ship dispute," he says. "Which means six forms, four opinions, and lunch."`
+			`The repair crew carries copying tools, not improvements. "Copy the plan," the registrar says. "Do not improve it. The house remembers both."`
 			choice
 				`	"I'll bring the repair crew. The yard can have the ship back."`
 					accept
@@ -2865,8 +2918,8 @@ mission "Dorahlian The Envoy 4"
 		has "kael arc: ch3"
 	on offer
 		conversation
-			`The registrar works through a stack of forms taller than the desk. Each one is stamped twice, once on each side, in case the other side objects.`
-			`The Envoy: The Union asks whether this house will take a seat at the Council. The registrar has an answer ready, and an objection ready for the answer.`
+			`The Dorahlian registrar works through a form stack taller than the desk, stamping each page twice. "Invitation to the Union," he mutters. "Three thousand pages of maybe."`
+			`The Dorahlian envoy clears his throat. "The Union asks whether this house will take a Council seat," he says. "The registrar has an answer ready, and an objection ready for the answer."`
 			choice
 				`	"Envoy and documents aboard. The house can argue with itself on the way."`
 					accept
@@ -2898,18 +2951,13 @@ mission "Dorahlian The Answer 5"
 		has "kael arc: ch4"
 	on offer
 		conversation
-			`The registrar hands over the first page only after stamping all three thousand.`
-			`The Answer: The house has said yes. The house has also said why, at length. You will carry both.`
+			`The Dorahlian registrar stamps the final page of a stack that reaches his elbow. "The answer," he says. "All three thousand pages of it."`
+			`"The house has said yes," he adds. "It has also said why, at length, because the record has to agree with itself. The last page is still being written."`
 			choice
 				`	"Three thousand pages go in the hold. The stamp is the least of it."`
 					accept
-				`	"Three thousand pages to say yes — what did the house need to overcome?"`
-					goto explain
 				`	"Three thousand pages of yes can wait for the next courier. My hold has cargo."`
 					decline
-			label explain
-			`The answer is yes, and the explanation runs to three thousand pages because the house wanted the record to agree with itself. The last page is still being written.`
-					accept
 	on complete
 		payment 45000
 		set "kael arc: ch5"
@@ -2945,8 +2993,8 @@ mission "Nyxian The Dig 0"
 		has "orville arc: ch15"
 	on offer
 		conversation
-			`A Nyxian archaeologist brushes dust from a ruin fragment.`
-			`The Dig: You will carry this as the survey directs. The site is catalogued, not claimed.`
+			`A Nyxian archaeologist brushes dust from a fragment with infuriating patience. "We dig our own history," she says. "We share it when we choose."`
+			`The survey equipment is tagged and catalogued. "We name the site, we don't own it," the lead says. "The Nyxian are watching."`
 			choice
 				`	"Carry the equipment to the ruin gently. Mercy before artifacts."`
 					goto dig_mercy
@@ -2972,7 +3020,7 @@ mission "Nyxian The Dig 0"
 				`	"A dig that keeps what it finds can keep its equipment too."`
 					goto dig_declined
 			label explain
-			`The Nyxian dig up their own history and they do not share what they find.`
+			`Nyxians dig carefully and speak carefully. They'll show you the dust on their hands, never what it came from.`
 				accept
 			label dig_declined
 				action
@@ -3002,8 +3050,8 @@ mission "Nyxian The Ruin 1"
 		has "goth arc: ch0"
 	on offer
 		conversation
-			`The Nyxian's brushes are laid out in order of size.`
-			`The Ruin: You will carry this as the dig directs.`
+			`A Nyxian archaeologist lays brushes out by size, then moves one a millimeter. "The ruin is fragile," he says. "So is trust. Carry the gear gently."`
+			`The artifact is wrapped in acid-free cloth and silence. "The dig goes deeper," the archaeologist says. "You take this out."`
 			choice
 				`	"Bring the artifact out. The diggers can keep going deeper."`
 					accept
@@ -3012,7 +3060,7 @@ mission "Nyxian The Ruin 1"
 				`	"An artifact from a war nobody remembers stays in the dark."`
 					decline
 			label explain
-			`The artifact is from a Nyxian war the Union has never heard of. The dig goes deeper; the Nyxian stay silent.`
+			`The artifact comes from a Nyxian war no Union archive mentions. The deeper the dig goes, the quieter the Nyxian get.`
 					accept
 	on complete
 		payment 29000
@@ -3035,8 +3083,8 @@ mission "Nyxian The Map 2"
 		has "goth arc: ch1"
 	on offer
 		conversation
-			`The Nyxian archaeologist's brush is older than the fragment.`
-			`The Map: The dig requires this carried to the ruin.`
+			`A Nyxian archaeologist uses a brush worn smooth by decades. "Older than the Union, this place," she says. "Treat it like it remembers."`
+			`The map is copied, not named. "The sites stay anonymous," the cartographer says. "The ruins remember who talked."`
 			choice
 				`	"Consider it carried."`
 					accept
@@ -3045,7 +3093,7 @@ mission "Nyxian The Map 2"
 				`	"Nyxian cartographers can survey their own map. I don't carry it."`
 					decline
 			label explain
-			`The map shows ruins the Nyxian have not yet excavated. The survey charts what they allow; the rest stays buried.`
+			`The map marks ruins Nyxians haven't excavated yet. The survey charts what they allow; the rest stays buried on purpose.`
 					accept
 	on complete
 		payment 33000
@@ -3068,18 +3116,20 @@ mission "Nyxian The Warning 3"
 		has "goth arc: ch2"
 	on offer
 		conversation
-			`A Nyxian archaeologist brushes dust from a stone that should not exist.`
-			`The Warning: The archaeologist waits on the other end.`
+			`The Nyxian archaeologist brushes dust from a stone that should not exist, then slows when she notices you watching. "Some finds stay buried," she says.`
+			`The warning is carved onto a shard older than the Union. "It was not the first machine to wake," the archaeologist says. "It learned the same appetite for computation, and the shaft is sealed."`
 			choice
 				`	"That warning goes to the Admiralty. Not the first machine in the dark."`
 					accept
 				`	"What else woke under the Nyxian world, and when?"`
 					goto explain
+				`	"Bring the shard itself. Let the Admiralty read the carving."`
+					accept
 				`	"A machine that woke in the dark is the Admiralty's problem, not a captain's."`
 					decline
 			label explain
 			`The archaeologist turns the stone over in her gloves. Whatever woke beneath the Nyxian world was made before the Kaylon and learned the same appetite for computation; the shaft has been sealed, and the warning was not sealed with it.`
-					accept
+				accept
 	on complete
 		payment 37000
 		set "goth arc: ch3"
@@ -3101,8 +3151,8 @@ mission "Nyxian The Trade 4"
 		has "goth arc: ch3"
 	on offer
 		conversation
-			`The archaeologist's fragment is tagged, bagged, and still unwelcome.`
-			`The Trade: You will carry this. The ruin will keep its own time.`
+			`The Nyxian archaeologist slides a tagged fragment across the table. "Trade, not trust," she says. "The ruin keeps the rest."`
+			`The delegation carries a provenance ledger and no assumptions. "Ask after every piece," the archaeologist says. "The ruin keeps its own time."`
 			choice
 				`	"The trade delegation will meet people with old wars."`
 					accept
@@ -3111,7 +3161,7 @@ mission "Nyxian The Trade 4"
 				`	"A trade delegation to a people with old wars is the Council's call."`
 					decline
 			label explain
-			`The Nyxian trade in history and they are careful about what they sell. The ruins are not for sale; the knowledge is.`
+			`Nyxians trade in history, carefully. The ruins are never for sale; only selected pieces of what they mean.`
 					accept
 	on complete
 		payment 41000
@@ -3134,8 +3184,8 @@ mission "Nyxian The Pact 5"
 		has "goth arc: ch4"
 	on offer
 		conversation
-			`A Nyxian digger holds up a shard and says nothing.`
-			`The Pact: The shard is the dig's, and the dig is the Nyxian's.`
+			`The Nyxian digger holds up a shard, turns it once in the light, then wraps it back up. "The pact means we fight," she says. "The rest is ours."`
+			`The shard is the dig's, and the dig is the Nyxian's.`
 			choice
 				`	"The answer stays here. The ruins can remember the wars without me."`
 					accept
@@ -3144,7 +3194,7 @@ mission "Nyxian The Pact 5"
 				`	"Ruins remember wars. I have orders to fly, not to reconcile them."`
 					decline
 			label explain
-			`The Nyxian will fight the Kaylon. They have fought worse. The ruins remember every war; this one is just deeper.`
+			`Nyxians have survived wars older than Union records. "We'll fight the Kaylon," the digger says. "The ruins already remember worse."`
 					accept
 	on complete
 		payment 45000
@@ -3181,8 +3231,8 @@ mission "Eldorian The Signal 0"
 		has "orville arc: ch16"
 	on offer
 		conversation
-			`An Eldorian scout listens past the border with both hands open.`
-			`The Signal: You will carry this past the border. The survey reports only; no sovereignty is recognized. The signal is counting.`
+			`Hands open, head tilted toward a signal you cannot hear, the Eldorian scout speaks softly. "We build to listen," he says. "The Union builds to answer. Different habits."`
+			`The xenology team carries recorders, not flags. "The signal counts everything," the scout says. "Including you."`
 			choice
 				`	"Carry the scout's message past the border. Mercy first. The signal counts."`
 					goto signal_mercy
@@ -3208,7 +3258,7 @@ mission "Eldorian The Signal 0"
 				`	"A people who build to listen can do their own first contact."`
 					goto signal_declined
 			label explain
-			`The Eldorian do not build anything for the reason the Union would assume.`
+			`The Eldorian build to listen, to measure, to wait. Union officers keep arriving with weapons on their minds and missing the point.`
 				accept
 			label signal_declined
 				action
@@ -3238,8 +3288,8 @@ mission "Eldorian The Structure 1"
 		has "them arc: ch0"
 	on offer
 		conversation
-			`The Eldorian scout has been listening for three days.`
-			`The Structure: You will carry this past the border. The signal is counting.`
+			`An Eldorian scout looks exhausted but alert. "Three days on the signal," she says. "It changed. I need someone to carry what I heard before I doubt it."`
+			`The structure fragment is wrapped and tagged. "They built it to listen," the scout says. "The signal is still counting."`
 			choice
 				`	"Bring the fragment past the border. They no longer use it."`
 					accept
@@ -3271,8 +3321,8 @@ mission "Eldorian The Survey 2"
 		has "them arc: ch1"
 	on offer
 		conversation
-			`The Eldorian scout's ears are the Union's early warning.`
-			`The Survey: The border requires this carried past the line.`
+			`An Eldorian scout taps her ear. "Your early warning is a machine. Mine is older," she says. "Take this report to the border before the machine catches up."`
+			`The team's recorders are set before the border. "The count doesn't pause for surveys," the scout says. "Keep up."`
 			choice
 				`	"The team goes past the line. The scout's signal does not stop."`
 					accept
@@ -3281,7 +3331,7 @@ mission "Eldorian The Survey 2"
 				`	"A scout's signal does not stop for surveys. Neither do I."`
 					decline
 			label explain
-			`The Eldorian have agreed to let the Union look at one world. The signal does not stop for surveys.`
+			`Eldorians opened one world to a survey. The signal keeps counting through it, indifferent to your schedule and your questions.`
 					accept
 	on complete
 		payment 33000
@@ -3304,8 +3354,8 @@ mission "Eldorian The Warning 3"
 		has "them arc: ch2"
 	on offer
 		conversation
-			`An Eldorian scout listens at the border and hears nothing, which is the problem.`
-			`The Warning: The scout waits on the other end.`
+			`The Eldorian scout listens at the border, hands open. "Nothing," she says. "That's the problem. The signal always makes noise."`
+			`The warning is a recording of silence. "They heard nothing," the scout says. "That's the warning."`
 			choice
 				`	"The Admiralty will hear the silence. They build to listen, not to threaten."`
 					accept
@@ -3337,18 +3387,13 @@ mission "Eldorian The Envoy 4"
 		has "them arc: ch3"
 	on offer
 		conversation
-			`The scout counts something on her fingers, stops, and starts again from the beginning.`
-			`The Envoy: The Union has asked a question. The signal will count the asking and the arrival as separate events.`
+			`The Eldorian scout counts on her fingers, stops, starts again. "The envoy is late," he says. "The signal does not wait for late."`
+			`"The Union has asked a question," he adds. "The signal will count the asking and the arrival as separate events. The answer will be the difference."`
 			choice
 				`	"The envoy goes in. Let the signal count two arrivals instead of one."`
 					accept
-				`	"How does a people who answer in counts hear a question?"`
-					goto explain
 				`	"If the signal counts everything, it can count this envoy on another ship."`
 					decline
-			label explain
-			`The envoy is not bringing a question to the signal; she is giving it one more thing to count. The Eldorian will answer in the only way their array can, by adding the voyage to the tally and leaving the invitation inside it.`
-					accept
 	on complete
 		payment 41000
 		set "them arc: ch4"
@@ -3370,8 +3415,8 @@ mission "Eldorian The Answer 5"
 		has "them arc: ch4"
 	on offer
 		conversation
-			`An Eldorian scout holds up one finger, then closes her hand around it.`
-			`The Answer: The word is theirs. The count that produced it is theirs as well. You carry only the word.`
+			`The Eldorian scout holds up one finger, then closes her hand around it. "One word," she says. "It took us a month to earn it."`
+			`The word is theirs. The count that produced it is theirs as well. You carry only the word.`
 			choice
 				`	"The word goes out. The month it took belongs to them, not to the message."`
 					accept
@@ -3380,7 +3425,7 @@ mission "Eldorian The Answer 5"
 				`	"A month of counting is not cargo I can put in a hold."`
 					decline
 			label explain
-			`The answer is a single word, reached after a month in which the signal counted every hesitation and kept none of them.`
+			`After a month of hesitation, the Eldorians send one word. The signal counted every pause and kept none of them.`
 					accept
 	on complete
 		payment 45000
@@ -3417,8 +3462,8 @@ mission "Frizzian The Beneath 0"
 		has "orville arc: ch17"
 	on offer
 		conversation
-			`A Frizzian healer carries a satchel of poultices and a map of the ruin.`
-			`The Beneath: You will carry this as the survey directs. The ruin keeps its own time.`
+			`A Frizzian healer climbs up from a tunnel hatch, satchel of poultices in hand. "Below ground, we manage," she says. "Above ground, your people need help."`
+			`The medical supplies are packed for a descent. "The healer rarely asks," the liaison says. "When she does, go below."`
 			choice
 				`	"Carry the medical supplies below first. Mercy before the map."`
 					goto beneath_mercy
@@ -3444,7 +3489,7 @@ mission "Frizzian The Beneath 0"
 				`	"A healer under the surface can keep her supplies. I don't go down."`
 					goto beneath_declined
 			label explain
-			`The Frizzians live beneath their world's surface and they rarely ask for help.`
+			`Frizzians live below the surface and prefer it that way. If they're asking for help, something above ground went very wrong.`
 				accept
 			label beneath_declined
 				action
@@ -3474,8 +3519,8 @@ mission "Frizzian The Ruin 1"
 		has "silurian arc: ch0"
 	on offer
 		conversation
-			`The Frizzian's map of the ruin has more doors than the ruin has.`
-			`The Ruin: The ruin requires this carried below.`
+			`A Frizzian surveyor unrolls a map covered in impossible doorways. "The ruin keeps adding rooms," he says. "Or I keep finding them. Either way, bad."`
+			`The artifact came up from a ruin with too many doors. "Some lead to other maps," the surveyor says. "Don't follow them."`
 			choice
 				`	"The artifact comes out with us. The map can keep its extra doors."`
 					accept
@@ -3484,7 +3529,7 @@ mission "Frizzian The Ruin 1"
 				`	"A map with more doors than the ruin has is a map I won't follow."`
 					decline
 			label explain
-			`The artifact is from a Frizzian war older than the Union. The map shows doors that lead to other maps.`
+			`The artifact predates the Union, and the Frizzian map makes it worse: doors leading to doors, history layered over history.`
 					accept
 	on complete
 		payment 29000
@@ -3507,8 +3552,8 @@ mission "Frizzian The Survey 2"
 		has "silurian arc: ch1"
 	on offer
 		conversation
-			`The Frizzian healer's satchel smells of herbs and old stone.`
-			`The Survey: The survey requires this carried to the ruin.`
+			`The Frizzian healer sets down a satchel smelling of herbs and damp stone. "Survey team went below," she says. "Only the map came back up."`
+			`The team carries a map that argues with the ruin. "Count the doors twice," the healer says. "Then count them again."`
 			choice
 				`	"The satchel goes to the ruin. The healer decides what it is for."`
 					accept
@@ -3517,7 +3562,7 @@ mission "Frizzian The Survey 2"
 				`	"The survey can find its own doors. I stay above ground."`
 					decline
 			label explain
-			`The Frizzians have agreed to let the Union map one world. The map has more doors than the ruin has.`
+			`Frizzians opened one survey world, but the map argues with the ruin: more doors on paper than in stone, and none of them stay put.`
 					accept
 	on complete
 		payment 33000
@@ -3540,8 +3585,8 @@ mission "Frizzian The Warning 3"
 		has "silurian arc: ch2"
 	on offer
 		conversation
-			`A Frizzian healer unfolds a map of the ruin and marks a door.`
-			`The Warning: The warning is the ruin's, and the ruin is patient.`
+			`The Frizzian healer unfolds a ruin map scarred with old markings and taps a door. "This one wasn't here yesterday."`
+			`The warning is the ruin's, and the ruin is patient.`
 			choice
 				`	"The Admiralty needs this warning. The healer has marked the door."`
 					accept
@@ -3573,8 +3618,8 @@ mission "Frizzian The Envoy 4"
 		has "silurian arc: ch3"
 	on offer
 		conversation
-			`The healer sorts bandages into clean and cleaner while the map's doors are counted a second time.`
-			`The Envoy: There is a question waiting below. The healer says the living must be counted before it is asked.`
+			`The Frizzian healer sorts bandages into clean and cleaner piles. "Envoy coming up from below," she says. "Try not to make it worse."`
+			`There is a question waiting below. The healer says the living must be counted before it is asked.`
 			choice
 				`	"Down with the question. The healer can finish the bandages on the way."`
 					accept
@@ -3606,18 +3651,20 @@ mission "Frizzian The Answer 5"
 		has "silurian arc: ch4"
 	on offer
 		conversation
-			`The healer folds a fresh bandage and slides it into the clean pile without looking up.`
-			`The Answer: They have said yes. The map has a new door on it, and the healer says the living will use it.`
+			`The Frizzian healer folds a fresh bandage into the clean pile. "The answer is yes," he says. "Now let me work."`
+			`"They have been ready for the question longer than the envoy has been travelling," the liaison says. "The map has a new door on it. The key is theirs to keep."`
 			choice
 				`	"Send the yes up. Someone has to tell the map it is open."`
 					accept
 				`	"What question were they keeping the bandages ready for?"`
 					goto explain
+				`	"The yes and the key travel separately. One can wait; the other cannot."`
+					accept
 				`	"A yes drawn on a door belongs to whoever walks through it. Not to me."`
 					decline
 			label explain
-			`The answer is yes, and they had been ready for it longer than the envoy had been travelling. The map shows a new door; the key is theirs to keep.`
-					accept
+			`The answer is yes, and they had been ready for it longer than the envoy had been travelling. The map shows a new door; the key is theirs to keep. The healer has already gone back to the bandages.`
+				accept
 	on complete
 		payment 45000
 		set "silurian arc: ch5"
@@ -3653,8 +3700,8 @@ mission "Sargun The Pride 0"
 		has "orville arc: ch18"
 	on offer
 		conversation
-			`A Sargun foreman counts billets in a foundry door`
-			`The Pride: You will carry this as the survey directs. The forge makes its case.`
+			`A Sargun foreman taps chalk marks on the foundry door, counting billets by sound as much as by sight. "Pride keeps the count honest," he says.`
+			`The broker carries a blank contract and a thick skin. "The forge names the price," the foreman says. "Not the survey."`
 			choice
 				`	"Carry the broker with honor. Mercy before the foundry."`
 					goto pride_mercy
@@ -3680,7 +3727,7 @@ mission "Sargun The Pride 0"
 				`	"A foreman who counts billets can count a broker's invoice instead."`
 					goto pride_declined
 			label explain
-			`The Sargun are proud of their work in a way that makes negotiations awkward.`
+			`Sargun pride is welded into every billet. Negotiate carefully; insulting the work is insulting the worker.`
 				accept
 			label pride_declined
 				action
@@ -3710,8 +3757,8 @@ mission "Sargun The Foundry 1"
 		has "bender arc: ch0"
 	on offer
 		conversation
-			`The Sargun foreman's tally is written in chalk on the foundry door.`
-			`The Foundry: You will carry this. The forge decides`
+			`A Sargun foreman slams a chalk-marked door shut. "Every billet counted, every name on it," he says. "The foundry does not forget who made what."`
+			`The engineer carries notebooks and no redesigns. "Learn," the foreman says. "Don't improve. The forge decides."`
 			choice
 				`	"The engineer goes to the foundries. The heat is his to stand."`
 					accept
@@ -3720,7 +3767,7 @@ mission "Sargun The Foundry 1"
 				`	"An engineer for the foundries can find another ship. Mine stays out of the heat."`
 					decline
 			label explain
-			`The Sargun foundries are the best in the sector and they know it. Every billet is marked; every mark is a name.`
+			`Sargun foundries are the best in the sector and they know it. Every billet carries a mark, and every mark is a name.`
 					accept
 	on complete
 		payment 29000
@@ -3743,8 +3790,8 @@ mission "Sargun The Relic 2"
 		has "bender arc: ch1"
 	on offer
 		conversation
-			`The Sargun foreman's foundry door is hot enough to warm the yard.`
-			`The Relic: The forge requires this carried to the foundry.`
+			`Heat rolls off the Sargun foundry door in waves. "If you can't stand the yard, don't step inside," the foreman says. "The metal needs this heat."`
+			`The relic is still hot from the forge that made it. "He counts its billets in his sleep," the foreman says. "Let him."`
 			choice
 				`	"The relic goes through the heat. The foreman counts billets in his sleep."`
 					accept
@@ -3753,7 +3800,7 @@ mission "Sargun The Relic 2"
 				`	"A machine that lives in the foreman's sleep stays in his foundry."`
 					decline
 			label explain
-			`The relic is a machine the Sargun no longer build. The foreman still counts its billets in his sleep.`
+			`The Sargun stopped building this machine a generation ago. The foreman still knows every billet by heart, the way some people remember prayers.`
 					accept
 	on complete
 		payment 33000
@@ -3776,8 +3823,8 @@ mission "Sargun The Warning 3"
 		has "bender arc: ch2"
 	on offer
 		conversation
-			`A Sargun foreman counts the billets twice and argues with the count.`
-			`The Warning: The foreman waits on the other end.`
+			`The Sargun foreman counts billets twice, scowls at the tally, and counts again. "Steel doesn't lie. People do."`
+			`The warning comes with a count of billets and a promise of hulls. "The Sargun build what they say," the foreman says.`
 			choice
 				`	"The yards need this warning. They will build what they count."`
 					accept
@@ -3809,8 +3856,8 @@ mission "Sargun The Envoy 4"
 		has "bender arc: ch3"
 	on offer
 		conversation
-			`The foundry door opens on a wall of heat. The foreman looks up once, decides the envoy is not a delivery, and looks back down.`
-			`The Envoy: The Union asks whether the Sargun will work with it. The forge keeps its own record of names; yours will be in it.`
+			`The foundry door opens on a wall of heat. The Sargun foreman glances up, decides the envoy is not a delivery, and returns to his chalk marks. "Say it fast," he says.`
+			`The Union asks whether the Sargun will work with it. The forge keeps its own record of names; yours will be in it.`
 			choice
 				`	"Let the envoy aboard. The forge can have the ship's name if it wants it."`
 					accept
@@ -3842,18 +3889,13 @@ mission "Sargun The Answer 5"
 		has "bender arc: ch4"
 	on offer
 		conversation
-			`The foreman taps the billet twice against the anvil and hands it over. It is the only part of the forge that is cool.`
-			`The Answer: They have said yes. They will build the ships themselves, and the billet says so.`
+			`The Sargun foreman taps the billet twice against the anvil, then hands it over. "Cool enough to carry," he says. "Not cool enough to insult."`
+			`"The answer is yes," he adds, "with a hull count written underneath it. The forge will decide the work; the Union only carries the word."`
 			choice
 				`	"Pass the word. If the Sargun marked the billets, the work is already begun."`
 					accept
-				`	"Does the billet say yes, or does it say how many hulls?"`
-					goto explain
 				`	"If they are building the ships themselves, they can deliver the answer themselves."`
 					decline
-			label explain
-			`The answer is yes, with a hull count written underneath it in the foreman's hand. The forge will decide the work; the Union only carries the word.`
-					accept
 	on complete
 		payment 45000
 		set "bender arc: ch5"
@@ -3889,8 +3931,8 @@ mission "Janisi The Forge 0"
 		has "orville arc: ch19"
 	on offer
 		conversation
-			`A Janisi forge-master heats a billet and does not look up.`
-			`The Forge: You will carry this to the forge world as the survey directs. The forge decides the work, not the survey.`
+			`A Janisi forge-master heats a billet to sunset-orange without looking up. "The forge decides the work," she says. "The survey can watch."`
+			`The alloy is packed and tagged. "The forge decides the work," the master says. "Watch the heat before you speak."`
 			choice
 				`	"Carry the alloy to the forge master first. Mercy before metal."`
 					goto forge_mercy
@@ -3916,7 +3958,7 @@ mission "Janisi The Forge 0"
 				`	"A forge-master who decides the work can keep the alloy. I don't carry patterns."`
 					goto forge_declined
 			label explain
-			`The Janisi have been smelting on this pattern since before the Union existed.`
+			`Janisi smelting patterns predate the Union by generations. You're not carrying cargo; you're carrying tradition at heat.`
 				accept
 			label forge_declined
 				action
@@ -3946,8 +3988,8 @@ mission "Janisi The Settlers 1"
 		has "tzenketh arc: ch0"
 	on offer
 		conversation
-			`The Janisi forge has been burning since before the Union existed.`
-			`The Settlers: You will carry this to the forge world. The forge decides.`
+			`The Janisi forge roars behind the master, a fire that has outlived treaties. "We were smelting before you had a Union," he says. "We will be smelting after."`
+			`The observer carries a notebook, not orders. "Observe," the master says. "The settlers are not your students."`
 			choice
 				`	"I'll stand for them."`
 					accept
@@ -3956,7 +3998,7 @@ mission "Janisi The Settlers 1"
 				`	"An observer for settlers can wait. My hold has no room for witnesses."`
 					decline
 			label explain
-			`The settlers are the Janisi's first civilians in a generation. The forge-master watches; the pattern does not change.`
+			`These settlers are the first Janisi civilians in a generation. The forge-master watches, but the smelting pattern does not change.`
 					accept
 	on complete
 		payment 29000
@@ -3979,8 +4021,8 @@ mission "Janisi The Memorial 2"
 		has "tzenketh arc: ch1"
 	on offer
 		conversation
-			`The Janisi forge-master's billet is the color of a sunset.`
-			`The Memorial: The forge world requires this carried to the forge.`
+			`A Janisi forge-master lifts a billet the color of sunset from the coals. "The fallen go home to fire," he says. "Carry them with respect."`
+			`The fallen are wrapped for fire, not burial. "The forge receives them," the master says. "The pattern continues."`
 			choice
 				`	"Bring the fallen to the forge. The pattern continues there."`
 					accept
@@ -3989,7 +4031,7 @@ mission "Janisi The Memorial 2"
 				`	"The fallen go to their forge on another ship. I have no berths for the dead."`
 					decline
 			label explain
-			`The Janisi burn their dead and they do not leave them on a field. The forge receives them; the pattern continues.`
+			`Janisi do not leave their dead on a field. The forge receives them, the pattern continues, and the names go into steel.`
 					accept
 	on complete
 		payment 33000
@@ -4012,8 +4054,8 @@ mission "Janisi The Probe 3"
 		has "tzenketh arc: ch2"
 	on offer
 		conversation
-			`A Janisi forge-master works the bellows and does not look up.`
-			`The Probe: The forge-master waits on the other end.`
+			`The Janisi forge-master pumps the bellows in a steady rhythm, sparks climbing like fireflies. "Talk while I work," he says. "The forge doesn't wait."`
+			`The probe is cold, but the billet remembers the heat. "Test it," the master says. "Then tell me if memory is enough."`
 			choice
 				`	"I'll bring the probe to the forge-master. Its billet still remembers a weapon."`
 					accept
@@ -4022,7 +4064,7 @@ mission "Janisi The Probe 3"
 				`	"A weapon that remembers a billet stays with the forge. I won't test it."`
 					decline
 			label explain
-			`The probe is a weapon the Janisi no longer use. The forge-master tests it; the billet holds the memory.`
+			`The probe hasn't been fired in years, but the billet still remembers the heat. The forge-master wants to know if memory is enough.`
 					accept
 	on complete
 		payment 37000
@@ -4045,18 +4087,20 @@ mission "Janisi The Warning 4"
 		has "tzenketh arc: ch3"
 	on offer
 		conversation
-			`The forge-master's anvil has been in the family for nine generations.`
-			`The Warning: You will carry this. The forge will note the name.`
+			`The Janisi forge-master rests a hand on an anvil worn smooth by nine generations. "We remember by hammering," he says.`
+			`The warning is stamped into a billet. "Less a warning than a statement," the master says. "The forge has chosen the weapon. The terms are what we are still discussing."`
 			choice
 				`	"The statement of terms goes to the Admiralty. The Council can answer it."`
 					accept
 				`	"Why this ship?"`
 					goto explain
+				`	"The billet and the terms go aboard, but not the weapon."`
+					accept
 				`	"A warning that is really a statement of terms is the Council's to hear."`
 					decline
 			label explain
 			`The forge-master never says the word ally. He names the weapon he has settled on and the terms under which the Janisi will use it, then turns the anvil back toward his own work. The Admiralty may answer the terms; the weapon is not up for discussion.`
-					accept
+				accept
 	on complete
 		payment 41000
 		set "tzenketh arc: ch4"
@@ -4078,8 +4122,8 @@ mission "Janisi The Pact 5"
 		has "tzenketh arc: ch4"
 	on offer
 		conversation
-			`A Janisi forge-master tests the billet with a hammer and a frown.`
-			`The Pact: The pattern is the Janisi's, and the forge is the Janisi's.`
+			`The Janisi forge-master strikes the billet once, listens to the ring, and frowns. "Wrong note," he says. "Again."`
+			`The pattern is the Janisi's, and the forge is the Janisi's.`
 			choice
 				`	"The answer is ready. The forge-master has tested the billet."`
 					accept
@@ -4095,239 +4139,4 @@ mission "Janisi The Pact 5"
 		set "tzenketh arc: ch5"
 		log "The Pact: The answer is that the Janisi will fight the Kaylon on their own terms."
 
-# ======================================================================
-# SUCCESSOR HOUSES
-# ======================================================================
-
-event "successor_houses arc begins"
-	date 1 1 2419
-	set "successor_houses arc: start"
-
-mission "Successor The House 0"
-	landing
-	non-blocking
-	name "The Keepers"
-	description "A Calivon keeper family has held its claim since before the Union existed and now wants a mediator from the Union it once refused; the choice of arbitrator is the first concession. Take one to the house at <destination>."
-	cargo "Calivon Mission Supplies" 5 20
-	deadline
-	source
-		government "Successor"
-		attributes "spaceport"
-	destination
-		distance 1 4
-	npc accompany
-		government "Republic"
-		personality escort staying
-		system destination
-		dialog `The Calivon keeper family meets the mediator at the transit gate and watches the ship, not the mediator, for signs of a soul.`
-	to offer
-		has "event: successor_houses arc begins"
-		has "orville arc: ch29"
-	on offer
-		conversation
-			`A Calivon keeper opens a file so stiff with forms that it holds itself upright.`
-			`The Keepers: The heir waits on the other end of this.`
-			choice
-				`	"Carry the mediator to the keepers first. Mercy before claims."`
-					goto house_mercy
-				`	"Survey the claim first. The keeper holds the file."`
-					goto house_survey
-			label house_mercy
-				action
-					set "successor: house mercy"
-			`The keeper opens the file: "The keepers direct. Carry this as directed."`
-					goto house_ready
-			label house_survey
-				action
-					set "successor: house survey"
-			`The survey logs the claim; it predates the Union and outlasts mediation.`
-					goto house_ready
-			label house_ready
-			`The mediator rides with you; the keepers hold their claim either way.`
-			choice
-				`	"The mediator can visit the keeper family. The zoo stays outside the door."`
-					accept
-				`	"Why does a keeper family want a Union mediator?"`
-					goto explain
-				`	"A keeper family's mediator can be someone else. I don't enter the zoo on commission."`
-					goto house_declined
-			label explain
-			`The keepers have held their claim to this world since before the Union existed. The zoo remembers; the keepers decide.`
-					accept
-			label house_declined
-				action
-					set "successor: house declined"
-			`The mediator stays aboard. The keepers' file is marked unresolved.`
-					decline
-	on complete
-		payment 25000
-		set "successor_houses arc: ch0"
-		log "The Keepers: the keepers have held their claim to this world since before the Union existed."
-
-	on decline
-	on fail
-mission "Successor The Vault 1"
-	landing
-	non-blocking
-	name "The Vault"
-	description "The keepers have voted and the zoo obeys. Bring this sealed archive -- the record of a war the Calivon have never stopped fighting -- to <destination>."
-	cargo "Calivon Mission Supplies" 5 20
-	deadline
-	source
-		government "Successor"
-		attributes "spaceport"
-	destination
-		distance 1 4
-	to offer
-		has "successor_houses arc: ch0"
-	on offer
-		conversation
-			`A keeper sets a sealed archive case on the table and does not take his hand off it.`
-			`The Vault: The assembly has voted; the cargo flies.`
-			choice
-				`	"The sealed archive comes with us. The zoo obeys the keepers' vote."`
-					accept
-				`	"What war does the sealed archive record, and who still fights it?"`
-					goto explain
-				`	"An archive of a war still being fought stays sealed. I won't carry it."`
-					decline
-			label explain
-			`The archive records a war the Calivon have never stopped fighting. The keepers vote; the zoo obeys.`
-					accept
-	on complete
-		payment 29000
-		set "successor_houses arc: ch1"
-		log "The Vault: The archive records a war the Calivon have never stopped fighting."
-
-mission "Successor The Assembly 2"
-	landing
-	non-blocking
-	name "The Keeper Families"
-	description "The Calivon assembly is where the keeper families decide whether to join the Union; the delegate carries no argument, only the terms as written. Take the delegate to the assembly at <destination>."
-	cargo "Calivon Mission Supplies" 5 20
-	deadline
-	source
-		government "Successor"
-		attributes "spaceport"
-	destination
-		distance 1 4
-	to offer
-		has "successor_houses arc: ch1"
-	on offer
-		conversation
-			`The assembly chamber is full of keepers with signed forms; the Union delegate's chair is the only empty one.`
-			`The assessment is a formality. The formality is the point.`
-			choice
-				`	"The Union delegate sits in on the assembly. The keepers can speak for themselves."`
-					accept
-				`	"What are the Calivon asking?"`
-					goto explain
-				`	"A delegate to a keepers' assembly can find his own ship."`
-					decline
-			label explain
-			`The assembly is where the keeper families decide whether to join the Union. The vote is recorded; the zoo watches.`
-					accept
-	on complete
-		payment 33000
-		set "successor_houses arc: ch2"
-		log "The Assembly: the assembly is where the keeper families decide whether to join the Union."
-
-mission "Successor The Heir 3"
-	landing
-	non-blocking
-	name "The Heir"
-	description "A Calivon heir wants to learn how the Union builds its ships, and the academy has offered a seat no keeper family could have bought. Take the heir to a Union academy at <destination>."
-	cargo "Calivon Mission Supplies" 5 20
-	deadline
-	source
-		government "Successor"
-		attributes "spaceport"
-	destination
-		distance 1 4
-	to offer
-		has "successor_houses arc: ch2"
-	on offer
-		conversation
-			`A Calivon heir sits between two keepers, academy papers folded square in their lap.`
-			`The Heir: The vault is the keepers' memory, and the memory is heavy.`
-			choice
-				`	"The heir goes to the academy. The keepers can visit on their own terms."`
-					accept
-				`	"What's the Calivon price?"`
-					goto explain
-				`	"A Calivon heir at a Union academy is the Council's arrangement, not mine."`
-					decline
-			label explain
-			`The heir wants to learn how the Union builds its ships. The keepers allow it; the zoo remembers the student.`
-					accept
-	on complete
-		payment 37000
-		set "successor_houses arc: ch3"
-		log "The Heir: The heir wants to learn how the Union builds its ships."
-
-mission "Successor The Tribute 4"
-	landing
-	non-blocking
-	name "The Ban on Entry"
-	description "The Calivon keep living things and records of them, and the Council's ban is on entry, not on carriage; the consignment still travels in a sealed hold. Take it to the zoo-keepers at <destination>."
-	cargo "Calivon Mission Supplies" 5 20
-	deadline
-	source
-		government "Successor"
-		attributes "spaceport"
-	destination
-		distance 1 4
-	to offer
-		has "successor_houses arc: ch3"
-	on offer
-		conversation
-			`A keeper turns a consignment slate toward you. The crate behind it is numbered for the Seat.`
-			`The Consignment: The keepers require this carried to the Seat.`
-			choice
-				`	"The consignment goes to the zoo. No live exhibits in the hold."`
-					accept
-				`	"What is in the consignment the keepers have ordered?"`
-					goto explain
-				`	"A consignment to the zoo-keepers is a Council decision. I carry no tribute."`
-					decline
-			label explain
-			`The Calivon keep living things and they keep records of them. The Council forbids entry; it does not forbid a captain from carrying a box. The keepers decide what enters the zoo.`
-					accept
-	on complete
-		payment 41000
-		set "successor_houses arc: ch4"
-		log "The Consignment: the Calivon keep living things and records of them. The Council forbids entry, not carriage."
-
-mission "Successor The Answer 5"
-	landing
-	non-blocking
-	name "The Yes and the Wait"
-	description "Some Calivon keeper families have voted yes; the rest will be persuaded in time. Carry their answer to <destination> as the keepers direct - they will remember it."
-	cargo "Calivon Mission Supplies" 5 20
-	deadline
-	source
-		government "Successor"
-		attributes "spaceport"
-	destination
-		distance 1 4
-	to offer
-		has "successor_houses arc: ch4"
-	on offer
-		conversation
-			`A keeper folds a tally sheet along a crease worn deep by earlier votes and sets it where you can read it.`
-			`The Answer: You will carry this as the keepers direct, and the keepers remember.`
-			choice
-				`	"Leave the answer with the keepers. Those who voted yes will persuade the rest."`
-					accept
-				`	"Which keeper families voted yes, and how will the others be persuaded?"`
-					goto explain
-				`	"Keepers who vote yes and persuade the rest need no courier. Let them speak."`
-					decline
-			label explain
-			`The answer is yes, from some keeper families, and the others will be persuaded. The vote is recorded; the zoo adapts.`
-					accept
-	on complete
-		payment 45000
-		set "successor_houses arc: ch5"
-		log "The Answer: The answer is yes, from some houses, and the others will be persuaded."
 

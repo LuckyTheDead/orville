@@ -101,7 +101,7 @@ outfit "Heavy Anti-Missile Turret"
 	"display name" "Union Point-Defense Turret (Heavy)"
 
 outfit "Armageddon Core"
-	"display name" "Kaylon Interlink Targeter (Primary)"
+	"display name" "Union Reactor Core (High-Output)"
 
 outfit "Dwarf Core"
 	"display name" "Union Reactor Core (Compact)"
@@ -133,9 +133,11 @@ outfit "Pilot's License"
 
 outfit "Carrier License"
 	"display name" "Union Commission (Carrier Patrol)"
+	description "A Union commission to command a carrier-class hull. It is a privilege of service, not a purchase; allocation follows rank and a clean record."
 
 outfit "Cruiser License"
 	"display name" "Union Commission (Cruiser Patrol)"
+	description "A Union commission to command a cruiser-class hull. It is a privilege of service, not a purchase; allocation follows rank and a clean record."
 
 outfit "City-Ship License"
 	"display name" "Union Commission (City-Ship)"
