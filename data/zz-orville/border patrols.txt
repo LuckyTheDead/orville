@@ -59,7 +59,7 @@ fleet "Krill Border Watch"
 
 fleet "Kaylon Border Watch"
 	government "Kaylon"
-	names "union capital"
+	names "kaylon"
 	cargo 0
 	personality
 		staying

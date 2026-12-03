@@ -62,7 +62,7 @@ ship "Behemoth"
 	plural "Kaylon Capital Spheres"
 
 ship "Berserker"
-	"display name" "Kaylon Construct (Assault)"
+	"display name" "Kaylon Assault Construct"
 	engine -5 29
 	engine 5 28
 	plural "Kaylon Assault Constructs"
@@ -125,10 +125,8 @@ ship "Clipper"
 	plural "Union Clippers"
 
 ship "Combat Drone"
-	"display name" "Kaylon Surveillance Construct"
 	engine -4 18 0.9
 	engine 4 17 0.9
-	plural "Kaylon Surveillance Constructs"
 
 ship "Container Transport"
 	"display name" "Union Heavy Freighter (Container)"
@@ -218,7 +216,7 @@ ship "Frigate"
 	plural "Leviathan-class Frigates"
 
 ship "Fury"
-	"display name" "Kaylon Construct (Heavy)"
+	"display name" "Kaylon Heavy Construct"
 	engine -6 27 0.8
 	engine 5 28 0.8
 	engine -9 22 0.6
@@ -403,10 +401,10 @@ ship "Shuttle"
 	plural "Union Shuttles"
 
 ship "Skein"
-	"display name" "Kaylon Skein (Collector)"
+	"display name" "Kaylon Cruiser"
 	engine -12 52
 	engine 11 54
-	plural "Kaylon Skein Collectors"
+	plural "Kaylon Cruisers"
 
 ship "Sparrow"
 	"display name" "Leviathan-class Courier"
@@ -415,10 +413,10 @@ ship "Sparrow"
 	plural "Leviathan-class Couriers"
 
 ship "Splinter"
-	"display name" "Kaylon Splinter (Drone)"
+	"display name" "Kaylon Interceptor"
 	engine -5 58
 	engine 4 56
-	plural "Kaylon Splinter Drones"
+	plural "Kaylon Interceptors"
 
 ship "Star Barge"
 	"display name" "Union Star Barge (Olympus)"

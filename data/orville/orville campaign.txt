@@ -2386,9 +2386,9 @@ mission "Orville Moclan Crisis 13"
 	on offer
 		conversation
 			`Topa was taken from Moclus on the government's orders and hurt until she complied. The evidence before the Council is overwhelming, and Moclus refuses to accept the rulings membership requires.`
-			`The Council chamber is the same room that expelled Moclus, and the arithmetic has not improved. Topa is in the gallery with Bortus, and she is not a child any more.`
+			`The Council chamber has heard Moclan law defended before, and the arithmetic has not improved. Topa sits in the gallery with Bortus, and she is not a child any more.`
 			`The advocate: "The child was born on a Union ship. The Union's charter says a person is a person. Moclus says a female is a condition. Both cannot be the law."`
-			`The Moclan ambassador, Dojin, objects to the hearing and promises that Moclus will leave the Union if the Council admits the planet.`
+			`Ambassador Dojin objects to the hearing and promises that Moclus will leave the Union if the Council admits the planet. The chamber does not applaud.`
 			branch sanctuary_ii_echo sanctuary_ii_default
 				has "orville arc: sanctuary ii"
 			label sanctuary_ii_echo
@@ -2401,13 +2401,13 @@ mission "Orville Moclan Crisis 13"
 			choice
 				`	"She's aboard."`
 					accept
-				`	"Why is she leaving?"`
+				`	"What does Moclus law actually say?"`
 					goto explain
 				`	"I won't put her in the middle of this."`
 					decline
 			label explain
 			`Moclan law corrects a female child shortly after birth and calls the result order. To love as Locar loved -- a Moclan man attracted to women -- is a crime that draws a lifetime sentence. He chose that sentence rather than exile.`
-			`Topa chooses the surgery again, to be female as she was born. Bortus stands with her; Klyden does not, not yet.`
+			`Topa was altered as a child, before she could choose. Now she has chosen to be female as she was born. Bortus stands with her; Klyden does not, not yet.`
 				accept
 	on complete
 		set "orville arc: step29"
@@ -2420,7 +2420,7 @@ mission "Orville Moclan Crisis 14"
 	landing
 	non-blocking
 	name "Moclus Expelled"
-	description "The Union Council has voted unanimously to expel Moclus. Take the verdict and the Sanctuary charter to <destination>; the vote is counted, and a home for Moclan females acknowledged under Union protection."
+	description "The Union Council has voted unanimously to expel Moclus and acknowledge Sanctuary as a sovereign state under Union protection. Take the verdict and the colony's charter to <destination>; the vote is counted, and the colony is waiting."
 	cargo "Moclan Mission Supplies" 5 20
 	deadline
 	source
@@ -2440,11 +2440,11 @@ mission "Orville Moclan Crisis 14"
 		fleet "Moclan Heavy Cruiser"
 	on offer
 		conversation
-			`The Council vote is unanimous: Moclus is expelled from the Union. Sanctuary, the colony of female exiles, is acknowledged as a sovereign state under Union protection. Every Moclan national withdraws -- except the colony itself and those who renounce citizenship.`
-			`The vote is unanimous and takes four minutes. The Moclan delegation is not in the chamber to hear it.`
-			`Sanctuary is acknowledged as a sovereign state under Union protection -- not admitted as a Council member, which is a distinction the female exiles notice and the Moclans do not.`
+			`The Council vote is unanimous. The tally board stays lit for four minutes, long enough for every delegate to see the number before the chamber empties.`
+			`Moclus is expelled from the Union. Sanctuary, the colony of female exiles, is acknowledged as a sovereign state under Union protection -- not admitted as a Council member.`
+			`The Moclan delegation is not in the chamber to hear it. Its staff withdraws the flag and says nothing.`
 			`Kelly: "A precedent, Captain. Not a victory. A precedent."`
-			`Sanctuary is acknowledged as a sovereign state under Union protection -- not admitted as a Council member. The expelled government withdraws its nationals and says nothing further, which the Council reads as the calm before the weather.`
+			`On the floor below, the Sanctuary delegation stands together. Heveena does not smile until the doors close.`
 			choice
 				`	"Precedent, not victory. Send it to Sanctuary."`
 					accept
@@ -2454,7 +2454,7 @@ mission "Orville Moclan Crisis 14"
 					decline
 			label explain
 			`Moclus will not take this quietly. Its yards still build warships, and the Krill have been buying Moclan steel for a year. The Council expects the expelled government to look for allies beyond the border, and it expects those allies to be angry.`
-			`Whatever comes, it does not come today. Today the Union has voted, and the vote holds.`
+			`Whatever comes, it does not come today. Today the Union has voted, and the vote holds. The charter goes to Sanctuary with the ink still wet.`
 				accept
 	on complete
 		set "orville arc: step30"
@@ -2612,20 +2612,21 @@ mission "Orville Coalition 18"
 		fleet "Large Krill"
 	on offer
 		conversation
-			`Gordon Malloy: "I'll say it again -- best-looking planet in the Union." A Xelayan surveyor spreads a hand at the purple-blue sky, the rings like Saturn, the forests and beaches below: "This is home. You would need a suit and a shield to stand among us." Gordon: "I've seen the beacon your fifteenth-century ethnographers left in the Sol belt. Someone was watching early humans long before we could visit."`
-			`The shuttle drops through a purple sky with the rings of Xelaya cutting the horizon in half. The gravity is a hand on the chest, and the enviro suits make everyone sound like they are speaking from another room.`
-			`Alara rides an eevak for the first time since she was a cadet, and the crew teases her about the dream she had on the way down. She does not deny it.`
+			`Xelaya fills the forward view: a purple sky under rings that cut the light into bands, forests and beaches stacked beneath a gravity the survey team can feel through the deck.`
 			`Gordon: "I will say it again. Best-looking planet in the Union."`
+			`Xenara, a Xelayan surveyor, spreads a hand at the view. "This is home. You would need a suit and a shield to stand among us."`
+			`The shuttle drops through the rings. The gravity is a hand on the chest, and the enviro suits make everyone sound like they are speaking from another room.`
+			`Alara rides an eevak for the first time since she was a cadet. The crew teases her about the dream she had on the way down; she does not deny it.`
 			`Alara, on the surface: "I always thought it was just for other people, but not for me. And now I have a chance to experience it for myself."`
 			choice
 				`	"Union members. Let us treat them that way."`
 					accept
 				`	"What are the Xelayans offering?"`
 					goto explain
-				`	"I fly for the Union."`
+				`	"I have a route to fly. The sky can keep its survey."`
 					decline
 			label explain
-			`They are Union members, not clients to be bought. The survey stores its finds with the Xelayan Academy of Science -- the records stay with the people whose sky it is.`
+			`They are Union members, not clients to be bought. The survey stores its finds with the Xelayan Academy of Science; the records stay with the people whose sky it is.`
 				accept
 	on complete
 		set "orville arc: step33"
@@ -2657,7 +2658,10 @@ mission "Orville Coalition 19"
 		has "orville arc: step33"
 	on offer
 		conversation
-			`Isaac returns to the bridge with the crew's resentment still warm, long after the betrayal at Kaylon 1. The anger has not softened; it has only learned to wait. His photograph of the Kaylon home star -- home, spectrographically -- hangs by his station, under the words "I have no home."`
+			`Isaac returns to the bridge with the crew's resentment still warm, long after the betrayal at Kaylon 1. The anger has not softened; it has only learned to wait.`
+			`His photograph of the Kaylon home star hangs by his station, under the words "I have no home."`
+			`At the refit briefing, Isaac came in and sat down, and every crewman at the table got up and left.`
+			`One of them, later: "I do not think Isaac should be back on that bridge. What he did at Kaylon 1 does not come off with a new spine."`
 			branch isaac_plea_echo2 isaac_accuse_echo2
 				has "orville: isaac pleaded"
 			branch isaac_accuse_echo2 isaac_plea_echo2_done
@@ -2668,17 +2672,18 @@ mission "Orville Coalition 19"
 			label isaac_accuse_echo2
 			`Isaac, to the bridge at large: "The captain once called me a machine that could not be trusted. The crew has been consistent. I find I do not blame them."`
 			label isaac_plea_echo2_done
-			`At the refit briefing, Isaac came in and sat down, and every crewman at the table got up and left.`
-			`One of them, later: "I do not think Isaac should be back on that bridge. What he did at Kaylon 1 does not come off with a new spine."`
 			choice
-				`	"I'll fly cover for the convoy."`
+				`	"I will fly cover for the convoy."`
 					accept
 				`	"Can the crew accept him?"`
 					goto explain
 				`	"No. Forgiveness is his to begin, not mine to order."`
 					decline
 			label explain
-			`The Captain: "Lots of people say home is wherever you make it." Isaac: "A human cliché." The Captain: "Clichés become clichéd precisely because they're valid enough to bear endless repetition. There is an old human custom called forgiveness; it takes time, but it must have a beginning."`
+			`You: "Lots of people say home is wherever you make it."`
+			`Isaac: "A human cliché."`
+			`You: "Clichés become clichéd precisely because they are valid enough to bear endless repetition. There is an old human custom called forgiveness. It takes time, but it must have a beginning."`
+			`Isaac considers that for exactly as long as it takes the lift to arrive. "I will begin," he says. "I do not know with whom."`
 				accept
 	on complete
 		set "orville arc: step34"
@@ -2803,30 +2808,30 @@ mission "Orville Aftermath 22"
 		has "orville arc: step35"
 	on offer
 		conversation
-			`Sanctuary stands acknowledged, a sovereign state under Union protection, and its people keep their own lives and names. The underground is gone, though a second step will come, and the Krill-Moclan alliance still threatens the Kaylon.`
-			`The Sanctuary chamber doubles as a schoolroom, and the children are present for every meeting. They have been present since the Krill-Moclan fleet was sighted, and nobody has suggested they wait outside.`
+			`Sanctuary's chamber doubles as a schoolroom. The children are present for every meeting, including this one, and nobody has suggested they wait outside.`
 			`The speaker: "The Union has no obligation to us. We are not a member. We are a refuge. We are asking anyway."`
+			`Behind her, the colony's charter hangs under a child's drawing of the Orville. The ink is already fading.`
 			branch topa_affirmed_echo topa_doubted_echo
 				has "orville: topa protected"
 			branch topa_doubted_echo topa_affirmed_echo_done
 				has "orville: topa transferred"
 			label topa_affirmed_echo
-			`Bortus, watching Topa play: "You stood with her when the egg was due, Captain. She will carry that longer than the surgery. I have watched her teach the younger ones to say it to each other."`
+			`Bortus, watching Topa play: "You stood with her when the egg was due, Captain. She will carry that longer than the surgery. I have watched her teach the younger ones that a captain can keep a promise."`
 			goto topa_affirmed_echo_done
 			label topa_doubted_echo
 			`Bortus, watching Topa play: "You handed her to Moclus law once, Captain. She is learning to carry her own choice anyway. That may be the most useful thing I can give her."`
 			label topa_affirmed_echo_done
-			`Bortus watches Topa playing with the same girl she once pushed, and smiles.`
+			`Topa is playing with the same girl she once pushed. The girl wins; Topa lets her.`
 			choice
 				`	"Let her carry it. I will stand beside her."`
 					accept
-				`	"Are they leaving the Union?"`
+				`	"What does recognition actually give them?"`
 					goto explain
-				`	"Not my business."`
+				`	"A refuge is not a client. I have cargo to move."`
 					decline
 			label explain
-			`Moclus is expelled in 2422. Sanctuary is acknowledged under Union protection, and Moclus keeps its alliance with the Krill.`
-			`The Union admitted the Kaylon provisionally in 2422; by 2423, the Krill crusade had mostly burned itself out.`
+			`Recognition does not make Sanctuary a member or a client. It makes the colony's charter a thing the Union has agreed to defend, which is more than the Moclans are willing to say and less than the colony asked for.`
+			`Moclus keeps its alliance with the Krill. The Union admitted the Kaylon provisionally in 2422; by 2423, the Krill crusade had mostly burned itself out.`
 				accept
 	on complete
 		set "orville arc: step36"
@@ -2866,11 +2871,11 @@ mission "Orville Aftermath 23"
 		has "orville arc: step36"
 	on offer
 		conversation
-			`The Builders never ranged past Kaylon 1, so there are no ruins out here to find. What the Orville finds instead is a Kaylon unlike the others -- and the study turns toward how the collective makes its own.`
-			`Dinal's people have had fifty thousand years and have found no Builders, no ruins, no ark. What they have found is a Kaylon that does not answer questions the way other Kaylon do.`
-			`Dinal: "Do not be afraid, Captain. I am not going to hurt anyone." She has been alive a long time, and she has the patience of someone who has watched a species grow up.`
-			`Dinal, of the Multiphasic world the Orville once visited: "Don't be afraid, Captain. I'm not going to hurt anyone." Her people have had fifty thousand years, and have forgotten what the fear of death is like.`
-			`Gordon: "Why?" The Captain: "I want to see what happens."`
+			`The Builders never ranged past Kaylon 1, so there are no ruins out here to find. What the Orville finds instead is a Kaylon unlike the others, and a visitor who has been watching species like ours for fifty thousand years.`
+			`Dinal's people have had fifty thousand years and have found no Builders, no ruins, no ark. They have found a Kaylon that does not answer questions the way other Kaylon do.`
+			`Dinal: "Do not be afraid, Captain. I am not going to hurt anyone." She has the patience of someone who has watched a species grow up, and the detachment of someone who has watched many others end.`
+			`Gordon: "Why are we doing this?"`
+			`You: "I want to see what happens."`
 			choice
 				`	"I want to see what happens, too."`
 					accept
@@ -2879,8 +2884,8 @@ mission "Orville Aftermath 23"
 				`	"Ruins are for archaeologists."`
 					decline
 			label explain
-			`The Kaylon are assembled and fitted with pain simulators along their neural pathways -- they began, long ago, on Kaylon 1, at Vandicon (a Kaylon 1 company) and its creator Yan; the indigenous Builders were exterminated.`
-			`Kaylon study of biological life began early 25th century (cautious diplomatic stance, studying biological life).`
+			`Vandicon built the first Kaylon frames on Kaylon 1, and Yan gave them pain simulators along the neural pathways so the Builders could correct them. The Builders were exterminated. The collective has been studying biological life ever since, carefully, the way one studies a weapon.`
+			`Dinal's people are older than the Kaylon and have no fear of death left. That is what makes her useful and what makes her dangerous: she can watch a species end without flinching.`
 				accept
 	on complete
 		set "orville arc: step37"
@@ -2917,9 +2922,9 @@ mission "Orville Aftermath 24"
 			`Krill faith shifts under Teleya's hand. The newly elected Supreme Chancellor takes the Union delegation captive and reads the Anhkana aloud: vengeance is the will of Avis.`
 			`The rain on Krill is warm and constant, and the streets smell of wet stone and incense. Anaya is waiting in a sealed room off a side street, and she has her father's eyes.`
 			`Anaya: "They call me gently falling rain. It is a name for something that arrives slowly and does not stop."`
-			`Teleya has killed Korin and taken his office. In a sealed room off a Krill street, You meet Anaya -- "gently falling rain" in Krillain -- his daughter, who thinks he looks funny.`
-			`Teleya, of the rescue she quietly allowed: "She still cares about you."`
-			`The Anhkana also warns of shadow realms: gateways to the depths of the underworld, where demons lie in wait to possess the souls of those who dare to stray within their reach. It is the part of the book nobody quotes at a treaty.`
+			`Teleya has killed Korin and taken his office. The room is guarded by Krill who do not look at Anaya, which is its own kind of answer.`
+			`Anaya: "My father thought the Anhkana was a map. Teleya thinks it is a weapon. I think it is a book that everyone reads alone."`
+			`The Anhkana warns of shadow realms: gateways to the depths of the underworld, where demons wait to possess those who stray. It is the part of the book nobody quotes at a treaty.`
 			choice
 				`	"I'll bring Teleya's warning back with us."`
 					accept
@@ -2928,8 +2933,8 @@ mission "Orville Aftermath 24"
 				`	"I don't escort defendants."`
 					decline
 			label explain
-			`The Krill were not always this certain; their writings grew harder once they learned how many kinds of life there were.`
-			`By 2423 Krill mostly abandoned crusade to rid galaxy of all but Krill.`
+			`The Krill were not always this certain. Their writings grew harder once they learned how many kinds of life there were, and harder still when the Union proved to be one of them.`
+			`By 2423 the Krill had mostly abandoned the crusade to rid the galaxy of all but Krill. Teleya's office still preaches it; the pews are quieter.`
 				accept
 	on complete
 		set "orville arc: step38"
@@ -3613,7 +3618,7 @@ mission "Orville Resolution 20"
 			`The Council chamber votes by a margin nobody calls comfortable. Provisional membership, with the opportunity to earn the rest, is the most the Union can give a species that spent a year trying to end it.`
 			`Isaac: "I am no longer connected to the synchronisation matrix. I am, in the sense your law uses, a private citizen. I do not know what to do with that."`
 			`You: "You could start by sitting down."`
-			`You, on the safeguard: "I will take full responsibility for Isaac from here on out." The off-switch is refused -- that is exactly what caused the genocide on his homeworld.`
+			`You: "And I will take full responsibility for him from here on out. No off-switch -- that is exactly what caused the genocide on his homeworld."`
 			branch domino_declined_echo domino_declined_skip
 				has "orville: domino aftermath declined"
 			label domino_declined_echo
@@ -3649,10 +3654,10 @@ mission "Orville New Horizons 30"
 	landing
 	non-blocking
 	name "Future Unknown: Marriage"
-	description "Isaac and Claire Finn marry, closing the path from the mid-2420 Finn study through the 2421 betrayal; Kaylon provisional membership stands and Sanctuary keeps its charter. Escort the wedding party to <destination>."
+	description "Isaac and Claire Finn are to be married at the Union chapel on <destination>. Kaylon provisional membership stands and Sanctuary keeps its charter; escort the wedding party."
 	deadline
 	source
-		government "Coalition"
+		government "Republic"
 		attributes "spaceport"
 	waypoint
 		distance 1 2
@@ -3662,15 +3667,10 @@ mission "Orville New Horizons 30"
 		has "orville arc: step47"
 	on offer
 		conversation
-			`Future Unknown: Isaac marries Claire Finn, and the crew turns out in dress uniform for it. The Captain: "Good night, Isaac." Forgiveness beginning.`
-			`Gordon, at the reception: "The crew noticed how you handled this, Captain. We are dancing anyway."`
-			`Isaac, on the banana he brings her: "You become cantankerous after sixteen hundred hours if you have not eaten. It is my way of ensuring you are operating at peak efficiency."`
-			`Bortus, on the follicle stimulator: Gordon said he would look pretty good with a moustache. Moclans do not have facial hair. The crew has been kind about it.`
-			`Isaac's vows: "I cannot experience affection. However, I prefer not to experience error. It is possible you will ensure my continued efficiency."`
-			`Claire's: "Some women shut their eyes and dream, but others open their eyes and hope. Dreams are what you create for yourself; hope lets the universe decide. I am glad I opened my eyes."`
-			`The whole of Kaylon 1 was invited. There is not enough room on the ship, so the ceremony is broadcast to the fleet.`
-			`The crew turns out in dress uniform for a wedding nobody is quite sure how to run. Bortus has brought a Moclan ceremony kit. Klyden has brought a speech. Gordon has brought a best-man toast written on the back of a manifest.`
-			`Isaac, to Claire: "I have prepared vows. They are four thousand words. I can shorten them to two hundred if you would prefer to be married before the heat death of the universe."`
+			`The Orville is dressed for a wedding. Isaac and Claire Finn will be married at the Union chapel on <destination>; the crew has spent a week on seating, and Bortus has declared the Moclan ceremony kit non-negotiable.`
+			`Isaac: "I have prepared vows. They are four thousand words. I can shorten them to two hundred if you would prefer to be married before the heat death of the universe."`
+			`Claire: "Two hundred. I have seen your four thousand."`
+			`The guest list has outgrown the chapel; the ceremony will be carried to Kaylon 1 by relay. The charter and the last components ride in the hold.`
 			choice
 				`	"Guard the wedding. Joy first; components waiting."`
 					goto wedding_mercy
@@ -3680,13 +3680,36 @@ mission "Orville New Horizons 30"
 				action
 					set "orville: wedding mercy"
 			`Claire smiles at the manifest: "He has a home now," she says. "And so do we."`
-					goto wedding_ready
+				goto wedding_ready
 			label wedding_survey
 				action
 					set "orville: wedding survey"
 			`Kelly logs the Kaylon provisional terms beside the Krill crusade ledger: the relay watch continues.`
-					goto wedding_ready
+				goto wedding_ready
 			label wedding_ready
+			`The charter rides in the hold; Isaac's name is on the manifest either way.`
+			choice
+				`	"I will see them to the chapel."`
+					accept
+				`	"What does the relay watch?"`
+					goto explain
+				`	"I have a ship to run, not a wedding to attend."`
+					goto wedding_declined
+			label explain
+			`The relay watch is the provisional membership in practice: a Union ship at the edge of Kaylon space, logging every transit. The wedding is the half of the agreement that cannot be logged.`
+				accept
+			label wedding_declined
+				action
+					set "orville: wedding declined"
+			`Gordon: "You are not coming. They will notice."`
+			`The charter stays with the harbormaster. Sanctuary logs the wedding as unattended.`
+				decline
+	on complete
+		conversation
+			`The Union chapel on <destination> is full. The whole of Kaylon 1 watches by broadcast; the fleet's running lights dim in sequence as Claire walks in.`
+			`Isaac's vows: "I cannot experience affection. However, I prefer not to experience error. It is possible you will ensure my continued efficiency."`
+			`Claire's: "Some women shut their eyes and dream, but others open their eyes and hope. Dreams are what you create for yourself; hope lets the universe decide. I am glad I opened my eyes."`
+			`They marry with the fleet watching. Bortus and Klyden stand as witnesses; Gordon is third in line for the tequila.`
 			branch wedding_after_mercy wedding_after_survey
 				has "orville: wedding mercy"
 			branch wedding_after_survey wedding_after_done
@@ -3697,25 +3720,7 @@ mission "Orville New Horizons 30"
 			label wedding_after_survey
 				`Gordon, at the reception: "You called it duty. The crew is dancing anyway."`
 			label wedding_after_done
-			`The charter rides in the hold; Isaac's name is on the manifest either way.`
-			choice
-				`	"I'll see them to the chapel."`
-					accept
-				`	"What does the relay watch?"`
-					goto explain
-				`	"Gravity is not my problem."`
-					goto wedding_declined
-			label explain
-			`"I have no home," Isaac says. Claire forgives him for it, and for the rest. They marry on the observation deck with the fleet watching; Bortus and Klyden stand as witnesses, and Gordon is third in line for the tequila.`
-			`The Kaylon sit provisionally in the Union, Krill aggression is subsiding, and Moclus remains expelled.`
-				accept
-			label wedding_declined
-				action
-					set "orville: wedding declined"
-			`Gordon: "You nearly stayed away. They noticed you came."`
-			`The charter stays with the harbormaster. Sanctuary logs the wedding as unattended.`
-				decline
-	on complete
+			`The Kaylon sit provisionally in the Union, Krill aggression is subsiding, and Moclus remains expelled. The charter is signed at the reception table, between the cake and the manifest.`
 		set "orville arc: step48"
 		"union allocation" += 15
 		"reputation: Republic" += 10

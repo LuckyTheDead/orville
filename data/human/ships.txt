@@ -553,7 +553,7 @@ ship "Behemoth"
 	explode "large explosion" 35
 	explode "huge explosion" 20
 	"final explode" "final explosion large"
-	description "Kaylon Sphere (Capital) is a Heavy Freighter that has been in continuous service with the Union for the better part of a century, most often on the long bulk routes, moving ore, grain and prefabricated hull sections between the Union's industrial worlds. She was laid down in a Union yard and refitted twice since, and the second refit is the one that gave her the sensor suite she flies with now."
+	description "The Kaylon Capital Sphere is less a ship than a mobile node of the collective: foundry, command core and weapon platform in one shell. It carries no crew and no life support, only the heat sinks and repair bays its constructs need. When a Sphere takes station over a world, the Kaylon have already decided what the world is for."
 
 
 ship "Berserker"
@@ -604,7 +604,7 @@ ship "Berserker"
 	explode "tiny explosion" 10
 	explode "small explosion" 15
 	"final explode" "final explosion small"
-	description "Kaylon Construct (Assault) is a Interceptor that has been in continuous service with the Union for the better part of a century, most often on the short, sharp work of closing with a target before it can bring its weapons to bear. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown."
+	description "The Kaylon Assault Construct is built for one exchange: close, fire, and be replaced. Its armor is layered over a central weapon core, with no cockpit to protect and no crew to recover. The collective does not call the loss of a construct a death. It calls it a revision."
 
 
 ship "Blackbird"
@@ -1151,8 +1151,8 @@ ship "Combat Drone"
 	engine 4 17 0.9
 	gun 0 1 "Beam Laser"
 	explode "tiny explosion" 15
-	description "Kaylon Surveillance Construct is a Drone that has been in continuous service with the Union for the better part of a century, most often on unmanned survey, escort and target-practice work, controlled from a tender ship. The deflector shields are sized for a hull twice her mass, which is either optimism or a comment on how she gets flown. The Union Navy keeps a file on every hull of this class, and the file is mostly complaints about the wiring."
-	description "	She is the sort of ship that gets the job done and then goes home, which is all anyone asks of her."
+	description "The Combat Drone is a small unmanned picket craft carried by warships and deployed for screening, escort and target practice. It has no cockpit and no crew quarters; its doctrine is written by the tender that launches it, and its survival odds are calculated accordingly."
+	description "	The hull is cheap, the beam laser is not, and every navy that flies the type claims its own variant is the one that finally fixed the wiring."
 
 
 ship "Container Transport"
@@ -2012,7 +2012,7 @@ ship "Fury"
 	leak "flame" 50 80
 	explode "tiny explosion" 10
 	explode "small explosion" 20
-	description "Kaylon Fury is a Union Interceptor, designed around the short, sharp work of closing with a target before it can bring its weapons to bear. She was laid down in a Union yard and refitted twice since, and the second refit is the one that gave her the sensor suite she flies with now. Her captain will usually know her quirks by name, and will defend them."
+	description "The Kaylon Heavy Construct is the collective's answer to a line that will not break: a reinforced frame around a sustained-fire core, escorted by lighter constructs. It has no bridge, no quarters and no provision for surrender. Its designation is a threat assessment, not a name."
 
 
 ship "Gunboat"
@@ -3021,7 +3021,7 @@ ship "Nest"
 	explode "medium explosion" 20
 	explode "large explosion" 5
 	"final explode" "final explosion medium"
-	description "Kaylon Nest is one of the older Utility classes still flying under the Union flag, and is most often found on support work that no warship wants and no freighter can do: towing, survey, salvage and the long, dull patrols between the interesting bits. A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch."
+	description "The Kaylon Nest is a carrier frame grown around a construction core, launching surveillance drones and repairing constructs in the field. The collective uses it to hold a volume of space rather than a world: a hive that can move, count and close."
 
 
 ship "Nighthawk"
@@ -3434,7 +3434,7 @@ ship "Roost"
 	explode "medium explosion" 30
 	explode "large explosion" 15
 	"final explode" "final explosion medium"
-	description "Kaylon Roost is a Utility of the Planetary Union, built for support work that no warship wants and no freighter can do: towing, survey, salvage and the long, dull patrols between the interesting bits. She carries a shuttlebay amidships, and the crew will tell you the shuttle is worth more than the ship in a pinch."
+	description "The Kaylon Roost is a carrier variant of the Nest, built to recover and redeploy constructs across a long front. Its bays are sized for machines, not pilots, and its interior is kept at temperatures that would kill a biological crew. The collective calls that efficiency."
 
 
 ship "Saber"
@@ -3708,7 +3708,7 @@ ship "Skein"
 	explode "large explosion" 20
 	explode "huge explosion" 5
 	"final explode" "final explosion large"
-	description "Kaylon Skein is a Utility of the Planetary Union, built for support work that no warship wants and no freighter can do: towing, survey, salvage and the long, dull patrols between the interesting bits. She was laid down in a Union yard and refitted twice since, and the second refit is the one that gave her the sensor suite she flies with now. Her mess deck runs on a coffee roster that the crew guard more jealously than the weapons locker."
+	description "The Kaylon Cruiser is a general-purpose collective warship: a long-range weapon spine, a sensor suite that never sleeps, and a hull assembled in sections that can be replaced without a yard. It is the ship the Kaylon send when they want a system watched, and the ship they leave behind when they want it remembered."
 
 
 ship "Sparrow"
@@ -3814,7 +3814,7 @@ ship "Splinter"
 	explode "medium explosion" 24
 	explode "large explosion" 8
 	"final explode" "final explosion medium"
-	description "Kaylon Splinter is a Medium Warship in service with the Planetary Union, and is most often employed on escort and patrol work, convoy duty and the occasional show of force in disputed space. Her registry is carried on the port nacelle, in paint that has been renewed more often than the hull beneath it. She handles like a ship that was designed by people who had actually flown one, which is rarer than it should be."
+	description "The Kaylon Interceptor is the collective's standard close escort: fast, lightly built, and produced in numbers that make individual losses irrelevant. It has no pilot to train and no family to notify; its only design requirement is that it arrives before the enemy finishes deciding."
 
 
 ship "Star Barge"
@@ -4015,8 +4015,8 @@ ship "Surveillance Drone"
 	engine -2 49
 	engine 1 49
 	explode "tiny explosion" 15
-	description "Kaylon Surveillance Drone is one of the older Drone classes still flying under the Union flag, and is most often found on unmanned survey, escort and target-practice work, controlled from a tender ship. A Union crew runs her lean: the bridge is three officers, and the engine room is a single rating on the night watch. The Union's own manuals describe her as 'adequate', and her crews consider that a challenge."
-	description "	The quantum drive is a standard Union model, and a competent chief can have her at full cruise within an hour of undocking."
+	description "The Kaylon Micro-Drone is a sensor package with an engine: too small to fight, too cheap to mourn, and deployed in clouds that map a system before the cruisers arrive. The collective does not distinguish between a drone and a sensor. Both are ways of knowing."
+	description "	Its quantum drive is a collective-built unit, and a tender can have it at full cruise within an hour of recovery."
 
 
 ship "Valkyrie"

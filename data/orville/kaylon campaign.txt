@@ -42,9 +42,10 @@ event "Kaylon advance"
 	system "Velos"
 		fleet "Kaylon Vessel" 700
 
-# The invasion fleets stand down when the provisional membership begins. The
-# salvage missions are gated on the war chapters, so this is a world-state
-# cleanup rather than a second telling of the peace.
+# The invasion fleets stand down on 1 January 2423, after the provisional
+# membership has held through its first year. The salvage missions are gated
+# on the war chapters, so this is a world-state cleanup rather than a second
+# telling of the peace.
 event "Kaylon advance ends"
 	date 1 1 2423
 	system "Kaylon"
@@ -135,7 +136,7 @@ mission "Kaylon: Decommissioned Hardware"
 				`	"Not worth the risk."`
 					decline
 			label torches
-			`"Already underway," the crew chief says. "They have a Skein holding orbit and a pair of Splinters walking the wreck. You go in loud or you do not go in. Those are the two options."`
+			`"Already underway," the crew chief says. "They have a Cruiser holding orbit and a pair of Interceptors walking the wreck. You go in loud or you do not go in. Those are the two options."`
 				accept
 	on complete
 		outfit "Cloak Checker"
@@ -178,7 +179,7 @@ mission "Kaylon: Salvage Charter"
 				`	"Take the charter."`
 					accept
 			label guard
-			`"Because they posted a guard on it," the broker says. "Two Skeins and a pair of drones sitting in the orbit the wreck is falling through. Whatever their orders are, it is not salvage."`
+			`"Because they posted a guard on it," the broker says. "Two Cruisers and a pair of drones sitting in the orbit the wreck is falling through. Whatever their orders are, it is not salvage."`
 				accept
 	on complete
 		outfit "Fuel Removal"
@@ -201,7 +202,7 @@ mission "Kaylon: Derelict Hull"
 	landing
 	non-blocking
 	name "An Intact Hull"
-	description "A Kaylon Splinter took a broadside and was left behind when the formation pulled out. It still holds together. The formation has since worked out that an intact hull in biological hands is a liability, and a recovery team is already on its way back."
+	description "A Kaylon Interceptor took a broadside and was left behind when the formation pulled out. It still holds together. The formation has since worked out that an intact hull in biological hands is a liability, and a recovery team is already on its way back."
 	source
 		government "Republic"
 		attributes "spaceport"
@@ -212,21 +213,21 @@ mission "Kaylon: Derelict Hull"
 		not "kaylon arc: hull recovered"
 	on offer
 		conversation
-			`The broker has a tow estimate and a reckless look. "Splinter class. Formation left it. Kaylon do not recover their dead, Captain -- they decommission them. That hull is a derelict with a transponder, and it is sitting in a field with nobody watching it."`
+			`The broker has a tow estimate and a reckless look. "Interceptor class. Formation left it. Kaylon do not recover their dead, Captain -- they decommission them. That hull is a derelict with a transponder, and it is sitting in a field with nobody watching it."`
 			choice
 				`	"Somebody is watching it."`
 					goto watching
 				`	"Then let's tow it."`
 					accept
 			label watching
-			`"Was," the broker says. "They have turned a Berserker around and sent two Splinters ahead of it. Whatever you are going to do, it has to be done before that thing arrives in system."`
+			`"Was," the broker says. "They have turned an assault construct around and sent two Interceptors ahead of it. Whatever you are going to do, it has to be done before that thing arrives in system."`
 				accept
 	on complete
-		give ship "Splinter" "Splinter"
+		give ship "Splinter" "Kaylon Interceptor"
 		set "kaylon arc: hull recovered"
 		"kaylon allocation" += 20
 		"reputation: Republic" += 12
-		log "Towed a Splinter out from under a Kaylon recovery team. The collective left it once; it should not have come back for it."
+		log "Towed an Interceptor out from under a Kaylon recovery team. The collective left it once; it should not have come back for it."
 	npc kill
 		government "Kaylon"
 		personality nemesis staying
@@ -242,7 +243,7 @@ mission "Kaylon: The Breakup Yard"
 	landing
 	non-blocking
 	name "Two Hulls in the Field"
-	description "A running fight left a Skein and a Fury broken in the same reach, and both are unclaimed. The collective has logged the field as a total loss and parked a wing on it to keep it that way. This is the one that needs a fleet, not a tow cable."
+	description "A running fight left a Cruiser and a Heavy Construct broken in the same reach, and both are unclaimed. The collective has logged the field as a total loss and parked a wing on it to keep it that way. This is the one that needs a fleet, not a tow cable."
 	source
 		government "Republic"
 		attributes "spaceport"
@@ -253,26 +254,26 @@ mission "Kaylon: The Breakup Yard"
 		not "kaylon arc: yard recovered"
 	on offer
 		conversation
-			`The broker has been drinking. "Two of them. Skein and a Fury, same field, same afternoon. Kaylon left them. You understand what that means? They do not salvage, and they do not sell, and they do not give."`
+			`The broker has been drinking. "Two of them. A Cruiser and a Heavy Construct, same field, same afternoon. Kaylon left them. You understand what that means? They do not salvage, and they do not sell, and they do not give."`
 			choice
 				`	"So what is sitting on the field now?"`
 					goto wing
 				`	"Then let's go get both."`
 					accept
 			label wing
-			`The broker's smile is gone. "A wing. A Behemoth with a Skein and a pair of Splinters screening it. That is not a guard, Captain, that is a claim. Take friends."`
+			`The broker's smile is gone. "A wing. A Capital Sphere with a Cruiser and a pair of Interceptors screening it. That is not a guard, Captain, that is a claim. Take friends."`
 			choice
 				`	"We take friends."`
 					accept
 				`	"That is too much."`
 					decline
 	on complete
-		give ship "Skein" "Skein"
-		give ship "Fury" "Fury"
+		give ship "Skein" "Kaylon Cruiser"
+		give ship "Fury" "Kaylon Heavy Construct"
 		set "kaylon arc: yard recovered"
 		"kaylon allocation" += 35
 		"reputation: Republic" += 15
-		log "Broke a Kaylon wing off a breakup field and recovered a Skein and a Fury. Hardest recovery of the war, and the only one that needed a fleet."
+		log "Broke a Kaylon wing off a breakup field and recovered a Cruiser and a Heavy Construct. Hardest recovery of the war, and the only one that needed a fleet."
 	npc kill
 		government "Kaylon"
 		personality nemesis staying

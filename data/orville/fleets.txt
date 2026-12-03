@@ -99,7 +99,7 @@ fleet "Large Moclan"
 
 fleet "Kaylon Core"
 	government "Kaylon"
-	names "union small"
+	names "kaylon"
 	cargo 0
 	personality
 		heroic
@@ -117,7 +117,7 @@ fleet "Kaylon Core"
 
 fleet "Kaylon Aggressive"
 	government "Kaylon"
-	names "union capital"
+	names "kaylon"
 	cargo 0
 	personality
 		heroic
@@ -209,7 +209,7 @@ fleet "Large Retepsian"
 
 fleet "Kaylon Vessel"
 	government "Kaylon"
-	names "union small"
+	names "kaylon"
 	cargo 0
 	personality
 		heroic
@@ -227,7 +227,7 @@ fleet "Kaylon Vessel"
 
 fleet "Kaylon Observer"
 	government "Kaylon"
-	names "union small"
+	names "kaylon"
 	cargo 0
 	personality
 		heroic
@@ -242,9 +242,9 @@ fleet "Kaylon Observer"
 
 fleet "Kaylon Invasion Force"
 	government "Kaylon"
-	names "union capital"
+	names "kaylon"
 	fighters
-		names "union fighter"
+		names "kaylon"
 	cargo 0
 	personality
 		heroic
@@ -364,7 +364,7 @@ fleet "Moclan Heavy Cruiser"
 
 fleet "Small Kaylon Ship"
 	government "Kaylon"
-	names "union small"
+	names "kaylon"
 	cargo 0
 	personality
 		heroic
@@ -378,7 +378,7 @@ fleet "Small Kaylon Ship"
 
 fleet "Large Kaylon Ship"
 	government "Kaylon"
-	names "union capital"
+	names "kaylon"
 	cargo 0
 	personality
 		heroic

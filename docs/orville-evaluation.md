@@ -92,8 +92,14 @@ verified evidence trail.
 
 ### 2026-12-02 de-templating/canon batch
 - **Kaylon arc**: all 30 missions now use varied 2-4 choice conversations instead of the accept/explain/decline template. Scene detail was added for the Vandicon ledger, Isaac's civilian registry, the grammar/first-person study, asylum, joint patrol, doctrine survey, garrison return, salvage certification, relay shutdown, outage record, joint watch, casualty roll, tribunal summons, Primary doctrine, census, Isaac's testimony, provisional terms, covenant obligations, biological study, and the final grant. Keys/conditions/cargo/payment/structure preserved.
-- **Race arcs**: 49 missions across Union, Moclan, Krill, Calivon, Retepsian, Xelayan, Thetan, Navidian, and Hemblicite rewritten with scene-specific openers and varied 2-4 choice counts. Continuity mismatches corrected: Xelayan Ring (interpreter line), Xelayan Shipyard (cadet line), Xelayan Homeworld (answer-direction line), Hemblicite Guard/Keepers/Forgeholds/Contract (component template), Regorian Pact (artifact line), and the Navidian Wounded description typo. All 100 missions remain.
-- **Canon/hygiene**: removed leftover `successor_houses arc begins`; added `Kaylon advance ends` (1 January 2423); Calivon zoo encounter now `npc evade`; fixed Isaac "reinstated" wording and clarified Yaphit vs Charly Burke restorations.
+- **Race arcs**: all 100 missions have now had a voice pass, and no accept/explain/decline three-choice template remains. The final 27 missions (Dorahlian, Nyxian, Eldorian, Frizzian, Sargun, Janisi, Regorian Artifact, and the two Calivon zoo missions) were rewritten with scene-specific openers and varied 2-4 choice counts. All 100 missions remain; keys/`has`/`set`/cargo/payment/structure preserved.
+- **Calivon canon**: the zoo encounter now uses `npc evade` instead of `npc kill Calivon`. The Swamp and The Return race arcs were reframed as release/repatriation: the Union carries a marsh eel back to its habitat and a living being home, not into an enclosure. The collection is still watching; the Union is not collecting.
+- **Campaign**: `Orville New Horizons 30` (Future Unknown: Marriage) was de-duplicated and rewritten around the canon vows and the existing mercy/survey/declined branch flags. The offer scene is now the preparation aboard the Orville, and the ceremony/reception plays on arrival at the chapel; the mission key, branches, and rewards are unchanged.
+- **Campaign scenes**: rewrote seven campaign conversations to remove repeated exposition and transcript-dump pacing: the Moclan expulsion hearing and vote, the Xelaya survey, the Sanctuary II hearing, Isaac's return to the bridge, and the Dinal and Anaya/Teleya aftermath scenes. The hearing now describes the Council chamber without referring forward to the expulsion that happens in the next chapter. Branch labels, choice flags, cargo, payments and rewards are unchanged. The wedding reception branch now plays in `on complete`, after the chapel arrival.
+- **Kaylon presentation**: the Kaylon hull descriptions were rewritten from Union-crew boilerplate ("Union yard," "coffee roster," "port nacelle") to collective constructs with no crew or life support. Kaylon fleets now draw the `kaylon` designation phrase instead of `union small`/`union capital` names, and the stray `Combat Drone` override was removed because Union, Moclan and Krill fleets carry that hull. Display-name overrides are global, so stock merchant, pirate and militia fleets that share a hull key also show the Orville/Kaylon name; that is accepted for save and mission-key stability.
+- **Final prose hygiene**: fixed the Dorahlian offer's nested-quote description and duplicate opener, the Navidian article, and the Xelayan bell echo; varied the Admiralty-warning descriptions across the Regorian, Nyxian, Eldorian, Frizzian, Sargun and Janisi arcs. The `kaylon arc.txt` header now distinguishes the membership gate (ch20/step47) from the arc gate (ch30/step48).
+- **Race-arc scene depth**: added a closing beat to the eight thinnest arc missions (Dorahlian Answer, Eldorian Envoy, Krill Heretic, Moclan Deserter, Retepsian Egg, Sargun Answer, Thetan Duel, Union Families) and fixed the Eldorian scout's pronoun. Choice counts, keys, cargo, payments and flags are unchanged.
+- **Canon/hygiene**: removed leftover `successor_houses arc begins`; added `Kaylon advance ends` (1 January 2423); fixed Isaac "reinstated" wording and clarified Yaphit vs Charly Burke restorations.
 
 ## Earlier 2026-12-01 pass (kept for history)
 
@@ -224,13 +230,15 @@ were applied in this pass to keep the tree verified.)
    ordering; S2E4 **Krill/Teleya infiltration** missing; `K.T.Z.`, Kakov,
    Dalak, Sazeron, Rechik, Anaya; canon not "Krill Imperium"; some
    `docs/orville-canon-bible.md` overstatements vs data.
-8. **Calivon (partly addressed 2026-12-02).** The zoo encounter now uses
+8. **Calivon (addressed 2026-12-02).** The zoo encounter now uses
    `npc evade` instead of `npc kill Calivon`, so the Union does not destroy a
-   Calivon cruiser in an off-limits system. Remaining depth issue: the race
-   arcs still frame the player as a courier for Calivon zoo acquisitions, and
-   some `government Calivon` encounters can turn hostile. Keep the zoo's
-   off-limits, no-first-strike, Kaylon-equals canon explicit; avoid stories
-   where the Union helps collect sentients.
+   Calivon cruiser in an off-limits system. The two race-arc zoo missions were
+   rewritten: *The Swamp* releases a marsh eel back to its habitat, and
+   *The Return* (key `Calivon The Specimen 1`) repatriates a living being
+   to their homeworld instead of delivering them to an enclosure. Remaining: some `government Calivon`
+   encounters can still turn hostile. Keep the zoo's off-limits,
+   no-first-strike, Kaylon-equals canon explicit; avoid stories where the
+   Union helps collect sentients.
 9. **S1E12 canon.** ch13 uses crashed **Kaylon** worshipped as god on a
    Gendel-3-style world; canon "Mad Idolatry" is a **multiphasic planet**,
    Kelly accidentally becomes **"Kelly" goddess**, **Kandarians**, planet
@@ -239,25 +247,33 @@ were applied in this pass to keep the tree verified.)
     non-interference created because; mod frames it mild; canon S3E10 recount
     (Kelly; Gendel-3 2235→2240) not reproduced. Union founded canon **2273**
     (2423 = 150th) vs repo "before 2235". (Engine timeline 2419–2423 retained.)
-11. **Kaylon campaign hygiene (partly addressed 2026-12-02).** The dated war
-    event now has a matching 1 January 2423 stand-down (`Kaylon advance ends`),
-    and the leftover `successor_houses arc begins` event was removed. Still
-    open: reconcile the header's "dormant/not re-telling" wording with the
-    war-gated salvage missions, and either justify or replace the stock hulls
-    (`Splinter/Skein/Berserker/Behemoth/Fury`), stock outfits (`Ka'het
-    Machinery`, `Cloak Checker`, `Suicide Gun`, `Fuel Removal`), and `give
-    ship` rewards. `kaylon arc` header, `Kaylon Coalition`, `orville arc ch30`,
-    and `kaylon arc 2 begins 1 1 2423` are now date-consistent. `race arcs.txt`
-    (100 missions) still has canon-named fanon chapters and `government
-    Coalition` stock-ES leftovers; the invented Calivon "Successor Houses" arc
-    is gone.
-12. **Doc accuracy.** `docs/orville-questline-canon.md` claims vs data: chN
-    scrambling (50 steps ch0–49, `chN` sets beyond, "ch0-34" in docs),
-    kaylon gating `ch12→15-19`, `ch20→30`, `kaylon arc 2`, step naming
-    ("Calivon: Human Zoo II"→data `Command Performance`; S1E3→"The Egg" vs
-    ch2 name), `orville arc: ch18`/`ch19` reuse, "no coalition", etc.; mission
-    counts; timeline notes. `orville campaign.txt` header comment lists order
-    that doesn't match `set`s.
+11. **Kaylon campaign hygiene (addressed 2026-12-02).** The header now
+    describes war-gated material-recovery encounters, not a second telling;
+    `Kaylon advance ends` stands the invasion fleets down on 1 January 2423.
+    The stock model keys are intentional and save/engine-stable:
+    `data/orville/ships.txt` maps Splinter/Skein to Kaylon Interceptor/Cruiser
+    and Behemoth/Berserker/Fury to Capital Sphere/Assault Construct/Heavy
+    Construct display names, while `zz-orville/faction equipment.txt` maps the
+    recovered outfits to Kaylon Machinery, Cloak Checker, Dissident Gun, and
+    Fuel Siphon. The shared `Combat Drone` key is not a Kaylon hull and its
+    stray Kaylon display-name override was removed; Union, Moclan and Krill
+    fleets carry it. Display-name overrides are global, so stock merchant,
+    pirate and militia fleets that share a hull key also show the
+    Orville/Kaylon name; that is accepted for save and mission-key
+    stability. Kaylon fleets draw the `kaylon` designation phrase.
+    Remaining: `race arcs.txt` still has canon-named fanon chapters; the
+    invented Calivon "Successor Houses" arc is gone.
+    `government Coalition` is the Xelaya government key (display name
+    "Xelaya"), not a stock-ES leftover.
+12. **Doc accuracy (partly addressed 2026-12-02).** `docs/orville-questline-canon.md`
+    claims vs data: chN scrambling (50 steps ch0–49, `chN` sets beyond,
+    "ch0-34" in docs), kaylon gating `ch12→15-19`, `ch20→30`, `kaylon arc 2`,
+    step naming ("Calivon: Human Zoo II"→data `Command Performance`; S1E3→
+    "The Egg" vs ch2 name), `orville arc: ch18`/`ch19` reuse, "no coalition",
+    etc.; mission counts; timeline notes. `orville campaign.txt` header
+    comment lists order that doesn't match `set`s. The 2026-12-02 pass
+    reconciled the parser baseline (0E/0W), mission counts, and the
+    Kaylon/Calivon notes; the historical chN/step mapping note remains.
 13. **Orville ship canon.** reused stock sprite keys; canon plasma cannons/
     deflectors/tractor/super-quantum-core vs stock stats; commissioned **2417/
     2419**, **George Griffith** previous captain, ~300 crew + families, **Steve

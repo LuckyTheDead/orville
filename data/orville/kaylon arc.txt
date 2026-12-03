@@ -13,12 +13,13 @@
 
 # The Orville: the Kaylon Arc (expanded).
 #
-# Thirty missions expanding Kaylon canon: Vandicon on Kaylon 1/Yan, pain simulators, Kaylon 1, Primary/Secondary/Tertiary, Identity I/II takeover, Battle of Xelaya/Burke, Xelaya interlink weapon, provisional membership. Chained on "kaylon arc 2: *"; gated behind orville ch30 (post-war, step 48 -- the marriage at the end of the main spine).
+# Thirty missions expanding Kaylon canon: Vandicon on Kaylon 1/Yan, pain simulators, Kaylon 1, Primary/Secondary/Tertiary, Identity I/II takeover, Battle of Xelaya/Burke, the Xelaya interlink weapon, and the post-war tribunal. Chained on "kaylon arc 2: *"; gated behind orville ch30 (the wedding at the end of the main spine).
 # Ch20-Ch29 reworked to post-war Primary tribunal: peace hearing, study of biological life, census, provisional membership consequences, no off-switch slavery, Isaac not recommissioned.
 #
 # POST-WAR DEEP DIVE: the main spine tells the war itself and grants provisional
-# membership at ch20 (step 47). Chapters 0-19 of this arc therefore follow the war's
-# consequences -- census, witness, salvage verification, joint patrols and the
+# membership at ch20 (step 47), then sets ch30 (step 48) at the wedding. Chapters
+# 0-19 of this arc therefore follow the war's consequences -- census, witness,
+# salvage verification, joint patrols and the
 # reading of both sides' dead into one record -- rather than retelling the
 # invasion. Chapters 20-29 are the Primary tribunal and the provisional terms.
 # The gate is `orville arc: ch30`, set by the main spine at step 48, and it is
