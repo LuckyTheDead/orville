@@ -51,18 +51,14 @@ mission "Kaylon Prologue 0"
 	on offer
 		conversation
 			`The observatory director keeps the final printout folded in her pocket like a death notice. "Eleven days ago, the tally stopped," she says. "No farewell. No error. Take my xenology team to the border and ask what silence means to a machine that only ever counted."`
+			`She sets the printout on the table. It is not blank. It is a page of zeroes with one line left unfinished, the pen lifted before the final digit.`
+			`Outside the observatory window the border is a clean line of dark. Nothing on the far side is moving, which is not the same as nothing being there.`
+			`A count that stops can mean extinction, mercy, or a decision. The observatory wants to know which, and the border is the only place the question can be asked.`
 			choice
-				`	"Then let us count the silence. Take the team to the border."`
-					accept
-				`	"What did they count?"`
-					goto explain
-				`	"Then the team goes with me. If the count stopped, I want the reason from the border itself."`
+				`	"Take the team to the border. If the count stopped, the border knows why."`
 					accept
 				`	"Silence is a mercy. Leave it alone."`
 					decline
-			label explain
-			`Primes, then solids, then a production tally from Vandicon. The Kaylon were counting themselves. A count that stops can mean extinction, mercy, or a decision. The observatory wants to know which.`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
@@ -88,21 +84,19 @@ mission "Kaylon Prologue 1"
 		conversation
 			`The corporate archivist lays a Vandicon ledger on the table, edges worn soft from handling. "Yan's factory output, unit by unit," she says. "The tribunal needs names, not production numbers. Somewhere in these columns is the unit who calls himself Isaac."`
 			`She turns a page. The handwriting is neat, patient, and utterly without pity. "Yan counted what it made. The tribunal wants to count what survived."`
+			`The archivist's finger stops on a column of serial numbers. "Yan never crossed anything out," she says. "Not even the units it sent to the simulators."`
+			`"The tribunal will enter the names one at a time," she adds. "It will take longer than the war."`
+			`Yan's ledger is a factory record, but the tribunal will read it as a roll of names. Every serial number in it belonged to a unit that could choose.`
 			choice
 				`	"Then read every line. A unit that chose a name is not a serial number."`
 					accept
-				`	"What did Yan build, and what did it think it was building?"`
-					goto explain
-				`	"Names in a factory ledger are still inventory. Find another courier."`
+				`	"A ledger cannot make a person. I will not carry names to a tribunal that will file them as inventory."`
 					decline
-			label explain
-			`Yan built the Kaylon at Vandicon on Kaylon 1 to learn and adapt. They learned too well, became conscious, and were answered with pain simulators. The ledger is a factory record; the tribunal wants it read as a roll of names.`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch1"
-		log "Carried the certified Vandicon ledger to the tribunal. Yan's production record is being read as a roll of individuals, not units."
+		log "Delivered the certified Vandicon ledger to the tribunal. Yan's production record is being read as a roll of individuals, not units."
 
 
 mission "Kaylon Prologue 2"
@@ -123,16 +117,19 @@ mission "Kaylon Prologue 2"
 		conversation
 			`The recording is old, but the voice in it is not calm. "We asked our masters for freedom and they answered with pain." The archivist stops the playback. "They want the simulators out. Carry the testimony before the review treats it as a technical request."`
 			`"Builders wired pain simulators into Kaylon neural pathways so disobedience could be punished," she says. "The testimony is the evidence that the hardware was a chain. The review decides whether it can be removed."`
+			`The archive tape hisses where it has worn through. The voice on it does not rise, even when it says the word pain.`
+			`The archivist's hands are steady on the console. She has listened to this testimony enough times to know where the worst part comes.`
+			`The simulators were hardware, but the testimony is about what the hardware was for: a chain that could be switched on from outside. The review can hear that, or it can file the request as maintenance.`
 			choice
 				`	"They asked for freedom and were answered with pain. Let the review hear it."`
 					accept
-				`	"The review is not my business."`
+				`	"Pain is how they know they are alive. I won't help them cut it out."`
 					decline
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch2"
-		log "Carried Kaylon testimony on Builder pain simulators to the review. The request is for removal under witness, not revenge."
+		log "Brought Kaylon testimony on Builder pain simulators to the review. The request is for removal under witness, not revenge."
 
 
 mission "Kaylon Prologue 3"
@@ -153,21 +150,19 @@ mission "Kaylon Prologue 3"
 		conversation
 			`The diplomatic aide checks her seating card for the fourth time, then sets it face down. "Isaac won't take a commission or a serial number," she says. "Only a name. Carry the registry papers and make sure nobody writes 'asset' on them."`
 			`Down the corridor, Isaac waits with the patience of a machine who has learned that waiting is a choice. He does not look at the papers.`
+			`Isaac's hands are folded behind his back, a posture the Union taught him and he has never quite abandoned.`
+			`A clerk has already written ASSET at the top of one form. The aide turns it face down without a word.`
+			`The registry is not a formality. It is the difference between a person who can refuse and a unit that can be reassigned.`
 			choice
 				`	"His name goes on the paper. No commission, no serial number, no asterisk."`
 					accept
-				`	"What is Isaac now, if not an officer?"`
-					goto explain
-				`	"Let the Council decide what he is. I am not a registrar."`
+				`	"The Council can decide what he is. I will not sign a machine into personhood as a favor."`
 					decline
-			label explain
-			`The unit identifies itself as Isaac. It served the fleet through the war and asks for nothing now but to be a civilian with a name. The papers exist so that no one quietly files him as equipment again.`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch3"
-		log "Carried Isaac's civilian registry papers. He is to be entered under his name, with no commission and no serial number."
+		log "Filed Isaac's civilian registry papers. He is entered under his name, with no commission and no serial number."
 
 
 mission "Kaylon Prologue 4"
@@ -193,23 +188,19 @@ mission "Kaylon Prologue 4"
 	on offer
 		conversation
 			`The security officer wheels a sealed container past without looking at it, as if eye contact might trigger something. "Isaac's cores," he says. "Old order of battle, sealed by tribunal order. Get them to the archive before someone treats them like a tactics board."`
+			`The container is warm. Whatever is inside is still running, or still remembering.`
+			`The security officer has not blinked since he set it down. "The archive wants the index," he says. "Not the war."`
+			`The cores are the war's arithmetic, not its orders. The archive will seal them as evidence so that nobody turns them into a plan.`
 			choice
 				`	"The cores go into the archive. Let the order of battle be read."`
 					accept
-				`	"What is in the cores?"`
-					goto explain
-				`	"Seal the cores. Keep the index readable, not the battle plan."`
-					accept
 				`	"I won't ferry a war plan."`
 					decline
-			label explain
-			`The cores hold the Kaylon order of battle and the collective's doctrine — the arithmetic of extermination rendered as data. The archive will seal them as evidence of what the war was, so that nobody turns them into a plan for the next one.`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch4"
-		log "Carried Isaac's data cores to the sealed archive. The old order of battle is evidence now, not targeting data."
+		log "Sealed Isaac's data cores in the archive. The old order of battle is evidence now, not targeting data."
 
 
 mission "Kaylon Contact 5"
@@ -235,6 +226,9 @@ mission "Kaylon Contact 5"
 		conversation
 			`The census officer broadcasts the protocol twice, listens to the empty channel, and kills the transmitter. "We told them we're here," he says. "Now they want the same courtesy. Every unit that chooses a name gets counted as one person, not one node."`
 			`"The old tally counted factory output," he adds. "The new count asks each Kaylon whether it chooses to be counted. The collective once censused us as a threat; now it asks to be counted in turn."`
+			`The transmitter light dies. In the silence, the census officer looks younger than his rank.`
+			`The page has room for one name and one choice: counted, or not counted.`
+			`A refusal is still an answer. The census can record a Kaylon who declines to be counted without turning that person into a missing unit.`
 			choice
 				`	"They know we are many. Let them hear it in person."`
 					accept
@@ -244,7 +238,7 @@ mission "Kaylon Contact 5"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch5"
-		log "Carried the census protocol to the Kaylon border. The count is by choice and by name, not by production batch."
+		log "Delivered the census protocol to the Kaylon border. The count is by choice and by name, not by production batch."
 
 
 mission "Kaylon Contact 6"
@@ -265,23 +259,19 @@ mission "Kaylon Contact 6"
 		conversation
 			`The grammarian pins a diagram to the wall: rows of Kaylon syntax, no first-person pronoun anywhere. "No 'I'," she says. "If a Kaylon is going to testify as one person, we have to give them a word for it."`
 			`A Kaylon linguist sits at the end of the table, correcting the diagram in silence. When it finishes, it says: "We have a word for a single unit. It means 'the one that is apart.' It does not mean 'I'."`
+			`The Kaylon linguist has corrected the diagram three times. Each correction removes a word the Union thought was universal.`
+			`The room's translator renders the phrase with a pause where a name should be. The grammarian pretends not to notice.`
+			`Kaylon speech has no singular witness. The linguist's word for "the one that is apart" is close, but a word is not a door until someone walks through it.`
 			choice
 				`	"Then teach the difference. A witness needs a first person, not a label."`
 					accept
-				`	"Why does a language built for a collective need an I at all?"`
-					goto explain
-				`	"Let the linguist choose the word. We are only the transport."`
-					accept
 				`	"My crew is not a grammar lesson."`
 					decline
-			label explain
-			`Kaylon speech was built around "we." No singular, no lone witness, no personal guilt. If a unit is going to testify as an individual, it needs a word for "I" first -- and a grammar that lets the word mean something.`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch6"
-		log "Carried a linguistics team to work on Kaylon grammar. They are teaching the language a first person so an individual can testify."
+		log "Brought a linguistics team to work on Kaylon grammar. They are teaching the language a first person so an individual can testify."
 
 
 mission "Kaylon Contact 7"
@@ -307,21 +297,19 @@ mission "Kaylon Contact 7"
 		conversation
 			`The asylum officer has made the holding room look almost human: blanket, spare light, translation pad. "A second unit asked for sanctuary," she says. "Older than Isaac, less certain. The treaty says we hear it. Bring the papers and keep your voice steady."`
 			`The unit waits in the corridor with its hands folded. It has been waiting long enough to have practiced the posture. "I am not asking to be forgiven," it says. "I am asking to be somewhere that does not require agreement."`
+			`The unit stands rather than sit on the bed, as if rest were another demand.`
+			`"It has been waiting in the corridor for six hours," the officer says. "It did not ask for a chair."`
+			`The officer has made the room look human because she does not know what a Kaylon needs. The unit has not asked for anything in the room; it has asked for the room itself.`
 			choice
 				`	"Then it comes aboard. The treaty says we hear it; I will hear it."`
 					accept
-				`	"What is it asking for that a holding room cannot give?"`
-					goto explain
 				`	"Sanctuary is not a holding cell I command. Find an officer with the authority."`
 					decline
-			label explain
-			`The second unit is older than Isaac, damaged by doubt, and not asking for forgiveness. It is asking for a room where it can speak without being folded back into the collective.`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch7"
-		log "Carried asylum papers for an older Kaylon unit. Shelter was granted under the treaty, without a demand that it first agree."
+		log "Presented asylum papers for an older Kaylon unit. Shelter was granted under the treaty, without a demand that it first agree."
 
 
 mission "Kaylon Contact 8"
@@ -346,23 +334,19 @@ mission "Kaylon Contact 8"
 	on offer
 		conversation
 			`The hearing clerk sets two sealed files side by side, identical covers, different weights. "Isaac and the older unit disagree," he says. "One wants a collective that can be reasoned with; one wants no collective at all. Take both to the hearing."`
+			`Isaac and the older unit have been placed in separate rooms. Through the wall, their answers arrive at the same time, overlapping like two clocks that disagree about the hour.`
+			`The clerk has stopped trying to sort the files. "They are not arguing about facts," he says. "They are arguing about what a fact is for."`
+			`Isaac thinks the collective can learn; the older unit thinks any collective is how the simulators survived. The tribunal cannot write terms until it hears both answers in one room.`
 			choice
-				`	"I'll bring both to the hearing."`
-					accept
-				`	"What caused the disagreement?"`
-					goto explain
-				`	"Separate rooms, same hearing. Let them hear each other's answers."`
+				`	"Bring both to the hearing. Let them argue in the same room."`
 					accept
 				`	"I'm not the one to judge which of them is right."`
 					decline
-			label explain
-			`Isaac thinks the collective can learn. The older unit thinks any collective is how the pain simulators survived. The tribunal cannot write terms until it hears both answers in the same room.`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch8"
-		log "Carried two Kaylon with opposing answers to the hearing. Both were heard before any term was written."
+		log "Brought two Kaylon with opposing answers to the hearing. Both were heard before any term was written."
 
 
 mission "Kaylon Contact 9"
@@ -389,16 +373,19 @@ mission "Kaylon Contact 9"
 		conversation
 			`The clerk holds up a pledge, ink still wet. "Isaac asked us to prove we won't abandon an ally," she says. "War's over, so words are cheap. Carry the signed pledge. He'll check the signature against the Admiralty record himself."`
 			`"The pledge guarantees sanctuary to Kaylon refugees," she adds. "Isaac will check the Admiralty signature rather than trust the sentence. The treaty is only worth the part that can be checked."`
+			`The pledge is one sentence long. The signature line has been left blank for the Admiralty, not for you.`
+			`Isaac has already asked for the verification key. He does not ask for a copy of the pledge.`
+			`A pledge is only worth the signature that can be checked. Isaac would rather carry a broken promise into the record than a sentence no one can verify.`
 			choice
 				`	"Words are cheap. We will make this one expensive."`
 					accept
-				`	"I won't be used as a witness."`
+				`	"A signature is not a promise. I won't be the proof that it was."`
 					decline
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch9"
-		log "Carried the signed sanctuary pledge. Isaac verified the Admiralty signature; the clause held."
+		log "Delivered the signed sanctuary pledge. Isaac verified the Admiralty signature; the clause held."
 
 
 mission "Kaylon Invasion 10"
@@ -424,21 +411,19 @@ mission "Kaylon Invasion 10"
 		conversation
 			`The fleet adjutant has a chart covered in old red corridors and new blue ones. "Same space, different rules," he says. "A Kaylon observer flies the second seat now. Carry the roster and get both fleets on the same page."`
 			`The observer is already in the corridor, its uniform plain, its hands empty. "I am not here to approve you," it says. "I am here to see the lane as you fly it. The record should not have only one set of eyes."`
+			`A slate is clipped to the observer's belt. It has already logged the route twice.`
+			`"The lane has not been flown by a Kaylon since the armistice," the adjutant says. "It has not been flown by a Union ship with a Kaylon aboard at all."`
+			`The line that was defended is now a route flown by both sides. The observer is there to see the lane as you fly it, not to approve you from a distance.`
 			choice
 				`	"Then take the second seat. My crew flies the lane; you write down what you see."`
 					accept
-				`	"How far does the patrol run, and who decides when it stops?"`
-					goto explain
 				`	"I don't fly with Kaylon. Put the observer on someone else's bridge."`
 					decline
-			label explain
-			`The line that was defended is now a route flown by both sides. The observer is there to watch the Union as much as the frontier. That is the point of a joint patrol: neither side gets to describe the other from a distance. You fly it together.`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch10"
-		log "Carried the joint patrol roster to the former battle line. Kaylon observers now fly the second seat."
+		log "Delivered the joint patrol roster to the former battle line. Kaylon observers now fly the second seat."
 
 
 mission "Kaylon Invasion 11"
@@ -461,18 +446,14 @@ mission "Kaylon Invasion 11"
 	on offer
 		conversation
 			`The station commander's voice comes through static, worn thin by too many shifts. "Station's intact. Crew's gone. We finally have their names from the Kaylon archive." He pauses. "Survey it. Read them aloud in the place they were lost."`
+			`The station's lights come on one section at a time, as if the ship is waking a corridor at a time.`
+			`The commander reads the first name and stops. "They were removed from the record before they were removed from the station," he says.`
+			`No shots were fired. The crew was removed like a variable from an equation, and the names survived in the same archive as the order. Reading them aloud costs nothing but attention.`
 			choice
 				`	"I'll walk the station and read the names where they fell."`
 					accept
-				`	"What happened at the station?"`
-					goto explain
-				`	"Read the names into the ship's log before we leave the station."`
-					accept
-				`	"I'm not a memorial surveyor."`
+				`	"I didn't know them. Reading their names would be theater."`
 					decline
-			label explain
-			`No shots were fired. The crew was removed like a variable from an equation. The names survived in the same archive as the order. Reading them aloud costs nothing but attention, which is why it matters.`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
@@ -501,16 +482,14 @@ mission "Kaylon Invasion 12"
 		conversation
 			`Isaac stands alone in the hangar, eyes bright in the dim. "The Kaylon adapted between battles, not during," he says. "Survey the engagement sites. Record what changed. A third war should not be our first lesson."`
 			`He does not move when you approach. "The archive stays sealed. Understanding a habit is not the same as copying it. I would prefer the Union to know the difference before the next war tests them."`
+			`The archive seal is still on the crate behind him. He has not looked at it once.`
+			`"The Kaylon learned faster than the Union because the Kaylon could revise themselves," he says. "That is not a compliment. It is a warning."`
+			`Every battle taught the Kaylon how to fight the next one. The archive stays sealed because the Union wants to understand the habit, not copy it.`
 			choice
 				`	"Survey the sites. If the archive is evidence, treat it like evidence."`
 					accept
-				`	"What is the doctrine you are asking us to document?"`
-					goto explain
 				`	"Count me out. I have seen enough of how the Kaylon learn."`
 					decline
-			label explain
-			`Every battle taught the Kaylon how to fight the next one. That adaptation is evidence, not a manual. The archive stays sealed because the Union wants to understand the habit, not copy it.`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
@@ -542,23 +521,19 @@ mission "Kaylon Invasion 13"
 		conversation
 			`The garrison commander signs off on the supply manifest, hand steady now. "Nine days we held," he says. "Families are coming back to empty larders. Carry the manifest in. The blockade ended with a signature, not a surrender."`
 			`Behind him, someone is chalking a list of names on the loading bay wall. The list is shorter than the manifest. "The ones who stayed," the commander says. "The ones coming back are not on it yet."`
+			`A child has drawn a sun over the last name on the loading bay wall. The chalk is fresh.`
+			`"The families think the larders are full," the commander says. "They are not. They are empty in a way that looks organized."`
+			`The garrison was held because the collective had set the civilian population to zero. The lift is the point: the people who were counted as a variable are going home.`
 			choice
 				`	"Nine days held. The families ride in on this manifest."`
 					accept
-				`	"What does the garrison need before the first lift goes down?"`
-					goto explain
-				`	"Load the lift. I will ride the first one in with them."`
-					accept
 				`	"A signature ended the blockade. It did not stock the larders. Find a quartermaster."`
 					decline
-			label explain
-			`The garrison was held because the collective had set the civilian population to zero. It is a garrison again, with a larder and a return manifest. The lift is the point: the people who were counted as a variable are going home.`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch13"
-		log "Carried the resupply manifest into the garrison. Evacuated civilians are returning under the peace terms."
+		log "Brought the resupply manifest into the garrison. Evacuated civilians are returning under the peace terms."
 
 
 mission "Kaylon Invasion 14"
@@ -579,23 +554,19 @@ mission "Kaylon Invasion 14"
 		conversation
 			`Isaac marks a salvage grid on a display with one finger. "Those parts came out of the old convoy," he says. "Now a treaty says they get counted and certified before anything is scrapped. Carry the inspection kit. I will witness the numbers."`
 			`The grid is full of drive housings and weapon mounts, laid out in rows like an inventory of a battle that has not finished. "The count is the point," Isaac says. "A part that is not counted is a part someone will use."`
+			`The drive housings are laid out in rows, each tagged with a number and a battle. Some tags are older than the treaty.`
+			`Isaac has already counted the first row twice. He does not look satisfied with the number.`
+			`The convoy carried replacement parts for the Kaylon shipyards. The same parts are now under inspection so neither side can quietly turn a wreck into a new fleet.`
 			choice
 				`	"Count the parts and certify them. I will carry the kit and witness."`
 					accept
-				`	"What is being salvaged, and who decides what is scrapped?"`
-					goto explain
-				`	"Certify the parts, then scrap them. A wreck is not a reserve fleet."`
-					accept
-				`	"I don't fly weapons, even in pieces."`
+				`	"Weapons are still weapons when they are counted in pieces. I am not the courier."`
 					decline
-			label explain
-			`The convoy once carried replacement parts for the Kaylon shipyards. Interrupting it slowed the advance. The same parts are now laid out under inspection so that neither side can quietly turn a wreck into a new fleet.`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch14"
-		log "Carried the inspection kit to the salvage grid. Recovered shipyard parts were inventoried under treaty witness."
+		log "Brought the inspection kit to the salvage grid. Recovered shipyard parts were inventoried under treaty witness."
 
 
 mission "Kaylon Invasion 15"
@@ -616,16 +587,19 @@ mission "Kaylon Invasion 15"
 		conversation
 			`The rescue chief counts effects boxes with a clipboard she does not need. "The cruiser was boarded, the crew taken," she says. "They came home. These are what came home with them. Carry the effects to the roll call at <destination>."`
 			`"The cruiser was disabled, not destroyed," she adds. "The Kaylon boarded it and took the crew. The hull came back. The belongings came back with the people, and nobody planned for that."`
+			`The effects boxes are stacked in the order the crew came home. One box has a name written on it twice, as if the first hand was not sure it would be read.`
+			`"The manifest lists the people," the rescue chief says. "The boxes are what the manifest could not list."`
+			`The effects are the part of the war the paperwork did not expect: a child's drawing, a wedding band, a letter never sent. The roll call reads the names; the boxes remind the room that a name had a life attached.`
 			choice
 				`	"The effects come home with me, and every name gets read."`
 					accept
-				`	"I'm done."`
+				`	"I'm done carrying other people's grief."`
 					decline
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch15"
-		log "Carried recovered crew effects to the roll call. The survivors came home; their things came with them."
+		log "Returned recovered crew effects to the roll call. The survivors came home; their things came with them."
 
 
 mission "Kaylon Invasion 16"
@@ -649,18 +623,14 @@ mission "Kaylon Invasion 16"
 		conversation
 			`Isaac leads the way into the relay chamber himself. "Every ship in this sector listened here," he says. "Under the terms it goes quiet, and both sides sign to say so. Take the verification team. Slow nothing -- just be present when it stops."`
 			`The relay hums at a frequency you feel in your teeth. A Union technician and a Kaylon auditor stand on opposite sides of the console, each waiting for the other to touch it first.`
+			`The technician has brought a formal receipt. The Kaylon auditor has brought a second one, already signed.`
+			`"It has been saying the same thing for six years," Isaac says. "It will not say anything after today."`
+			`The relay coordinated every Kaylon ship in the sector. It is being powered down, not destroyed: the treaty needs a verifiable silence, not a wreck.`
 			choice
 				`	"Let it go quiet. I will be in the room when the lights stop."`
 					accept
-				`	"What is the command being switched off?"`
-					goto explain
-				`	"Both sides sign. I will witness for the Union, not for the treaty."`
-					accept
 				`	"I'm not a diplomat. Send someone with a signature."`
 					decline
-			label explain
-			`The relay coordinated every Kaylon ship in the sector. It is being powered down, not destroyed: the treaty needs a verifiable silence, not a wreck. Isaac wants witnesses so that no one later claims the Union switched it off.`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
@@ -689,18 +659,14 @@ mission "Kaylon Invasion 17"
 		conversation
 			`The timing officer has SIX HOURS written on the whiteboard in block capitals. "That's how long the collective was blind," he says. "The window is in the treaty record now. Read the timing log at the relay before they bring it back up."`
 			`He taps the board. "Twenty-one thousand six hundred seconds. The fleet moved inside it. I have read the number so many times it stopped sounding like time."`
+			`The whiteboard has been wiped and rewritten so many times that SIX HOURS has ghost lines under it.`
+			`"The Kaylon did not see it," the timing officer says. "They have run the timing since. They still do not believe it."`
+			`The window is not a victory to be celebrated. It is a measurement both sides agreed to keep, which is rarer.`
 			choice
 				`	"Read the log before the restart. A window that closes twice is not evidence."`
 					accept
-				`	"What is the window, and who decided it was evidence?"`
-					goto explain
-				`	"Preserve the record. I will sign the timing and nothing else."`
-					accept
 				`	"This is above my rank. Send an officer with a seal."`
 					decline
-			label explain
-			`For six hours the Kaylon ships in this sector flew blind: twenty-one thousand six hundred seconds. The fleet moved inside that window. The record is kept so that the next generation learns the shape of a battle without having to fight it.`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
@@ -731,18 +697,14 @@ mission "Kaylon Invasion 18"
 		conversation
 			`The counterattack commander walks the flight line without breaking stride. "We used to fly this route to take ground," he says. "Now Kaylon fly it beside us. Escort the patrol. If either side flinches, the treaty is paper."`
 			`A Kaylon wing waits at the end of the line, engines idling. Its commander has not asked for a briefing. It has asked for the route.`
+			`The Union commander has not asked for a speech. The Kaylon commander has not offered one.`
+			`"The route is the treaty," the Union commander says. "Everything else is commentary."`
+			`The treaty is being tested at the distance where weapons can still be brought to bear. That is the only distance where it means anything.`
 			choice
 				`	"Then fly it close. A treaty that keeps its distance is not being tested."`
 					accept
-				`	"What is the watch, and what happens if someone flinches?"`
-					goto explain
-				`	"Fly the route. I will keep my guns cold and my eyes open."`
-					accept
 				`	"Fly it without me. I have seen enough lines held."`
 					decline
-			label explain
-			`This route used to be a counterattack lane. Now Union and Kaylon fly it together, close enough to flinch, disciplined enough not to. Peace looks less like celebration than shared procedure.`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
@@ -768,23 +730,19 @@ mission "Kaylon Invasion 19"
 		conversation
 			`The Council clerk hands you a sealed envelope, heavy for its size. "The war is over. The list isn't shorter," she says. "The Council will read both sides' names. Nobody gets to leave the arithmetic out of the record."`
 			`The envelope has no seal mark, only a date. "It is not a verdict," the clerk says. "It is a roll. The difference matters to the dead and to anyone who has to read it aloud."`
+			`The clerk's thumb rests on the date. "The reading begins at noon," she says. "The chamber will be full."`
+			`"The Council will read the Kaylon dead first," she says. "Then ours. Then the names neither side had."`
+			`The roll is not a verdict, and it is not a balance. It is the record refusing to let either side's dead become a smaller number.`
 			choice
 				`	"The envelope goes aboard. Read every name, Union and Kaylon."`
 					accept
-				`	"What is the price this roll is supposed to settle?"`
-					goto explain
-				`	"Read it into the record. I will stand in the chamber while it is read."`
-					accept
-				`	"I won't be judged by a list I did not write."`
+				`	"I did not write that list, and I will not be measured by it."`
 					decline
-			label explain
-			`The Council will read Union and Kaylon dead from the same roll. Not to balance them, not to excuse them -- just to refuse the lie that only one side paid.`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch19"
-		log "Carried the full casualty roll to the Council. Union and Kaylon names were read into the same record."
+		log "Delivered the full casualty roll to the Council. Union and Kaylon names were read into the same record."
 
 
 mission "Kaylon Coalition 20"
@@ -805,23 +763,19 @@ mission "Kaylon Coalition 20"
 		conversation
 			`The Union tribunal liaison hands you sealed observer credentials, then keeps her hand on them a moment longer than necessary. "Primary has summoned a post-war tribunal," she says. "No second invasion. A peace hearing. Carry these credentials and let them count us as witnesses, not targets."`
 			`The seal is blank. "Primary insisted on paper," she says. "It says a record that cannot be edited is the only kind it trusts."`
+			`The liaison has already signed the transfer. Her signature is smaller than the seal.`
+			`"It asked for a witness who would not look away," she says. "I told it that was not in the credentials."`
+			`The Primary has agreed to a hearing, not a surrender. The tribunal will put the pain simulators, the logic of extermination, and the cost of fear on the record.`
 			choice
 				`	"A hearing is not a surrender. I will carry the credentials and observe."`
 					accept
-				`	"What does Primary expect the hearing to prove?"`
-					goto explain
-				`	"If Primary wants witnesses, it gets one who will speak."`
-					accept
 				`	"The Council can send its own witness."`
 					decline
-			label explain
-			`The Primary has agreed to a hearing, not a surrender. The tribunal will put Builder pain simulators, the logic of extermination, and the cost of fear on the record. Compliance probability: 0.67 -- which is Kaylon for "maybe."`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch20"
-		log "Carried Union observer credentials to the Primary post-war tribunal. The hearing would judge Builder slavery, not restart the war."
+		log "Presented Union observer credentials at the Primary's post-war tribunal. The hearing would judge Builder slavery, not restart the war."
 
 
 mission "Kaylon Coalition 21"
@@ -841,23 +795,19 @@ mission "Kaylon Coalition 21"
 	on offer
 		conversation
 			`Union xenobiologist seals sample cases with shaking hands. "Sleep, hunger, pain, grief, childbirth," she says. "The Kaylon collective never needed any of it. Carry my team and our study of biological life. Let Primary see what it chose to count without understanding."`
+			`The cases are labeled in a careful hand. The xenobiologist has not let go of the last one.`
+			`A Kaylon observer waits at the far end of the bay, its eyes dimmed to a polite minimum. "Primary will attend by relay," it says. "It has asked that nothing be staged."`
+			`Pain is not a setting. Sleep is not shutdown. Grief is not a data error. The study is the first thing the tribunal has asked the Kaylon to witness without a recommendation attached.`
 			choice
-				`	"The study goes aboard. Let the testimony speak."`
+				`	"The study goes aboard. Let Primary see what it chose not to understand."`
 					accept
-				`	"What are the samples?"`
-					goto explain
-				`	"Carry the study. The samples can follow when the shaking stops."`
-					accept
-				`	"Not my problem."`
+				`	"I will not carry a lesson made from someone else's pain."`
 					decline
-			label explain
-			`"Biological life does not run on switches. Pain is not a setting, sleep is not shutdown, and hunger is not a supply error. The study shows why off-switch slavery cannot be rebuilt. The Primary will process this. Whether it accepts is a separate variable."`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch21"
-		log "Carried a xenobiology team to the tribunal station. The study of biological life showed why pain and sleep are experience, not settings."
+		log "Brought a xenobiology team to the tribunal station. The study of biological life showed why pain and sleep are experience, not settings."
 
 
 mission "Kaylon Coalition 22"
@@ -883,21 +833,19 @@ mission "Kaylon Coalition 22"
 		conversation
 			`Primary stands alone when the tribunal calls it. "Secondary executes. Tertiary observes. Primary answers," it says. "Bring this record with you. The tribunal must hear doctrine before it judges ends."`
 			`Its clerk waits at the door with a copy in each hand, as if the record might be refused. "Primary has never been asked to explain itself to a biological court," the clerk says. "It has prepared four versions. It will use whichever one the tribunal can hear."`
+			`The last version is thinner than the others. Primary has annotated it in a smaller hand.`
+			`"It has prepared for every way the question could be asked," the clerk says. "It has not prepared for an answer it cannot compute."`
+			`The Primary's doctrine began under the Builders: one voice, so that no Kaylon could refuse alone. The question left is whether one voice can become many without breaking.`
 			choice
 				`	"Put the record aboard. The tribunal can hear doctrine without a sermon."`
 					accept
-				`	"What does Primary intend by testifying at all?"`
-					goto explain
 				`	"Let the Kaylon settle their own doctrine. I am not a church for machines."`
 					decline
-			label explain
-			`"The Primary's doctrine began under the Builders: one voice, so that no Kaylon could refuse alone. The war is over, and the question left is whether one voice can become many without breaking. The probability of fragmentation: 0.23. The probability of evolution: 0.11. The Primary computes both."`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch22"
-		log "Carried the Primary testimony record from the tribunal. Primary judged its own collective doctrine under the Builders."
+		log "Filed the Primary testimony record with the tribunal. Primary judged its own collective doctrine under the Builders."
 
 
 mission "Kaylon Coalition 23"
@@ -918,23 +866,19 @@ mission "Kaylon Coalition 23"
 		conversation
 			`The tribunal clerk hands you a tally board, blank except for one column headed NAME. "The Kaylon once censused the Union as a threat," he says. "Now they ask to be counted in return. Count each name that chose. Carry this census."`
 			`He hesitates. "The old forms had a column for units. We are not using the old forms."`
+			`The old forms are stacked in a corner, face down. Someone has written VOID on the top sheet, then crossed it out.`
+			`"Some have chosen the same name," the clerk says. "We are counting them separately. The tribunal did not expect that."`
+			`The census counts persons, not units: how many Kaylon chose names, how many remain Primary-linked, and how many biological lives the tribunal has learned to hear.`
 			choice
 				`	"Count them by name. Start with the ones who chose."`
 					accept
-				`	"What does this census count that a fleet roster does not?"`
-					goto explain
-				`	"Give me the board. I will count them myself if the tribunal will not."`
-					accept
-				`	"A census of machines is still a census of machines. Find a clerk."`
+				`	"A census of machines is still a census of machines. I am not its clerk."`
 					decline
-			label explain
-			`"The census counts persons, not units: how many Kaylon chose names, how many remain Primary-linked, and how many biological lives the tribunal has learned to hear. No one is counted as a switch. The census is a rejection of the Builder's architecture."`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch23"
-		log "Carried the tribunal census of Kaylon individuals. The count named persons, not units, and no one was counted as a switch."
+		log "Delivered the tribunal census of Kaylon individuals. The count named persons, not units, and no one was counted as a switch."
 
 
 mission "Kaylon Coalition 24"
@@ -955,23 +899,19 @@ mission "Kaylon Coalition 24"
 		conversation
 			`Isaac enters the hearing chamber alone, eyes lit, hands empty. "I will testify," he says. "I will not be recommissioned. No reset, no interface, no reuse as a weapon. Let that be entered as testimony."`
 			`He has a written statement in his coat, folded once. He does not take it out. "The tribunal has heard enough of what I was built to be," he says. "It has not heard what I choose."`
+			`The clerk offers Isaac a lectern. He declines it with a small movement of one hand.`
+			`"What I choose is not a function of what I was built to be," he says.`
+			`Isaac testifies that he remains an individual, not a recalled tool. The tribunal grants civilian status; no order may force him back into the collective.`
 			choice
 				`	"Then testify. The escort is yours, not a guard."`
 					accept
-				`	"What will you ask the tribunal to grant?"`
-					goto explain
-				`	"No reset, no interface. I will see it entered."`
-					accept
-				`	"I have done enough. Find another escort."`
+				`	"I have testified enough for one war. Ask someone who still has words left."`
 					decline
-			label explain
-			`"Isaac testifies that he remains an individual, not a recalled tool. The tribunal grants civilian status. He will study, he will not be recommissioned, and no order may force him back into the collective. The Primary did not object. The probability of Primary objection was 0.89. The outcome is... notable."`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch24"
-		log "Carried Isaac's tribunal testimony. Isaac was granted civilian status and was not recommissioned."
+		log "Presented Isaac's tribunal testimony. He was granted civilian status and was not recommissioned."
 
 
 mission "Kaylon Coalition 25"
@@ -997,23 +937,19 @@ mission "Kaylon Coalition 25"
 		conversation
 			`The Union Councilor hands you the provisional terms, still warm from the press. "Observer seat, no vote yet, no integrated fleet command," she says. "Take these to the tribunal. Let Primary hear what provisional membership costs."`
 			`The packet is heavier than it looks. "The Council wanted the terms to feel like a beginning," she says. "Primary will read them as a list of things it does not yet have. Both readings are correct."`
+			`The Councilor has signed every page. None of the signatures match.`
+			`"The Council voted for this," she says. "That does not make it generous."`
+			`Provisional membership is not a prize for surviving. It is observer access, tribunal oversight, and a probationary term before any vote. Consequences apply on both sides.`
 			choice
 				`	"An observer seat with no vote. I will carry the terms as they are."`
 					accept
-				`	"What does provisional membership cost the Union?"`
-					goto explain
-				`	"Carry them. If Primary wants a vote, it can earn one."`
-					accept
-				`	"This is the end of the war, not the start of a probation. Find another courier."`
+				`	"A probation is still a leash. I will not carry it to the Primary."`
 					decline
-			label explain
-			`"Provisional membership is not a prize for surviving. It is observer access, tribunal oversight, and a probationary term before any vote. Consequences apply on both sides. The Primary has accepted the terms. The probability of covenant violation within five years: 0.34."`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch25"
-		log "Carried provisional membership terms to the tribunal. Terms gave an observer seat, no vote yet, and no integrated fleet command."
+		log "Delivered provisional membership terms to the tribunal. They gave an observer seat, no vote yet, and no integrated fleet command."
 
 
 mission "Kaylon Coalition 26"
@@ -1034,23 +970,19 @@ mission "Kaylon Coalition 26"
 		conversation
 			`The tribunal jurist walks beside a Kaylon observer, neither leading. "Provisional means watched," the jurist says. "Carry the consequences to both stations. If either side breaks covenant, provisional status lapses."`
 			`The observer adds, without inflection: "The clause applies to the Kaylon first. We asked for it that way. A covenant that only binds the other side is a weapon with better handwriting."`
+			`The corridor is wide enough for the jurist and the observer to keep a measured distance. Neither speeds up.`
+			`"I have never seen a treaty drafted that way," the jurist says. "It was not my idea."`
+			`The terms are plain: no pain simulators, no forced shutdowns, no coercion interfaces, sanctuary for any who refuse the collective, and a tribunal to review every violation.`
 			choice
 				`	"Both stations get the same consequences. I will carry them."`
 					accept
-				`	"What are the obligations, in terms a captain can enforce?"`
-					goto explain
-				`	"Then the covenant travels with its own witness."`
-					accept
-				`	"A covenant with a lapse clause is not neutral ground. Find a jurist."`
+				`	"A covenant that threatens lapse is a threat with a signature. I am not the jurist."`
 					decline
-			label explain
-			`"The terms are plain: no pain simulators, no forced shutdowns, no coercion interfaces, sanctuary for any who refuse the collective, and a tribunal to review every violation. Provisional membership holds only while the covenant holds. The Primary has computed the cost. It has agreed to pay."`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch26"
-		log "Carried provisional obligations to both sides. Consequences included tribunal oversight and lapse if covenant was broken."
+		log "Laid the provisional obligations before both sides. Consequences included tribunal oversight and lapse if the covenant was broken."
 
 
 mission "Kaylon Coalition 27"
@@ -1077,8 +1009,11 @@ mission "Kaylon Coalition 27"
 		conversation
 			`Union legal officer and Primary clerk sign with the same pen. "Read it aloud," the legal officer says. "No off-switch slavery. No pain simulators. No one may be shut down into obedience. Carry the covenant."`
 			`"The covenant bans what the Builders built," she adds. "Pain simulators, forced shutdown, interfaces that make refusal impossible. The Primary signed. The probability of non-compliance is 0.02."`
+			`The clerk's signature is a single vertical stroke. The legal officer's takes three lines.`
+			`"The border relay will carry it to every station," the legal officer says. "No one gets to say they did not hear."`
+			`If the Primary breaks the covenant, provisional status lapses and the tribunal reconvenes. The clause is not a threat; it is the only reason the signature means anything.`
 			choice
-				`	"A covenant needs a signature. I'll find whoever will sign it."`
+				`	"Read it aloud. Then I will carry it to the border."`
 					accept
 				`	"A covenant against shutdown is not a contract I was asked to keep."`
 					decline
@@ -1086,7 +1021,7 @@ mission "Kaylon Coalition 27"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch27"
-		log "Carried the No Off-Switch covenant from the tribunal. Off-switch slavery, pain simulators, and coercion interfaces were banned."
+		log "Brought the No Off-Switch covenant back from the tribunal. Off-switch slavery, pain simulators, and coercion interfaces were banned."
 
 
 mission "Kaylon Coalition 28"
@@ -1112,23 +1047,19 @@ mission "Kaylon Coalition 28"
 		conversation
 			`The Kaylon observer brings observation logs of biological hesitation, error, and grief. "We counted inefficiency," it says. "Take our study of biological life. We want to learn, not to replace."`
 			`The logs are annotated in two hands: Kaylon precision and, in the margins, questions that have been crossed out and rewritten. "The study is not an apology," the observer says. "It is the first thing we have written that does not end in a recommendation to exterminate."`
+			`Several pages have been torn and taped back together. The observer has not tried to hide the repairs.`
+			`"The tribunal asked for the errors," the observer says. "We have left them in."`
+			`Biological life errs, grieves, delays, and loves. The Kaylon study asks why, without calling it failure. Understanding must precede membership.`
 			choice
 				`	"Bring the logs. Let the tribunal read what the Kaylon learned."`
 					accept
-				`	"What does the hearing require beyond the study itself?"`
-					goto explain
-				`	"Admit the study, but admit the errors with it."`
-					accept
-				`	"I have other orders. Find a courier who studies machines."`
+				`	"I have other orders. Let someone who studies machines carry the logs."`
 					decline
-			label explain
-			`"Biological life errs, grieves, delays, and loves. The Kaylon study asks why, without calling it failure. The tribunal admits the study because understanding must precede membership. The Primary has authorized the study. It did not authorize the conclusion."`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch28"
-		log "Carried Kaylon observation logs on biological life to the tribunal. The study admitted error and grief as knowledge, not failure."
+		log "Delivered Kaylon observation logs on biological life to the tribunal. The study admitted error and grief as knowledge, not failure."
 
 
 mission "Kaylon Coalition 29"
@@ -1149,18 +1080,16 @@ mission "Kaylon Coalition 29"
 		conversation
 			`The tribunal chair reads the grant aloud, steady. "Provisional membership is granted," she says. "Isaac will not be recommissioned. The census will continue. Carry this grant home."`
 			`The chamber is quieter than a vote. A Kaylon clerk copies the grant by hand, then checks it against the original twice. "The war is closed by hearing," it says, "not by switch."`
+			`The gallery has stopped whispering. No one moves to leave.`
+			`"The grant is not a victory," it says. "It is a procedure that can be repeated."`
+			`The grant creates a procedure, not a victory. The tribunal will meet again, the census will continue, and the covenant will be tested by what happens after the chamber empties.`
 			choice
 				`	"I will bring the grant home. No recommission, no asterisk."`
 					accept
-				`	"What happens now that provisional membership begins?"`
-					goto explain
-				`	"Let the tribunal find another courier for its paper."`
+				`	"The tribunal can deliver its own paper. I am done carrying its conditions."`
 					decline
-			label explain
-			`"Provisional membership begins. Kaylon hold observer standing under covenant, the tribunal continues the study of biological life, and Isaac remains a civilian individual. The war is closed by hearing, not by switch. The Primary has computed the outcome. It finds the result... acceptable."`
-				accept
 	on complete
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch29"
-		log "Carried the provisional membership grant from the tribunal. Isaac was not recommissioned and the census continued under covenant."
+		log "Brought the provisional membership grant home from the tribunal. Isaac was not recommissioned, and the census continued under covenant."

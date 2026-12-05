@@ -69,7 +69,7 @@ system "Ekos"
 planet "Ekos Prime"
 	attributes "union"
 	landscape land/city5
-	description `Ekos is a Union border world near Kastra 4 and Epsilon 2 in the Epsilon frontier. Krill raids hit Union transports and colonies; the Krill Theocracy, preaching the Anhkana and the divine fight of Avis, treats non-Krill as godless heretics. The Planetary Union Fleet maintains patrols here, and Teleya has not yet unified a peace (Lak'vai will come at Tarazed 3 after Orrin Channing).`
+	description `Ekos is a Union border world near Kastra 4 and Epsilon 2 in the Epsilon frontier. Krill raids hit Union transports and colonies; the Krill Theocracy, preaching the Anhkana and the divine fight of Avis, treats non-Krill as godless heretics. The Planetary Union Fleet maintains patrols here, and Teleya has not yet unified the Krill behind a peace.`
 	spaceport `The spaceport is a sprawl of grey landing towers and humming assembly hangars, patrolled constantly by Union interceptors.`
 	shipyard "Basic Ships"
 	outfitter "Planetary Union Fabricator"
@@ -133,7 +133,7 @@ planet Otranta
 	"display name" "Moclus"
 	attributes "moclan"
 	landscape land/city5
-	description `Otranta is Moclus, the industrial homeworld of the all-male Moclan species. The surface is entirely industrialized, smog-covered, with Belajok Sea as rare shore leave. Unified government (Minister of Internal Affairs), public courts. Expelled from the Union 2422; the Sanctuary female colony acknowledged as a sovereign state under Union protection, not admitted as a Council member. Krill-Moclan Alliance after Domino.`
+	description `Otranta is Moclus, the industrial homeworld of the all-male Moclan species. The surface is entirely industrialized and smog-covered; the Belajok Sea is the only shore leave most Moclans get. A unified government under the Minister of Internal Affairs runs public courts. Moclus was expelled from the Union in 2422; the Sanctuary female colony is acknowledged as a sovereign state under Union protection, though not admitted as a Council member. The Krill-Moclan Alliance followed Domino.`
 	spaceport `The spaceport is austere and precise: every tower is identical, every landing pad numbered, every arrival logged before the hangar doors open.`
 	shipyard "Basic Ships"
 	outfitter "Planetary Union Fabricator"
@@ -195,7 +195,7 @@ system "Kaylon"
 planet Kaylon
 	attributes "kaylon"
 	landscape land/station0
-	description `Kaylon 1 is the homeworld of the Kaylon, artificial lifeforms built by biological Builders (Yan at Vandicon) for servitude with pain simulators; they exterminated their masters. The Kaylon regard themselves superior to biological life; hierarchy is Kaylon Primary, Secondary and Tertiary. Led by Kaylon Primary in early 2421; joined the Union provisionally in 2422 after Charly Burke sacrifice. Isaac was their Emissary.`
+	description `Kaylon 1 is the homeworld of the Kaylon, artificial lifeforms built by the biological Builders (Yan at Vandicon) for servitude, with pain simulators wired into their bodies; the Kaylon exterminated their masters. They regard themselves as superior to biological life and organize under a Primary, Secondary and Tertiary hierarchy. Kaylon Primary led them in early 2421; they joined the Union provisionally in 2422 after Charly Burke's sacrifice. Isaac was their Emissary.`
 	spaceport `There is no spaceport in the human sense. A flat grey platform extends from the planet's equatorial band; landing here is an act of considerable trust.`
 	outfitter "Planetary Union Fabricator"
 	outfitter "Union Advanced"
@@ -255,7 +255,7 @@ system "Calivon"
 planet "Calivon Prime"
 	attributes "calivon"
 	landscape land/city5
-	description `Calivon system is off-limits to the Union Council (Admiral Tucker). Calivon -- small red-skinned yellow-eyed humanoids, teleportation and holographic generators -- keep inferior species as animals in the Calivon Zoo (human zoo, reality TV). Kaylon regard Calivon as equals.`
+	description `The Calivon system is off-limits to the Union Council (Admiral Tucker). The Calivon are small red-skinned, yellow-eyed humanoids who use teleportation and holographic generators; they keep inferior species as animals in the Calivon Zoo (human zoo, reality TV). The Kaylon regard the Calivon as equals.`
 	spaceport `The zoo's enclosure decks hover above the Calivon surface; Calivon teleportation arrays keep the habitats in view. Union entry is forbidden by Council order (Admiral Tucker).`
 	shipyard "Basic Ships"
 	outfitter "Planetary Union Fabricator"
@@ -389,7 +389,7 @@ system "Midgard System"
 planet "Midgard Prime"
 	attributes "union" "garden world"
 	landscape land/city5
-	description `Midgard Prime is a Union garden colony in the Midgard system, in the heart of Union space. Planetary Union Central on Earth serves 300+ planetary governments of the Planetary Union Council; this world hosts a Planetary Union shipyard and the commissioning office that sends captains out to the fleet.`
+	description `Midgard Prime is a Union garden colony in the Midgard system, in the heart of Union space. Union Central on Earth serves the 300+ governments of the Planetary Union Council; this world hosts a Union shipyard and the commissioning office that sends captains out to the fleet.`
 	spaceport `The spaceport is located in the centre of New Reykjavik, a bustling metropolis which is also the planet's centre of government. It is a collection of tall, square granite towers connected by bridges at various levels.`
 	shipyard "Basic Ships"
 	outfitter "Planetary Union Fabricator"
@@ -652,7 +652,7 @@ system "Orville Space"
 planet "Orville World"
 	attributes "wanderer"
 	landscape land/city5
-	description `Orville World is a Retepsian world with a rich and mixed culture thanks to its climate. Humans are welcome here alongside the Retepsian, and the spaceport is a meeting ground for traders from both sides of the border.`
+	description `Orville World is a Retepsian world with a rich and mixed culture thanks to its climate. Humans are welcome here alongside the Retepsians, and the spaceport is a meeting ground for traders from both sides of the border.`
 	spaceport `Port towers climb the edge of a sprawling city toward a sky the colour of an old rose.`
 	shipyard "Basic Ships"
 	outfitter "Retepsian Foundry"
@@ -727,7 +727,7 @@ system "Retepsia"
 planet Retepsia
 	attributes "wanderer"
 	landscape land/city5
-	description `Retepsia is the homeworld of the Retepsians, a Planetary Union member species and home world of forensic archaeologist Darulio.`
+	description `Retepsia is the homeworld of the Retepsians, a Planetary Union member species, and the home of forensic archaeologist Darulio.`
 	spaceport `The reef above shades the port and lights it at once.`
 	shipyard "Basic Ships"
 	outfitter "Retepsian Foundry"

@@ -743,7 +743,7 @@ system "Successor Houses"
 planet "Successor Seat"
 	attributes "calivon urban"
 	landscape land/city5
-	description `Calivon Seat is a Calivon zoo world, off-limits to the Union Council (Admiral Tucker). Small red-skinned yellow-eyed Calivon use teleportation and holographic generators and regard inferior species as animals in the Calivon Zoo. The Kaylon treat them as equals, which the Calivon find interesting.`
+	description `Calivon Seat is a Calivon zoo world, off-limits to the Union Council (Admiral Tucker). Its small red-skinned, yellow-eyed Calivon use teleportation and holographic generators and regard inferior species as animals in the Calivon Zoo. The Kaylon treat them as equals, which the Calivon find interesting.`
 	spaceport `The spaceport is a flat terrace above the zoo; Calivon teleportation arrays keep the habitats in view. The Council's ban on entry is absolute, and the Calivon enforce it with courtesy.`
 	shipyard "Basic Ships"
 	outfitter "Planetary Union Fabricator"

@@ -1,6 +1,6 @@
 # Orville conversion — evaluation and improvement log
 
-Date: 2026-12-01; updated 2026-12-02. Scope: does this Endless Sky project
+Date: 2026-12-01; updated 2026-12-04. Scope: does this Endless Sky project
 embody the television show **The Orville**, and what should change to make it
 do so better?
 
@@ -11,8 +11,8 @@ do so better?
   **0 errors / 0 warnings**, exit 0. (Historical "187 sound-only" baselines in
   older audit notes predate this clean run; see `docs/orville-philosophy.md`.)
 * Unit tests: `build/tests/endless-sky-tests` → **all passed**
-  (78936 assertions, 151 cases).
-* Conversion checks: `tests/orville_data_regression.py` (**55 passed**),
+  (151 test cases; the assertion count varies with the random seed).
+* Conversion checks: `tests/orville_data_regression.py` (**62 passed**),
   `tests/campaign_structure_check.py`, `tests/crew_check.py`,
   `tests/investigation_check.py` → all pass.
 * Read `docs/orville-*.md`, `docs/economy*.md`, `docs/EXPERIMENT_LOG.md`,
@@ -100,6 +100,21 @@ verified evidence trail.
 - **Final prose hygiene**: fixed the Dorahlian offer's nested-quote description and duplicate opener, the Navidian article, and the Xelayan bell echo; varied the Admiralty-warning descriptions across the Regorian, Nyxian, Eldorian, Frizzian, Sargun and Janisi arcs. The `kaylon arc.txt` header now distinguishes the membership gate (ch20/step47) from the arc gate (ch30/step48).
 - **Race-arc scene depth**: added a closing beat to the eight thinnest arc missions (Dorahlian Answer, Eldorian Envoy, Krill Heretic, Moclan Deserter, Retepsian Egg, Sargun Answer, Thetan Duel, Union Families) and fixed the Eldorian scout's pronoun. Choice counts, keys, cargo, payments and flags are unchanged.
 - **Canon/hygiene**: removed leftover `successor_houses arc begins`; added `Kaylon advance ends` (1 January 2423); fixed Isaac "reinstated" wording and clarified Yaphit vs Charly Burke restorations.
+- **2026-12-03 campaign canon and description batch**: Klyden now reveals he was born female and supports the procedure, while Bortus changes his mind and refuses it, matching S1E3; the Identity Pt II ready-room beat now shows Tertiary seizing Ty before Isaac turns; Teleya's seizure of Korin's office explicitly dissolves the Lak'vai Pact; and six campaign descriptions now open on the situation's stakes instead of a bare fetch order (Emissary, About a Girl: The Council, Topa: The Hearing, New Horizons: Refit, Sanctuary II, Mortality Paradox). Keys, branches, `has`/`set` chains, cargo, payments and step order are unchanged.
+- **2026-12-04 race-arc question pass**: varied 25 repeated "What does a..."/"Why does a..." player-question frames and seven "The answer is..." narration beats across the race arcs. Choices, `goto` labels, flags, cargo and payments are unchanged. The About a Girl council scene now says the chamber "will be full when you arrive," and its completion log uses past tense.
+- **2026-12-04 campaign S2E4 canon batch**: chapter 18 was the last campaign chapter still built on an invented premise ("The Perfect Record," a religion matching a fossil record). It is now the canon S2E4 **Nothing Left on Earth Excepting Fishes**: the Epsilon 5 resupply, Janel Tyler's dark-matter survey, *The King and I*, the Sensoria 2 ambush by Krill fighters, Teleya's trans-cellular disguise and Arnak/Kastra 4 motive, the Chak'tal attack, the escape-pod crash, the twenty-three-day day/night cycle, the beacon climb, the cave conversation about Avis and trust, the rescue, and the decision to release or hold Teleya. The chapter sets `orville: teleya released` / `orville: teleya held`; both are read back in **Gently Falling Rain** when Teleya takes Korin's office. Mission key, step 18, `ch78`, source/destination shape and the 50-chapter chain are unchanged.
+- **2026-12-04 Kaylon arc depth batch**: all 30 post-war `kaylon arc.txt` missions received a scene-specific closing beat and a varied 2-4 choice conversation, and the duplicated opening beats introduced by the first pass were removed. The arc now carries distinct scenes for the Vandicon ledger, Isaac's civilian registry, the grammar/first-person study, asylum, joint patrol, doctrine survey, garrison return, salvage certification, relay shutdown, outage record, joint watch, casualty roll, tribunal summons, Primary's doctrine, the census, Isaac's testimony, provisional terms, covenant obligations, the biological study, and the final grant. Mission keys, `has`/`set` chains, branch flags, cargo, payments and the 30-mission order are unchanged; the arc remains the legal/political aftermath, not a second invasion.
+- **2026-12-04 Kaylon arc choice de-templating batch**: the 30 missions still ended every offer with the same four-option block -- accept, "Ask what..." explanation, second accept, decline. Each explanation is now folded into the scene as narration, leaving one accept/decline decision per mission. The duplicate accepts and `explain` labels are gone; keys, conditions, flags, cargo, payments and completion blocks are unchanged. A new guard, `test_kaylon_arc_offer_choices_are_not_template_prompts`, keeps the "Ask what..." prompt and duplicate accepts out.
+- **2026-12-04 Kaylon arc voice pass**: the 30 completion logs had settled into a template, with 24 opening on "Carried", and several refusals closed on "Find another courier/clerk/escort/jurist". Each log now opens with the action that fits its scene, and the 12 repeated declines answer the specific request instead of repeating the same dismissal. Keys, conditions, flags, cargo, payments and completion blocks are unchanged.
+- **2026-12-04 race-arc de-templating batch**: the 76 race-arc missions that still used the same four-option accept/explain/accept/decline block were reduced to two or three options, with one unique closing beat added per mission and the redundant second accept/explain pair removed. The 16 two-choice mercy/survey openers keep their branch structure and flags. The file now has 84 missions with one two-option accept/decline decision and 16 two-stage openers with a separate mercy/survey branch plus a two-option accept/decline; no four-option template remains. Keys, `has`/`set` chains, branch flags, cargo and payments are unchanged.
+- **2026-12-04 race-arc explain de-templating batch**: the 57 missions that still carried the accept / question / decline block now fold the explanation into the scene and end on one accept/decline decision. The 16 two-stage openers keep their separate mercy/survey branch and flags. No `goto explain` or `label explain` remains; every mission has exactly one accept and one decline option. Keys, `has`/`set` chains, branch flags, cargo, payments and completion blocks are unchanged. A new guard, `test_race_arc_offer_choices_are_not_template_prompts`, keeps the explain template out.
+- **2026-12-04 Moclan canon depth batch**: the Sanctuary mission now names Toren, Korick and their daughter Mersa, the S2E12 escape-line family, without changing the passenger count or mission shape. The S3E5 mission replaces a Kaylon census non-sequitur in its Moclan explanation with Topa's own choice, and its refusal now reads as a family boundary rather than a doubt about reality. A new guard, `test_moclan_sanctuary_and_topas_choice_keep_canon_depth`, pins both.
+- **2026-12-04 campaign choice de-templating batch**: the 32 campaign missions that still ended every offer with an accept / question / decline block (plus New Horizons 33's `cp_explain` variant) now fold the explanation into the scene and end on one accept/decline decision. The old question options and `explain` labels are gone; the branch choices for Topa, the Krill children, Orrin, Xelaya, the quantum weapon, and the wedding remain intact. Keys, `has`/`set` chains, branch flags, cargo, payments and completion blocks are unchanged. A new guard, `test_campaign_offer_choices_are_not_template_prompts`, pins the one-decision shape.
+- **2026-12-04 race-arc depth and continuity pass**: the 16 thinnest race-arc offers (Nyxian map, Moclan doctor/officer/deserter, Calivon trade, Thetan blades, Eldorian survey/envoy, Retepsian alliance, Janisi warning, Krill heretic, Xelayan species/ring, Frizzian envoy, Navidian map, Hemblicite keepers) each gained one concrete stake or character beat. Nine choice lines were sharpened and two completion logs corrected: the Navidian map no longer ends by naming Nyxian ruins, and the Moclan deserter log now states why the hunters have no interest in his reason. Two duplicated campaign closing beats were also varied. A new guard, `test_race_arc_logs_name_their_own_race`, catches a log that names another arc's race without naming its own.
+- **2026-12-04 race-arc opener voice pass**: the twelve race-arc opener missions (the `... 0` missions) still used the same two-stage "mercy before X / survey X first" frame. Each now has a scene-specific third beat and a choice written for its own species: the Calivon release, Dorahlian margins, Eldorian counting, Frizzian clinic below, Hemblicite tolerance, Janisi forge pattern, Navidian river camp, Nyxian listening floor, Regorian open-palm salute, Retepsian hearth-house, Sargun contract, and Thetan scroll law. The broken Navidian line ("this. The survey charts...") is gone. The two-choice structure, branch flags, labels, cargo, payments and mission keys are unchanged.
+- **2026-12-04 race-arc log voice pass**: all 100 race-arc completion logs opened with the mission name and a colon, so the logbook repeated its own heading and every entry read like a briefing note. Each log is now a past-tense journal entry that records what the captain did, with varied openings and no redundant `The <mission>:` prefix. The underlying facts are unchanged, and no mission keys, conditions, flags, cargo, payments or completion actions were touched.
+- **2026-12-04 content prose pass**: fixed the redundant "homeworld ... home world" phrasing for Retepsia and Olix, the duplicated airlock clause on Alibar 5, the "Retepsia homeworld harvests" error, the repeated "cities" in Kesea, the duplicated half-sector line at the Hemblicite terminal, the Calivon system and Calivon Seat grammar, the repeated "Planetary Union" in the Midgard description, the Orville World plural, and the Moclus/Kaylon 1/Ekos lore-dump phrasing. No engine keys, governments, sprites or mission conditions changed.
+- **2026-12-04 Identity Pt II/Dalak canon batch**: the Roosevelt is now destroyed by **Spheres 29 and 31**, not anonymous "two Spheres." Kelly and Gordon's escape names **Sphere 15** and **Captain Dalak**; Dalak's destroyer kills Sphere 15, and Dalak brings the Krill fleet to Earth for the temporary alliance. The Domino briefing names Dalak's flagship on the alliance line at Draconis 427, and the completion log records his death when his ship is broken. Mission keys, steps, branches, passengers and rewards are unchanged. A new regression guard (`test_identity_part_two_keeps_sphere_and_dalak_canon`) pins the names.
 
 ## Earlier 2026-12-01 pass (kept for history)
 
@@ -120,11 +135,13 @@ verified evidence trail.
 
 * `make -C build -j$(nproc)` clean.
 * Parser gate: `endless-sky -r . -c /tmp/opencode/es-config2 --parse-assets` → **0 errors / 0 warnings**.
-* `build/tests/endless-sky-tests` → **78936 assertions, 151 cases, all passed**.
+* `build/tests/endless-sky-tests` → **151 test cases, all passed**.
 * `python3 tests/campaign_structure_check.py` pass.
 * `python3 tests/crew_check.py` pass.
 * `python3 tests/investigation_check.py` pass.
-* `python3 tests/orville_data_regression.py` → **55/55 OK**.
+* `python3 tests/orville_data_regression.py` → **55/55 OK at the time; the
+  2026-12-04 S2E4, Identity Pt II, Kaylon choice, race-arc choice, Moclan
+  canon, campaign-choice and race-log guards bring the current suite to 62/62**.
 
 ## Improvements applied in prior passes (incl. second canon + writing pass)
 
@@ -198,7 +215,7 @@ were applied in this pass to keep the tree verified.)
    Pt II EMP pulse, and **Charly Burke** restores him from a backup after his
    self-deactivation in `Electric Sheep`. The canon bible's "suicide" wording
    is corrected to self-deactivation.
-2. **S2E8/S2E9 canon depth (corrected 2026-12-02; still thin in places).** Identity Pt I now includes Isaac shut down before the trip and repaired on Kaylon 1, his role as the Kaylon observer, the Builders/pain-simulator history, and the takeover. Pt II now includes the 13-button salute as Directive 98 (the Primary knows the code and has two Spheres destroy the Roosevelt), Claire shielding Marcus and Ty, the decompression threat, Isaac ordered to kill Ty, Isaac killing Primary/Secondary/Tertiary instead, Ty receiving the shuttle bay codes, "Tell your mother I am sorry", the self-EMP pulse, Yaphit rebooting Isaac, and Kelly/Gordon bringing Krill reinforcements that break the invasion at Earth. Non-canon beats were removed rather than deepened. Still thin: Roosevelt 29/31 and Dalak-Sphere 15 naming detail, Tertiary's test-kill of Ty on screen, and the temporary Krill-Union alliance setup. Keep keys/step order stable when deepening.
+2. **S2E8/S2E9 canon depth (corrected 2026-12-03; still thin in places).** Identity Pt I now includes Isaac shut down before the trip and repaired on Kaylon 1, his role as the Kaylon observer, the Builders/pain-simulator history, and the takeover. Pt II now includes the 13-button salute as Directive 98 (the Primary knows the code and has Spheres 29 and 31 destroy the Roosevelt), Claire shielding Marcus and Ty, the decompression threat, Isaac ordered to kill Ty, Tertiary seizing Ty before Isaac turns, Ty receiving the shuttle bay codes, "Tell your mother I am sorry", the self-EMP pulse, Yaphit rebooting Isaac, and Kelly/Gordon bringing Captain Dalak's Krill fleet to Earth after Sphere 15 chases them into Krill space. The temporary alliance is explicit, and Dalak's death at Draconis 427 is recorded. Keep keys/step order stable when deepening.
 4. **Kaylon ordering vs provisional peace (addressed 2026-12-02).** The
    war-event fleets now stand down on 1 January 2423 via `event "Kaylon
    advance ends"`, matching the `kaylon arc 2 begins` date and the
@@ -211,25 +228,30 @@ were applied in this pass to keep the tree verified.)
    Remaining work is depth, not ordering: keep the salvage missions clearly
    framed as wartime recovery and avoid implying the collective gifted its
    technology.
-5. **Dorahl rendition.** ch5 calls it a **generation ship** with a painted
-   star ceiling; canon S1E4 is a **2,000-year biological ship**, 3-generation,
-   artificial ecosystem, "Word of Dorahl", **Hamelac = First Guardian**,
-   creator **Jahavus Dorahl**, **Reformers**, Krill B-plot. Repo docs already
-   call it a bio-ship. `docs/orville-canon-bible.md`.
-6. **Moclan canon depth.** Klyden **supports** conversion canon (and is born
-   female; disowns; renounces citizenship) vs mod Klyden opposes; canon S1E3
-   tribunal **favors conversion + surgery** vs mod defers; S2E12 kidnapping
-   detail + **Korick/Toren**; S3E5 canon "A Tale of Two Topas" (Isaac performs,
-   one-parent consent, Lak'vai hologram re-tribunal, Union order-not-to) vs
-   mod simplified. (User check stops at 2422; still inconsistent internally.)
-7. **Krill canon.** `Leyna` both "Orrin's daughter" and "not his daughter"
-   (canon: **pseudonym** for a young Envall posing as his deceased daughter);
-   canon **Lak'vai dissolved 2422** by Teleya (kills Korin) not in mod; Moclan
-   kill team **at Lak'vai signing** + pre-alliance steel reads vs canon
-   Krill-Moclan **S3E9**; **Krill-Union ceasefire → temp Kaylon alliance**
-   ordering; S2E4 **Krill/Teleya infiltration** missing; `K.T.Z.`, Kakov,
-   Dalak, Sazeron, Rechik, Anaya; canon not "Krill Imperium"; some
-   `docs/orville-canon-bible.md` overstatements vs data.
+5. **Dorahl rendition (resolved 2026-12-02).** ch5 now uses the canon
+   **2,000-year biological ship**, its sealed artificial ecosystem, the
+   **Word of Dorahl**, **Hamelac** as First Guardian, creator **Jahavus
+   Dorahl**, and the **Reformers**. The earlier generation-ship/star-ceiling
+   framing is gone. `docs/orville-canon-bible.md`.
+6. **Moclan canon depth (core corrected 2026-12-03).** The tribunal now
+   orders the conversion, and the scene's revelation belongs to **Klyden**:
+   he was born female and supports the procedure, while Bortus changes his
+   mind and refuses it. Klyden's canonical rage-disowning of Bortus and Topa,
+   his later return and apology, and his renunciation of Moclan citizenship
+   with Bortus are now in S3E5/S3E8. The Sanctuary mission names
+   **Toren, Korick and Mersa**, and the S3E5 explanation is rooted in Topa's
+   choice. Remaining depth is the wider Moclan tribunal texture, not the
+   escape-line family's absence. Keys and step order stay stable.
+7. **Krill canon (S2E4 resolved 2026-12-04).** Leyna is now consistently
+   Envall -- not Orrin's daughter -- and the duplicate retelling is gone.
+   Chapter 18 now covers the S2E4 Krill/Teleya ambush and crash landing
+   (Janel Tyler, trans-cellular micro-grafting, Arnak/Kastra 4, the Chak'tal
+   attack, the planet, the beacon, the release). Teleya's seizure of Korin's office
+   explicitly dissolves the **Lak'vai Pact**, and **Gently Falling Rain**
+   now acknowledges whether the player released or held her. Dalak's Earth
+   escape and Draconis 427 death are now in the campaign. Remaining: the
+   S3E9 Krill-Moclan alliance order, `K.T.Z.`, Sazeron, and Rechik detail,
+   and stray canon-bible overstatements that outrun the data.
 8. **Calivon (addressed 2026-12-02).** The zoo encounter now uses
    `npc evade` instead of `npc kill Calivon`, so the Union does not destroy a
    Calivon cruiser in an off-limits system. The two race-arc zoo missions were
@@ -239,10 +261,10 @@ were applied in this pass to keep the tree verified.)
    encounters can still turn hostile. Keep the zoo's off-limits,
    no-first-strike, Kaylon-equals canon explicit; avoid stories where the
    Union helps collect sentients.
-9. **S1E12 canon.** ch13 uses crashed **Kaylon** worshipped as god on a
-   Gendel-3-style world; canon "Mad Idolatry" is a **multiphasic planet**,
-   Kelly accidentally becomes **"Kelly" goddess**, **Kandarians**, planet
-   spacefaring in 11 days. Restore canon; don't conflate with Gendel 3.
+9. **S1E12 canon (resolved 2026-12-02).** ch13 now uses the canon
+   **multiphasic planet**, the accidental healing, the **"Kelly" goddess**
+   misreading, and the **Kandarians**; the crashed-Kaylon/god framing and the
+   Gendel-3 conflation are gone.
 10. **Gendel 3.** canon = pre-spaceflight divided nations with nuclear weapons,
     non-interference created because; mod frames it mild; canon S3E10 recount
     (Kelly; Gendel-3 2235→2240) not reproduced. Union founded canon **2273**
@@ -337,9 +359,11 @@ were applied in this pass to keep the tree verified.)
 
 * No live gameplay/UI smoke test (`orville-bug-audit-handoff.md`); exchange
   **spend** path verified by source + graph audit, not a played pilot.
-* Remaining stock-Engine hail strings (`source/HailPanel.cpp` other hardcoded
-  lines e.g. `"Hang on, we'll be there in a minute."`, `"We surrender..."`),
-  two stock idioms historically noted; disabled-tier now data-driven.
+* Remaining stock-engine hail strings: `source/HailPanel.cpp` landing/bribe
+  lines and `source/Planet.cpp` tribute/surrender fallback. The hardcoded
+  assist and arrive messages in `HailPanel.cpp` are reworded for Orville
+  ("Stand by. We're coming."; no sorry-for-equipment idiom); disabled-tier is
+  data-driven.
 * 600+ stock-geography planets/ systems retained with display overrides;
   `docs/orville-questline-canon.md` admits "systems/planets filler remains
   stock-tile geography"; `_deprecated` tree retained; `187`→`0W` history.
@@ -351,6 +375,20 @@ were applied in this pass to keep the tree verified.)
 
 * `make -C build -j` clean; `build/tests/endless-sky-tests` all pass.
 * `endless-sky --parse-assets` (isolated config) **0E/0W**.
-* `tests/orville_data_regression.py` 55 passed; campaign/crew/investigation
-  checks pass. No stock-lore keyword introduced in player-visible names;
-  no duplicate display names created; engine keys unchanged.
+* `tests/orville_data_regression.py` 62 passed; campaign/crew/investigation
+  checks pass. The 2026-12-04 race-arc, Kaylon arc, race-arc opener voice,
+  Kaylon choice, race-arc log voice, race-arc explain, Moclan canon, campaign
+  choice, race-log, content prose and Identity Pt II batches re-ran the full gate: 62/62
+  regression tests and parser 0E/0W (final gate 2026-12-04 23:36).
+  `build/tests/endless-sky-tests`
+  also passes (151 test cases). No stock-lore keyword
+  introduced in player-visible names; no duplicate display names created;
+  engine keys unchanged. The new
+  `test_nothing_left_on_earth_keeps_canon_s2e4` pins the canon anchors and
+  the old fanon premise out; `test_identity_part_two_keeps_sphere_and_dalak_canon`
+  pins Spheres 29/31, Sphere 15, Dalak and the temporary alliance;
+  `test_kaylon_arc_offer_choices_are_not_template_prompts` and
+  `test_race_arc_offer_choices_are_not_template_prompts` keep the post-war
+  and race arcs from returning to the interview-style choice block;
+  `test_moclan_sanctuary_and_topas_choice_keep_canon_depth` pins
+  Toren/Korick/Mersa and Topa's S3E5 explanation.

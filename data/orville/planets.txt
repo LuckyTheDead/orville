@@ -222,7 +222,7 @@ planet "Alfheim"
 planet "Alix"
 	government "Republic"
 	"display name" "Olix Homeworld"
-	description `Olix Homeworld is the homeworld of Olix's reptilian people, a Planetary Union member species known for kelp-bed cities and reef markets that feed the outer trade lanes.`
+	description `Olix is home to a reptilian Planetary Union member species known for kelp-bed cities and reef markets that feed the outer trade lanes.`
 
 
 
@@ -433,7 +433,7 @@ planet "Antivli Station"
 
 planet "Aqra-Kvel-Taaq"
 	"display name" "Sargus 4"
-	description `Sargus 4 is the homeworld of the Sargun, whose foundries are the best in the sector and whose pride is counted out in marked billets, one mark for each name.`
+	description `Sargus 4 is the homeworld of the Sargun, whose foundries are the best in the sector and whose pride is tallied in marked billets, one mark for each name.`
 
 
 
@@ -1229,7 +1229,7 @@ planet "Cassandra"
 planet "Cavaasa-Vasa-Tej"
 	government "Hicemus"
 	"display name" "Alibar 5"
-	description `Newest Alibaran colony, still building. The founding charter is nailed to the airlock — nailed to the airlock with iron spikes from the homeworld.`
+	description `Newest Alibaran colony, still building. The founding charter is nailed to the airlock with iron spikes from the homeworld.`
 	spaceport `A landing field the Navidian can roll up and take with them when the season ends. The colonists say they'll build permanent when the Union recognizes them.`
 
 
@@ -2412,7 +2412,7 @@ planet "Erabuthro"
 planet "Eragarthro"
 	"display name" "Aelar"
 	description `Aelar is a Hemblicite world — cities from a slow, careful building programme. The cities are built along the coast of a single shallow sea, and the old quarters follow the original grid. The port runs to the minute and expects you to as well.`
-	spaceport `Orderly to the point of austerity, the Hemblicite terminal moves half the sector. Half the sector passes through these docks.`
+	spaceport `Orderly to the point of austerity, the Hemblicite terminal moves half the sector through these docks.`
 
 
 
@@ -7970,7 +7970,7 @@ planet "Smuggler's Den"
 
 planet "Snowfeather"
 	"display name" "Kesea"
-	description `Kesea's Bruidian forests are older than any settlement. The cities are hidden among them. The cities are coastal, and so is almost everyone in them.`
+	description `Kesea's Bruidian forests are older than any settlement. The cities hide among them, coastal and low, and almost everyone lives within sight of the water.`
 	spaceport `The Bruidian keep the pads clear without cutting a tree; the approach corridor bends around the forest rather than through it.`
 
 
@@ -11613,7 +11613,7 @@ planet "Retepsia III"
 planet "Retepsia IV"
 	"display name" "Great Storm"
 	attributes "uninhabited"
-	description `Banded cloud runs around this giant in currents older than the Union. Nothing in the inner system is as big as its largest storm. The Retepsia homeworld harvests the upper-atmosphere organics. The reef-song echoes in the pressure.`
+	description `Banded cloud runs around this giant in currents older than the Union. Nothing in the inner system is as big as its largest storm. The Retepsians harvest the upper-atmosphere organics. The reef-song echoes in the pressure.`
 
 
 

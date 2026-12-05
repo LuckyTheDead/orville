@@ -531,6 +531,206 @@ class OrvilleDataRegression(unittest.TestCase):
         ]
         self.assertEqual(offenders, [], "decline/fail actions must belong to their mission")
 
+    def test_kaylon_arc_offer_choices_are_not_template_prompts(self):
+        """The post-war arc must not return to the Ask-what/duplicate-accept block.
+
+        The first pass gave most missions an accept, an "Ask what..." explain
+        branch, a second accept and a decline.  The arc now uses one
+        accept/decline decision per mission, with the explanation folded into
+        the scene.  Keep the template prompts and duplicate accepts out.
+        """
+        text = (ROOT / "data/orville/kaylon arc.txt").read_text(encoding="utf-8")
+        offenders = []
+        for match in re.finditer(
+                r'(?ms)^mission "([^"]+)"\n(.*?)(?=^mission "|\Z)', text):
+            key, block = match.group(1), match.group(2)
+            offer = re.search(r'(?ms)^\ton offer\n(.*?)(?=^\ton complete\n)', block)
+            if offer is None:
+                continue
+            options = re.findall(
+                r'(?m)^\t{4}`\t"([^"]*)"`\n\t{5}(accept|decline|goto \S+)$',
+                offer.group(1),
+            )
+            asks = [option for option, _ in options
+                    if re.match(r'^(?:Ask what|Ask Isaac what)\b', option)]
+            accepts = [option for option, target in options if target == "accept"]
+            if asks:
+                offenders.append(f"{key}: template prompt {asks[0]!r}")
+            if len(accepts) > 1:
+                offenders.append(f"{key}: {len(accepts)} accept options")
+        self.assertEqual(
+            offenders, [],
+            "Kaylon arc choices must stay scene-specific: " + "; ".join(offenders),
+        )
+
+    def test_race_arc_offer_choices_are_not_template_prompts(self):
+        """The race arcs must not return to the accept/explain/decline block.
+
+        The 57 remaining question options all jumped to a shared ``label
+        explain`` that restated the scene and then accepted.  The explanation
+        now sits in the narration, and each arc ends its offer on one
+        accept/decline decision.  The 16 two-stage openers keep their separate
+        mercy/survey choice.
+        """
+        text = (ROOT / "data/orville/race arcs.txt").read_text(encoding="utf-8")
+        offenders = []
+        for match in re.finditer(
+                r'(?ms)^mission "([^"]+)"\n(.*?)(?=^mission "|\Z)', text):
+            key, block = match.group(1), match.group(2)
+            if "goto explain" in block or "label explain" in block:
+                offenders.append(f"{key}: explain template remains")
+                continue
+            offer = re.search(r'(?ms)^\ton offer\n(.*?)(?=^\ton complete\n)', block)
+            if offer is None:
+                continue
+            options = re.findall(
+                r'(?m)^\t{4}`\t"([^"]*)"`\n\t{5}(accept|decline|goto \S+)$',
+                offer.group(1),
+            )
+            accepts = [option for option, target in options if target == "accept"]
+            declines = [
+                option for option, target in options
+                if target == "decline" or target.endswith("_declined")
+            ]
+            if len(accepts) != 1 or len(declines) != 1:
+                offenders.append(
+                    f"{key}: {len(accepts)} accept / {len(declines)} decline options"
+                )
+        self.assertEqual(
+            offenders, [],
+            "race-arc choices must stay scene-specific: " + "; ".join(offenders),
+        )
+
+    def test_race_arc_logs_name_their_own_race(self):
+        """A completion log must not drift into another arc's race.
+
+        The Navidian migration-map log once ended by naming Nyxian ruins.
+        A log may mention other races in passing only if it also names the
+        race whose arc it belongs to; Union missions are exempt because
+        Union is the frame for all of them.
+        """
+        races = {
+            "Moclan", "Krill", "Calivon", "Retepsian", "Xelayan", "Thetan",
+            "Navidian", "Hemblicite", "Regorian", "Dorahlian", "Nyxian",
+            "Eldorian", "Frizzian", "Sargun", "Janisi",
+        }
+        path = ROOT / "data/orville/race arcs.txt"
+        offenders = []
+        for key, lines in mission_blocks(path):
+            prefix = key.split()[0]
+            if prefix == "Union":
+                continue
+            log = next(
+                (line for line in lines if line.startswith("\t\tlog ")), None
+            )
+            if log is None:
+                continue
+            text = log.strip()
+            own = prefix in text
+            others = [race for race in races if race != prefix and race in text]
+            if others and not own:
+                offenders.append(
+                    f"{key}: names {', '.join(sorted(others))} but not {prefix}"
+                )
+        self.assertEqual(
+            offenders, [],
+            "race-arc logs must keep their own race in view: "
+            + "; ".join(offenders),
+        )
+
+    def test_campaign_offer_choices_are_not_template_prompts(self):
+        """The campaign must not return to the accept/question/decline block.
+
+        The last template batch folded each explanation into the scene and
+        left one accept/decline decision per mission.  The 32 affected
+        missions plus New Horizons 33 (whose label was ``cp_explain``) are
+        pinned here; the harder structural rules stay in
+        campaign_structure_check.py.
+        """
+        path = ROOT / "data/orville/orville campaign.txt"
+        text = path.read_text(encoding="utf-8")
+        self.assertNotRegex(
+            text, r"(?m)^\t+(?:goto|label) \w*explain\b",
+            "campaign still contains an explain-template branch",
+        )
+
+        templated = {
+            "Orville Kaylon Signal 5", "Orville Border Fire 2",
+            "Orville Kaylon Signal 3", "Orville Kaylon Signal 4",
+            "Orville Border Fire 1", "Orville New Horizons 31",
+            "Orville First Contact 6", "Orville New Horizons 32",
+            "Orville First Contact 7", "Orville First Contact 8",
+            "Orville Krill War 9", "Orville Krill War 10",
+            "Orville Krill War 11", "Orville Moclan Crisis 12",
+            "Orville Moclan Crisis 13", "Orville Moclan Crisis 14",
+            "Orville Coalition 18", "Orville Coalition 19",
+            "Orville Aftermath 21", "Orville Aftermath 22",
+            "Orville Aftermath 23", "Orville Aftermath 24",
+            "Orville Aftermath 25", "Orville Aftermath 26",
+            "Orville New Horizons 27", "Orville Kaylon Invasion 15",
+            "Orville Kaylon Invasion 16", "Orville Kaylon Invasion 17",
+            "Orville New Horizons 29", "Orville Resolution 20",
+            "Orville New Horizons 30", "Orville New Horizons 34",
+            "Orville New Horizons 33",
+        }
+        blocks = {key: lines for key, lines in mission_blocks(path)}
+        for key in sorted(templated):
+            self.assertIn(key, blocks, f"missing campaign mission {key}")
+            lines = blocks[key]
+            choice_blocks = []
+            i = 0
+            while i < len(lines):
+                if lines[i].strip() != "choice":
+                    i += 1
+                    continue
+                choice_indent = indent(lines[i])
+                options = []
+                j = i + 1
+                while j < len(lines):
+                    line = lines[j]
+                    if line.strip() and indent(line) <= choice_indent:
+                        break
+                    if re.match(r"^\t+`\t\".*\"`$", line):
+                        action = None
+                        k = j + 1
+                        while k < len(lines):
+                            nxt = lines[k]
+                            if not nxt.strip():
+                                k += 1
+                                continue
+                            if indent(nxt) <= choice_indent:
+                                break
+                            if re.match(r"^\t+`\t\".*\"`$", nxt):
+                                break
+                            if nxt.strip() in {"accept", "decline"} or nxt.strip().startswith("goto "):
+                                action = nxt.strip()
+                            k += 1
+                        options.append(action)
+                    j += 1
+                choice_blocks.append(options)
+                i = j
+
+            accept_blocks = [opts for opts in choice_blocks if "accept" in opts]
+            with self.subTest(mission=key):
+                self.assertEqual(
+                    len(accept_blocks), 1,
+                    f"{key} must have exactly one accepting choice block",
+                )
+                final = accept_blocks[0]
+                self.assertEqual(
+                    len(final), 2,
+                    f"{key} must end on one accept/decline pair, not {final}",
+                )
+                self.assertEqual(
+                    final[0], "accept",
+                    f"{key} must keep accept before decline: {final}",
+                )
+                self.assertTrue(
+                    final[1] == "decline"
+                    or (final[1].startswith("goto ") and "declined" in final[1]),
+                    f"{key} must offer a decline or decline branch after accept: {final}",
+                )
+
     def test_kaylon_npc_fleets_are_siblings_of_system_filters(self):
         for relative in ("data/orville/kaylon arc.txt", "data/orville/kaylon campaign.txt"):
             path = ROOT / relative
@@ -2543,6 +2743,109 @@ class OrvilleDataRegression(unittest.TestCase):
                     len(re.findall(r'"([^"]*)"', match.group(1))), 3,
                     f"{phrase} must keep at least three lines",
                 )
+
+
+    def test_nothing_left_on_earth_keeps_canon_s2e4(self):
+        """Chapter 18 must stay the canon S2E4 ambush and escape.
+
+        The earlier chapter used an invented "perfect record" survey world.
+        The mission key, `step18` and `ch78` are stable save/chain ids; the
+        player-facing story is the S2E4 one. Keep the canon anchors present
+        and the old fanon premise out.
+        """
+        text = (ROOT / "data/orville/orville campaign.txt").read_text(
+            encoding="utf-8")
+        match = re.search(
+            r'(?ms)^mission "Orville Episode: Nothing Left on Earth"\n'
+            r'(.*?)(?=^mission ")', text)
+        self.assertIsNotNone(match, "S2E4 chapter must stay in the campaign")
+        assert match is not None
+        block = match.group(1)
+        for marker in (
+            "Nothing Left on Earth Excepting Fishes", "Janel Tyler", "Teleya",
+            "Sensoria 2", "Chak'tal", "Arnak", "Kastra 4", "Billy Joel",
+            "The King and I", "twenty-three",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, block)
+        for fanon in ("The Perfect Record", "fossil record", "strata"):
+            with self.subTest(fanon=fanon):
+                self.assertNotIn(fanon, block)
+        for stable in (
+            'set "orville arc: step18"', 'set "orville arc: ch78"',
+            'set "orville: teleya released"', 'set "orville: teleya held"',
+        ):
+            with self.subTest(stable=stable):
+                self.assertIn(stable, block)
+
+    def test_identity_part_two_keeps_sphere_and_dalak_canon(self):
+        """Identity Pt II must keep Spheres 29/31, Sphere 15 and Dalak.
+
+        Kelly and Gordon escape in a shuttle, Sphere 15 pursues them into
+        Krill space, and Captain Dalak's destroyer kills it before the Krill
+        fleet joins the temporary alliance at Earth. Keep those names in the
+        campaign so a later prose pass cannot flatten them back into "two
+        Kaylon vessels".
+        """
+        text = (ROOT / "data/orville/orville campaign.txt").read_text(
+            encoding="utf-8")
+        match = re.search(
+            r'(?ms)^mission "Orville First Contact 8"\n'
+            r'(.*?)(?=^mission ")', text)
+        self.assertIsNotNone(match, "Identity Pt II must stay in the campaign")
+        assert match is not None
+        block = match.group(1)
+        for marker in (
+            "Spheres 29 and 31", "Sphere 15", "Dalak", "temporary alliance",
+            "Roosevelt", "Captain Marcos", "Tell your mother I am sorry",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, block)
+        for stable in (
+            'set "orville arc: step23"', 'set "orville arc: ch8"',
+            "passengers 8",
+        ):
+            with self.subTest(stable=stable):
+                self.assertIn(stable, block)
+
+        domino = re.search(
+            r'(?ms)^mission "Orville Kaylon Invasion 17"\n'
+            r'(.*?)(?=^mission ")', text)
+        self.assertIsNotNone(domino, "Domino: Alliance War must stay in the campaign")
+        assert domino is not None
+        for marker in ("Dalak", "Draconis 427", "Krill"):
+            with self.subTest(domino=marker):
+                self.assertIn(marker, domino.group(1))
+
+
+    def test_moclan_sanctuary_and_topas_choice_keep_canon_depth(self):
+        """Sanctuary names the Korick/Toren/Mersa escape-line family.
+
+        S2E12's underground is not only Heveena and Topa: Toren and Korick
+        carry their daughter Mersa out in a stasis case.  The S3E5 mission
+        also had a Kaylon census non-sequitur in its Moclan explanation; keep
+        the scene answer rooted in Topa's choice.
+        """
+        path = ROOT / "data/orville/orville campaign.txt"
+        blocks = {name: "\n".join(lines) for name, lines in mission_blocks(path)}
+        sanctuary = blocks["Orville Moclan Crisis 12"]
+        for marker in (
+            "Toren", "Korick", "Mersa", "stasis case",
+            "Heveena's transport", "passengers 5",
+        ):
+            with self.subTest(sanctuary=marker):
+                self.assertIn(marker, sanctuary)
+
+        topa = blocks["Orville Aftermath 25"]
+        self.assertNotIn("How many left the collective?", topa)
+        self.assertNotIn("What does Topa actually want?", topa)
+        for marker in (
+            "Topa wants the outside to match what she has always known.",
+            "Klyden hears the choice as a verdict on his own life.",
+            "This is a family matter. I won't make it a policy.",
+        ):
+            with self.subTest(topa=marker):
+                self.assertIn(marker, topa)
 
 
 if __name__ == "__main__":

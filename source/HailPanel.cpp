@@ -116,23 +116,22 @@ HailPanel::HailPanel(PlayerInfo &player, const shared_ptr<Ship> &ship, function<
 		}
 
 		if(ship->GetShipToAssist() == player.FlagshipPtr())
-			SetMessage("Hang on, we'll be there in a minute.");
+			SetMessage("Stand by. We're coming.");
 		else if(canGiveFuel || canGiveEnergy || canRepair)
 		{
-			string helpOffer = "Looks like you've gotten yourself into a bit of trouble. "
-				"Would you like us to ";
+			string helpOffer = "We see trouble on your hull. We can ";
 			if(canGiveFuel && canRepair)
-				helpOffer += "patch you up and give you some fuel?";
+				helpOffer += "repair you and transfer fuel?";
 			else if(canGiveFuel)
-				helpOffer += "give you some fuel?";
+				helpOffer += "transfer fuel?";
 			else if(canRepair)
-				helpOffer += "patch you up?";
+				helpOffer += "repair you?";
 			else if(canGiveEnergy)
-				helpOffer += "recharge you?";
+				helpOffer += "restore your energy?";
 			SetMessage(helpOffer);
 		}
 		else if(playerNeedsHelp && !canAssistPlayer)
-			SetMessage("Sorry, my ship is too small to have the right equipment to assist you.");
+			SetMessage("We can't assist from here; my ship is too small.");
 	}
 
 	if(!message)
@@ -311,35 +310,35 @@ bool HailPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
 		if(playerNeedsHelp)
 		{
 			if(ship->GetPersonality().IsSurveillance())
-				SetMessage("Sorry, I'm too busy to help you right now.");
+				SetMessage("We can't assist right now; we're too busy.");
 			else if(canGiveFuel || canRepair || canGiveEnergy)
 			{
 				ship->SetShipToAssist(player.FlagshipPtr());
-				SetMessage("Hang on, we'll be there in a minute.");
+				SetMessage("Stand by. We're coming.");
 			}
 			else if(player.Flagship()->NeedsFuel(false))
 			{
 				if(ship->FuelFraction())
-					SetMessage("Sorry, but if we give you fuel we won't have enough to make it to the next system.");
+					SetMessage("We can't spare fuel without leaving us short for the next jump.");
 				else
-					SetMessage("Sorry, we don't have any fuel.");
+					SetMessage("We don't have any fuel to transfer.");
 			}
 			else if(player.Flagship()->NeedsEnergy())
 			{
 				if(ship->EnergyFraction())
-					SetMessage("Sorry, but if we give you energy we won't have enough for our ship.");
+					SetMessage("We can't spare energy without leaving us short.");
 				else
-					SetMessage("Sorry, we don't have any energy.");
+					SetMessage("We don't have any energy to transfer.");
 			}
 			else // shouldn't happen
-				SetMessage("Sorry, we are unable to assist you.");
+				SetMessage("We can't assist you.");
 		}
 		else
 		{
 			if(bribe)
-				SetMessage("Yeah, right. Don't push your luck.");
+				SetMessage("No bribe is necessary; you don't need assistance.");
 			else
-				SetMessage("You don't seem to be in need of repairs or fuel assistance.");
+				SetMessage("You don't need repairs, fuel, or energy.");
 		}
 	}
 	else if((key == 'b' || key == 'o') && hasLanguage)
