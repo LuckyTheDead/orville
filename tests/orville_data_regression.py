@@ -2,6 +2,7 @@
 """Focused regressions for Orville mission flow, routing, and display names."""
 from pathlib import Path
 import collections
+from difflib import SequenceMatcher
 import math
 import re
 import shlex
@@ -445,6 +446,24 @@ def mission_blocks(path: Path):
         yield lines[start].split('"', 2)[1], lines[start:end]
 
 
+def offer_recap(lines):
+    """Return the narration line immediately before the first choice."""
+    for index, line in enumerate(lines):
+        if line.strip() != "choice":
+            continue
+        for previous in range(index - 1, -1, -1):
+            candidate = lines[previous].strip()
+            if candidate.startswith("`") and not candidate.startswith("`\t"):
+                return candidate[1:-1]
+            if candidate.startswith((
+                    "label ", "action", "goto ", "branch ", "has ", "set ")):
+                continue
+            if candidate:
+                break
+        return None
+    return None
+
+
 class OrvilleDataRegression(unittest.TestCase):
     def test_diplomacy_mission_fields_stay_inside_each_mission(self):
         path = ROOT / "data/zz-orville/diplomacy missions.txt"
@@ -601,6 +620,63 @@ class OrvilleDataRegression(unittest.TestCase):
             "race-arc choices must stay scene-specific: " + "; ".join(offenders),
         )
 
+    def test_race_arc_offer_recaps_do_not_restate_the_brief(self):
+        """The line before each choice must add a decision, not repeat the brief.
+
+        Every race-arc offer ends its narration with a recap line immediately
+        before the accept/decline choice.  A rewrite pass found thirteen that
+        restated the description almost clause for clause.  Each now frames the
+        cost of the decision instead.  Keep the near-restatements out.
+        """
+        path = ROOT / "data/orville/race arcs.txt"
+        offenders = []
+        comparisons = 0
+        for key, lines in mission_blocks(path):
+            text = "\n".join(lines)
+            description = re.search(r'(?m)^\tdescription "(.*)"$', text)
+            recap = offer_recap(lines)
+            if description is None or recap is None:
+                continue
+            comparisons += 1
+            ratio = SequenceMatcher(
+                None, description.group(1).lower(), recap.lower(),
+            ).ratio()
+            if ratio >= 0.5:
+                offenders.append(f"{key}: {ratio:.2f}")
+        self.assertEqual(comparisons, 100, "race arcs should have 100 recaps")
+        self.assertEqual(
+            offenders, [],
+            "race-arc offer recaps restate the brief: " + "; ".join(offenders),
+        )
+
+    def test_kaylon_arc_offer_recaps_do_not_restate_the_brief(self):
+        """The post-war arc's choice recaps must add a decision, not a summary.
+
+        Three coalition missions restated the terms already given in the
+        description and dialogue.  Each now frames the choice -- the four
+        doctrine drafts, the Council's signatures, the covenant's asymmetry.
+        """
+        path = ROOT / "data/orville/kaylon arc.txt"
+        offenders = []
+        comparisons = 0
+        for key, lines in mission_blocks(path):
+            text = "\n".join(lines)
+            description = re.search(r'(?m)^\tdescription "(.*)"$', text)
+            recap = offer_recap(lines)
+            if description is None or recap is None:
+                continue
+            comparisons += 1
+            ratio = SequenceMatcher(
+                None, description.group(1).lower(), recap.lower(),
+            ).ratio()
+            if ratio >= 0.5:
+                offenders.append(f"{key}: {ratio:.2f}")
+        self.assertEqual(comparisons, 30, "kaylon arc should have 30 recaps")
+        self.assertEqual(
+            offenders, [],
+            "kaylon offer recaps restate the brief: " + "; ".join(offenders),
+        )
+
     def test_race_arc_logs_name_their_own_race(self):
         """A completion log must not drift into another arc's race.
 
@@ -636,6 +712,300 @@ class OrvilleDataRegression(unittest.TestCase):
             offenders, [],
             "race-arc logs must keep their own race in view: "
             + "; ".join(offenders),
+        )
+
+    def test_race_arc_openers_do_not_share_a_ride_frame(self):
+        """The nine opener missions must not all use "X rides with you".
+
+        The opener voice pass gave each species its own scene, but the ready
+        line still repeated the same frame in nine missions.  Keep that line
+        from becoming a shared template again.
+        """
+        path = ROOT / "data/orville/race arcs.txt"
+        text = path.read_text(encoding="utf-8")
+        count = len(re.findall(r"\brides? with you\b", text, re.IGNORECASE))
+        self.assertLessEqual(
+            count, 2,
+            f"race-arc openers reuse the ride frame {count} times",
+        )
+
+    def test_escort_join_dialogs_vary_their_openers(self):
+        """The npc-join scene must not open with "The ..." in every mission.
+
+        The race arcs had thirty of thirty-one join dialogs starting with
+        "The", and the Kaylon arc five of eight.  The scenes now open on a
+        place, an object, a count or a name.  Keep the stack of identical
+        openers out.
+        """
+        checks = (
+            ("data/orville/race arcs.txt", 31, 20),
+            ("data/orville/kaylon arc.txt", 8, 5),
+        )
+        for relative, expected, minimum_distinct in checks:
+            dialogs = []
+            for key, lines in mission_blocks(ROOT / relative):
+                for line in lines:
+                    match = re.match(r'^\t+dialog `(.*)`$', line)
+                    if match:
+                        dialogs.append((key, match.group(1)))
+            self.assertEqual(
+                len(dialogs), expected,
+                f"{relative} should still have {expected} join dialogs",
+            )
+            openers = collections.Counter(
+                body.split()[0] for _, body in dialogs
+            )
+            most_common = openers.most_common(1)[0]
+            self.assertLessEqual(
+                most_common[1], 5,
+                f"{relative} join dialogs repeat {most_common[0]!r} "
+                f"{most_common[1]} times",
+            )
+            self.assertGreaterEqual(
+                len(openers), minimum_distinct,
+                f"{relative} join dialogs use only {len(openers)} openers",
+            )
+
+    def test_race_arc_logs_do_not_return_to_transport_openers(self):
+        """The 100 logs must not collapse back onto a transport-verb formula.
+
+        The first voice pass varied the bodies but left 79 logs opening with
+        Carried/Took/Brought/Delivered.  A second pass replaced those openings
+        with time, place, consequence, number and absolute-phrase
+        constructions.  Keep the old formula out and keep the first-word
+        distribution from collapsing onto one word again.
+        """
+        path = ROOT / "data/orville/race arcs.txt"
+        logs = []
+        for key, lines in mission_blocks(path):
+            log = next(
+                (line.strip()[5:-1] for line in lines
+                 if line.startswith("\t\tlog ")),
+                None,
+            )
+            if log:
+                logs.append((key, log))
+        self.assertEqual(len(logs), 100, "race arcs should still have 100 logs")
+
+        transport = {"Carried", "Took", "Brought", "Delivered"}
+        offenders = [
+            f"{key}: {log.split()[0]}"
+            for key, log in logs if log.split()[0] in transport
+        ]
+        self.assertLessEqual(
+            len(offenders), 5,
+            "race-arc logs returned to transport openings: "
+            + "; ".join(offenders),
+        )
+        openers = collections.Counter(log.split()[0] for _, log in logs)
+        most_common = openers.most_common(1)[0]
+        self.assertLessEqual(
+            most_common[1], 12,
+            f"race-arc logs lean too hard on {most_common[0]!r}: {most_common[1]}",
+        )
+        self.assertGreaterEqual(
+            len(openers), 25,
+            f"race-arc log openers are not varied enough: {len(openers)} first words",
+        )
+
+    def test_kaylon_arc_logs_do_not_return_to_transport_openers(self):
+        """The 30 post-war logs must not collapse onto Delivered/Brought.
+
+        The first pass varied the scenes but left sixteen of thirty opening
+        with a transport verb.  The rewrite leads with the fact that changed
+        -- silence, names, shelter, error -- and keeps the first-word
+        distribution varied.
+        """
+        path = ROOT / "data/orville/kaylon arc.txt"
+        logs = []
+        for key, lines in mission_blocks(path):
+            log = next(
+                (line.strip()[5:-1] for line in lines
+                 if line.startswith("\t\tlog ")),
+                None,
+            )
+            if log:
+                logs.append((key, log))
+        self.assertEqual(len(logs), 30, "kaylon arc should still have 30 logs")
+
+        transport = {"Carried", "Took", "Brought", "Delivered"}
+        offenders = [
+            f"{key}: {log.split()[0]}"
+            for key, log in logs if log.split()[0] in transport
+        ]
+        self.assertLessEqual(
+            len(offenders), 2,
+            "Kaylon logs returned to transport openings: "
+            + "; ".join(offenders),
+        )
+        openers = collections.Counter(log.split()[0] for _, log in logs)
+        most_common = openers.most_common(1)[0]
+        self.assertLessEqual(
+            most_common[1], 4,
+            f"Kaylon logs lean too hard on {most_common[0]!r}: {most_common[1]}",
+        )
+        self.assertGreaterEqual(
+            len(openers), 18,
+            f"Kaylon log openers are not varied enough: {len(openers)} first words",
+        )
+
+    def test_mission_descriptions_do_not_use_transport_orders(self):
+        """Mission briefs must state the stake, not bark a courier order.
+
+        The 100 race-arc and 30 Kaylon descriptions used to open with a
+        Take/Carry/Bring/Survey imperative, and 32 campaign plus eight
+        encounter descriptions closed on a second-sentence version of the
+        same formula.  A full pass replaced those with declarative scene
+        pitches.  A later pass also varied the surviving travel formulas
+        (``must reach``, ``travels to``, ``is bound for``).  Keep both the
+        opening and the mid-paragraph order out, including lowercase orders
+        after a semicolon, and do not let the briefs settle back on one
+        travel phrase.
+        """
+        verbs = {
+            "take", "carry", "bring", "haul", "deliver", "survey",
+            "recover", "escort", "transport",
+        }
+        order = re.compile(
+            r"(?:^|[.!?;]\s+)(?:" + "|".join(sorted(verbs)) + r")\b"
+            r"[^.]{0,140}<destination>",
+            re.IGNORECASE,
+        )
+        imperative = re.compile(
+            r"(?:^|[.!?;]\s+)(?:" + "|".join(sorted(verbs)) + r")\s+"
+            r"(?:the|a|an|her|him|them|it|its|this|that|these|those|"
+            r"my|our|your|their)\b",
+            re.IGNORECASE,
+        )
+        offenders = []
+        for name in (
+            "kaylon arc.txt", "orville campaign.txt", "race arcs.txt",
+            "encounters_storytelling.txt",
+        ):
+            path = ROOT / "data/orville" / name
+            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                match = re.match(r'^\s*description "(.*)"\s*$', line)
+                if not match:
+                    continue
+                desc = match.group(1)
+                words = desc.split()
+                if words and words[0].rstrip(",:.").lower() in verbs:
+                    offenders.append(f"{name}:{number}: opens {words[0]!r}")
+                if imperative.search(desc):
+                    offenders.append(f"{name}:{number}: imperative order")
+                elif order.search(desc):
+                    offenders.append(f"{name}:{number}: transport order")
+        self.assertEqual(
+            offenders, [],
+            "mission descriptions must state the situation, not use a "
+            "transport imperative: " + "; ".join(offenders),
+        )
+
+        travel_formulas = (
+            "must reach", "travels to", "travel to", "is bound for",
+            "are bound for", "heads for", "sets course for", "makes for",
+            "is due at", "are due at", "will meet", "is waiting at",
+            "are waiting at", "is expected at", "are expected at",
+            "arrives at", "arrive at", "comes to", "come to", "goes to",
+            "go to", "will be received", "is wanted at",
+            "has an appointment at", "summoned to",
+        )
+        formula_counts = collections.Counter()
+        for name in ("kaylon arc.txt", "race arcs.txt"):
+            path = ROOT / "data/orville" / name
+            for line in path.read_text(encoding="utf-8").splitlines():
+                match = re.match(r'^\s*description "(.*)"\s*$', line)
+                if not match:
+                    continue
+                for formula in travel_formulas:
+                    if formula in match.group(1):
+                        formula_counts[formula] += 1
+        overused = {
+            formula: count for formula, count in formula_counts.items()
+            if count > 3
+        }
+        self.assertEqual(
+            overused, {},
+            "race-arc and Kaylon briefs must not settle back on one travel "
+            "formula: "
+            + ", ".join(f"{formula}={count}" for formula, count in sorted(overused.items())),
+        )
+
+    def test_mission_briefs_do_not_repeat_a_signature_phrase(self):
+        """A six-word phrase must not become the shared closer for briefs.
+
+        Two motifs had spread across otherwise separate missions: "the Union
+        has never heard of" in three race-arc briefs, and "the survey kit is
+        bound for" in three encounter briefs.  Each brief now ends on its own
+        image.  Keep any six-word run from appearing in more than two briefs.
+        """
+        descriptions = []
+        for relative in (
+            "data/orville/race arcs.txt",
+            "data/orville/kaylon arc.txt",
+            "data/orville/orville campaign.txt",
+            "data/orville/encounters_storytelling.txt",
+        ):
+            for line in (ROOT / relative).read_text(encoding="utf-8").splitlines():
+                match = re.match(r'^\s*description "(.*)"\s*$', line)
+                if match:
+                    descriptions.append((relative, match.group(1)))
+        self.assertGreaterEqual(len(descriptions), 190)
+        counts = collections.Counter()
+        for _, description in descriptions:
+            words = re.findall(r"[A-Za-z0-9'<>-]+", description.lower())
+            for start in range(len(words) - 5):
+                counts[" ".join(words[start:start + 6])] += 1
+        offenders = {
+            phrase: count for phrase, count in counts.items() if count > 2
+        }
+        self.assertEqual(
+            offenders, {},
+            "mission briefs repeat a six-word signature phrase: "
+            + ", ".join(
+                f"{phrase!r}={count}"
+                for phrase, count in sorted(offenders.items())
+            ),
+        )
+
+    def test_mission_briefs_do_not_open_on_bare_imperatives(self):
+        """A brief must not start a sentence with a bare command.
+
+        The transport-order guard caught Take/Carry/Bring, but six briefs
+        still opened sentences with Get, Put, Fly, Return, Hold or Follow.
+        Those now state the stake instead.  Keep other command verbs from
+        becoming the next template.
+        """
+        commands = {
+            "ask", "begin", "choose", "close", "decide", "end", "find",
+            "fly", "follow", "get", "give", "go", "guard", "head", "hold",
+            "keep", "land", "leave", "let", "make", "meet", "move", "open",
+            "protect", "put", "reach", "read", "return", "send", "show",
+            "speak", "stand", "stop", "tell", "turn", "wait", "watch",
+        }
+        offenders = []
+        for relative in (
+            "data/orville/race arcs.txt",
+            "data/orville/kaylon arc.txt",
+            "data/orville/orville campaign.txt",
+            "data/orville/encounters_storytelling.txt",
+        ):
+            for number, line in enumerate(
+                (ROOT / relative).read_text(encoding="utf-8").splitlines(), 1
+            ):
+                match = re.match(r'^\s*description "(.*)"\s*$', line)
+                if not match:
+                    continue
+                for sentence in re.split(r'(?<=[.!?;])\s+', match.group(1)):
+                    words = sentence.split()
+                    if words and words[0].strip('"`').lower() in commands:
+                        offenders.append(
+                            f"{relative}:{number}: {sentence[:80]!r}"
+                        )
+        self.assertEqual(
+            offenders, [],
+            "mission briefs must state the situation, not open a sentence "
+            "with a command: " + "; ".join(offenders),
         )
 
     def test_campaign_offer_choices_are_not_template_prompts(self):
@@ -730,6 +1100,43 @@ class OrvilleDataRegression(unittest.TestCase):
                     or (final[1].startswith("goto ") and "declined" in final[1]),
                     f"{key} must offer a decline or decline branch after accept: {final}",
                 )
+
+    def test_orville_dialogue_does_not_reuse_long_lines_across_missions(self):
+        """A long spoken line must not be copy-pasted into another mission.
+
+        *Battle of Xelaya* repeated the whole *Quantum Weapon* briefing, and
+        Domino repeated Isaac's Bernstein line verbatim.  Cross-mission
+        callbacks should be rewritten, not cloned.
+        """
+        files = (
+            "data/orville/orville campaign.txt",
+            "data/orville/kaylon arc.txt",
+            "data/orville/race arcs.txt",
+            "data/orville/encounters_storytelling.txt",
+        )
+        offenders = []
+        for relative in files:
+            seen = {}
+            for key, lines in mission_blocks(ROOT / relative):
+                for line in lines:
+                    text = line.strip()
+                    if not (text.startswith("`") and text.endswith("`")):
+                        continue
+                    if text.startswith("`\t"):
+                        continue
+                    body = text[1:-1]
+                    if len(body) < 80:
+                        continue
+                    previous = seen.get(body)
+                    if previous is not None and previous != key:
+                        offenders.append(
+                            f"{relative}: {previous} / {key}: {body[:60]}"
+                        )
+                    seen[body] = key
+        self.assertEqual(
+            offenders, [],
+            "long dialogue was reused across missions: " + "; ".join(offenders),
+        )
 
     def test_kaylon_npc_fleets_are_siblings_of_system_filters(self):
         for relative in ("data/orville/kaylon arc.txt", "data/orville/kaylon campaign.txt"):
@@ -2745,6 +3152,51 @@ class OrvilleDataRegression(unittest.TestCase):
                 )
 
 
+    def test_anhkana_chapter_keeps_s1e6_chapel_canon(self):
+        """The Anhkana chapter must keep the Yakar chapel's canon voices.
+
+        S1E6 names High Priest Sazeron as the Yakar's chaplain alongside
+        Haros, Teleya and Coja.  A later briefing pass had left him out.
+        """
+        path = ROOT / "data/orville/orville campaign.txt"
+        blocks = dict(mission_blocks(path))
+        self.assertIn("Orville Border Fire 1", blocks)
+        text = "\n".join(blocks["Orville Border Fire 1"])
+        for marker in (
+            "High Priest Sazeron", "Haros", "Teleya", "Coja", "Anhkana",
+        ):
+            self.assertIn(
+                marker, text,
+                f"The Anhkana chapter lost its S1E6 marker {marker!r}",
+            )
+
+    def test_lakvai_missions_name_ambassador_ktz(self):
+        """S2E10's pact belongs to Ambassador K.T.Z., not an anonymous envoy.
+
+        The two Blood of Patriots chapters left him as "Krill ambassador" and
+        "Krill envoy", and chapter 10's log claimed the pact was already
+        signed before chapter 11's signing escort.  Keep his name and the
+        provisional-cease-fire handoff in place.
+        """
+        path = ROOT / "data/orville/orville campaign.txt"
+        blocks = dict(mission_blocks(path))
+        for key in ("Orville Krill War 10", "Orville Krill War 11"):
+            self.assertIn(key, blocks)
+            self.assertIn(
+                "K.T.Z.", "\n".join(blocks[key]),
+                f"{key} lost Ambassador K.T.Z.",
+            )
+        log = next(
+            line for line in blocks["Orville Krill War 10"]
+            if line.startswith("\t\tlog ")
+        )
+        self.assertIn("provisional cease-fire", log)
+        self.assertNotIn("Lak'vai was signed", log)
+        self.assertIn(
+            "A peace is only as strong as those who uphold it",
+            "\n".join(blocks["Orville Krill War 11"]),
+        )
+
     def test_nothing_left_on_earth_keeps_canon_s2e4(self):
         """Chapter 18 must stay the canon S2E4 ambush and escape.
 
@@ -2777,6 +3229,30 @@ class OrvilleDataRegression(unittest.TestCase):
         ):
             with self.subTest(stable=stable):
                 self.assertIn(stable, block)
+
+    def test_identity_part_two_airlock_keeps_ensign_canon(self):
+        """The airlock victim is a young engineering ensign, not Gordon.
+
+        Identity Pt II puts Mercer on Deck 7 to watch Secondary space an
+        unnamed young ensign from Engineering, while Isaac is sent to upgrade
+        the shields.  Primary then gives Isaac Roots and orders him to choose
+        a new name.  An earlier branch text named Gordon as the prisoner,
+        which would have spaced the pilot before his shuttle run.
+        """
+        blocks = dict(mission_blocks(ROOT / "data/orville/orville campaign.txt"))
+        block = "\n".join(blocks["Orville First Contact 8"])
+        for marker in (
+            "Deck 7", "young engineering ensign", "Secondary releases the airlock",
+            "Roots", "choose another name",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, block)
+        for contradiction in (
+            "takes Gordon toward the airlock", "spaces the engineer instead",
+            "Get the crew clear",
+        ):
+            with self.subTest(contradiction=contradiction):
+                self.assertNotIn(contradiction, block)
 
     def test_identity_part_two_keeps_sphere_and_dalak_canon(self):
         """Identity Pt II must keep Spheres 29/31, Sphere 15 and Dalak.
@@ -2818,6 +3294,52 @@ class OrvilleDataRegression(unittest.TestCase):
                 self.assertIn(marker, domino.group(1))
 
 
+    def test_domino_briefings_keep_battle_before_aftermath(self):
+        """Domino's offer must not spoil Charly's death or Teleya's capture.
+
+        The Krill-Moclan signing is the teaser before the Battle of Xelaya;
+        the Draconis 427 offer then sends the player after Dr. Kalba and the
+        stolen device. Charly's sacrifice and Teleya's capture belong to the
+        mission and its aftermath, not to the briefing.
+        """
+        path = ROOT / "data/orville/orville campaign.txt"
+        blocks = {name: "\n".join(lines) for name, lines in mission_blocks(path)}
+        xelaya = blocks["Orville Kaylon Invasion 16"]
+        domino = blocks["Orville Kaylon Invasion 17"]
+        aftermath = blocks["Orville New Horizons 29"]
+
+        for marker in (
+            "moclans have signed an alliance", "captain rechik", "dojin",
+            "sixty-one kaylon spheres", "quantum",
+        ):
+            with self.subTest(xelaya=marker):
+                self.assertIn(marker, xelaya.lower())
+        for marker in (
+            "Dr. Kalba", "Draconis 427", "Dalak", "temporary alliance",
+        ):
+            with self.subTest(domino=marker):
+                self.assertIn(marker, domino)
+        for spoiler in (
+            "Charly Burke overloaded", "did not come back up the lift",
+            "Teleya is captured either way",
+            "Ensign Burke regarded me as an enemy", "Her existence was brief",
+        ):
+            with self.subTest(spoiler=spoiler):
+                self.assertNotIn(spoiler, domino)
+        for marker in (
+            "Charly Burke's sacrifice", "Teleya is captured", "Medal of Valor",
+        ):
+            with self.subTest(aftermath=marker):
+                self.assertIn(marker, aftermath)
+        for stable in (
+            'set "orville: domino mercy"',
+            'set "orville: domino vengeance"',
+            'set "orville: domino aftermath mercy"',
+            'set "orville: domino aftermath survey"',
+        ):
+            with self.subTest(stable=stable):
+                self.assertIn(stable, xelaya + domino + aftermath)
+
     def test_moclan_sanctuary_and_topas_choice_keep_canon_depth(self):
         """Sanctuary names the Korick/Toren/Mersa escape-line family.
 
@@ -2846,6 +3368,178 @@ class OrvilleDataRegression(unittest.TestCase):
         ):
             with self.subTest(topa=marker):
                 self.assertIn(marker, topa)
+
+
+    def test_tomorrow_and_road_not_taken_keep_two_part_canon(self):
+        """The S2 finale must keep young Kelly and the alternate timeline.
+
+        Tomorrow is not a time loop: a gravitational wave pulls a younger
+        Kelly seven years forward, she asks Ed for a second date, and Claire
+        wipes her memory before the accelerator sends her home. Her refusal
+        in 2414 creates the timeline of The Road Not Taken, where the Kaylon
+        won, Alara and Yaphit hold the Resistance cache, Bortus keeps the
+        crashed Orville alive, and Claire goes back through the black hole.
+        """
+        path = ROOT / "data/orville/orville campaign.txt"
+        blocks = {name: "\n".join(lines) for name, lines in mission_blocks(path)}
+        tomorrow = blocks["Orville Episode: Tomorrow"]
+        for marker in (
+            'name "Tomorrow, and Tomorrow, and Tomorrow"',
+            "younger Kelly Grayson", "Vendek 2", "quantum accelerator",
+            "Claire wiped her memory", "turned Ed down",
+            'has "orville arc: step30"', 'set "orville arc: step31"',
+            'set "orville arc: ch91"',
+        ):
+            with self.subTest(tomorrow=marker):
+                self.assertIn(marker, tomorrow)
+        for contradiction in (
+            "same day four times", "Same Day Twice", "the loop closes",
+        ):
+            with self.subTest(tomorrow_contradiction=contradiction):
+                self.assertNotIn(contradiction, tomorrow)
+
+        road = blocks["Orville Episode: Road Not Taken"]
+        for marker in (
+            'name "The Road Not Taken"', "Kelly turned Ed down", "Kaylon won",
+            "beta-secretase", "Alara Kitan", "Yaphit", "Bortus", "black hole",
+            "Claire", "said yes", 'has "orville arc: step31"',
+            'set "orville arc: step32"', 'set "orville arc: ch92"',
+        ):
+            with self.subTest(road=marker):
+                self.assertIn(marker, road)
+        for contradiction in (
+            "Krill won", "parallel Orville", "The Other Orville",
+            "scan her registry",
+        ):
+            with self.subTest(road_contradiction=contradiction):
+                self.assertNotIn(contradiction, road)
+
+
+    def test_s1_midseason_episodes_keep_canon(self):
+        """
+        Pria, Into the Fold, Cupid's Dagger, Firestorm, New Dimensions,
+        Mad Idolatry and Ja'loja must keep their episode anchors.
+        """
+        path = ROOT / "data/orville/orville campaign.txt"
+        blocks = {name: "\n".join(lines) for name, lines in mission_blocks(path)}
+        checks = {
+            "Orville Episode: Pria": (
+                ("Pria Lavesque", "Horizon", "dark matter storm", "axion",
+                 "Benzian", "wormhole", "uploaded himself"),
+                ("Pria Bilen", "time drive"),
+            ),
+            "Into the Fold: Xelaya Calling": (
+                ("Into the Fold: The Spatial Fold", "Arboreus Prime",
+                 "class-two spatial fold", "thirty-six", "Drogen",
+                 "polloxus", "dysonium"),
+                ("gravity-shear", "gravity shear", "innermost moon",
+                 "glory hole"),
+            ),
+            "Orville Episode: Cupid's Dagger": (
+                ("Lopovius", "Navarian", "Bruidian", "Darulio",
+                 "common ancestor", "pheromone"),
+                ("Lapovius", "will marry"),
+            ),
+            "Orville Episode: Firestorm": (
+                ("Harrison Payne", "Alara", "simulation", "Directive 38",
+                 "plasma storm"),
+                ("Payne is pinned. I cannot reach her", "my temper",
+                 "sedate you, Captain"),
+            ),
+            "Orville Episode: New Dimensions": (
+                ("doorway", "Horbalak", "Krill", "quantum bubble", "LaMarr",
+                 "two-dimensional"),
+                ("The planet is a disc", "weather event", "cannot look up"),
+            ),
+            "Orville Episode: Mad Idolatry": (
+                ("Valondis", "multiphasic", "seven hundred years", "Ozawa",
+                 "Fadolin", "Baleth"),
+                ("Kandarian",),
+            ),
+            "Orville New Horizons 31": (
+                ("Ja'loja", "n'kafas", "Great Release",
+                 "urinate only once per year"),
+                ("gomaskah memory",),
+            ),
+        }
+        for mission, (required, forbidden) in checks.items():
+            self.assertIn(mission, blocks)
+            block = blocks[mission]
+            for marker in required:
+                with self.subTest(mission=mission, marker=marker):
+                    self.assertIn(marker, block)
+            for contradiction in forbidden:
+                with self.subTest(mission=mission, contradiction=contradiction):
+                    self.assertNotIn(contradiction, block)
+
+    def test_s1_opener_and_s2_midseason_keep_canon(self):
+        """About a Girl, Home, Birthday Cake, A Happy Refrain and Deflectors.
+
+        The Moclan case goes to a tribunal on Moclus, Heveena testifies, and
+        Gondus Elden is revealed as a woman. Home is the Kitan family and the
+        Borrin hostage crisis, and Alara stays on Xelaya. Regor 2 reads
+        birthdays as astrology; Talla Keyali is the new security chief, and
+        LaMarr and Gordon make a new star with a solar sail. A Happy Refrain
+        is Claire and Isaac, not a Bortus/Klyden divorce. Deflectors keeps
+        Cassius human and leaves the Bortus/Klyden silence unbroken.
+        """
+        path = ROOT / "data/orville/orville campaign.txt"
+        blocks = {name: "\n".join(lines) for name, lines in mission_blocks(path)}
+        checks = {
+            "Orville Kaylon Signal 3": (
+                ("Moclan tribunal", "Heveena", "Gondus Elden", "Kagus",
+                 "Vorak", "topa protected"),
+                ("Union Council", "The Council will be full"),
+            ),
+            "Orville Border Fire 2": (
+                ("Moclan tribunal",),
+                ("Union Council will hear",),
+            ),
+            "Orville First Contact 6": (
+                ("Drenala", "Solana", "Borrin", "Serris", "PM-32",
+                 "pickles", "staying on Xelaya"),
+                ("Alara chose to stay and beat it",),
+            ),
+            "Orville New Horizons 32": (
+                ("University of Xenara", "Xelayan Exobiological Society",
+                 "made a life ashore", "walked us back to the shuttle"),
+                ("survey archive",),
+            ),
+            "Orville Episode: Birthday Cake": (
+                ("Regor 2", "Giliac", "Talla Keyali", "First Prefect",
+                 "solar sail", "wasanda"),
+                ("governed by children", "adults do not vote",
+                 "The Children's World", "Alara"),
+            ),
+            "A Happy Refrain: The Divorce": (
+                ("Claire", "Isaac", "Singing in the Rain", "3:14",
+                 "Septar", "chocolate cake", "rain starts"),
+                ("Bortus and Klyden filed for divorce", "The Uncoupling",
+                 "divorce is a legal procedure"),
+            ),
+            "Orville Episode: Deflectors": (
+                ("Cassius, the schoolteacher", "Locar", "Talla",
+                 "kodashik", "silence between them"),
+                ("Retepsian friend",),
+            ),
+            "Orville First Contact 8": (
+                ("Isaac asked me to try again", "In the rain"),
+                ("they're divorced now",),
+            ),
+            "Orville Coalition 18": (
+                ("A Xelayan surveyor from the Xenara campus",),
+                ("Xenara, a Xelayan surveyor",),
+            ),
+        }
+        for mission, (required, forbidden) in checks.items():
+            self.assertIn(mission, blocks)
+            block = blocks[mission]
+            for marker in required:
+                with self.subTest(mission=mission, marker=marker):
+                    self.assertIn(marker, block)
+            for contradiction in forbidden:
+                with self.subTest(mission=mission, contradiction=contradiction):
+                    self.assertNotIn(contradiction, block)
 
 
 if __name__ == "__main__":

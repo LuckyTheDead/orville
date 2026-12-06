@@ -133,7 +133,7 @@ mission "Tribunal: Moclan Refusal"
 	landing
 	non-blocking
 	name "The Refusal"
-	description "A Moclan officer stands accused of refusing a lawful order, and the tribunal wants a Union witness; the refusal was the transport, and everyone in the room knows it. Take the citation to <destination> and be precise about what you saw."
+	description "A Moclan officer stands accused of refusing a lawful order, and the tribunal wants a Union witness; the refusal was the transport, and everyone in the room knows it. The citation is due at <destination>; be precise about what you saw."
 	cargo "Moclan Mission Supplies" 2 10
 	source
 		government "Moclan"
@@ -167,7 +167,7 @@ mission "Shield Test: Xelayan Trial"
 	landing
 	non-blocking
 	name "The Trial"
-	description "A Xelayan liaison invites your ship to a shield trial under high gravity, where the ground itself objects to being stood upon. Take the trial instruments to <destination> and keep the shields honest."
+	description "A Xelayan liaison invites your ship to a shield trial under high gravity, where the ground itself objects to being stood upon. The trial instruments wait at <destination>, and the shields will have to answer honestly."
 	cargo "Xelayan Mission Supplies" 2 10
 	source
 		government "Coalition"
@@ -201,7 +201,7 @@ mission "Exchange: Calivon Specimen"
 	landing
 	non-blocking
 	name "The Off-Limits Enclosure"
-	description "The Calivon keep a zoo of inferior species, including humans, behind habitats no Union ship may enter. The Council forbids contact, but not observation. Carry the survey team to <destination> to chart the habitat from a safe distance."
+	description "The Calivon keep a zoo of inferior species, including humans, behind habitats no Union ship may enter. The Council forbids contact, but not observation. The survey team is bound for <destination> to chart the habitat from a safe distance."
 	cargo "Calivon Mission Supplies" 2 10
 	source
 		government "Successor"
@@ -236,7 +236,7 @@ mission "Migration: Retepsian Flock"
 	landing
 	non-blocking
 	name "The Flock"
-	description "A Retepsian flock is migrating through Union space and needs a pilot who can keep pace. Fly the migration leg to <destination>."
+	description "A Retepsian flock is migrating through Union space and needs a pilot who can keep pace. The migration leg runs to <destination>, and the flock will not wait for a slower ship."
 	cargo "Retepsian Mission Supplies" 2 10
 	source
 		government "Wanderer"
@@ -270,7 +270,7 @@ mission "Observer: Kaylon Witness"
 	landing
 	non-blocking
 	name "The Witness"
-	description "A Kaylon tribunal has asked for a Union observer and intends to record the remainder accurately, whether or not anyone else does. Take the observer's credentials to <destination>."
+	description "A Kaylon tribunal has asked for a Union observer and intends to record the remainder accurately, whether or not anyone else does. The observer's credentials are due at <destination>."
 	cargo "Kaylon Mission Supplies" 2 10
 	source
 		government "Kaylon"
@@ -309,7 +309,7 @@ mission "Survey: Gendel 3 Non-Interference"
 	landing
 	non-blocking
 	name "Leave Nothing Claimed"
-	description "A survey team has found a pre-contact civilization rimward of Ekos: signal fires, crop geometry, no spaceflight. The order after Gendel 3 is to chart it and leave the choice to them; what the crew leaves behind is a decision they must make on the ground. Take the survey kit to <destination>."
+	description "A survey team has found a pre-contact civilization rimward of Ekos: signal fires, crop geometry, no spaceflight. The order after Gendel 3 is to chart it and leave the choice to them; what the crew leaves behind is a decision they must make on the ground. The landing kit is packed for <destination>."
 	cargo "Site Survey Kit" 1 1
 	source
 		government "Republic"
@@ -357,7 +357,7 @@ mission "Survey: First Contact Without Acquisition"
 	landing
 	non-blocking
 	name "No Land Is Ours to Take"
-	description "A newly contacted species has offered land, minerals, and its sky in exchange for protection. The Union does not acquire worlds. Carry the survey kit to <destination>; the offer is still in the air."
+	description "A newly contacted species has offered land, minerals, and its sky in exchange for protection. The Union does not acquire worlds. At <destination> the survey kit will be opened, and the offer will still be in the air."
 	cargo "Site Survey Kit" 1 1
 	source
 		government "Republic"
@@ -406,7 +406,7 @@ mission "Survey: Rimward Charts, Not Claims"
 	landing
 	non-blocking
 	name "Charts, Not Claims"
-	description "A survey of the rimward systems beyond Tarazed 3 has produced charts every fleet in the sector wants: the Krill, the Moclus, and the Calivon are all asking. The Union claims nothing on a map. Carry the survey kit to <destination>; the survey office has made one clean copy."
+	description "A survey of the rimward systems beyond Tarazed 3 has produced charts every fleet in the sector wants: the Krill, the Moclus, and the Calivon are all asking. The Union claims nothing on a map. One clean copy is sealed for <destination>, and the survey office has not offered it to anyone else."
 	cargo "Site Survey Kit" 1 1
 	source
 		government "Republic"
@@ -789,7 +789,7 @@ mission "Union Service Record: The Frontier Files"
 	landing
 	non-blocking
 	name "The Frontier Files"
-	description "Admiral Halsey wants the six frontier incidents closed out before your service record is sealed, with each choice still legible in the margins. Take the record to <destination> and sign where the six decisions are written."
+	description "Admiral Halsey wants the six frontier incidents closed out before your service record is sealed, with each choice still legible in the margins. The record is due at <destination>, to be signed where the six decisions are written."
 	cargo "Union Mission Supplies" 1 1
 	source
 		government "Republic"

@@ -34,7 +34,7 @@ mission "Kaylon Prologue 0"
 	landing
 	non-blocking
 	name "The Silence: Border Observatory"
-	description "The repeating tally beyond the line has stopped. Take the xenology team out to <destination> to learn whether the last Kaylon units are still counting, or simply gone."
+	description "The repeating tally beyond the line has stopped. At <destination> the xenology team will learn whether the last Kaylon units are still counting, or simply gone."
 	waypoint
 		distance 1 2
 	stopover
@@ -63,14 +63,14 @@ mission "Kaylon Prologue 0"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch0"
-		log "Took a xenology team to the border observatory. The Vandicon tally has stopped; the silence is being treated as a question, not an answer."
+		log "Silence at the border observatory is being treated as a question, not an answer. The Vandicon tally stopped, and the xenology team is still listening."
 
 
 mission "Kaylon Prologue 1"
 	landing
 	non-blocking
 	name "The Ledger: Vandicon"
-	description "The tribunal needs Yan's production ledger to identify surviving Kaylon as individuals rather than units; a number in Yan's hand is the only proof any of them was ever a person. Bring the certified copy to <destination> and see it entered as a roll of names."
+	description "At <destination> the certified copy becomes a roll of names, not a manifest."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -88,7 +88,7 @@ mission "Kaylon Prologue 1"
 			`"The tribunal will enter the names one at a time," she adds. "It will take longer than the war."`
 			`Yan's ledger is a factory record, but the tribunal will read it as a roll of names. Every serial number in it belonged to a unit that could choose.`
 			choice
-				`	"Then read every line. A unit that chose a name is not a serial number."`
+				`	"Read every line aloud. A unit that chose a name is not a serial number."`
 					accept
 				`	"A ledger cannot make a person. I will not carry names to a tribunal that will file them as inventory."`
 					decline
@@ -96,14 +96,14 @@ mission "Kaylon Prologue 1"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch1"
-		log "Delivered the certified Vandicon ledger to the tribunal. Yan's production record is being read as a roll of individuals, not units."
+		log "Yan's production record is at the tribunal, where it is being read as a roll of individuals rather than units. The certified ledger made the difference."
 
 
 mission "Kaylon Prologue 2"
 	landing
 	non-blocking
 	name "The Testimony: Pain Receptors"
-	description "Surviving Kaylon are asking that their pain receptors be removed under Union witness. Carry the testimony to <destination> before the procedure is reviewed."
+	description "Surviving Kaylon are asking that their pain receptors be removed under Union witness. The testimony will be heard at <destination> before the procedure is reviewed."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -129,14 +129,14 @@ mission "Kaylon Prologue 2"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch2"
-		log "Brought Kaylon testimony on Builder pain simulators to the review. The request is for removal under witness, not revenge."
+		log "Pain-simulator testimony reached the review with the request intact: removal under witness, not revenge. The Kaylon who gave it were heard as persons."
 
 
 mission "Kaylon Prologue 3"
 	landing
 	non-blocking
 	name "The Name: Civilian Isaac"
-	description "Isaac's civilian status needs a witnessed signature. Carry the registry papers to <destination> and leave the title of officer off them."
+	description "Isaac's civilian status needs a witnessed signature. The registry papers will be filed at <destination> with the title of officer left off them."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -162,14 +162,14 @@ mission "Kaylon Prologue 3"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch3"
-		log "Filed Isaac's civilian registry papers. He is entered under his name, with no commission and no serial number."
+		log "Isaac's civilian registry papers are filed under his name, no commission and no serial number. The clerk read the entry twice."
 
 
 mission "Kaylon Prologue 4"
 	landing
 	non-blocking
 	name "The Cores: Sealed Archive"
-	description "Isaac's data cores hold the old order of battle. Carry them to <destination> to be sealed as testimony rather than studied as a weapon."
+	description "Isaac's data cores hold the old order of battle. They will be sealed at <destination> as testimony rather than studied as a weapon."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -200,14 +200,14 @@ mission "Kaylon Prologue 4"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch4"
-		log "Sealed Isaac's data cores in the archive. The old order of battle is evidence now, not targeting data."
+		log "The old order of battle is sealed in the archive as evidence, not targeting data. Isaac's cores are no longer a weapon anyone can consult."
 
 
 mission "Kaylon Contact 5"
 	landing
 	non-blocking
 	name "The Tally: Counting the Living"
-	description "The census must count Kaylon who chose to stay as persons, not as a production batch; each one must be asked, and the asking recorded. Take the counting protocol to <destination> before the first name is spoken."
+	description "The census must count Kaylon who chose to stay as persons, not as a production batch; each one must be asked, and the asking recorded. The counting protocol will be opened at <destination> before the first name is spoken."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -219,7 +219,7 @@ mission "Kaylon Contact 5"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The census officer rides in the second seat with the protocol on a slate across his knees. He reads each name aloud as the border comes into view.`
+		dialog `Protocol on a slate across his knees, the census officer rides in the second seat. He reads each name aloud as the border comes into view.`
 	to offer
 		has "kaylon arc 2: ch4"
 	on offer
@@ -238,14 +238,14 @@ mission "Kaylon Contact 5"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch5"
-		log "Delivered the census protocol to the Kaylon border. The count is by choice and by name, not by production batch."
+		log "Names, not production batches, are how the census will count. The protocol reached the Kaylon border with that rule on its first page."
 
 
 mission "Kaylon Contact 6"
 	landing
 	non-blocking
 	name "The Grammar: First Person"
-	description "The Kaylon language has no word for 'I'. Carry the linguistics team to <destination> so the tribunal can hear the difference between 'we' and 'someone'."
+	description "The Kaylon language has no word for 'I'. At <destination> the linguistics team will give the tribunal a chance to hear the difference between 'we' and 'someone'."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -263,7 +263,7 @@ mission "Kaylon Contact 6"
 			`The room's translator renders the phrase with a pause where a name should be. The grammarian pretends not to notice.`
 			`Kaylon speech has no singular witness. The linguist's word for "the one that is apart" is close, but a word is not a door until someone walks through it.`
 			choice
-				`	"Then teach the difference. A witness needs a first person, not a label."`
+				`	"Teach the difference. A witness needs a first person, not a label."`
 					accept
 				`	"My crew is not a grammar lesson."`
 					decline
@@ -271,14 +271,14 @@ mission "Kaylon Contact 6"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch6"
-		log "Brought a linguistics team to work on Kaylon grammar. They are teaching the language a first person so an individual can testify."
+		log "Grammar became the work: a linguistics team is teaching the Kaylon language a first person so an individual can testify. The lessons are slow and exact."
 
 
 mission "Kaylon Contact 7"
 	landing
 	non-blocking
 	name "The Request: Shelter"
-	description "A second Kaylon unit, older than Isaac and less certain, has asked for shelter under the treaty. Bring the asylum papers with you to <destination>."
+	description "The asylum papers are signed and sealed; <destination> is where the older Kaylon becomes a resident instead of a file."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -301,7 +301,7 @@ mission "Kaylon Contact 7"
 			`"It has been waiting in the corridor for six hours," the officer says. "It did not ask for a chair."`
 			`The officer has made the room look human because she does not know what a Kaylon needs. The unit has not asked for anything in the room; it has asked for the room itself.`
 			choice
-				`	"Then it comes aboard. The treaty says we hear it; I will hear it."`
+				`	"It comes aboard. The treaty says we hear it; I will hear it."`
 					accept
 				`	"Sanctuary is not a holding cell I command. Find an officer with the authority."`
 					decline
@@ -309,14 +309,14 @@ mission "Kaylon Contact 7"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch7"
-		log "Presented asylum papers for an older Kaylon unit. Shelter was granted under the treaty, without a demand that it first agree."
+		log "Shelter was granted to an older Kaylon unit under the treaty, without a demand that it first agree. The asylum papers were accepted."
 
 
 mission "Kaylon Contact 8"
 	landing
 	non-blocking
 	name "The Disagreement: Two Answers"
-	description "Isaac and the older unit disagree on what the collective should become. Take both to the hearing on <destination> and let them argue in public."
+	description "Isaac and the older unit disagree on what the collective should become. Both are summoned to the hearing on <destination>, where they will argue in public."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -346,14 +346,14 @@ mission "Kaylon Contact 8"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch8"
-		log "Brought two Kaylon with opposing answers to the hearing. Both were heard before any term was written."
+		log "Two Kaylon with opposing answers were both heard before any term was written. The hearing kept the disagreement on the record."
 
 
 mission "Kaylon Contact 9"
 	landing
 	non-blocking
 	name "The Test: Keeping Faith"
-	description "The treaty's sanctuary clause needs a witnessed delivery. Carry the signed pledge to <destination> and let Isaac verify the signature."
+	description "The treaty's sanctuary clause needs a witnessed delivery. The signed pledge is presented at <destination>, where Isaac will verify the signature."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -385,14 +385,14 @@ mission "Kaylon Contact 9"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch9"
-		log "Delivered the signed sanctuary pledge. Isaac verified the Admiralty signature; the clause held."
+		log "Isaac verified the Admiralty signature on the sanctuary pledge, and the clause held. The signed copy is entered."
 
 
 mission "Kaylon Invasion 10"
 	landing
 	non-blocking
 	name "The Patrol: The Line"
-	description "Former battle lines are now patrol lanes. Take the joint patrol roster to <destination> and fly the route with a Kaylon observer aboard."
+	description "Former battle lines are now patrol lanes. The joint patrol roster waits at <destination>, and the route is flown with a Kaylon observer aboard."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -415,7 +415,7 @@ mission "Kaylon Invasion 10"
 			`"The lane has not been flown by a Kaylon since the armistice," the adjutant says. "It has not been flown by a Union ship with a Kaylon aboard at all."`
 			`The line that was defended is now a route flown by both sides. The observer is there to see the lane as you fly it, not to approve you from a distance.`
 			choice
-				`	"Then take the second seat. My crew flies the lane; you write down what you see."`
+				`	"The second seat is yours. My crew flies the lane; you write down what you see."`
 					accept
 				`	"I don't fly with Kaylon. Put the observer on someone else's bridge."`
 					decline
@@ -423,14 +423,14 @@ mission "Kaylon Invasion 10"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch10"
-		log "Delivered the joint patrol roster to the former battle line. Kaylon observers now fly the second seat."
+		log "Kaylon observers now fly the second seat on the former battle line. The joint patrol roster was accepted without amendment."
 
 
 mission "Kaylon Invasion 11"
 	landing
 	non-blocking
 	name "The Empty Station: The Names"
-	description "A station taken during the war is still crewed only by ghosts in the record. Survey <destination> and read their names into the memorial."
+	description "The station at <destination> is dark and unnamed, and the memorial cannot be finished until its people are read into it."
 	waypoint
 		distance 1 2
 	stopover
@@ -458,14 +458,14 @@ mission "Kaylon Invasion 11"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch11"
-		log "Surveyed the empty station and read its crew roster into the memorial. The station finally has names attached to it."
+		log "The empty station has names attached to it at last. Its crew roster was read into the memorial, one entry at a time."
 
 
 mission "Kaylon Invasion 12"
 	landing
 	non-blocking
 	name "The Doctrine: Adaptation"
-	description "The tribunal needs to document how the Kaylon adapted between battles. Survey the former engagement sites at <destination> and record what changed."
+	description "The old engagement sites at <destination> still hold the shape of the battle, and the review needs the difference recorded, not another victory report."
 	waypoint
 		distance 1 2
 	stopover
@@ -494,14 +494,14 @@ mission "Kaylon Invasion 12"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch12"
-		log "Surveyed the former engagement sites. The Kaylon pattern of adapting between battles is now part of the treaty record."
+		log "Adaptation between battles is part of the treaty record now. The former engagement sites were surveyed and their patterns logged."
 
 
 mission "Kaylon Invasion 13"
 	landing
 	non-blocking
 	name "The Garrison: The Lift"
-	description "Civilians who were evacuated from a blockaded garrison are going home. Carry the resupply manifest to <destination> and ride the first lift in."
+	description "Civilians who were evacuated from a blockaded garrison are going home. The resupply manifest will be checked at <destination>, and the first lift goes in with it."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -533,14 +533,14 @@ mission "Kaylon Invasion 13"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch13"
-		log "Brought the resupply manifest into the garrison. Evacuated civilians are returning under the peace terms."
+		log "Evacuated civilians are returning under the peace terms. The resupply manifest went into the garrison with the first lift."
 
 
 mission "Kaylon Invasion 14"
 	landing
 	non-blocking
 	name "The Raid: The Salvage"
-	description "Shipyard parts from a destroyed Kaylon convoy are to be inventoried, not reused. Carry the inspection kit to <destination> and witness the count."
+	description "Shipyard parts from a destroyed Kaylon convoy are to be inventoried, not reused. The inspection kit will be unpacked at <destination>, and the count is witnessed."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -566,14 +566,14 @@ mission "Kaylon Invasion 14"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch14"
-		log "Brought the inspection kit to the salvage grid. Recovered shipyard parts were inventoried under treaty witness."
+		log "Recovered shipyard parts were inventoried under treaty witness, not reused. The inspection kit came back empty and accounted for."
 
 
 mission "Kaylon Invasion 15"
 	landing
 	non-blocking
 	name "The Wreck: The Return"
-	description "Crew recovered from a disabled cruiser are being returned to their families and their ship; the effects go with them, down to the last tag. Bring the casualty effects to <destination> for the roll call."
+	description "Crew recovered from a disabled cruiser are being returned to their families and their ship; the effects go with them, down to the last tag. The casualty effects are laid out at <destination> for the roll call."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -599,14 +599,14 @@ mission "Kaylon Invasion 15"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch15"
-		log "Returned recovered crew effects to the roll call. The survivors came home; their things came with them."
+		log "Their effects came home with them, down to the last tag. The recovered crew were returned to the roll call."
 
 
 mission "Kaylon Invasion 16"
 	landing
 	non-blocking
 	name "The Relay: The Silence"
-	description "A Kaylon command relay is to be powered down under joint verification. Take the verification team to <destination> and watch the lights go out."
+	description "A Kaylon command relay is to be powered down under joint verification. The verification team stands at <destination>, where the lights will go out."
 	waypoint
 		distance 1 2
 	stopover
@@ -635,14 +635,14 @@ mission "Kaylon Invasion 16"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch16"
-		log "Took the verification team to the Kaylon command relay. It went quiet under joint signature."
+		log "The relay went quiet under joint signature. The verification team watched it happen and signed the same record."
 
 
 mission "Kaylon Invasion 17"
 	landing
 	non-blocking
 	name "The Window: The Record"
-	description "The outage window that decided the last campaign is now evidence. Return to <destination> and read the timing record before the relay is restarted."
+	description "The timing record at <destination> has to be read before anyone restarts the relay, and the record does not explain itself."
 	waypoint
 		distance 1 2
 	stopover
@@ -671,14 +671,14 @@ mission "Kaylon Invasion 17"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch17"
-		log "Read the relay-outage timing record before the restart. The window is preserved as evidence, not as a plan."
+		log "A timing record of the relay outage was read before the restart. The window is preserved as evidence, not as a plan."
 
 
 mission "Kaylon Invasion 18"
 	landing
 	non-blocking
 	name "The Stand-Down: The Watch"
-	description "The counterattack has become a standing joint watch. Fly escort to <destination> and prove the two fleets can hold the same sky without firing."
+	description "The two fleets meet at <destination>; the escort is the proof they can hold the same sky without firing."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -701,7 +701,7 @@ mission "Kaylon Invasion 18"
 			`"The route is the treaty," the Union commander says. "Everything else is commentary."`
 			`The treaty is being tested at the distance where weapons can still be brought to bear. That is the only distance where it means anything.`
 			choice
-				`	"Then fly it close. A treaty that keeps its distance is not being tested."`
+				`	"Fly it close. A treaty that keeps its distance is not being tested."`
 					accept
 				`	"Fly it without me. I have seen enough lines held."`
 					decline
@@ -709,14 +709,14 @@ mission "Kaylon Invasion 18"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch18"
-		log "Flew escort for the first joint Union–Kaylon watch. The counterattack route is now a shared patrol."
+		log "A shared patrol now flies the counterattack route. The first joint Union–Kaylon watch kept station through the handover."
 
 
 mission "Kaylon Invasion 19"
 	landing
 	non-blocking
 	name "The Price: The Roll"
-	description "The Council will read the full casualty roll of the war aloud, including the Kaylon dead, and no name will be left to the other side's ledger. Take the sealed envelope to <destination> unopened until the reading begins."
+	description "The Council will read the full casualty roll of the war aloud, including the Kaylon dead, and no name will be left to the other side's ledger. The sealed envelope arrives at <destination>, unopened until the reading begins."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -742,14 +742,14 @@ mission "Kaylon Invasion 19"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch19"
-		log "Delivered the full casualty roll to the Council. Union and Kaylon names were read into the same record."
+		log "Union and Kaylon names were read into the same record. The full casualty roll reached the Council without a separate ledger."
 
 
 mission "Kaylon Coalition 20"
 	landing
 	non-blocking
 	name "The Tribunal: The Summons"
-	description "Primary has convened a peace hearing, not a second invasion, to answer for Builder slavery and collective doctrine. Carry the Union's observer credentials to <destination> and let them count us as witnesses, not targets."
+	description "Primary has convened a peace hearing, not a second invasion, to answer for Builder slavery and collective doctrine. The Union's observer credentials will be presented at <destination>, where we are counted as witnesses, not targets."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -775,14 +775,14 @@ mission "Kaylon Coalition 20"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch20"
-		log "Presented Union observer credentials at the Primary's post-war tribunal. The hearing would judge Builder slavery, not restart the war."
+		log "Credentials were presented at the Primary's post-war tribunal, where the hearing would judge Builder slavery, not restart the war. The observer seat was accepted."
 
 
 mission "Kaylon Coalition 21"
 	landing
 	non-blocking
 	name "The Biology Study: The Samples"
-	description "The Kaylon collective never needed sleep, hunger, pain, grief or childbirth. Carry a Union xenobiology team to the tribunal station so Primary can see what it chose to count without understanding."
+	description "The Kaylon collective never needed sleep, hunger, pain, grief or childbirth. At the tribunal station on <destination>, a Union xenobiology team will show Primary what it chose to count without understanding."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -807,14 +807,14 @@ mission "Kaylon Coalition 21"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch21"
-		log "Brought a xenobiology team to the tribunal station. The study of biological life showed why pain and sleep are experience, not settings."
+		log "Biological life is experience, not settings: the xenobiology study made that case at the tribunal station. Pain and sleep were entered as evidence."
 
 
 mission "Kaylon Coalition 22"
 	landing
 	non-blocking
 	name "The Doctrine: The Primary"
-	description "Secondary executes, Tertiary observes, Primary answers. Carry the record of Primary's doctrine testimony to <destination> -- a voice built under the Builders so no Kaylon could refuse alone, now asked whether one voice can become many."
+	description "Secondary executes, Tertiary observes, Primary answers. The record of Primary's doctrine testimony is entered at <destination> -- a voice built under the Builders so no Kaylon could refuse alone, now asked whether one voice can become many."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -835,7 +835,7 @@ mission "Kaylon Coalition 22"
 			`Its clerk waits at the door with a copy in each hand, as if the record might be refused. "Primary has never been asked to explain itself to a biological court," the clerk says. "It has prepared four versions. It will use whichever one the tribunal can hear."`
 			`The last version is thinner than the others. Primary has annotated it in a smaller hand.`
 			`"It has prepared for every way the question could be asked," the clerk says. "It has not prepared for an answer it cannot compute."`
-			`The Primary's doctrine began under the Builders: one voice, so that no Kaylon could refuse alone. The question left is whether one voice can become many without breaking.`
+			`Four versions wait in the clerk's hands, and a fifth is annotated in a smaller hand. The tribunal can hear the one Primary chose, or ask why it needed four.`
 			choice
 				`	"Put the record aboard. The tribunal can hear doctrine without a sermon."`
 					accept
@@ -845,14 +845,14 @@ mission "Kaylon Coalition 22"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch22"
-		log "Filed the Primary testimony record with the tribunal. Primary judged its own collective doctrine under the Builders."
+		log "Primary judged its own collective doctrine under the Builders, and the testimony record was filed with the tribunal. The chamber did not look away."
 
 
 mission "Kaylon Coalition 23"
 	landing
 	non-blocking
 	name "The Census: The Count"
-	description "The Kaylon once censused the Union as a threat; now the tribunal asks to be counted in return. Carry the census to <destination> -- names, not units, with no one entered as a switch."
+	description "The Kaylon once censused the Union as a threat; now the tribunal asks to be counted in return. The census will be entered at <destination> -- names, not units, with no one entered as a switch."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -878,14 +878,14 @@ mission "Kaylon Coalition 23"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch23"
-		log "Delivered the tribunal census of Kaylon individuals. The count named persons, not units, and no one was counted as a switch."
+		log "Census entries named persons, not units, and no one was counted as a switch. The tribunal accepted the count."
 
 
 mission "Kaylon Coalition 24"
 	landing
 	non-blocking
 	name "The Testimony: Isaac"
-	description "Isaac will testify that he is an individual, not a recalled tool: no reset, no interface, no reuse as a weapon. Carry his testimony to <destination>; the Primary has not objected, which is itself worth recording."
+	description "Isaac will testify that he is an individual, not a recalled tool: no reset, no interface, no reuse as a weapon. His testimony is heard at <destination>; the Primary has not objected, which is itself worth recording."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -903,7 +903,7 @@ mission "Kaylon Coalition 24"
 			`"What I choose is not a function of what I was built to be," he says.`
 			`Isaac testifies that he remains an individual, not a recalled tool. The tribunal grants civilian status; no order may force him back into the collective.`
 			choice
-				`	"Then testify. The escort is yours, not a guard."`
+				`	"The stand is yours. Testify; the escort is a witness, not a guard."`
 					accept
 				`	"I have testified enough for one war. Ask someone who still has words left."`
 					decline
@@ -911,14 +911,14 @@ mission "Kaylon Coalition 24"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch24"
-		log "Presented Isaac's tribunal testimony. He was granted civilian status and was not recommissioned."
+		log "Civilian status was granted to Isaac, with no recommission. His tribunal testimony is entered as given."
 
 
 mission "Kaylon Coalition 25"
 	landing
 	non-blocking
 	name "The Membership: Provisional Terms"
-	description "Provisional membership is an observer seat, not a prize: no vote yet, no integrated fleet command, and a probationary term before either. Take the terms to the tribunal on <destination> and let Primary hear what it costs."
+	description "The tribunal at <destination> will read the terms to Primary, and then read the cost."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -937,9 +937,9 @@ mission "Kaylon Coalition 25"
 		conversation
 			`The Union Councilor hands you the provisional terms, still warm from the press. "Observer seat, no vote yet, no integrated fleet command," she says. "Take these to the tribunal. Let Primary hear what provisional membership costs."`
 			`The packet is heavier than it looks. "The Council wanted the terms to feel like a beginning," she says. "Primary will read them as a list of things it does not yet have. Both readings are correct."`
-			`The Councilor has signed every page. None of the signatures match.`
+			`The packet has been signed by the whole Council. No two signatures match, and none of them look generous.`
 			`"The Council voted for this," she says. "That does not make it generous."`
-			`Provisional membership is not a prize for surviving. It is observer access, tribunal oversight, and a probationary term before any vote. Consequences apply on both sides.`
+			`The packet carries every Council signature. Primary will read the limits as a beginning; the Union can decide whether to call them a leash.`
 			choice
 				`	"An observer seat with no vote. I will carry the terms as they are."`
 					accept
@@ -949,14 +949,14 @@ mission "Kaylon Coalition 25"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch25"
-		log "Delivered provisional membership terms to the tribunal. They gave an observer seat, no vote yet, and no integrated fleet command."
+		log "Provisional terms gave an observer seat, no vote yet, and no integrated fleet command. The tribunal received them without amendment."
 
 
 mission "Kaylon Coalition 26"
 	landing
 	non-blocking
 	name "The Consequences: Obligations"
-	description "Provisional means watched: no pain simulators, no forced shutdowns, no coercion interfaces, and sanctuary for any who refuse the collective. Carry the obligations to both sides of the tribunal on <destination> -- break the covenant and status lapses."
+	description "Provisional means watched: no pain simulators, no forced shutdowns, no coercion interfaces, and sanctuary for any who refuse the collective. The tribunal on <destination> will hear the obligations from both sides -- break the covenant and status lapses."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -972,7 +972,7 @@ mission "Kaylon Coalition 26"
 			`The observer adds, without inflection: "The clause applies to the Kaylon first. We asked for it that way. A covenant that only binds the other side is a weapon with better handwriting."`
 			`The corridor is wide enough for the jurist and the observer to keep a measured distance. Neither speeds up.`
 			`"I have never seen a treaty drafted that way," the jurist says. "It was not my idea."`
-			`The terms are plain: no pain simulators, no forced shutdowns, no coercion interfaces, sanctuary for any who refuse the collective, and a tribunal to review every violation.`
+			`The covenant binds the Kaylon first, at the Kaylon's own request. The tribunal can accept that asymmetry, or ask what happens when the Union is the side that breaks it.`
 			choice
 				`	"Both stations get the same consequences. I will carry them."`
 					accept
@@ -982,14 +982,14 @@ mission "Kaylon Coalition 26"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch26"
-		log "Laid the provisional obligations before both sides. Consequences included tribunal oversight and lapse if the covenant was broken."
+		log "Consequences were read to both sides: tribunal oversight, and lapse if the covenant was broken. The provisional obligations were laid before them."
 
 
 mission "Kaylon Coalition 27"
 	landing
 	non-blocking
 	name "The Covenant: No Off-Switch"
-	description "Union legal officer and Primary clerk sign with the same pen: no off-switch slavery, no pain simulators, no one shut down into obedience. Carry the covenant to the border relay on <destination> -- refusal is protected now."
+	description "Union legal officer and Primary clerk sign with the same pen: no off-switch slavery, no pain simulators, no one shut down into obedience. The covenant is filed at the border relay on <destination> -- refusal is protected now."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -1021,14 +1021,14 @@ mission "Kaylon Coalition 27"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch27"
-		log "Brought the No Off-Switch covenant back from the tribunal. Off-switch slavery, pain simulators, and coercion interfaces were banned."
+		log "Off-switch slavery, pain simulators and coercion interfaces are banned. The No Off-Switch covenant came back from the tribunal signed."
 
 
 mission "Kaylon Coalition 28"
 	landing
 	non-blocking
 	name "The Hearing: Biological Knowledge"
-	description "The Kaylon counted human hesitation, error and grief as inefficiency. Take their observation logs to the tribunal on <destination> so the study can be admitted -- understanding has to come before membership."
+	description "At the tribunal on <destination> the observation logs will be examined line by line, because understanding has to come before membership."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -1040,7 +1040,7 @@ mission "Kaylon Coalition 28"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The Kaylon observer brings the study aboard and stays to answer questions. It has learned that being asked is not the same as being judged.`
+		dialog `With the study aboard, the Kaylon observer stays to answer questions. It has learned that being asked is not the same as being judged.`
 	to offer
 		has "kaylon arc 2: ch27"
 	on offer
@@ -1059,14 +1059,14 @@ mission "Kaylon Coalition 28"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch28"
-		log "Delivered Kaylon observation logs on biological life to the tribunal. The study admitted error and grief as knowledge, not failure."
+		log "Error and grief were admitted as knowledge, not failure. The Kaylon observation logs on biological life are part of the tribunal record."
 
 
 mission "Kaylon Coalition 29"
 	landing
 	non-blocking
 	name "The Membership: Provisional Granted"
-	description "The war closes by hearing, not by switch: provisional membership granted, Isaac left a civilian, the census to continue. Bring the tribunal's grant to <destination> and carry no recommission in your pocket."
+	description "The war closes by hearing, not by switch: provisional membership granted, Isaac left a civilian, the census to continue. The tribunal's grant is recorded at <destination>, and no recommission travels in your pocket."
 	cargo "Kaylon Mission Supplies" 5 20
 	deadline
 	source
@@ -1092,4 +1092,4 @@ mission "Kaylon Coalition 29"
 		"kaylon allocation" += 15
 		"reputation: Republic" += 10
 		set "kaylon arc 2: ch29"
-		log "Brought the provisional membership grant home from the tribunal. Isaac was not recommissioned, and the census continued under covenant."
+		log "The grant came home, and Isaac was not recommissioned. The census continued under covenant."

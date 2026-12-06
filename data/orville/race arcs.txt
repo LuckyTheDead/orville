@@ -56,7 +56,7 @@ mission "Union The Home Front 0"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The hospital's triage tent is a canvas flap and a generator. The supply pilot flies the approach twice to be sure the field is clear.`
+		dialog `Canvas flap, generator, and the wounded inside: the hospital's triage tent is already full. The supply pilot flies the approach twice to be sure the field is clear.`
 	to offer
 		has "event: union arc begins"
 		has "orville arc: ch4"
@@ -104,7 +104,7 @@ mission "Union The Recruiter 1"
 	landing
 	non-blocking
 	name "The Recruiter"
-	description "A Navy recruiting officer is stranded at the dock with a list of names and no transport. The outer colonies would rather be asked than drafted; carry her and the list to <destination>."
+	description "A Navy recruiting officer is stranded at the dock with a list of names and no transport. The outer colonies would rather be asked than drafted, and the list will not reach <destination> without her."
 	cargo "Union Mission Supplies" 5 20
 	deadline
 	source
@@ -135,7 +135,7 @@ mission "Union The Shipyard 2"
 	landing
 	non-blocking
 	name "The Alloy Hold"
-	description "The yard at <destination> has the quantum drives but not the alloy for their housings. Every yard on the rim is waiting on the same shipment, and the fleet is waiting with them; haul the alloy through."
+	description "The yard at <destination> has the quantum drives but not the alloy for their housings. Every yard on the rim is waiting on the same shipment, and the fleet is waiting with them. The alloy is the last piece before any of those hulls can leave dock."
 	cargo "Union Mission Supplies" 5 20
 	deadline
 	source
@@ -200,7 +200,7 @@ mission "Union The Memorial 4"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The ensign carries the plaque as if it were a flag. She does not set it down, not even for the approach.`
+		dialog `A plaque carried like a flag: the ensign will not set it down, not even for the approach.`
 	deadline
 	source
 		government "Republic"
@@ -239,7 +239,7 @@ mission "Union The Promise 5"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The colony's delegate folds the garrison answer into her coat and asks for a seat near the viewport.`
+		dialog `Folded into her coat, the garrison answer stays close to the colony delegate's chest. She asks for a seat near the viewport.`
 	deadline
 	source
 		government "Republic"
@@ -267,13 +267,13 @@ mission "Union The Promise 5"
 		"reputation: Republic" += 10
 		"union allocation" += 10
 		set "union arc: ch5"
-		log "A permanent garrison, not another survey: the colony's fourth answer arrived with the delegate herself. The word was carried, not sent."
+		log "A permanent garrison, not another survey: the colony's fourth answer arrived with the delegate herself. It was a commitment, not a study."
 
 mission "Union The Survey Aftermath S1"
 	landing
 	non-blocking
 	name "The Survey Aftermath"
-	description "Survey the storm-damaged coast at <destination> for the relief file. The survey team charts and claims nothing, the colony keeps its own triage, and without the map the file stays open."
+	description "A relief file is still open on the storm-damaged coast at <destination>. The survey team charts and claims nothing, the colony keeps its own triage, and without the map nothing gets rebuilt."
 	deadline
 	source
 		government "Republic"
@@ -321,7 +321,7 @@ mission "Moclan The Refusal 0"
 	landing
 	non-blocking
 	name "The Closed Gate"
-	description "A Moclan colony has refused the inspection at its gate, calling it a prelude to occupation; the registry still shows a world that wants to be left alone. Take the inspection team to <destination> and knock with the forms in plain sight."
+	description "A Moclan colony has refused the inspection at its gate, calling it a prelude to occupation; the registry still shows a world that wants to be left alone. The inspection team will knock at <destination> with the forms in plain sight."
 	cargo "Moclan Mission Supplies" 5 20
 	deadline
 	source
@@ -333,7 +333,7 @@ mission "Moclan The Refusal 0"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The Moclan registrar meets the inspection team at the airlock with a form for every question and a stamp for every form.`
+		dialog `Forms for every question and a stamp for every form: the Moclan registrar meets the inspection team at the airlock.`
 	to offer
 		has "event: moclan arc begins"
 		has "orville arc: ch5"
@@ -358,7 +358,7 @@ mission "Moclan The Refusal 0"
 			`The inspector files the refusal form in triplicate; no occupation prelude is recorded.`
 					goto refusal_ready
 			label refusal_ready
-			`The team's papers ride with you; the Moclus insists on form either way.`
+			`The team's papers are aboard; the Moclus insists on form either way.`
 			`"Inspection is the word they use before occupation," the Moclan officer says. "We have heard it before."`
 			choice
 				`	"Let Moclus have its form. The papers go with us."`
@@ -379,7 +379,7 @@ mission "Moclan The Officer 1"
 	landing
 	non-blocking
 	name "The Officer"
-	description "A Moclan officer has asked for a transfer off his ship after twenty years, wanting to see his family before he dies; the request is a formality and the answer is not guaranteed. Take him to <destination>."
+	description "A Moclan officer has asked for a transfer off his ship after twenty years, wanting to see his family before he dies. The request is a formality, the answer is not guaranteed, and his family waits at <destination>."
 	cargo "Moclan Mission Supplies" 5 20
 	deadline
 	source
@@ -409,7 +409,7 @@ mission "Moclan The Foundry 2"
 	landing
 	non-blocking
 	name "The Specialist's Forge"
-	description "A Moclan weapons specialist needs a forge that can cast the alloy his ship requires, and only one world in Moclus can do it. Take him to the forge world at <destination>."
+	description "A Moclan weapons specialist needs a forge that can cast the alloy his ship requires, and only one world in Moclus can do it. The forge at <destination> has not taken a new commission in years."
 	cargo "Moclan Mission Supplies" 5 20
 	deadline
 	source
@@ -439,7 +439,7 @@ mission "Moclan The Dispute 3"
 	landing
 	non-blocking
 	name "The Seam Claim"
-	description "Two Moclan houses claim the same seam and neither will put its name second on the petition; the adjudicator is the only neutral party either will accept. Take the adjudicator to <destination>."
+	description "Two Moclan houses claim the same seam and neither will put its name second on the petition; the adjudicator is the only neutral party either will accept. The adjudicator will hear both houses at <destination>, and neither will be asked to speak second."
 	cargo "Moclan Mission Supplies" 5 20
 	deadline
 	source
@@ -468,12 +468,12 @@ mission "Moclan The Deserter 4"
 	landing
 	non-blocking
 	name "The Deserter"
-	description "A Moclan soldier has deserted, and the hunters on his trail regard desertion as the one crime Moclus will not forgive. Take them to <destination> before the trail goes cold."
+	description "A Moclan soldier has deserted, and the hunters on his trail regard desertion as the one crime Moclus will not forgive. The trail runs to <destination>, and it is already cooling."
 	npc accompany
 		government "Moclan"
 		personality escort staying
 		system destination
-		dialog `The Moclus hunters ride in silence behind the bulkhead. The form is the decision; the decision is the form.`
+		dialog `Behind the bulkhead, the Moclus hunters ride in silence. The form is the decision; the decision is the form.`
 	deadline
 	source
 		government "Moclan"
@@ -506,12 +506,12 @@ mission "Moclan The Change 5"
 	landing
 	non-blocking
 	name "The Change"
-	description "A sickness is burning through a Moclan colony, and the colony has asked the Union for help -- not a request Moclus makes lightly. Take the doctor to the colony at <destination>."
+	description "A sickness is burning through a Moclan colony, and the colony has asked the Union for help -- not a request Moclus makes lightly. The colony is at <destination>, and the doctor is already packed."
 	npc accompany
 		government "Moclan"
 		personality escort staying
 		system destination
-		dialog `The doctor brings her own case and her own diagnosis. The colony refused the last one; this one travels with a mandate.`
+		dialog `Her own case, her own diagnosis: the doctor brings both. The colony refused the last one; this one travels with a mandate.`
 	deadline
 	source
 		government "Moclan"
@@ -564,7 +564,7 @@ mission "Moclan The Mercy Ledger S1"
 			`The Moclan registrar sets a blank ledger on the table and rules the first page with a straight edge. "Moclan law has no column for mercy," she says. "The colony refused our last registrar. It will not refuse an account."`
 			`The refusal form lies open beside it. "The directive is absolute," the registrar says. "But a refusal is still a fact. Facts get recorded."`
 			`The ledger's first page has a column for names and a column for what the colony says happened. The second column is wider.`
-			`The registrar is not here to overturn the refusal. She is here to make sure the colony's own account is written down before the file closes.`
+			`The second column is wider than the first. Moclan law has no column for mercy, but the ledger has room for the colony's account.`
 			choice
 				`	"Set the registrar down. A refused colony is still entitled to its own account."`
 					accept
@@ -592,7 +592,7 @@ mission "Krill The Chapel 0"
 	landing
 	non-blocking
 	name "The Chapel"
-	description "A Krill chapel has lost its roof, and the colony treats the hole as a wound rather than a maintenance order. Take the repair crew to <destination> and have the timbers blessed before they are raised."
+	description "A Krill chapel has lost its roof, and the colony treats the hole as a wound rather than a maintenance order. The repair crew will raise the new timbers at <destination>, but only after the chapel blesses them."
 	cargo "Krill Mission Supplies" 5 20
 	deadline
 	source
@@ -629,7 +629,7 @@ mission "Krill The Chapel 0"
 			`The survey crew measures the nave and logs the missing roof timbers for repair.`
 					goto chapel_ready
 			label chapel_ready
-			`The repair crew rides with you; the colony's centre waits either way.`
+			`The timbers are lashed down and the repair crew is aboard; the colony's centre waits either way.`
 			`Rain falls straight through the chapel rafters onto the altar. The faithful still show up; faith is easier to find than lumber.`
 			choice
 				`	"Load the repair crew. A roof can be fixed without a crusade."`
@@ -650,7 +650,7 @@ mission "Krill The Scripture 1"
 	landing
 	non-blocking
 	name "The Scripture"
-	description "The only copy of the Anhkana in this arm was stolen, and Teleya's followers mean to burn it. Recover the scripture and return it to the chapel at <destination> in silence."
+	description "The only copy of the Anhkana in this arm was stolen, and Teleya's followers mean to burn it. It goes back to the chapel at <destination> in silence, or it does not go back at all."
 	cargo "Krill Mission Supplies" 5 20
 	deadline
 	source
@@ -665,7 +665,7 @@ mission "Krill The Scripture 1"
 			`A Krill chaplain holds a sealed scripture case against his chest. "The only copy in this arm," he says. "Teleya's followers would burn it. I would rather die."`
 			`The case is warm from his hands. "The scripture travels in silence," he says. "So should you. No hymn, no announcement, no name on the manifest."`
 			`The scripture case has no lock. The chaplain has been sleeping with it under his bunk, which is the only lock he trusts.`
-			`The Anhkana is the only copy in this arm. Teleya's followers would burn it to make a point; the faithful would die to keep it. The case travels in silence.`
+			`The case has no lock. The chaplain trusts a bunk and silence more than any seal the Union can offer.`
 			choice
 				`	"I will recover the Anhkana. Teleya's followers do not get to burn it."`
 					accept
@@ -680,7 +680,7 @@ mission "Krill The Chaplain 2"
 	landing
 	non-blocking
 	name "The Chaplain"
-	description "A Krill chaplain goes where the faithful are dying, to bury them and to argue with them about the war. Take him to the frontier colony at <destination> and file what he says."
+	description "A Krill chaplain goes where the faithful are dying, to bury them and to argue with them about the war. At <destination> the frontier colony waits, and what he says there will be filed."
 	cargo "Krill Mission Supplies" 5 20
 	deadline
 	source
@@ -709,7 +709,7 @@ mission "Krill The Tribute 3"
 	landing
 	non-blocking
 	name "The Sealed Text"
-	description "A Krill chaplain carries a sealed text to a frontier world, and the faithful there have nothing left to bring but their willingness. Take the negotiator to <destination> and count the offering honestly."
+	description "A Krill chaplain carries a sealed text to a frontier world, and the faithful there have nothing left to bring but their willingness. The negotiator will reach <destination>, where the offering will be counted honestly."
 	cargo "Krill Mission Supplies" 5 20
 	deadline
 	source
@@ -739,12 +739,12 @@ mission "Krill The Heretic 4"
 	landing
 	non-blocking
 	name "The Heretic"
-	description "A Krill chaplain has been accused of heresy for saying Avis may not want this war; the witnesses are the only ones who heard him say it. Take them to <destination>."
+	description "A Krill chaplain has been accused of heresy for saying Avis may not want this war; the witnesses are the only ones who heard him say it. At <destination> the hearing expects the witnesses."
 	npc accompany
 		government "Krill"
 		personality escort staying
 		system destination
-		dialog `The witnesses keep their distance from the chaplain and from one another. The Anhkana lies open on the table between them.`
+		dialog `Distance holds the room: the witnesses keep clear of the chaplain and of one another. The Anhkana lies open on the table between them.`
 	deadline
 	source
 		government "Krill"
@@ -777,7 +777,7 @@ mission "Krill The Truce 5"
 	landing
 	non-blocking
 	name "The Truce"
-	description "A Krill envoy carries terms across the border, and the Union has never before had Krill terms to read. Take him to <destination> and keep the pen ready."
+	description "A Krill envoy carries terms across the border, and the Union has never before had Krill terms to read. At <destination> the pen will be ready before the envoy finishes speaking."
 	npc accompany
 		government "Krill"
 		personality escort staying
@@ -815,12 +815,12 @@ mission "Krill The Survey Chapel S1"
 	landing
 	non-blocking
 	name "The Survey Chapel"
-	description "The survey crew will measure the nave and roof timbers for repair and copy the Anhkana without claiming it; the chapel stays Krill when the work is done. Take the crew to measure the chapel at <destination>."
+	description "The survey crew will measure the nave and roof timbers for repair and copy the Anhkana without claiming it; the chapel stays Krill when the work is done. At <destination> the chapel is to be measured, not claimed."
 	npc accompany
 		government "Krill"
 		personality escort staying
 		system destination
-		dialog `The survey crew carries a measuring rod and a hymn book. Both are entered in the manifest.`
+		dialog `A measuring rod and a hymn book: the survey crew carries both, and both are entered in the manifest.`
 	deadline
 	source
 		government "Krill"
@@ -867,7 +867,7 @@ mission "Calivon The Swamp 0"
 	landing
 	non-blocking
 	name "The Swamp"
-	description "A Calivon zoo is releasing a marsh specimen back into its swamp and wants the Union survey to watch; the collection is curious whether it remembers home. Take the equipment to <destination>."
+	description "A Calivon zoo is releasing a marsh specimen back into its swamp and wants the Union survey to watch; the collection is curious whether it remembers home. The survey gear is crated for <destination>, but the eel travels lighter."
 	cargo "Calivon Mission Supplies" 5 20
 	deadline
 	source
@@ -879,7 +879,7 @@ mission "Calivon The Swamp 0"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The survey equipment rides under seal; the Calivon keeper watches the seals, not the sky, as the shuttle drops toward the swamp.`
+		dialog `Seals first, sky second: the Calivon keeper watches the survey equipment under seal as the shuttle drops toward the swamp.`
 	to offer
 		has "event: calivon arc begins"
 		has "orville arc: ch7"
@@ -925,7 +925,7 @@ mission "Calivon The Specimen 1"
 	landing
 	non-blocking
 	name "The Return"
-	description "A Calivon zoo has agreed to return a living being to their homeworld, and the collection wants the Union to carry them. Bring the sealed case unopened to <destination>."
+	description "A Calivon zoo has agreed to return a living being to their homeworld, and the collection wants the Union to carry them. The sealed case stays sealed until it is opened at <destination>."
 	cargo "Calivon Mission Supplies" 5 20
 	deadline
 	source
@@ -954,7 +954,7 @@ mission "Calivon The Ancestor 2"
 	landing
 	non-blocking
 	name "The Ancestor"
-	description "A Calivon elder is very old and remembers the last time the Union asked for help; the gathering has been called so the memory can be put on the record before it goes. Bring him to the gathering at <destination>."
+	description "A Calivon elder is very old and remembers the last time the Union asked for help; the gathering has been called so the memory can be put on the record before it goes. The gathering is at <destination>, and he is coming."
 	cargo "Calivon Mission Supplies" 5 20
 	deadline
 	source
@@ -984,12 +984,12 @@ mission "Calivon The Trade 3"
 	landing
 	non-blocking
 	name "The Broker's Price"
-	description "A Calivon world has offered a trade in exotic materials worth more than the broker's ship; the keeper treats the offer as a game and the materials as exhibits. Take the Union broker to <destination>."
+	description "A Calivon world has offered a trade in exotic materials worth more than the broker's ship; the keeper treats the offer as a game and the materials as exhibits. The Union broker will bring the sample case to <destination>, chained to her wrist."
 	npc accompany
 		government "Calivon"
 		personality escort staying
 		system destination
-		dialog `The Union broker checks the seal on the sample case twice. The Calivon do not check it at all.`
+		dialog `Twice the Union broker checks the seal on the sample case. The Calivon do not check it at all.`
 	deadline
 	source
 		government "Calivon"
@@ -1022,12 +1022,12 @@ mission "Calivon The Warning 4"
 	landing
 	non-blocking
 	name "The Machines They Refuse"
-	description "The Calivon have seen species like the Kaylon before, and they do not keep machines among their exhibits. Their warning is an empty case; put it in front of the Union Admiralty at <destination>."
+	description "The Calivon have seen species like the Kaylon before, and they do not keep machines among their exhibits. Their warning is an empty case, and the Admiralty at <destination> is where it has to be opened."
 	npc accompany
 		government "Calivon"
 		personality escort staying
 		system destination
-		dialog `The Calivon liaison delivers the warning without ornament. She has seen the shape of this species before.`
+		dialog `No ornament, no softening: the Calivon liaison delivers the warning. She has seen the shape of this species before.`
 	deadline
 	source
 		government "Calivon"
@@ -1060,12 +1060,12 @@ mission "Calivon The Memory 5"
 	landing
 	non-blocking
 	name "The Memory"
-	description "A Calivon keeper has never opened this case for a human. It holds the zoo's record of a war the Union has never heard of; carry it to <destination> while the keepers watch."
+	description "A Calivon keeper has never opened this case for a human. It holds the zoo's record of a war no Union archive names, and the keepers will watch it open at <destination>."
 	npc accompany
 		government "Calivon"
 		personality escort staying
 		system destination
-		dialog `The keeper carries the case on her lap and watches the crew, not the case. The collection is watching too.`
+		dialog `On her lap the keeper carries the case, watching the crew rather than the case. The collection is watching too.`
 	deadline
 	source
 		government "Calivon"
@@ -1105,7 +1105,7 @@ mission "Retepsian The Hearth 0"
 	landing
 	non-blocking
 	name "The Hearth"
-	description "A Retepsian hearth-house is failing, and with it the commons a whole company calls home. Take the repair crew to <destination> and ask the household before you touch the beams."
+	description "A Retepsian hearth-house is failing, and with it the commons a whole company calls home. The repair crew arrives at <destination> with tools, but the household will be asked before the beams are touched."
 	cargo "Retepsian Mission Supplies" 5 20
 	deadline
 	source
@@ -1142,7 +1142,7 @@ mission "Retepsian The Hearth 0"
 			`The house elder counts the repair crew. The ledger's repair column is longer than the crew list.`
 				goto hearth_ready
 			label hearth_ready
-			`The repair crew rides with you. The elder stands at the door until the last beam is loaded.`
+			`The repair crew boards with the beams. The elder stands at the door until the last one is loaded.`
 			`A hearth-house is not a house with a fire in it. It is the room where a Retepsian family keeps its dead, its records, and its welcome. When the roof fails, the family loses all three at once.`
 			choice
 				`	"Bring the repair crew. A hearth-house is worth more than a survey line."`
@@ -1163,7 +1163,7 @@ mission "Retepsian The Tribute 1"
 	landing
 	non-blocking
 	name "The Exchange"
-	description "A gift of spices is food, and the Retepsian house will not feast without it; the courtesy arrives as cargo. Take it to the house at <destination>."
+	description "A gift of spices is food, and the Retepsian house will not feast without it; the courtesy arrives as cargo. At <destination> the house waits, and the gift travels with you."
 	cargo "Retepsian Mission Supplies" 5 20
 	deadline
 	source
@@ -1192,7 +1192,7 @@ mission "Retepsian The Wanderer 2"
 	landing
 	non-blocking
 	name "The Company"
-	description "A Retepsian fleet has asked for an escort, having no wish to be split across a dozen jump points; the offer must reach them as a courtesy before it becomes a convoy. Take it to <destination>."
+	description "A Retepsian fleet has asked for an escort, having no wish to be split across a dozen jump points. The offer travels with you to <destination>, where the fleet waits to see whether courtesy becomes a convoy."
 	cargo "Retepsian Mission Supplies" 5 20
 	deadline
 	source
@@ -1222,12 +1222,12 @@ mission "Retepsian The Egg 3"
 	landing
 	non-blocking
 	name "The Reliquary"
-	description "A Retepsian house elder's blade stays drawn until its founding charter comes home. Recover the ceremonial reliquary and deliver it under guard to <destination>."
+	description "A Retepsian house elder's blade stays drawn until its founding charter comes home. The reliquary goes home under guard to <destination>, and the blade stays drawn until it does."
 	npc accompany
 		government "Wanderer"
 		personality escort staying
 		system destination
-		dialog `The house elder keeps one hand on the reliquary and the other on the hilt of her blade. Both stay that way to the destination.`
+		dialog `One hand on the reliquary, the other on the hilt of her blade: the house elder keeps both there to the destination.`
 	deadline
 	source
 		government "Wanderer"
@@ -1259,12 +1259,12 @@ mission "Retepsian The Dispute 4"
 	landing
 	non-blocking
 	name "The Third House"
-	description "Two Retepsian houses are in dispute and have agreed on a third house to mediate, which is more than most governments manage. Take the mediator to <destination>."
+	description "Two Retepsian houses are in dispute and have agreed on a third house to mediate, which is more than most governments manage. The mediator comes to <destination> carrying no weapon and no rank."
 	npc accompany
 		government "Wanderer"
 		personality escort staying
 		system destination
-		dialog `The mediator boards with two chairs' worth of protocol and no opinion. Both houses will read the silence.`
+		dialog `Two chairs' worth of protocol and no opinion: the mediator boards. Both houses will read the silence.`
 	deadline
 	source
 		government "Wanderer"
@@ -1297,12 +1297,12 @@ mission "Retepsian The Alliance 5"
 	landing
 	non-blocking
 	name "The Alliance"
-	description "The Retepsian houses have answered yes, on terms the Union has never heard before. Carry their conditions to <destination> with the courtesy the elder expects."
+	description "The Retepsian houses have answered yes, on terms the Union has never heard before. The elder expects the conditions to be heard at <destination> with the courtesy she is owed."
 	npc accompany
 		government "Wanderer"
 		personality escort staying
 		system destination
-		dialog `The courier carries the houses' terms in a sealed packet. The elder asks only that they be delivered with courtesy.`
+		dialog `Sealed in a packet, the houses' terms travel with the courier. The elder asks only that they be delivered with courtesy.`
 	deadline
 	source
 		government "Wanderer"
@@ -1343,7 +1343,7 @@ mission "Xelayan The Cadets 0"
 	landing
 	non-blocking
 	name "The Cadets"
-	description "The cadets at a Xelayan academy have never flown a Union ship, and under this gravity they run twice as heavy as Alara fights. Carry the flight instructors to <destination>; the liaison asks that the first lesson be gentle."
+	description "The cadets at a Xelayan academy have never flown a Union ship, and under this gravity they run twice as heavy as Alara fights. The flight instructors will teach at <destination>; the liaison asks that the first lesson be gentle."
 	cargo "Xelayan Mission Supplies" 5 20
 	deadline
 	source
@@ -1355,7 +1355,7 @@ mission "Xelayan The Cadets 0"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The flight instructors strap in beside cadets who could outrun the shuttle on the landing field, and keep their faces carefully neutral.`
+		dialog `Beside cadets who could outrun the shuttle on the landing field, the flight instructors strap in and keep their faces carefully neutral.`
 	to offer
 		has "event: xelayan arc begins"
 		has "orville arc: ch9"
@@ -1380,7 +1380,7 @@ mission "Xelayan The Cadets 0"
 			`The survey logs the academy flyway; the cadets watch from the heavy platform.`
 					goto cadets_ready
 			label cadets_ready
-			`The instructors ride with you; heavy gravity makes every lesson count either way.`
+			`The instructors are aboard; heavy gravity makes every lesson count either way.`
 			`The cadets have never flown a Union ship, and you have never flown under Xelayan gravity. Keep the lesson simple and nobody gets hurt.`
 			choice
 				`	"Flight instructors aboard. Under this gravity, the cadets can outrun my crew."`
@@ -1401,7 +1401,7 @@ mission "Xelayan The Ring 1"
 	landing
 	non-blocking
 	name "The Ring"
-	description "The ring at <destination> is the oldest structure in the sector and still growing, and eevaks nest in its superstructure. Carry the construction materials out -- some of the load is for them."
+	description "The ring at <destination> is the oldest structure in the sector and still growing, and eevaks nest in its superstructure. The construction materials are ready to go out; some of the load is for the eevaks."
 	cargo "Xelayan Mission Supplies" 5 20
 	deadline
 	source
@@ -1431,7 +1431,7 @@ mission "Xelayan The Interpreter 2"
 	landing
 	non-blocking
 	name "The Interpreter"
-	description "The delegation waiting at <destination> speaks four languages and none of them is Union standard. Carry an interpreter; Alara would have translated with her fists, but this one will use words."
+	description "The delegation waiting at <destination> speaks four languages and none of them is Union standard. An interpreter is needed; Alara would have translated with her fists, but this one will use words."
 	cargo "Xelayan Mission Supplies" 5 20
 	deadline
 	source
@@ -1461,7 +1461,7 @@ mission "Xelayan The Species 3"
 	landing
 	non-blocking
 	name "The Species"
-	description "Three species share one world, one gravity and one ring, and the compact has held for forty years under a mediator who keeps the peace. Carry that mediator to <destination> before the Xelayan homeworld notes the name."
+	description "Three species share one world, one gravity and one ring, and the compact has held for forty years under a mediator who keeps the peace. That mediator will stand at <destination> before the Xelayan homeworld notes the name."
 	cargo "Xelayan Mission Supplies" 5 20
 	deadline
 	source
@@ -1491,7 +1491,7 @@ mission "Xelayan The Shipyard 4"
 	landing
 	non-blocking
 	name "The Gravity Yard"
-	description "A Xelayan shipyard engineer wants to see how the Union builds quantum drives -- Xelayan gravity generators could change the equation. Carry the engineer to the yards at <destination>; Xelaya watches and learns."
+	description "A Xelayan shipyard engineer wants to see how the Union builds quantum drives -- Xelayan gravity generators could change the equation. The yards at <destination> are open to the engineer, and Xelaya will be watching what the visit learns."
 	npc accompany
 		government "Coalition"
 		personality escort staying
@@ -1514,7 +1514,7 @@ mission "Xelayan The Shipyard 4"
 			`Under punishing gravity, the Xelayan liaison keeps perfect posture. "The engineer has never seen a Union quantum drive," she says. "She wants to see how you build one. Not take one."`
 			`The engineer carries a notebook and no tools. "Xelayan gravity generators could change the equation," she says. "But I cannot change an equation I have not read."`
 			`The engineer's notebook has a lock on it, and the key is on a chain around her neck. She has not offered to open it.`
-			`Xelaya wants to see how the Union builds a quantum drive, not take one apart. The engineer will look, take notes, and leave the drive where it is.`
+			`The notebook is locked and the key hangs at the engineer's throat. The Union can open the yards, or keep the drive behind a sealed door.`
 			choice
 				`	"Run the engineer to the yards. The drives stay Union."`
 					accept
@@ -1529,12 +1529,12 @@ mission "Xelayan The Homeworld 5"
 	landing
 	non-blocking
 	name "The Homeworld"
-	description "The Xelayan have never had a bell, but the ring rings for them. Carry a Union ship's bell to the homeworld on <destination>; for them the ring is the test, and the test is the ring."
+	description "The Xelayan have never had a bell, but the ring rings for them. The homeworld at <destination> will hear a Union ship's bell; for them the ring is the test, and the test is the ring."
 	npc accompany
 		government "Coalition"
 		personality escort staying
 		system destination
-		dialog `The Union ship's bell travels under a cloth. The delegate will not let anyone lift it but her.`
+		dialog `Cloth-wrapped, the Union ship's bell travels. The delegate will not let anyone lift it but her.`
 	deadline
 	source
 		government "Coalition"
@@ -1566,7 +1566,7 @@ mission "Xelayan The Mercy Cadets S1"
 	landing
 	non-blocking
 	name "The Mercy Cadets"
-	description "The flight instructor has checked the lesson kit twice: the cadets wait under a gravity that forgives no delay, and the flyway survey can wait for their own pilots. Carry the instructor to <destination> for their first gentle lesson."
+	description "The flight instructor has checked the lesson kit twice: the cadets wait under a gravity that forgives no delay, and the flyway survey can wait for their own pilots. The instructor reaches <destination> in time for their first gentle lesson."
 	cargo "Xelayan Mission Supplies" 5 20
 	deadline
 	source
@@ -1597,7 +1597,7 @@ mission "Xelayan The Mercy Cadets S1"
 	on complete
 		payment 21000
 		set "xelayan: mercy cadets"
-		log "Humility under heavy gravity came before the flyway. The cadets learned it before the survey would let them fly."
+		log "Humility under heavy gravity came before the flyway. The survey waited until the cadets could fly it themselves."
 
 # ======================================================================
 # THETAN -- canon species, Union survey contact (not a sovereign power)
@@ -1611,7 +1611,7 @@ mission "Thetan The Lineage 0"
 	landing
 	non-blocking
 	name "The Lineage"
-	description "A Thetan genealogist has unrolled a family scroll that serves as the Thetan constitution. The survey has copied the lineage and claims no authority over it; the genealogist will read the scroll aloud before he lets it travel. Bring him to <destination> and let the copy stay a copy."
+	description "A Thetan genealogist has unrolled a family scroll that serves as the Thetan constitution. The survey has copied the lineage and claims no authority over it; the genealogist will read the scroll aloud before he lets it travel. He will stand at <destination>, and the copy will stay a copy."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -1623,7 +1623,7 @@ mission "Thetan The Lineage 0"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The genealogist rolls the family scroll across both knees and refuses to let the escort touch it. The constitution travels by his hand alone.`
+		dialog `Across both knees, the genealogist rolls the family scroll and refuses to let the escort touch it. The constitution travels by his hand alone.`
 	to offer
 		has "event: meridian arc begins"
 		has "orville arc: ch10"
@@ -1648,7 +1648,7 @@ mission "Thetan The Lineage 0"
 			`The survey logs the family scroll. The genealogist adds the survey's name to the blank column.`
 				goto lineage_ready
 			label lineage_ready
-			`The genealogist rides with you. The scroll is strapped to her chest, not stored in the hold.`
+			`The genealogist keeps the scroll strapped to her chest, not stored in the hold.`
 			`For the Thetan, the scroll is not a record of who was born. It is the document that says who may speak at the assembly, who may hold land, and who may be tried by whose law. A name removed from the scroll is a citizen removed from the state.`
 			choice
 				`	"Bring the genealogist. The survey copies the scroll and claims nothing."`
@@ -1671,7 +1671,7 @@ mission "Thetan The Duel 1"
 	landing
 	non-blocking
 	name "The Duel"
-	description "Two Thetan officers are to duel over a point of honour, and the matter will be settled by noon whether the Union understands it or not. Take the witnesses to <destination>."
+	description "Two Thetan officers are to duel over a point of honour, and the matter will be settled by noon whether the Union understands it or not. The duel is set for <destination>, and the witnesses are expected."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -1700,7 +1700,7 @@ mission "Thetan The Assembly 2"
 	landing
 	non-blocking
 	name "The Decade Moot"
-	description "The Thetan assembly meets once a decade and decides the Thetan's wars; a delegate carries a question the Union would rather answer than inherit. Take the delegate to the assembly at <destination>."
+	description "The Thetan assembly meets once a decade and decides the Thetan's wars; a delegate carries a question the Union would rather answer than inherit. The assembly at <destination> will hear the question read aloud, and the answer will outlast the delegate."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -1729,7 +1729,7 @@ mission "Thetan The Smiths 3"
 	landing
 	non-blocking
 	name "The Smiths"
-	description "The Thetan Smiths work ancient forges and need a new one built to a pattern the survey has only photographed. Take the survey team to <destination> and let the Smiths hold the hammer."
+	description "The Thetan Smiths work ancient forges and need a new one built to a pattern the survey has only photographed. At <destination> the Smiths will hold the hammer, and the survey team will hold its tongue."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -1759,7 +1759,7 @@ mission "Thetan The Blades 4"
 	landing
 	non-blocking
 	name "The Blades"
-	description "The Thetan Blades need a new duelling ground, which is a matter of honour rather than recreation; the architect has been asked to draw it as a blade's reach. Take him to <destination>."
+	description "The Thetan Blades need a new duelling ground, which is a matter of honour rather than recreation; the architect has been asked to draw it as a blade's reach. The architect will present the plans at <destination>."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -1789,7 +1789,7 @@ mission "Thetan The Treaty 5"
 	landing
 	non-blocking
 	name "The Treaty"
-	description "The proposed treaty is written in the Thetan genealogical style and takes a full day to read; the Council has been warned not to skim it. Take the treaty to the Union Council at <destination>."
+	description "The proposed treaty is written in the Thetan genealogical style and takes a full day to read; the Council has been warned not to skim it. At <destination> the whole thing will be read aloud, and the gallery has been told to stay."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -1827,7 +1827,7 @@ mission "Navidian The Camp 0"
 	landing
 	non-blocking
 	name "The Camp"
-	description "A Navidian camp follows the river delta with the seasons and is never in the same place twice. The survey has charted the route, not the people, and the camp will have moved by the time you arrive. Take the team to <destination> and follow the river, not the map."
+	description "A Navidian camp follows the river delta with the seasons and is never in the same place twice. The survey has charted the route, not the people, and the camp will have moved by the time you arrive. The team follows the river, not the map, to <destination>."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -1839,7 +1839,7 @@ mission "Navidian The Camp 0"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The Navidian guide marks the river bend where the camp was yesterday. Today it is a different bend, and the escort follows the smoke.`
+		dialog `River bend by river bend, the Navidian guide marks where the camp was yesterday. Today it is a different bend, and the escort follows the smoke.`
 	to offer
 		has "event: orfan arc begins"
 		has "orville arc: ch11"
@@ -1864,7 +1864,7 @@ mission "Navidian The Camp 0"
 			`The survey logs the delta. The guide watches the water, not the instruments.`
 				goto camp_ready
 			label camp_ready
-			`The team rides with you. The dugouts are already loaded; the camp is waiting for the river to decide.`
+			`The team boards with the dugouts already loaded; the camp is waiting for the river to decide.`
 			`The Navidian do not move the camp so much as fold it. The tents come down in an order the children learn before they learn to read the river. Nothing is left but the fire rings, and those are meant to be found.`
 			choice
 				`	"Take the team in. The camp will have moved by the time we chart it."`
@@ -1887,7 +1887,7 @@ mission "Navidian The River 1"
 	landing
 	non-blocking
 	name "The River"
-	description "A Union engineer is going to the river delta to build a bridge the Navidian can take down again, which is the whole point of the design. Take him to the delta at <destination>."
+	description "A Union engineer is going to the river delta to build a bridge the Navidian can take down again, which is the whole point of the design. The engineer is headed for the delta at <destination>."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -1917,7 +1917,7 @@ mission "Navidian The Trade 2"
 	landing
 	non-blocking
 	name "Made That Day"
-	description "The Navidian want to trade in things made that day and never made again; the Union broker must offer something equally unrepeatable. Take him to <destination>."
+	description "The Navidian want to trade in things made that day and never made again; the Union broker must offer something equally unrepeatable. Something made that morning will be in the broker's hands at <destination>, and the Navidian will know if it was made the day before."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -1946,7 +1946,7 @@ mission "Navidian The Wounded 3"
 	landing
 	non-blocking
 	name "The Wounded"
-	description "A Navidian settlement has wounded and has asked for help, which they do not usually do. Take a Union medical team to <destination> and leave the asking behind you."
+	description "A Navidian settlement has wounded and has asked for help, which they do not usually do. A Union medical team will reach <destination>; the asking will be left behind."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -1976,7 +1976,7 @@ mission "Navidian The Map 4"
 	landing
 	non-blocking
 	name "The Memory Map"
-	description "The Navidian migration map is drawn from memory and is accurate; the cartographers have been told to chart the route without fixing the camps. Take the map to the Union cartographers at <destination>."
+	description "The Navidian migration map is drawn from memory and is accurate; the cartographers have been told to chart the route without fixing the camps. The Union cartographers at <destination> will copy it without pinning a single camp to a single season."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2006,7 +2006,7 @@ mission "Navidian The Pact 5"
 	landing
 	non-blocking
 	name "The Season's Lesson"
-	description "The Navidian answer the offer of a permanent trading post with a lesson about seasons. Carry it to <destination>; the camp has already moved on."
+	description "The Navidian answer the offer of a permanent trading post with a lesson about seasons. The answer waits at <destination>; the camp has already moved on."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2021,7 +2021,7 @@ mission "Navidian The Pact 5"
 			`The Navidian guide counts tents, marks a slate, then recounts. "If the river takes one, I need to know before we do."`
 			`The Union offer of a permanent trading post is written on waterproof paper. "The camp answered with a lesson about seasons," the guide says. "The camp has already moved on."`
 			`The lesson is written on a strip of waterproof paper and tied to a fish hook. The guide says the river will deliver it faster than any courier.`
-			`The Navidian answer a permanent post with a lesson about seasons: the river moves, the camp moves, and a treaty that cannot move will drown. The lesson is the answer.`
+			`The lesson is tied to a fish hook and waiting for the river. The Union can take the answer or leave the offer on the bank.`
 			choice
 				`	"Note the lesson about seasons. A permanent post is a human idea."`
 					accept
@@ -2044,7 +2044,7 @@ mission "Hemblicite The Precision 0"
 	landing
 	non-blocking
 	name "The Precision"
-	description "A Hemblicite yard checks every component twice, once for the machine and once for the log. The survey's part must reach <destination> inside the same tolerance."
+	description "A Hemblicite yard checks every component twice, once for the machine and once for the log. The survey's part will be measured at <destination> inside the same tolerance."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2056,7 +2056,7 @@ mission "Hemblicite The Precision 0"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The Hemblicite yard chief checks the survey part against the log, then against the part again, before allowing it aboard.`
+		dialog `Against the log, then against the part again: the Hemblicite yard chief checks the survey part before allowing it aboard.`
 	to offer
 		has "event: botwin arc begins"
 		has "orville arc: ch12"
@@ -2104,7 +2104,7 @@ mission "Hemblicite The Guard 1"
 	landing
 	non-blocking
 	name "The Guard"
-	description "The Hemblicite build slowly and guard what they build; the new outpost has been a year in the planning and the detachment is its first visible sign. Take the guard detachment to the outpost at <destination>."
+	description "The Hemblicite build slowly and guard what they build; the new outpost has been a year in the planning and the detachment is its first visible sign. The detachment's post is <destination>, where a year of planning will finally have to hold a door."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2119,7 +2119,7 @@ mission "Hemblicite The Guard 1"
 			`A Hemblicite engineer closes a logbook full of red marginalia. "The outpost is a year old in the planning," he says. "Today it becomes visible."`
 			`The guard detachment boards in formation, boots measured for the deck. "A year of planning," the engineer says. "Try not to scratch the paint."`
 			`The guard detachment's boots are wrapped in cloth so they will not scratch the outpost's new deck. They have been practicing the walk.`
-			`The outpost has been a year in the planning and is only now visible. The guard is not there to fight; it is there to make the planning real.`
+			`The boots are wrapped and the new deck is unscratched. The detachment can keep the paint clean, or make the outpost real.`
 			choice
 				`	"Land the detachment at the outpost. The guard is theirs, not mine."`
 					accept
@@ -2134,7 +2134,7 @@ mission "Hemblicite The Keepers 2"
 	landing
 	non-blocking
 	name "The New Archive"
-	description "The Hemblicite Keepers record everything and need a new archive to put it in; the old one is full and they will not discard a line. Take the archivist to <destination>."
+	description "The Hemblicite Keepers record everything and need a new archive to put it in; the old one is full and they will not discard a line. The archivist will deliver the cases to <destination>, labeled twice and sealed once."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2158,13 +2158,13 @@ mission "Hemblicite The Keepers 2"
 	on complete
 		payment 33000
 		set "botwin arc: ch2"
-		log "Every label facing up, the cases reached the Keepers. Every line was recorded, and every line was checked against the index."
+		log "Labels facing up, the cases reached the Keepers. Every line was recorded, and every line was checked against the index."
 
 mission "Hemblicite The Forgeholds 3"
 	landing
 	non-blocking
 	name "The Forgeholds"
-	description "The Hemblicite Forgeholds build foundries as works of art and need a new one; the engineers argue over the ornament long after the structure is settled. Take them to <destination>."
+	description "The Hemblicite Forgeholds build foundries as works of art and need a new one; the engineers argue over the ornament long after the structure is settled. The engineers arrive at <destination> with models too fragile for the cargo hold."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2194,7 +2194,7 @@ mission "Hemblicite The Visit 4"
 	landing
 	non-blocking
 	name "The Visit"
-	description "The Hemblicite do not host often and will have prepared for a year; the delegation is expected to notice what that preparation cost. Take the Union delegation to a Hemblicite world at <destination>."
+	description "The Hemblicite do not host often and will have prepared for a year; the delegation is expected to notice what that preparation cost. At <destination> the Union delegation will be received by hosts who have counted every hour of the wait."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2223,7 +2223,7 @@ mission "Hemblicite The Contract 5"
 	landing
 	non-blocking
 	name "The Contract"
-	description "The Hemblicite contract is precise to the gram and will be honoured to the gram; the Admiralty has been asked to read every clause before it signs. Take the contract to the Admiralty at <destination>."
+	description "The Hemblicite contract is precise to the gram and will be honoured to the gram; the Admiralty has been asked to read every clause before it signs. At <destination> the Admiralty will read every clause aloud, and the Hemblicite will be listening for the first skipped line."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2238,7 +2238,7 @@ mission "Hemblicite The Contract 5"
 			`The Hemblicite engineer holds the contract to the light, frowns at a clause no one else can see, and reaches for a caliper. "The contract says perfect," she says. "I mean perfect."`
 			`The pages are bound in metal and weighed twice. "The Admiralty has been asked to read every clause before it signs," the engineer says. "Do not let them skim."`
 			`The contract's metal binding is stamped with the weight of every page. The engineer has brought a caliper to check the stamp.`
-			`The contract is precise to the gram because the Hemblicite will honor it to the gram. The Admiralty has been asked to read every clause before it signs, not after.`
+			`The caliper is still open on the binding. The Admiralty can sign the weight it has read, or carry the contract home unread.`
 			choice
 				`	"The contract goes to the Admiralty. Every clause checked, twice."`
 					accept
@@ -2261,7 +2261,7 @@ mission "Regorian The First Contact 0"
 	landing
 	non-blocking
 	name "The First Contact"
-	description "The Regorian have no government for the Council to recognise, only a border that opens and closes. Carry a Union xenology team to <destination> to survey it before first contact becomes something else."
+	description "The Regorian have no government for the Council to recognise, only a border that opens and closes. A Union xenology team will survey that border at <destination> before first contact becomes something else."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2273,7 +2273,7 @@ mission "Regorian The First Contact 0"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The xenology team falls silent as the Regorian border resolves on the scope. First contact is being flown, not filmed.`
+		dialog `First contact is being flown, not filmed: the xenology team falls silent as the Regorian border resolves on the scope.`
 	to offer
 		has "event: tandoga arc begins"
 		has "orville arc: ch13"
@@ -2298,7 +2298,7 @@ mission "Regorian The First Contact 0"
 			`The xenology team logs the border protocol. The guard watches their hands, not their recorders.`
 				goto tandoga_ready
 			label tandoga_ready
-			`The team rides with you. The guard's salute is repeated at every checkpoint, and no one explains it twice.`
+			`The team boards. The guard's salute is repeated at every checkpoint, and no one explains it twice.`
 			`The open-palm salute is older than the Regorian border. It began as a way to show a stranger that the hand that could hold a weapon was empty. The Regorian still use it for friends; they use it for enemies too, which is the point.`
 			choice
 				`	"Take the xenology team to the border. No claims go with them."`
@@ -2321,7 +2321,7 @@ mission "Regorian The Artifact 1"
 	landing
 	non-blocking
 	name "The Artifact"
-	description "The Regorian have moved on from this artifact, though it still works. Bring it beyond their border to <destination> and report what you find."
+	description "The Regorian have moved on from this artifact, though it still works. It goes beyond their border to <destination>, and the survey's report will be read by both sides."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2351,7 +2351,7 @@ mission "Regorian The Survey 2"
 	landing
 	non-blocking
 	name "The Open Palm"
-	description "The Regorian border is open and the guard's palms are empty, but the survey's equipment still goes unexplained. Take the team through to <destination> and ask nothing of the guards."
+	description "The Regorian border is open and the guard's palms are empty, but the survey's equipment still goes unexplained. The team goes through to <destination>, and nothing is asked of the guards."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2380,7 +2380,7 @@ mission "Regorian The Trade 3"
 	landing
 	non-blocking
 	name "The Unnamed Trade"
-	description "The Regorian trade in things the Union has no names for, and the delegation has been asked to learn the names before it quotes a price. Take the trade delegation to the Regorian at <destination>."
+	description "The Regorian trade in things the Union has no names for, and the delegation has been asked to learn the names before it quotes a price. The delegation at <destination> has one appointment to learn them, and no authority to guess."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2395,7 +2395,7 @@ mission "Regorian The Trade 3"
 			`The Regorian guard waves you through with open palms. "Papers slow trust," she says. "Samples are faster."`
 			`The trade delegation carries a blank price sheet and three objects the Union has no names for. "Learn the names first," the guard says. "A price before a name is a theft with arithmetic."`
 			`The three unnamed objects are wrapped in cloth that has been folded differently for each one. The delegation has been told not to unwrap them in the same order.`
-			`The Regorians trade in things the Union has no names for. The delegation will learn the names, the uses, and the stories before it quotes a price.`
+			`Three wrapped objects sit in a row, each folded differently. The price sheet stays blank until the delegation has learned what it is buying.`
 			choice
 				`	"The delegation rides along. The border opens without a treaty."`
 					accept
@@ -2410,7 +2410,7 @@ mission "Regorian The Warning 4"
 	landing
 	non-blocking
 	name "The Builders' Warning"
-	description "The Regorian have seen the Builders' work and know what the Kaylon will do next. Get their warning to <destination> before the Admiralty learns it from the next battle."
+	description "The Regorian have seen the Builders' work and know what the Kaylon will do next. Their warning has to reach the Admiralty at <destination> before the next battle teaches it for them."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2439,7 +2439,7 @@ mission "Regorian The Pact 5"
 	landing
 	non-blocking
 	name "The Open Border"
-	description "The Regorian do not sign alliances; they open borders. Carry their answer to <destination> - it is neither yes nor no, and it is final."
+	description "The Regorian do not sign alliances; they open borders. Their answer arrives at <destination> - it is neither yes nor no, and it is final."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2454,7 +2454,7 @@ mission "Regorian The Pact 5"
 			`The Regorian sentry shows both empty hands before waving you through. "No weapons, no surprises," he says.`
 			`No answer is written down. "We do not sign alliances," the sentry says. "We open borders. The border is the answer."`
 			`The answer is not written down. The sentry has carved a single open palm into the border post, and the rain has already softened the edges.`
-			`The Regorians do not sign alliances; they open borders. The open palm is the answer, and it is final because it is not a promise.`
+			`The border post stands open with a rain-softened palm carved into it. Whether that is an answer or an invitation is for the Union to decide.`
 			choice
 				`	"The answer goes in the log. Neither yes nor no is still an answer."`
 					accept
@@ -2477,7 +2477,7 @@ mission "Dorahlian The Offer 0"
 	landing
 	non-blocking
 	name "The Offer"
-	description "The Dorahlian registrar slides a survey request across the table under a weight of margin notes. Every house has an opinion, and most have written theirs down twice. The house holds no sovereignty, but it holds opinions and will share them at length. Take the broker and the file to <destination>, and allow for the margins."
+	description "The Dorahlian registrar slides a survey request across the table under a weight of margin notes. The house holds no sovereignty, but every house has an opinion, and most have written theirs down twice. The broker and the file will be presented at <destination>; allow for the margins."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2489,7 +2489,7 @@ mission "Dorahlian The Offer 0"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The house registrar has annotated the survey request in six margins. The escort carries the opinions as carefully as the equipment.`
+		dialog `Six margins of annotation: the house registrar has marked up the survey request. The escort carries the opinions as carefully as the equipment.`
 	to offer
 		has "event: kael arc begins"
 		has "orville arc: ch14"
@@ -2537,7 +2537,7 @@ mission "Dorahlian The Dispute 1"
 	landing
 	non-blocking
 	name "The Arbiter by Lot"
-	description "Two Dorahlian houses are in dispute and the arbiter has been chosen by lot to serve for a single day; the decision must be reached before nightfall. Take the arbiter to <destination>."
+	description "Two Dorahlian houses are in dispute and the arbiter has been chosen by lot to serve for a single day. The decision must be reached at <destination> before nightfall."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2567,7 +2567,7 @@ mission "Dorahlian The Relic 2"
 	landing
 	non-blocking
 	name "Older Than the House"
-	description "The relic is older than the Dorahlian, and the registrar has already filled out three forms for a thing nobody understands. Carry it to the Seat at <destination>."
+	description "The relic is older than the Dorahlian, and the registrar has already filled out three forms for a thing nobody understands. The Seat at <destination> will decide which form applies."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2596,7 +2596,7 @@ mission "Dorahlian The Ship 3"
 	landing
 	non-blocking
 	name "The Ship"
-	description "A Dorahlian ship has been damaged and is built to a plan the Union has never seen; the repair crew has been told to copy, not to improve. Take them to <destination>."
+	description "A Dorahlian ship has been damaged and is built to a plan the Union has never seen; the repair crew has been told to copy, not to improve. The ship waits at <destination>, and its registrar will compare every copied part against the original."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2626,7 +2626,7 @@ mission "Dorahlian The Envoy 4"
 	landing
 	non-blocking
 	name "The Drafted Answer"
-	description "The Union has a question for the Dorahlian house. The registrar has drafted an answer, objected to it on the correct form, and filed both before the envoy arrived. Carry him to <destination>."
+	description "The Union has a question for the Dorahlian house. The registrar has drafted an answer, objected to it on the correct form, and filed both before the envoy arrived. At <destination> the envoy will hear the answer and the objection together, each on its own stamped page."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2655,7 +2655,7 @@ mission "Dorahlian The Answer 5"
 	landing
 	non-blocking
 	name "Three Thousand Pages"
-	description "The Dorahlian house has answered yes in three thousand pages, each stamped and cross-referenced. Carry the answer to <destination>; the registrar has already argued with himself and won."
+	description "The Dorahlian house has answered yes in three thousand pages, each stamped and cross-referenced. The registrar will carry the answer to <destination>; he has already argued with himself and won."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2692,7 +2692,7 @@ mission "Nyxian The Dig 0"
 	landing
 	non-blocking
 	name "The Dig"
-	description "The Nyxian dig up their own history and keep what they find. The survey has catalogued the site without claiming it; carry its equipment to <destination>."
+	description "The Nyxian dig up their own history and keep what they find. The survey has catalogued the site without claiming it, and its equipment is waiting to be landed at <destination>."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2704,7 +2704,7 @@ mission "Nyxian The Dig 0"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The Nyxian digger walks the equipment to the shuttle and refuses to catalog the site twice. The survey has already agreed.`
+		dialog `To the shuttle, the Nyxian digger walks the equipment and refuses to catalog the site twice. The survey has already agreed.`
 	to offer
 		has "event: goth arc begins"
 		has "orville arc: ch15"
@@ -2729,7 +2729,7 @@ mission "Nyxian The Dig 0"
 			`The survey catalogues the site. The Nyxian catalogue stays closed on the table.`
 				goto dig_ready
 			label dig_ready
-			`The equipment rides with you. The archaeologist keeps the fragment in a case that is older than the survey kit.`
+			`The equipment is loaded. The archaeologist keeps the fragment in a case older than the survey kit.`
 			`The fragment is a corner of something the Nyxian call a listening floor. They have found three others. None of them face the same direction, and the Nyxian will not say what they were listening for.`
 			choice
 				`	"The equipment goes to the dig. The site stays catalogued, not claimed."`
@@ -2752,7 +2752,7 @@ mission "Nyxian The Ruin 1"
 	landing
 	non-blocking
 	name "The Unearthed War"
-	description "A Nyxian dig has unearthed an artifact from a war the Union has never heard of. Carry it out to <destination>; the diggers go deeper and the Nyxians say nothing."
+	description "A Nyxian dig has unearthed an artifact from a war that predates every archive in the sector. It comes out to <destination> under Nyxian seal, while the diggers go deeper and say nothing."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2782,7 +2782,7 @@ mission "Nyxian The Map 2"
 	landing
 	non-blocking
 	name "The Unopened Ruins"
-	description "The Nyxian map shows ruins they have not yet excavated; the cartographers have been asked to copy it without naming the sites. Take the map to the Union cartographers at <destination>."
+	description "The Nyxian map shows ruins they have not yet excavated; the cartographers have been asked to copy it without naming the sites. The Union cartographers at <destination> will make the copy."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2842,7 +2842,7 @@ mission "Nyxian The Trade 4"
 	landing
 	non-blocking
 	name "The Careful Sale"
-	description "The Nyxian trade in history and are careful about what they sell; the Union delegation has been told to ask after the provenance of every piece. Take the trade delegation to the Nyxian at <destination>."
+	description "The Nyxian trade in history and are careful about what they sell; the Union delegation has been told to ask after the provenance of every piece. At <destination> the delegation will be asked the same question first."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2865,13 +2865,13 @@ mission "Nyxian The Trade 4"
 	on complete
 		payment 41000
 		set "goth arc: ch4"
-		log "Every provenance documented, the trade delegation met the Nyxian. Every piece had papers, and the last column of the ledger asked what the buyer was not allowed to ask."
+		log "Papers in order, the trade delegation met the Nyxian. Every piece had a provenance, and the last column of the ledger asked what the buyer was not allowed to ask."
 
 mission "Nyxian The Pact 5"
 	landing
 	non-blocking
 	name "The Ruins Remember"
-	description "The Nyxian have fought wars the Union has never heard of, and their ruins remember each one. Carry their answer to <destination>; the Kaylon are only the latest."
+	description "The Nyxian have fought wars that predate any Union archive, and their ruins remember each one. Their answer will be heard at <destination>; the Kaylon are only the latest."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2909,7 +2909,7 @@ mission "Eldorian The Signal 0"
 	landing
 	non-blocking
 	name "The Signal"
-	description "The Eldorian answer in counts, not in claims, and the Council has no sovereignty to recognise there. Carry a Union xenology team to <destination> and let the border array decide what counts as an answer."
+	description "The Eldorian answer in counts, not in claims, and the Council has no sovereignty to recognise there. A Union xenology team will stand at <destination>, and the border array will decide what counts as an answer."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2921,7 +2921,7 @@ mission "Eldorian The Signal 0"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The signal resolves into a repeating pattern as the escort closes. The xenology team stops talking without being asked.`
+		dialog `A repeating pattern resolves out of the signal as the escort closes. The xenology team stops talking without being asked.`
 	to offer
 		has "event: them arc begins"
 		has "orville arc: ch16"
@@ -2946,7 +2946,7 @@ mission "Eldorian The Signal 0"
 			`The survey logs the signal's interval. The Eldorian watch the recorders, not the border.`
 				goto signal_ready
 			label signal_ready
-			`The message rides with you. The scout stays at the airlock until the ship's counter stops changing.`
+			`The message is aboard. The scout stays at the airlock until the ship's counter stops changing.`
 			`The signal counts arrivals and departures, not ships. The Eldorian have never explained how it tells the difference. They say the signal is not theirs; they only built the room it listens in.`
 			choice
 				`	"Take the xenology team to the border. The signal will count us."`
@@ -2969,7 +2969,7 @@ mission "Eldorian The Structure 1"
 	landing
 	non-blocking
 	name "The Structure"
-	description "The Eldorian build to listen, though the Union assumes they build to fight. Recover a structure fragment they no longer use and carry it past the border to <destination> -- the signal is counting."
+	description "The Eldorian build to listen, though the Union assumes they build to fight. A structure fragment they no longer use crosses the border to <destination>, and the signal counts every piece of it."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2984,7 +2984,7 @@ mission "Eldorian The Structure 1"
 			`An Eldorian scout looks exhausted but alert. "Three days on the signal," she says. "It changed. I need someone to carry what I heard before I doubt it."`
 			`The structure fragment is wrapped and tagged. "They built it to listen," the scout says. "The signal is still counting."`
 			`The fragment is wrapped in a material that hums faintly when the ship changes course. The scout has asked that it be carried level.`
-			`The Eldorians built the structure to listen. They no longer use it, but the signal it heard is still counting, and the count is the warning.`
+			`The fragment hums faintly whenever the ship turns. The scout asks only that it arrive level -- not that anyone believe what it heard.`
 			choice
 				`	"Bring the fragment past the border. They no longer use it."`
 					accept
@@ -2999,7 +2999,7 @@ mission "Eldorian The Survey 2"
 	landing
 	non-blocking
 	name "The Listening Scout"
-	description "An Eldorian scout's ears serve as the Union's early warning, and the signal does not stop for surveys. Take the team past the line to <destination> and keep the count."
+	description "An Eldorian scout's ears serve as the Union's early warning, and the signal does not stop for surveys. The team goes past the line to <destination>, and the count is kept."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3029,7 +3029,7 @@ mission "Eldorian The Warning 3"
 	landing
 	non-blocking
 	name "The Silence at the Border"
-	description "The Eldorian scout hears nothing at the border, and that is the warning. Put the recording in front of the Admiralty at <destination>; this is a people who build to listen, not to threaten."
+	description "The Eldorian scout hears nothing at the border, and that is the warning. The recording belongs in front of the Admiralty at <destination>; this is a people who build to listen, not to threaten."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3059,7 +3059,7 @@ mission "Eldorian The Envoy 4"
 	landing
 	non-blocking
 	name "The Counted Question"
-	description "The envoy carries a question the Eldorian will not answer in words; their signal counts, and it will count the ship as well. Take the envoy to <destination> and wait for the tally."
+	description "The envoy carries a question the Eldorian will not answer in words; their signal counts, and it will count the ship as well. The envoy will be counted at <destination>; the tally will be waited for."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3089,7 +3089,7 @@ mission "Eldorian The Answer 5"
 	landing
 	non-blocking
 	name "The Single Word"
-	description "The Eldorian spent a month arriving at a single word. Carry that word to <destination>; the signal has already counted the seconds you will take to deliver it."
+	description "The Eldorian spent a month arriving at a single word. That word will be spoken at <destination>; the signal has already counted the seconds you will take to deliver it."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3127,7 +3127,7 @@ mission "Frizzian The Beneath 0"
 	landing
 	non-blocking
 	name "The Beneath"
-	description "A Frizzian healer rarely asks for help and lives beneath the surface with a satchel of poultices and a map of the ruin above. Take the medical supplies to <destination> and descend when invited."
+	description "A Frizzian healer rarely asks for help and lives beneath the surface with a satchel of poultices and a map of the ruin above. The medical supplies go to <destination>; the descent begins when invited."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3139,7 +3139,7 @@ mission "Frizzian The Beneath 0"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The Frizzian healer emerges from the surface with a satchel of poultices and declines the seat until the medical supplies are loaded.`
+		dialog `Surface mud still on her boots, the Frizzian healer emerges with a satchel of poultices and declines the seat until the medical supplies are loaded.`
 	to offer
 		has "event: silurian arc begins"
 		has "orville arc: ch17"
@@ -3164,7 +3164,7 @@ mission "Frizzian The Beneath 0"
 			`The survey maps the ruin. The healer watches the tunnel mouth, not the chart.`
 				goto beneath_ready
 			label beneath_ready
-			`The supplies ride with you. The healer sleeps beside them, one hand on the strap.`
+			`The supplies are aboard. The healer sleeps beside them, one hand on the strap.`
 			`The Frizzians built upward until the surface stopped being safe. The clinic below is the oldest room in the settlement. The healer is the only one who still knows which tunnels stay dry in spring.`
 			choice
 				`	"The supplies go to the healer. She rarely asks, so this must matter."`
@@ -3179,7 +3179,7 @@ mission "Frizzian The Beneath 0"
 	on complete
 		payment 25000
 		set "silurian arc: ch0"
-		log "Only when invited did the descent begin; the medical supplies reached the Frizzian surface. The clinic above is closed; the one below is not."
+		log "Only when invited did the descent begin. The medical supplies had reached the Frizzian surface; the clinic above is closed and the one below is not."
 
 	on decline
 	on fail
@@ -3187,7 +3187,7 @@ mission "Frizzian The Ruin 1"
 	landing
 	non-blocking
 	name "More Doors Than Stone"
-	description "The Frizzian map of this ruin shows more doors than the ruin has, and some lead to other maps. Recover the artifact from a war older than the Union and bring it to <destination>."
+	description "The Frizzian map of this ruin shows more doors than the ruin has, and some lead to other maps. The artifact from a war older than the Union comes to <destination>, and the map will be compared against the stone."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3217,7 +3217,7 @@ mission "Frizzian The Survey 2"
 	landing
 	non-blocking
 	name "The Healer's Satchel"
-	description "A Frizzian healer's satchel smells of herbs and old stone, and the survey's map has more doors than the ruin has. Carry the team to the ruin on <destination>."
+	description "A Frizzian healer's satchel smells of herbs and old stone, and the survey's map has more doors than the ruin has. The team reaches the ruin on <destination>."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3246,7 +3246,7 @@ mission "Frizzian The Warning 3"
 	landing
 	non-blocking
 	name "What Follows the Dig"
-	description "The Frizzians have seen machines dig before and know what follows. The healer has marked the door on the map; get it and her warning to <destination>."
+	description "The Frizzians have seen machines dig before and know what follows. The healer has marked the door on the map; her warning and the map go together to <destination>."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3276,7 +3276,7 @@ mission "Frizzian The Envoy 4"
 	landing
 	non-blocking
 	name "The Question Below"
-	description "The envoy waits to put a question to the Frizzians, who live beneath their world. Down there the healer finishes counting the bandages and the map finishes counting the doors before anyone answers. Take the envoy to <destination> and let the counting finish."
+	description "The envoy waits to put a question to the Frizzians, who live beneath their world. Down there the healer finishes counting the bandages and the map finishes counting the doors before anyone answers. The envoy is headed for <destination>; the counting will finish first."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3306,7 +3306,7 @@ mission "Frizzian The Answer 5"
 	landing
 	non-blocking
 	name "The Answer Below"
-	description "The Frizzians have been waiting below for the question. Carry their yes to <destination>; a new door is already drawn on the map and nobody has said where it opens."
+	description "The Frizzians have been waiting below for the question. Their yes is spoken at <destination>; a new door is already drawn on the map and nobody has said where it opens."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3321,7 +3321,7 @@ mission "Frizzian The Answer 5"
 			`The Frizzian healer folds a fresh bandage into the clean pile. "The answer is yes," he says. "Now let me work."`
 			`"They have been ready for the question longer than the envoy has been travelling," the liaison says. "The map has a new door on it. The key is theirs to keep."`
 			`The new door on the map is drawn in a different ink from the others. The healer has already put the pen away.`
-			`The Frizzians were ready for the question before the envoy left. The yes is real; the key to the new door is theirs to keep.`
+			`The pen is away and a new door is already drawn on the map. The Union can take the key or ask where the door leads.`
 			choice
 				`	"Send the yes up. Someone has to tell the map it is open."`
 					accept
@@ -3344,7 +3344,7 @@ mission "Sargun The Pride 0"
 	landing
 	non-blocking
 	name "The Pride"
-	description "A Sargun foreman counts billets in the foundry door and makes his pride plain; the forge, not the survey, decides the work. Take the Union broker to <destination> and let the foreman name the price."
+	description "A Sargun foreman counts billets in the foundry door and makes his pride plain; the forge, not the survey, decides the work. The Union broker stands at <destination>; the foreman will name the price."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3356,7 +3356,7 @@ mission "Sargun The Pride 0"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The Sargun foreman counts the Union broker at the foundry door, then nods once. The billets are the forge's to count.`
+		dialog `Counted once at the foundry door, the Union broker earns a nod from the Sargun foreman. The billets are the forge's to count.`
 	to offer
 		has "event: bender arc begins"
 		has "orville arc: ch18"
@@ -3381,7 +3381,7 @@ mission "Sargun The Pride 0"
 			`The survey logs the foundry. The foreman adds the survey's name to the chalk marks.`
 				goto pride_ready
 			label pride_ready
-			`The broker rides with you. The foreman does not watch the broker; he watches the contract case.`
+			`The broker boards with the contract case. The foreman does not watch the broker; he watches the case.`
 			`The Sargun are negotiating the price of a hull they have not built yet. The broker wants a fixed number; the foreman wants the number to depend on the quality of the ore. Neither will say the real issue: the last Union broker called the foundry's work "adequate."`
 			choice
 				`	"The broker can ride along. The foreman can count his invoice at the door."`
@@ -3404,7 +3404,7 @@ mission "Sargun The Foundry 1"
 	landing
 	non-blocking
 	name "The Best in the Sector"
-	description "The Sargun foundries are the best in the sector and they know it; the Union engineer has been sent to learn, not to improve. Take him to the foundries at <destination>."
+	description "The Sargun foundries are the best in the sector and they know it; the Union engineer has been sent to learn, not to improve. The foundries at <destination> do not teach outsiders, but the engineer has been told to watch."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3419,7 +3419,7 @@ mission "Sargun The Foundry 1"
 			`A Sargun foreman slams a chalk-marked door shut. "Every billet counted, every name on it," he says. "The foundry does not forget who made what."`
 			`The Union engineer carries notebooks and no redesigns. "Learn," the foreman says. "Do not improve. The forge decides what is worth making."`
 			`The foundry door is marked with a chalk tally that has been rewritten over older tallies. The foreman can read the layers.`
-			`The Sargun foundries are the best in the sector and they know it. The engineer has been sent to learn, not to improve. The forge sets the pace.`
+			`The chalk tally has a blank space the width of a name. The foreman has not decided whether the Union engineer has earned one.`
 			choice
 				`	"The engineer goes to the foundries. The heat is his to stand."`
 					accept
@@ -3434,7 +3434,7 @@ mission "Sargun The Relic 2"
 	landing
 	non-blocking
 	name "The Counted Billets"
-	description "The Sargun foreman still counts this machine's billets in his sleep, though his foundry no longer builds them. Carry the relic through the foundry heat to <destination> without asking him to stop counting."
+	description "The Sargun foreman still counts this machine's billets in his sleep, though his foundry no longer builds them. The relic crosses the foundry heat to <destination>, and nobody will ask him to stop counting."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3478,7 +3478,7 @@ mission "Sargun The Warning 3"
 			`The Sargun foreman counts billets twice, scowls at the tally, and counts again. "Steel does not lie," he says. "People do. The count is how we find out which is which."`
 			`The warning comes with a count of billets and a promise of hulls. "The Sargun build what they say," the foreman says. "We do not promise what we cannot count."`
 			`The billet book is open to a page where the count has been crossed out and rewritten three times. The final number is circled.`
-			`The Sargun have counted the billets and will build the hulls. The warning is a count, not a promise; the Admiralty can read it without being told what to feel.`
+			`The final number is circled three times. The Admiralty can argue with the count, but not with the billets stacked behind it.`
 			choice
 				`	"The yards need this warning. They will build what they count."`
 					accept
@@ -3493,7 +3493,7 @@ mission "Sargun The Envoy 4"
 	landing
 	non-blocking
 	name "The Forge Takes a Name"
-	description "The envoy carries the Union's question into the foundry, where the forge will take the ship's name down for its own records. The foreman has set aside a billet for the answer. Carry the envoy to <destination> through the heat."
+	description "The envoy carries the Union's question into the foundry, where the forge will take the ship's name down for its own records. The foreman has set aside a billet for the answer. At <destination> the envoy will walk in through the heat and wait for the forge to speak first."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3522,7 +3522,7 @@ mission "Sargun The Answer 5"
 	landing
 	non-blocking
 	name "The Marked Billet"
-	description "The Sargun have answered yes, and marked a billet for the hulls they intend to build themselves. Carry the word to <destination> before the forge changes its mind."
+	description "The Sargun have answered yes, and marked a billet for the hulls they intend to build themselves. The word reaches <destination> before the forge changes its mind."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3559,7 +3559,7 @@ mission "Janisi The Forge 0"
 	landing
 	non-blocking
 	name "The Forge"
-	description "A Janisi forge-master heats a billet without looking up; the smelting pattern predates the Union and the forge decides the work. Take the survey's alloy to <destination> and watch the heat before you speak."
+	description "A Janisi forge-master heats a billet without looking up; the smelting pattern predates the Union and the forge decides the work. The survey's alloy will be tested at <destination>, where the heat speaks last."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3571,7 +3571,7 @@ mission "Janisi The Forge 0"
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The Janisi forge-master does not look up as the alloy is loaded. The smelting pattern predates the Union and needs no witness.`
+		dialog `Heat first, witness second: the Janisi forge-master does not look up as the alloy is loaded. The smelting pattern predates the Union and needs no witness.`
 	to offer
 		has "event: tzenketh arc begins"
 		has "orville arc: ch19"
@@ -3596,7 +3596,7 @@ mission "Janisi The Forge 0"
 			`The survey logs the smelting pattern. The forge-master adds a tally mark to the door frame.`
 				goto forge_ready
 			label forge_ready
-			`The alloy rides with you. The forge-master's tally marks go back farther than the yard's records.`
+			`The alloy is aboard. The forge-master's tally marks go back farther than the yard's records.`
 			`The Janisi pattern was old before the Union had a name. The forge-master can trace every fold in it to a different house, and every house to a different war. She will not simplify it for a survey.`
 			choice
 				`	"The alloy goes with us. The forge-master has decided the pattern without me."`
@@ -3619,7 +3619,7 @@ mission "Janisi The Settlers 1"
 	landing
 	non-blocking
 	name "The Settlers"
-	description "The Janisi settlers are the first civilians in a generation, and the Union has been asked to observe rather than advise. Take the observer to the settlers at <destination>."
+	description "The Janisi settlers are the first civilians in a generation, and the Union has been asked to observe rather than advise. The observer's place is at the settlers' camp on <destination>, where the forge's rules will meet a family's first winter."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3634,7 +3634,7 @@ mission "Janisi The Settlers 1"
 			`The Janisi forge roars behind the master, a fire that has outlived treaties. "We were smelting before you had a Union," he says. "We will be smelting after."`
 			`The observer carries a notebook, not orders. "Observe," the master says. "The settlers are not your students. They are the first civilians in a generation, and they did not ask for a teacher."`
 			`The observer's notebook has a page for the settlers and a page for the forge, and the forge page is already full.`
-			`The settlers are the first Janisi civilians in a generation. The observer is there to watch, not to teach; the forge-master will notice if he forgets.`
+			`The forge page of the notebook is already full. The settlers' page is blank, and the master will read whatever is written there.`
 			choice
 				`	"I will stand for them."`
 					accept
@@ -3649,7 +3649,7 @@ mission "Janisi The Memorial 2"
 	landing
 	non-blocking
 	name "The Forge Receives"
-	description "The Janisi do not leave their dead on a battlefield; they burn them, and the forge receives them. Recover the fallen and bring them to <destination> so the pattern continues."
+	description "The Janisi do not leave their dead on a battlefield; they burn them, and the forge receives them. The fallen go to <destination> so the pattern continues, and the forge-master will not hurry the fire."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3678,7 +3678,7 @@ mission "Janisi The Probe 3"
 	landing
 	non-blocking
 	name "The Probe"
-	description "This probe is a weapon the Janisi no longer use, but its billet still holds the memory of one. Bring it to <destination> for the forge-master to test."
+	description "This probe is a weapon the Janisi no longer use, but its billet still holds the memory of one. The forge-master at <destination> will test it, and the billet will remember."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3738,7 +3738,7 @@ mission "Janisi The Pact 5"
 	landing
 	non-blocking
 	name "Terms Older Than the Union"
-	description "The Janisi will fight on terms older than the Union. Carry their answer to <destination>; the forge-master has tested the billet and will not change the pattern."
+	description "The Janisi will fight on terms older than the Union. Their answer will be recorded at <destination>; the forge-master has tested the billet and will not change the pattern."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source

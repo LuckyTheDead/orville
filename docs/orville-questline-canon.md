@@ -8,13 +8,13 @@ Questline matching show air order, not invented parallel arcs.
 | 1 | S1E1 coda | The Emissary (Isaac's provisional commission) |
 | 2 | S1E2 Command Performance | Command Performance |
 | 3 | S1E3 About a Girl | About a Girl: The Egg |
-| 4 | S1E3 About a Girl | About a Girl: The Council |
+| 4 | S1E3 About a Girl | About a Girl: The Tribunal |
 | 5 | S1E4 If the Stars Should Appear | If the Stars Should Appear: Dorahl |
 | 6 | S1E5 Pria | The Ship from Tomorrow |
 | 7 | S1E6 Krill | The Anhkana |
 | 8 | S1E7 Majority Rule | The Number of Us |
-| 9 | S1E8 Into the Fold | Into the Fold: The Gravity Shear |
-| 10 | S1E9 Cupid's Dagger | The Dagger |
+| 9 | S1E8 Into the Fold | Into the Fold: The Spatial Fold |
+| 10 | S1E9 Cupid's Dagger | Cupid's Dagger |
 | 11 | S1E10 Firestorm | The Storm Inside |
 | 12 | S1E11 New Dimensions | The Flat World |
 | 13 | S1E12 Mad Idolatry | The God in the Hill |
@@ -23,9 +23,9 @@ Questline matching show air order, not invented parallel arcs.
 | 16 | S2E3 Home | Home: Xelaya |
 | 17 | S2E3 Home (coda) | Home: Xelaya Visit |
 | 18 | S2E4 Nothing Left on Earth Excepting Fishes | Nothing Left on Earth Excepting Fishes |
-| 19 | S2E5 All the World Is Birthday Cake | The Children's World |
-| 20 | S2E6 A Happy Refrain | The Uncoupling |
-| 21 | S2E7 Deflectors | The Deflector |
+| 19 | S2E5 All the World Is Birthday Cake | All the World Is Birthday Cake |
+| 20 | S2E6 A Happy Refrain | A Happy Refrain |
+| 21 | S2E7 Deflectors | Deflectors |
 | 22 | S2E8 Identity | Identity Pt I: The Tribunal |
 | 23 | S2E9 Identity, Part II | Identity Pt II: The Takeover |
 | 24 | S2E10 Blood of Patriots (prelude) | The Krill Offensive |
@@ -35,8 +35,8 @@ Questline matching show air order, not invented parallel arcs.
 | 28 | S2E12 Sanctuary | Sanctuary: Heveena |
 | 29 | S2E12 Topa: The Hearing | Topa: The Hearing |
 | 30 | S2E12 Moclus Expelled | Moclus Expelled |
-| 31 | S2E13 Tomorrow, and Tomorrow, and Tomorrow | The Same Day Twice |
-| 32 | S2E14 The Road Not Taken | The Other Orville |
+| 31 | S2E13 Tomorrow, and Tomorrow, and Tomorrow | Tomorrow, and Tomorrow, and Tomorrow |
+| 32 | S2E14 The Road Not Taken | The Road Not Taken |
 | 33 | S3E1 Electric Sheep (prelude) | New Horizons: Xelayan Sky |
 | 34 | S3E1 New Horizons refit | New Horizons: Refit |
 | 35 | S3E1 Electric Sheep | Electric Sheep |
@@ -67,7 +67,7 @@ Questline matching show air order, not invented parallel arcs.
 
 **2026-12-03 campaign canon pass:** Klyden now reveals he was born female and supports the procedure, while Bortus changes his mind and refuses it, matching S1E3. The Identity Pt II ready-room beat now shows Tertiary seizing Ty before Isaac turns, and Teleya's seizure of Korin's office explicitly dissolves the Lak'vai Pact. Six campaign descriptions (Emissary, About a Girl: The Council, Topa: The Hearing, New Horizons: Refit, Sanctuary II, Mortality Paradox) now open on the situation's stakes instead of a bare fetch order. Keys, branches, `has`/`set` chains, cargo, payments and step order are unchanged.
 
-**2026-12-04 race-arc question pass:** varied 25 repeated "What does a..."/"Why does a..." player-question frames and seven "The answer is..." narration beats across the race arcs; choices, labels, flags, cargo and payments are unchanged. The About a Girl council scene now says the chamber "will be full when you arrive," and its completion log uses past tense.
+**2026-12-04 race-arc question pass:** varied 25 repeated "What does a..."/"Why does a..." player-question frames and seven "The answer is..." narration beats across the race arcs; choices, labels, flags, cargo and payments are unchanged. The About a Girl council scene was later replaced by the Moclan tribunal in the 2026-12-05 opener/mid-season pass.
 
 **2026-12-04 campaign canon pass:** chapter 18 was retitled from the invented "The Perfect Record" to **Nothing Left on Earth Excepting Fishes** and rewritten to the canon S2E4 spine: the Epsilon 5 resupply, Janel Tyler/the dark-matter survey, *The King and I*, the Sensoria 2 shuttle ambush, Teleya's trans-cellular disguise and Arnak/Kastra 4 motive, the Chak'tal attack, the escape-pod crash, the twenty-three-day day/night cycle, the beacon climb, the cave conversation, the rescue, and the decision to release or hold Teleya. The chapter now sets `orville: teleya released` / `orville: teleya held`, and both are read back in the S3E4 **Gently Falling Rain** scene when Teleya takes Korin's office. Mission key, step 18, `ch78`, source/destination shape and the 50-chapter chain are unchanged.
 
@@ -87,12 +87,46 @@ Questline matching show air order, not invented parallel arcs.
 
 **2026-12-04 race-arc depth and continuity pass:** the 16 thinnest offers (Nyxian map, Moclan doctor/officer/deserter, Calivon trade, Thetan blades, Eldorian survey/envoy, Retepsian alliance, Janisi warning, Krill heretic, Xelayan species/ring, Frizzian envoy, Navidian map, Hemblicite keepers) gained one concrete stake or character beat each. Nine choice lines were sharpened and two completion logs corrected; the Navidian migration map now names the Navidian route and camps instead of Nyxian ruins, and the Moclan deserter log states the warrant's blind spot. Two duplicated campaign closers were varied. A regression guard pins the race-log naming rule.
 
+**2026-12-05 race-arc log opener pass:** all 100 completion logs now open with varied time, place, consequence, number or absolute-phrase constructions instead of the transport-verb formula left by the earlier voice pass. The logs use 68 distinct first words, no opener more than six times, and none begins with Carried, Took, Brought or Delivered. A regression guard pins the opener distribution. Keys, conditions, flags, cargo, payments and structure are unchanged.
+
+**2026-12-05 race-arc and Kaylon description pass:** all 100 race-arc mission descriptions and all 30 Kaylon descriptions no longer open with a Take/Carry/Bring/Survey imperative. Each brief leads with the situation's stake -- the storm-damaged coast, the refused inspection, the forge that will not wait -- and then names the destination. Duplicate clauses left by the first pass were removed. A regression guard pins the rule; keys, conditions, flags, cargo, payments and structure are unchanged.
+
+**2026-12-05 S2E13/S2E14 canon pass:** the two-part season finale was still fanon: chapter 31 was a four-iteration time loop remembered only by Mercer, and chapter 32 was a parallel Orville from a Krill-won war asking for a registry scan. Both now follow the episodes. **Tomorrow, and Tomorrow, and Tomorrow** opens on the gravitational wave that pulls a younger Kelly Grayson seven years forward; she learns about the marriage and divorce, asks Ed for a second date, and is sent home through the quantum accelerator after Claire wipes her memory. **The Road Not Taken** opens in the timeline her refusal created: the Kaylon won, Earth is dark, the Moon is debris, a wrecked Orville lies under the Pacific, Kelly's scavenger crew remembers the life that should have been, Alara and Yaphit hold the Resistance cache with the last vial of beta-secretase, Bortus has kept the wreck alive, and Claire goes back to 2414 to wipe young Kelly's memory. The timeline resets and Kelly accepts the second date. Mission keys, steps 30-32, `ch91`/`ch92`, passengers, NPC shape and reputation are unchanged. New guard: `test_tomorrow_and_road_not_taken_keep_two_part_canon`.
+
+**2026-12-05 bare-imperative pass:** eight briefs still contained commands the transport guard missed: six sentence openers ("Get their warning," "Put the recording," "Follow it," "Return to destination," "Hold the firing line," "Fly the migration leg") and two lowercase commands after semicolons ("watch the heat," "keep the shields honest"). Each now states the stake instead. A guard rejects sentence-initial commands across the campaign, race arcs, Kaylon arc and encounters. Mission keys, conditions, flags, cargo and payments are unchanged.
+
+**2026-12-05 Identity Pt II airlock pass:** the takeover chapter now follows the episode's Deck 7 punishment: a young Engineering ensign is airlocked while Mercer watches, Isaac argues the ensign's training is worth keeping and is sent to upgrade the shields, and Secondary releases the airlock. Primary then gives Isaac *Roots* and orders him to choose another name. The branch that named Gordon as the prisoner -- which would have spaced the pilot -- is gone, and a guard pins the canon details. Mission key, `step23`, `ch8`, passengers and NPC structure are unchanged.
+
+**2026-12-05 description finale pass:** forty-two race-arc and Kaylon briefs that ended on a flat "X will Y at <destination>" itinerary now close on the stake instead, and three encounter briefs that shared "The survey kit is bound for <destination>" now end on separate images. The repeated "war the Union has never heard of" motif is down to one use. A new guard rejects any six-word run in more than two briefs. Mission keys, `<destination>` tokens, conditions, flags, cargo and payments are unchanged.
+
+**2026-12-05 escort-dialog opener pass:** thirty of thirty-one race-arc npc-join dialogs and five of eight Kaylon ones opened with "The ...". Twenty-nine scenes now open on an object, count, place, gesture or name instead; a guard caps any single opener at five uses. Mission keys, NPC definitions, conditions, flags, cargo and payments are unchanged.
+
+**2026-12-05 K.T.Z. and canon-bible reconciliation:** the Blood of Patriots chapters now name **Ambassador K.T.Z.** in the extradition demand and at the Lak'vai signing, and chapter 10 hands off a provisional cease-fire instead of claiming the pact is already signed. K.T.Z.'s canon line, "A peace is only as strong as those who uphold it," is in chapter 11. The canon bible now records Orrin's solo shuttle death and Leyna's custody, and notes that some generic Calivon encounters can still turn hostile. A regression guard pins K.T.Z. and the handoff; mission keys, steps, flags, cargo and payments are unchanged.
+
+**2026-12-05 Battle of Xelaya and Kaylon recap pass:** *Battle of Xelaya* now opens on the evacuation and the sixty-one Spheres instead of replaying the *Quantum Weapon* briefing verbatim; Domino's second Bernstein quote is varied. Three Kaylon coalition recaps became decision beats -- the four doctrine drafts, the Council's mismatched signatures, the covenant binding the Kaylon first -- and six "Then ..." option openers were rewritten. New guards cover Kaylon recap/description overlap and long dialogue reused across missions. Mission keys, conditions, flags, cargo, payments and choice targets are unchanged.
+
+**2026-12-05 race-arc recap and Sazeron pass:** thirteen race-arc offers no longer repeat the mission brief in the narration line immediately before the choice; each line now frames the cost of the decision. The new `test_race_arc_offer_recaps_do_not_restate_the_brief` guard compares all 100 recaps with their descriptions and rejects 0.5 similarity or above (highest remaining 0.48). High Priest **Sazeron** now gives the Yakar's sermon in *The Anhkana*, alongside Haros, Teleya and Coja; `test_anhkana_chapter_keeps_s1e6_chapel_canon` pins the S1E6 voices. Mission keys, conditions, flags, cargo, payments and choice targets are unchanged.
+
+**2026-12-05 description imperative and ride-frame pass:** five briefs the earlier guard missed -- lowercase "carry/haul/escort" orders after a semicolon -- now name the person or cargo due at the destination, and the guard is case-insensitive. Nine race-arc openers stopped repeating "X rides with you" in their ready lines and label fallbacks; each has its own loading image. A new guard caps the ride frame at two uses. Mission keys, conditions, flags, cargo and payments are unchanged.
+
+**2026-12-05 campaign and encounter description pass:** 32 campaign and eight encounter descriptions no longer close on an imperative "Take/Carry/Escort ... to <destination>" sentence, and five race-arc "Recover ... <destination>" briefs were converted the same way. Each now names the person, ship or document that is due at the destination and leaves the stake in view. The description guard covers both opening and mid-paragraph transport orders; keys, conditions, flags, cargo, payments and structure are unchanged.
+
+**2026-12-05 travel-formula pass:** 82 race-arc and Kaylon briefs that still leaned on "must reach", "travels to", "is bound for", "is expected at", "arrives at", "comes to" or "go to" now name the action at the destination -- the bell rung, the case opened, the census entered, the covenant filed. Every `<destination>` token, mission key, condition, flag, cargo and payment is unchanged. The description guard caps any single travel phrase at three appearances across the 130 briefs; the old high was fourteen uses of "must reach".
+
+**2026-12-05 Domino briefing pass:** the Xelaya chapter keeps the Krill-Moclan signing as the Act 1 teaser, with Dojin, Captain Rechik and Teleya's shared-command condition, before the Battle of Xelaya, and the Draconis 427 chapter now briefs Perry's destroyed shuttle, Dr. Kalba's outpost and the temporary Union-Kaylon alliance without narrating Charly Burke's death or Teleya's capture before the mission. The sacrifice, medal and custody remain in Domino: Aftermath. Keys, `has`/`set` chains, branch flags, cargo, payments and step order are unchanged; `test_domino_briefings_keep_battle_before_aftermath` pins the order.
+
+**2026-12-05 Kaylon log opener pass:** all 30 post-war completion logs now lead with the fact that changed -- silence at the border, Yan's ledger, grammar lessons, shelter granted, error admitted -- instead of the Delivered/Brought cadence used by sixteen of them. The logs use 26 distinct first words, no opener more than four times, and no transport-verb openings. A regression guard pins the distribution; mission keys, `has`/`set` chains, flags, cargo, payments and completion actions are unchanged.
+
 **2026-12-04 race-arc opener voice pass:** the twelve opener missions now carry a scene-specific third beat and choices written for their own species instead of the shared "mercy before X / survey X first" frame. The broken Navidian camp line is fixed. The two-choice structure, branch flags, labels, cargo, payments and mission keys are unchanged.
 
-**2026-12-04 race-arc log voice pass:** all 100 race-arc logs were rewritten from `The <mission>:` briefing-note format into past-tense journal entries with varied openings. The facts, keys, conditions, flags, cargo, payments and completion actions are unchanged.
+**2026-12-04 race-arc log voice pass:** all 100 race-arc logs were rewritten from the `The <mission>:` briefing-note format into past-tense journal entries. The facts, keys, conditions, flags, cargo, payments and completion actions were unchanged; the remaining transport-verb openings were replaced in the 2026-12-05 opener pass.
 
 **2026-12-04 content prose pass:** cleaned redundant homeworld phrasing on Retepsia and Olix, the duplicated Alibar airlock clause, the Kesea and Hemblicite terminal repetitions, the Calivon grammar, the Midgard name repetition, and the Moclus/Kaylon 1/Ekos description pacing. No engine keys, governments, sprites or mission conditions changed.
 
 **2026-12-04 Identity Pt II/Dalak canon pass:** the Roosevelt is destroyed by Spheres 29 and 31. Sphere 15 pursues Kelly and Gordon into Krill space; Captain Dalak's destroyer kills it, and Dalak brings the Krill fleet to Earth for the temporary alliance. The Domino briefing names Dalak's flagship on the alliance line at Draconis 427, and the completion log records his death. Mission keys, steps, branches, passengers and rewards are unchanged. A regression guard pins the names.
+
+**2026-12-05 S1 mid-season canon pass:** *Pria* now names **Pria Lavesque**, the *Horizon*, the dark matter storm and the Benzian buyers; *Into the Fold* is renamed **Into the Fold: The Spatial Fold** and follows Arboreus Prime, the class-two fold, the thirty-six moons, Drogen and the polloxus sickness; *Cupid's Dagger* uses **Lopovius** and the common-ancestor DNA result; *Firestorm* is Alara's simulation and Payne's death, not Mercer's temper; *New Dimensions* is the two-dimensional doorway, the Horbalak smuggler and LaMarr's promotion; *Mad Idolatry* and *Ja'loja* keep the Valondis, Isaac's seven-hundred-year stay and the n'kafas. Mission keys, steps, `has`/`set` chains, cargo, payments and NPC shape are unchanged. A regression guard pins the anchors.
+
+**2026-12-05 S1 opener and S2 mid-season canon pass:** *About a Girl: The Tribunal* now follows the Moclan tribunal on Moclus, with Kagus, Heveena, Gondus Elden and the arbitration verdict instead of a Union Council vote. *Home* follows the arm-wrestling injury, the Kitan family, the Borrin hostage crisis and Alara's decision to stay on Xelaya. *Home: Xelaya Visit* becomes a return visit to Alara ashore and names the University of Xenara and the Xelayan Exobiological Society. *All the World Is Birthday Cake* replaces the invented children's parliament with Regor 2, Giliac, Talla Keyali, the prison camp and the solar-sail star. *A Happy Refrain* is Claire and Isaac's romance, not a Bortus/Klyden divorce. *Deflectors* keeps Cassius human and leaves the Bortus/Klyden silence unbroken. Mission keys, steps, `has`/`set` chains, cargo, payments and NPC shape are unchanged. A regression guard pins the anchors.
 
 **What remains documented:** Race arcs (100 missions) are non-canon contact stories, not Orville episodes; systems/planets filler remains stock-tile geography. The playable questline spine (orville ch0-49) now matches show order.
