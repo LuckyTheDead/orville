@@ -31,7 +31,7 @@ Questline matching show air order, not invented parallel arcs.
 | 24 | S2E10 Blood of Patriots (prelude) | The Krill Offensive |
 | 25 | S2E10 Blood of Patriots | Blood of Patriots: Orrin Channing |
 | 26 | S2E10 Lak'vai Pact | Lak'vai Pact |
-| 27 | S2E11 Lasting Impressions | The Perfect Woman |
+| 27 | S2E11 Lasting Impressions | Lasting Impressions |
 | 28 | S2E12 Sanctuary | Sanctuary: Heveena |
 | 29 | S2E12 Topa: The Hearing | Topa: The Hearing |
 | 30 | S2E12 Moclus Expelled | Moclus Expelled |
@@ -44,8 +44,8 @@ Questline matching show air order, not invented parallel arcs.
 | 37 | S3E3 Mortality Paradox | Mortality Paradox |
 | 38 | S3E4 Gently Falling Rain | Gently Falling Rain |
 | 39 | S3E5 A Tale of Two Topas | A Tale of Two Topas |
-| 40 | S3E6 Twice in a Lifetime | Ten Years Too Late |
-| 41 | S3E7 From Unknown Graves | From Unknown Graves: Forgiveness |
+| 40 | S3E6 Twice in a Lifetime | Twice in a Lifetime |
+| 41 | S3E7 From Unknown Graves | From Unknown Graves |
 | 42 | S3E8 Midnight Blue | Midnight Blue |
 | 43 | S3E9 Domino (prelude) | The Quantum Weapon (Design) |
 | 44 | S3E9 Battle of Xelaya | Battle of Xelaya (Deployment) |
@@ -127,6 +127,6 @@ Questline matching show air order, not invented parallel arcs.
 
 **2026-12-05 S1 mid-season canon pass:** *Pria* now names **Pria Lavesque**, the *Horizon*, the dark matter storm and the Benzian buyers; *Into the Fold* is renamed **Into the Fold: The Spatial Fold** and follows Arboreus Prime, the class-two fold, the thirty-six moons, Drogen and the polloxus sickness; *Cupid's Dagger* uses **Lopovius** and the common-ancestor DNA result; *Firestorm* is Alara's simulation and Payne's death, not Mercer's temper; *New Dimensions* is the two-dimensional doorway, the Horbalak smuggler and LaMarr's promotion; *Mad Idolatry* and *Ja'loja* keep the Valondis, Isaac's seven-hundred-year stay and the n'kafas. Mission keys, steps, `has`/`set` chains, cargo, payments and NPC shape are unchanged. A regression guard pins the anchors.
 
-**2026-12-05 S1 opener and S2 mid-season canon pass:** *About a Girl: The Tribunal* now follows the Moclan tribunal on Moclus, with Kagus, Heveena, Gondus Elden and the arbitration verdict instead of a Union Council vote. *Home* follows the arm-wrestling injury, the Kitan family, the Borrin hostage crisis and Alara's decision to stay on Xelaya. *Home: Xelaya Visit* becomes a return visit to Alara ashore and names the University of Xenara and the Xelayan Exobiological Society. *All the World Is Birthday Cake* replaces the invented children's parliament with Regor 2, Giliac, Talla Keyali, the prison camp and the solar-sail star. *A Happy Refrain* is Claire and Isaac's romance, not a Bortus/Klyden divorce. *Deflectors* keeps Cassius human and leaves the Bortus/Klyden silence unbroken. Mission keys, steps, `has`/`set` chains, cargo, payments and NPC shape are unchanged. A regression guard pins the anchors.
+**2026-12-05 S1 opener and S2 mid-season canon pass:** *About a Girl: The Tribunal* now follows the Moclan tribunal on Moclus, with Kagus, Heveena, Gondus Elden and the arbitration verdict instead of a Union Council vote. *Home* follows the arm-wrestling injury, the Kitan family, the Borrin hostage crisis and Alara's decision to stay on Xelaya. *Home: Xelaya Visit* becomes a return visit to Alara ashore and names the University of Xenara and the Xelayan Exobiological Society. *All the World Is Birthday Cake* replaces the invented children's parliament with Regor 2, Giliac, Talla Keyali, the prison camp and the solar-sail star. *A Happy Refrain* is Claire and Isaac's romance, not a Bortus/Klyden divorce. *Deflectors* keeps Cassius human and leaves the Bortus/Klyden silence unbroken. The later Xelayan survey in *Coalition 18* treats Alara as a Xelayan resident who meets the shuttle, not as a crew member still aboard. Mission keys, steps, `has`/`set` chains, cargo, payments and NPC shape are unchanged. A regression guard pins the anchors.
 
 **What remains documented:** Race arcs (100 missions) are non-canon contact stories, not Orville episodes; systems/planets filler remains stock-tile geography. The playable questline spine (orville ch0-49) now matches show order.

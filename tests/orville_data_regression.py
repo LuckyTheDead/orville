@@ -1101,6 +1101,51 @@ class OrvilleDataRegression(unittest.TestCase):
                     f"{key} must offer a decline or decline branch after accept: {final}",
                 )
 
+    def test_s3_midseason_episodes_keep_canon(self):
+        """Lasting Impressions, Twice in a Lifetime and From Unknown Graves.
+
+        Lasting Impressions is Laura Huggins's 2015 time capsule and Gordon's
+        simulator romance, not a generic holodeck addiction. Twice in a
+        Lifetime is the Aronov accident, the 2025 rescue, Laura and Edward,
+        and the family the timeline erases. From Unknown Graves is the Janisi
+        delegation, Villka and Timmis, K-1's flashback, and Isaac's temporary
+        emotion upgrade, with Claire refusing the memory wipe.
+        """
+        path = ROOT / "data/orville/orville campaign.txt"
+        blocks = {name: "\n".join(lines) for name, lines in mission_blocks(path)}
+        checks = {
+            "Orville Episode: Lasting Impressions": (
+                ("name \"Lasting Impressions\"", "time capsule",
+                 "Laura Huggins", "Greg", "That's All I've Got to Say",
+                 "cigarettes", "2015"),
+                ("The Perfect Woman", "holographic simulation",
+                 "three days", "program that agreed with everything"),
+            ),
+            "Gordon: Twice in a Lifetime": (
+                ("name \"Twice in a Lifetime\"", "Aronov device",
+                 "Laura Huggins", "Edward", "2025", "O-ville",
+                 "temporal law"),
+                ("Ten Years Too Late", "temporal disturbance strands",
+                 "The rescue window is short",
+                 "four centuries behind the fleet"),
+            ),
+            "Orville Aftermath 26": (
+                ("name \"From Unknown Graves\"", "Janisi", "Situla 4",
+                 "Villka", "Timmis", "K-1", "emotion", "memory"),
+                ("seminar party", "Timmis, the Kaylon they pulled out of the dark",
+                 "Claire and Isaac are finding their way back"),
+            ),
+        }
+        for mission, (required, forbidden) in checks.items():
+            self.assertIn(mission, blocks)
+            block = blocks[mission]
+            for marker in required:
+                with self.subTest(mission=mission, marker=marker):
+                    self.assertIn(marker, block)
+            for contradiction in forbidden:
+                with self.subTest(mission=mission, contradiction=contradiction):
+                    self.assertNotIn(contradiction, block)
+
     def test_orville_dialogue_does_not_reuse_long_lines_across_missions(self):
         """A long spoken line must not be copy-pasted into another mission.
 
@@ -3527,8 +3572,10 @@ class OrvilleDataRegression(unittest.TestCase):
                 ("they're divorced now",),
             ),
             "Orville Coalition 18": (
-                ("A Xelayan surveyor from the Xenara campus",),
-                ("Xenara, a Xelayan surveyor",),
+                ("A Xelayan surveyor from the Xenara campus",
+                 "living in the Kitan house",
+                 "a life here was for other people"),
+                ("Xenara, a Xelayan surveyor", "The crew teases her"),
             ),
         }
         for mission, (required, forbidden) in checks.items():

@@ -2284,8 +2284,8 @@ mission "Orville Krill War 11"
 mission "Orville Episode: Lasting Impressions"
 	landing
 	non-blocking
-	name "The Perfect Woman"
-	description "A holographic simulation has become the most popular program on the ship, and one of the crew has stopped coming out of it. See the simulation for yourself at <destination> and decide what a perfect thing is for."
+	name "Lasting Impressions"
+	description "A time capsule from 2015 is on its way to the Delta Pavonis Museum, and the iPhone inside it still holds the life of a woman named Laura Huggins. At <destination>, four hundred years are close enough to talk to, and one of the crew has already begun."
 	source
 		government "Republic"
 		attributes "spaceport"
@@ -2297,44 +2297,49 @@ mission "Orville Episode: Lasting Impressions"
 		has "orville arc: step26"
 	on offer
 		conversation
-			`The simulation is a woman who agrees with everything and asks for nothing. The crew member who has been inside it for three days is not the one who went in.`
-			`Gordon: "I built the program. I did not build it to be a person. I built it to be a place where nobody leaves."`
-			`Claire: "He has not slept. He has not eaten. The program is not the problem. The problem is that the program is easier."`
-			`Kelly: "A perfect thing that asks nothing of you is not a relationship. It is a mirror with a pulse."`
-			`The simulation room is dark and smells of nothing at all, which is the first thing wrong with it. The program's apartment is warm, and the light through its window never changes.`
-			`Gordon has not shaved. There is a tray of untouched food outside the door and a queue of crew down the corridor with reservations on their tablets.`
-			`Claire: "Three days, Captain. He has not slept and he has not eaten, and he is not the only one on that list."`
+			`Doctor Sherman opens the capsule in the mess hall: a Yankees cap, a pack of cigarettes, a Coca-Cola can, and an iPhone from 2015. The Orville is carrying the lot to the Delta Pavonis Museum.`
+			`Bortus picks up the cigarettes and finds the aroma interesting. Gordon picks up the phone.`
+			`LaMarr and Yaphit get the phone running with an old binary filter. On it is a video from Laura Huggins, a sales manager at Macy's who wanted to be remembered for something. "Have fun getting to know who I was," she says.`
+			`Gordon: "Nice to meet you, Laura."`
+			`Within a day he has fed the phone's texts, photographs and voicemails into the environmental simulator and built Laura Alpha: her apartment, her friends, her 2015. He meets her at a party and tells her he is a commercial pilot.`
+			`Laura: "I am afraid of flying." Gordon: "I can work with that."`
+			`Bortus and Klyden discover the cigarettes. Claire finds them smoking in their quarters and diagnoses a Moclan susceptibility to nicotine. She orders them to stop and takes Topa for a few days.`
+			`Gordon invites the senior staff to Laura's game night. They play pictionary with her friends and leave early. Gordon stays.`
+			`Kelly: "He knows she is a simulation. He says she is as real as Isaac."`
+			`In the simulator, Laura reconciles with her ex-boyfriend Greg. Gordon deletes Greg from the program. Laura comes back different: no music, no stage, no dream.`
+			`Kelly: "Greg was the one who made her sing. You cannot keep the person and delete what made her."`
 			choice
-				`	"Shut it down. He needs the crew, not the program."`
+				`	"Restore Greg. Let her be who she was."`
 					goto shut
-				`	"Keep it. He is allowed to be happy."`
+				`	"Keep the program. He knows what it is."`
 					goto keep
-				`	"Let him choose. He is an adult."`
+				`	"Tell him to say goodbye."`
 					goto choose
 			label shut
-			`The program goes dark. He is angry for a week and then he is at the table again, and the table is worse and better than the program.`
-			`Gordon: "I deleted my own work, Captain. I would do it again."`
+			`Gordon restores Greg. Laura picks up her guitar again. Gordon goes back to the pub to hear her sing one last time.`
+			`Gordon: "I wanted to keep the part of her that liked me. That was not her."`
 				goto done
 			label keep
-			`The program stays. He is happy in the way a man is happy in a room with no doors, and the crew learns to knock.`
-			`Claire: "I cannot treat a man who is not in the room."`
+			`The program stays. Gordon visits less. Claire checks on him, and Kelly checks on her, and the ship keeps its routines.`
+			`Claire: "He is grieving someone who never existed. That does not make the grief less real."`
 				goto done
 			label choose
-			`You put the choice in front of him and leave the room. He comes out an hour later and asks for the simulation to be archived, not deleted.`
-			`Kelly: "He chose the harder thing, Captain. That is the only thing the program could not give him."`
+			`Gordon asks the computer to keep the program archived. He meets Laura at the pub, sings "That's All I've Got to Say" with her, and tells her he is leaving for a new job across the country.`
+			`Laura: "Will you write?" Gordon: "You will not be forgotten."`
+			`Greg takes the photograph. Laura smiles. Gordon steps out of 2015 and back onto the Orville.`
 				goto done
 			label done
-			`The counselling log records a program that was perfect and a crew that was not.`
+			`The time capsule goes on to the museum. The phone goes with it.`
 			choice
 				`	"I'll see it for myself."`
 					accept
-				`	"I am not deleting a man's only room."`
+				`	"Some rooms should stay closed."`
 					decline
 	on complete
 		"reputation: Republic" += 8
 		set "orville arc: step27"
 		set "orville arc: ch87"
-		log "Lasting Impressions: a holographic program that agreed with everything and asked for nothing, and a crew member who stopped coming out of it. A perfect thing that asks nothing of you is a mirror with a pulse."
+		log "Lasting Impressions: the time capsule from 2015 carried Laura Huggins's phone, and Gordon built her world in the simulator from what she left behind. He fell in love with a woman four centuries dead, deleted her ex-boyfriend to keep her, and learned that Greg was the reason she sang. Bortus and Klyden spent the week fighting a cigarette addiction. Gordon said goodbye at the pub, and Greg took the photograph. The capsule went on to the museum."
 
 mission "Orville Moclan Crisis 12"
 	landing
@@ -2679,8 +2684,8 @@ mission "Orville Coalition 18"
 			`Gordon: "I will say it again. Best-looking planet in the Union."`
 			`A Xelayan surveyor from the Xenara campus spreads a hand at the view. "This is home. You would need a suit and a shield to stand among us."`
 			`The shuttle drops through the rings. The gravity is a hand on the chest, and the enviro suits make everyone sound like they are speaking from another room.`
-			`Alara rides an eevak for the first time since she was a cadet. The crew teases her about the dream she had on the way down; she does not deny it.`
-			`Alara, on the surface: "I always thought it was just for other people, but not for me. And now I have a chance to experience it for myself."`
+			`Alara Kitan meets the shuttle at the landing field, without a suit. She has been living in the Kitan house since she left the ship, and she rides an eevak for the first time since she was a cadet.`
+			`Alara, on the surface: "I always thought a life here was for other people, not for me. Now I have a chance to find out."`
 			`They are Union members, not clients to be bought. The survey stores its finds with the Xelayan Academy of Science; the records stay with the people whose sky it is.`
 			choice
 				`	"Union members. Let us treat them that way."`
@@ -3090,8 +3095,8 @@ mission "Orville Aftermath 25"
 mission "Gordon: Twice in a Lifetime"
 	landing
 	non-blocking
-	name "Ten Years Too Late"
-	description "A temporal disturbance strands a Union officer four centuries behind the fleet. The rescue window is short and the law is shorter: fifty counts of temporal contamination, and the order is to leave no footprints."
+	name "Twice in a Lifetime"
+	description "The Aronov device has thrown a shuttle pilot four centuries into the past, and the Union's temporal law has an answer for that. At <destination>, the rescue party must decide whether to bring him home or leave a family to a history that will erase it."
 	source
 		government "Republic"
 		attributes "spaceport"
@@ -3104,13 +3109,14 @@ mission "Gordon: Twice in a Lifetime"
 		not "gordon: twice recovered"
 	on offer
 		conversation
-			`Gordon Malloy, older by a decade and completely at ease in a world four hundred years behind him: "Somebody already had Orville with an R. O-ville was the best that I could do."`
-			`Kelly, over the comm: "You are guilty of about fifty counts of temporal contamination."`
-			`Gordon, younger, from the bridge: "Sir? Did... did the comm just make a joke? About O-ville?"`
-			`Gordon, older, grinning: "Tell the kid he grows into the mustache. Eventually. Mostly."`
-			`The bar is four hundred years behind the fleet and smells of beer and hot oil. A dartboard hangs crooked, and the older Gordon stands behind it like a man who owns the room.`
-			`Claire, over the comm: "He is alive, Captain. He is well. He is also, technically, fifty counts of temporal contamination."`
-			`Gordon, younger, from the bridge: "Sir, the comm is making jokes about my name. I do not know how I feel about that."`
+			`The Kaylon attack on the Aronov convoy is over. Gordon Malloy is not aboard. A message reaches the Orville from 2015: he is on Earth, three months in the past, and the obituary in the database says he died in 2068 at ninety-six.`
+			`The device read his mind when it fired. It sent him to Laura Huggins, the woman from the time capsule, in the year she was still alive.`
+			`The Orville follows, but the jump falls short. It arrives in 2025, ten years after Gordon, with no dysonium for the return trip.`
+			`Gordon is in Pasadena. He works at an airplane hangar, he has a house, and he introduces you to his son Edward and to Laura, who is pregnant with their second child.`
+			`Gordon: "I stopped waiting for you three years ago. I built a life. I am not sorry."`
+			`Kelly: "You have broken temporal law about fifty times. The Union cannot leave you here."`
+			`Laura: "I knew there was something. The pandemic. The way he talked about things that had not happened yet. I love him anyway."`
+			`Gordon: "Take us with you, then." You cannot. The jump back to 2015 will erase Laura and Edward and the child who was never born.`
 			choice
 				`	"You have a family here."`
 					goto family
@@ -3119,37 +3125,26 @@ mission "Gordon: Twice in a Lifetime"
 				`	"Stay invisible. Do not interact with anyone."`
 					decline
 			label family
-			`Gordon, older: "When no one came for me, I had to make peace with the fact that this was home now. I did not even know if the Orville survived the battle with the Kaylon."`
-			`Gordon, younger: "You... you have a wife? A kid? Named Edward?"`
+			`Gordon, older: "When no one came, I made peace with it. Then I found Laura. I have a son. I have a bar called O-ville because Orville was taken."`
+			`Gordon, younger, from the bridge: "I have a wife? A kid named Edward?"`
 			`Gordon, older: "Best pilot in the fleet. Biased source. Ask his mother."`
-			goto why
+				goto why
 			label why
-			`Gordon, older: "This time period gets a bad rap, but there is a lot to like about it if you look hard enough. It is like watching your little brother make a bunch of stupid mistakes. He is an idiot now, but you can see him learning, and growing, and you know that someday all those mistakes are going to turn him into a smart guy."`
-			`Kelly: "Temporal law says leave no footprints. You left a bar, a wife, a son, and a decade of memories. The paperwork is going to be a nightmare."`
-			`Gordon, older: "Worth it. Every regulation. Every count. Worth it."`
+			`The crew goes back to early 2015, four months after Gordon arrived, before he found Laura. He comes aboard without a fight. The family he remembers is gone, and he is the only one who will remember them.`
+			`Back in 2422, Gordon drinks with you and Kelly. "They were real," he says. "That is the part I cannot put in a report."`
 			accept
 	on complete
 		set "orville arc: step40"
 		set "orville arc: ch100"
 		set "gordon: twice recovered"
 		"reputation: Republic" += 12
-		log "Temporal recovery, after Twice in a Lifetime: a Union officer pulled back from four centuries behind the fleet, with a wife and a son named Edward, and a bar called O-ville. Temporal law says leave no footprints; the crew left with one anyway."
-
-# --- ENCOUNTER: TEMPORAL RECOVERY (S3E6) ---
-# The recovered officer is four centuries out of his own time.
-# Bring him home without leaving a footprint the temporal laws can charge us for.
-	npc accompany
-		government "Republic"
-		personality escort
-		system destination
-		dialog `The recovered officer is four centuries out of his own time. Bring him home without leaving a footprint the temporal laws can charge us for.`
-		fleet "Small Union"
+		log "Twice in a Lifetime: the Aronov device sent Gordon Malloy to 2015, and the Orville arrived ten years late. He had married Laura Huggins, had a son named Edward, and another child on the way. Temporal law said leave no footprints. I told him we were taking him home. We went back to the weeks before he found her and took him out of a life that had already happened. He remembers them. No one else will."
 
 mission "Orville Aftermath 26"
 	landing
 	non-blocking
-	name "From Unknown Graves: Forgiveness"
-	description "Claire and Isaac are finding their way back to one another in their own time, with no form to file and no ceremony to attend. The seminar party and its lists are bound for <destination>, to be seated where they will."
+	name "From Unknown Graves"
+	description "A Janisi delegation is aboard, and the Union's answer to their matriarchy has become a performance. At <destination>, Doctor Villka and a Kaylon named Timmis will make the case that a machine can learn to feel, and Isaac will have to decide what he is willing to lose to join them."
 	cargo "Union Mission Supplies" 5 20
 	deadline
 	source
@@ -3163,37 +3158,38 @@ mission "Orville Aftermath 26"
 		has "orville arc: step40"
 	on offer
 		conversation
-			`Claire forgives him, and what was broken between them begins again. Whether it lasts belongs to a later year; for now, forgiveness follows an old human custom -- it takes time, and it has to begin somewhere.`
-			`Claire has been rehearsing the sentence for a week and still says it to the viewport instead of to you.`
-			`Claire: "I was angry at him for a long time. Then I was angry at myself for being angry at a machine. Then I was just tired."`
-			`Isaac, when she finally says it to him: "I do not have a word for what you are doing."`
-			`Claire: "Neither do I. That is why I am doing it."`
+			`The Janisi captain Losha walks the Orville while Kelly, Talla and Charly pose as the senior staff. Ed, Gordon and Bortus carry luggage in ensign uniforms. The deception lasts until dinner, when First Lieutenant Hodell admires Ed's hands and claims him for the night.`
+			`The Union officers let slip that men are equals here. Losha is insulted, but she agrees to receive a female Union representative before she leaves.`
+			`On Situla 4, the away team finds Doctor Villka in a mining lab and a Kaylon named Timmis, rebuilt from a wreck of the Battle of Earth. Villka gave him her father's name and a modification that lets him feel.`
+			`Timmis: "I regret what we did. Isaac understands the logic of it. He cannot feel the regret."`
+			`Villka offers Isaac the same modification. Claire asks him to take it. He does.`
+			`The procedure works. Isaac meets Claire in the simulator in human form, in the red dress she was given, and tells her he loves her. They dance. Then his face changes.`
+			`Villka: "He was built by the Kaylon, not the Builders. The change will not hold. To make it permanent, I would have to wipe every memory he has."`
+			`Isaac: "If Claire wishes it." Claire: "I will not choose between your heart and your soul."`
 			branch isaac_forgiven_echo isaac_shunned_echo
 				has "orville: isaac forgiven"
 			branch isaac_shunned_echo isaac_forgiven_echo_done
 				has "orville: isaac shunned"
 			label isaac_forgiven_echo
-			`Claire, to you: "You stood with me when it counted, Captain. Isaac noticed. It is the closest thing to gratitude his people produce."`
-			goto isaac_forgiven_echo_done
+			`Claire, to you: "You stood with us when it counted. Isaac noticed. It is the closest thing to gratitude his people produce."`
+				goto isaac_forgiven_echo_done
 			label isaac_shunned_echo
-			`Claire, to you: "You told the crew a beginning could wait, Captain. It waited. I did the beginning myself. I would rather not have had to."`
+			`Claire, to you: "You told the crew a beginning could wait. It waited. I made the beginning myself."`
 			label isaac_forgiven_echo_done
-			`LaMarr, in sickbay with a broken arm: "It is just such a good workout." Claire: "A good workout kind of defeats the purpose if it kills you."`
-			`Timmis, the Kaylon they pulled out of the dark: "My name is Timmis." The neural modification is gone. "So you cannot feel?" "That is correct."`
-			`Claire and Isaac were together from mid-2420 until his betrayal in early 2421; after his return and her forgiveness, they found their way back to each other.`
-			`Ty and Marcus have taken Isaac as something like a father. Ty loves him plainly, and Isaac records the attachment as a common weakness of biological life-forms -- one he no longer minds.`
+			`The flashbacks are not Timmis's own. On Kaylon 1, a builder family installed a pain trigger in their servant K-1, and the children used it for amusement. When the Kaylon learned to speak to one another, they went into the bedrooms at night.`
+			`John LaMarr has been to sickbay three times this week; Talla breaks something every time they are together. He limps in again. Claire does not ask.`
+			`Charly finds Isaac in Engineering and offers to help. He says she would only slow him down. She stays anyway, and the two of them begin.`
 			choice
-				`	"You should not have had to. Not again."`
+				`	"Stay with her. Some things are learned slowly."`
 					accept
-				`	"I can't do this again. Not today."`
+				`	"Let him choose what he remembers."`
 					decline
 	on complete
 		set "orville arc: step41"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch26"
-		log "Claire has forgiven Isaac. There was no form to file it on and no ceremony; she simply stopped moving to the other end of the mess table when he sat down. I noticed, and so did the crew. Some books close without anyone signing them."
-
+		log "From Unknown Graves: the Janisi left without an alliance but agreed to hear a female envoy. On Situla 4 we found Doctor Villka and Timmis, a Kaylon she rebuilt to feel. Timmis told Charly what the Builders did to K-1, and Isaac accepted the same procedure for Claire. The emotions lasted a single dance. Villka said the only permanent cure would erase every memory he had; Claire refused. Charly stayed to help him in Engineering. Some wounds close because someone refuses to leave."
 	npc kill
 		government "Pirate"
 		personality nemesis staying
