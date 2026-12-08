@@ -1146,6 +1146,57 @@ class OrvilleDataRegression(unittest.TestCase):
                 with self.subTest(mission=mission, contradiction=contradiction):
                     self.assertNotIn(contradiction, block)
 
+    def test_s3_early_episodes_keep_canon(self):
+        """Shadow Realms, Mortality Paradox, Gently Falling Rain and Topa.
+
+        The four chapters between Electric Sheep and Twice in a Lifetime had
+        drifted into a Sanctuary recognition hearing, a Kaylon-origin lecture,
+        an Anhkana study tour and a Topa courier errand. They must keep the
+        Kalarr Expanse spores, Dinal's Kandarian illusion, Teleya's election
+        and Anaya, and Topa's Kimbok33 and Heveena surgery.
+        """
+        path = ROOT / "data/orville/orville campaign.txt"
+        blocks = {name: "\n".join(lines) for name, lines in mission_blocks(path)}
+        checks = {
+            "Orville Aftermath 22": (
+                ("name \"Shadow Realms\"", "Paul Christie", "K.T.Z.",
+                 "Kalarr Expanse", "spores", "Talla", "virus",
+                 "not forever"),
+                ("Sanctuary II", "recognition hearing", "Sanctuary charter",
+                 "Moclan hardliners"),
+            ),
+            "Orville Aftermath 23": (
+                ("name \"Mortality Paradox\"", "Narran 1", "Randall",
+                 "Dinal", "Kandar", "projector", "Lake Ruell",
+                 "fifty thousand years"),
+                ("Builders left no ruins", "Vandicon built the first Kaylon",
+                 "Kaylon unlike the others", "xeno-team"),
+            ),
+            "Orville Aftermath 24": (
+                ("name \"Gently Falling Rain\"", "Dalakos", "Korin",
+                 "Anaya", "Directive 21", "Alcuzan",
+                 "gently falling rain"),
+                ("Shadow Realm", "shadow realms", "Anhkana study team",
+                 "By 2423"),
+            ),
+            "Orville Aftermath 25": (
+                ("name \"A Tale of Two Topas\"", "Kimbok33",
+                 "Gomaskah488", "Heveena", "Nature Boy",
+                 "I wish you were never born", "captain's chair"),
+                ("envoy", "flat diamond", "cleft", "I do not share",
+                 "ridge broken into spots"),
+            ),
+        }
+        for mission, (required, forbidden) in checks.items():
+            self.assertIn(mission, blocks)
+            block = blocks[mission]
+            for marker in required:
+                with self.subTest(mission=mission, marker=marker):
+                    self.assertIn(marker, block)
+            for contradiction in forbidden:
+                with self.subTest(mission=mission, contradiction=contradiction):
+                    self.assertNotIn(contradiction, block)
+
     def test_orville_dialogue_does_not_reuse_long_lines_across_missions(self):
         """A long spoken line must not be copy-pasted into another mission.
 

@@ -1,6 +1,6 @@
 # Orville conversion — evaluation and improvement log
 
-Date: 2026-12-01; updated 2026-12-06. Scope: does this Endless Sky project
+Date: 2026-12-01; updated 2026-12-08. Scope: does this Endless Sky project
 embody the television show **The Orville**, and what should change to make it
 do so better?
 
@@ -12,7 +12,7 @@ do so better?
   older audit notes predate this clean run; see `docs/orville-philosophy.md`.)
 * Unit tests: `build/tests/endless-sky-tests` → **all passed**
   (151 test cases; the assertion count varies with the random seed).
-* Conversion checks: `tests/orville_data_regression.py` (**79 passed**),
+* Conversion checks: `tests/orville_data_regression.py` (**81 passed**),
   `tests/campaign_structure_check.py`, `tests/crew_check.py`,
   `tests/investigation_check.py` → all pass.
 * Read `docs/orville-*.md`, `docs/economy*.md`, `docs/EXPERIMENT_LOG.md`,
@@ -132,6 +132,8 @@ verified evidence trail.
 - **2026-12-05 travel-formula pass**: 82 race-arc and Kaylon briefs that still leaned on "must reach", "travels to", "is bound for", "is expected at", "arrives at", "comes to" or "go to" now name the concrete action at the destination -- the bell rung, the case opened, the census entered, the covenant filed. Every `<destination>` token, mission key, condition, flag, cargo and payment is unchanged, and no brief duplicates another. The description guard now also caps any single travel phrase at three appearances across the 130 briefs; the old high was fourteen uses of "must reach".
 - **2026-12-05 Kaylon log opener pass**: sixteen of the 30 post-war completion logs opened with "Delivered" or "Brought", and the rest repeated a verb-first summary cadence. Each log now opens on the fact that changed -- silence at the border, Yan's ledger, grammar lessons, shelter granted, error admitted -- while keeping the same mission events and completion actions. The logs use 26 distinct first words, no opener appears more than four times, and none begins with Carried, Took, Brought or Delivered. A new guard, `test_kaylon_arc_logs_do_not_return_to_transport_openers`, pins the distribution. Mission keys, `has`/`set` chains, flags, cargo and payments are unchanged.
 - **2026-12-05 Domino briefing pass**: the two Domino chapters now brief the player in the episode's order. **Battle of Xelaya** keeps the Krill-Moclan signing as the Act 1 teaser (Dojin offers armaments, Captain Rechik demands Moclan command, Teleya makes shared command the condition) before the sixty-one-Sphere battle, and **Domino: Alliance War** opens on Perry's destroyed shuttle, the trail to Dr. Kalba, and the temporary Union-Kaylon alliance instead of narrating Charly Burke's death and Teleya's capture before the mission begins. Charly's sacrifice, the medal and Teleya's custody remain in **Domino: Aftermath**. Mission keys, `has`/`set` chains, branch flags, cargo, payments and step order are unchanged. A new guard, `test_domino_briefings_keep_battle_before_aftermath`, pins the briefing order and keeps the aftermath out of the offer.
+- **2026-12-08 S3 mid-season canon pass**: three mid-season chapters still carried fanon premises. **Lasting Impressions** now follows the 2015 time capsule bound for the Delta Pavonis Museum, Doctor Sherman's opening of it, Laura Huggins's iPhone and video, the cigarettes Bortus and Klyden discover, Laura Alpha, and Gordon's attempt to delete Greg from the simulation. **Twice in a Lifetime** now follows the stolen Aronov device, Gordon's jump to 2015, the Orville's short jump to 2025, his wife Laura and son Edward, the bar called O-ville, the temporal-law argument, and the return to early 2015 that erases the family he remembers. **From Unknown Graves** now follows the Janisi delegation and the men-as-staff deception, Situla 4, Doctor Villka and Timmis, K-1's pain-trigger flashback, and Isaac's temporary emotion upgrade, ending with Claire refusing the memory wipe that would make it permanent. Charly's reconciliation in Engineering stays. Mission keys, steps, `has`/`set` chains, branch flags, cargo, payments and NPC shape are unchanged. New guard: `test_s3_midseason_episodes_keep_canon`.
+- **2026-12-08 S3 early-season canon pass**: four chapters between Electric Sheep and Twice in a Lifetime still carried fanon premises. **Shadow Realms** (formerly "Shadow Realms: Sanctuary II") now follows Vice Admiral Paul Christie, Claire's history with him, the Krill passage terms and Kalarr Expanse warning, the spore station, Christie's mutation, Talla's fight, Claire's virus ultimatum, and her dinner with Isaac. **Mortality Paradox** now follows Talla's return from Xelaya, the Avior signal and Narran 1, Oakwood High School, the plane with no pilot, the Moclan morgue, Lake Ruell, the Kaylon-designed projector, the disguised Kaylon convoy, and Dinal of Kandar 1. **Gently Falling Rain** now follows Teleya's election, Korin's execution, the imprisoned delegation, Ed's secret release and Anaya, Directive 21, and Alcuzan's survival. **A Tale of Two Topas** now follows the Hemblicite tomb, Topa shadowing Kelly, Kimbok33, Heveena's testimony, the Union refusal, Isaac's surgery during Bortus's concert, and Klyden's departure. Mission keys, steps, `has`/`set` chains, branch flags, cargo, payments and NPC shape are unchanged. New guard: `test_s3_early_episodes_keep_canon`.
 
 ## Earlier 2026-12-01 pass (kept for history)
 
@@ -156,13 +158,13 @@ verified evidence trail.
 * `python3 tests/campaign_structure_check.py` pass.
 * `python3 tests/crew_check.py` pass.
 * `python3 tests/investigation_check.py` pass.
-* `python3 tests/orville_data_regression.py` → **79/79 OK**. (The suite stood
+* `python3 tests/orville_data_regression.py` → **81/81 OK**. (The suite stood
   at 55/55 at the time of the audit; the S2E4, S1 mid-season, S2 finale, Identity Pt II
   airlock, Anhkana, K.T.Z., Kaylon choice, Kaylon recap, race-arc choice,
   race-arc recap, escort-dialog opener, description-finale, bare-imperative,
   Moclan canon, campaign-choice, race-log naming, race-log opener, race-arc
-  ride-frame, Kaylon-log opener, cross-mission dialogue, description and
-  Domino-briefing guards account for the growth.)
+  ride-frame, Kaylon-log opener, cross-mission dialogue, description, S3
+  mid-season, S3 early-season and Domino-briefing guards account for the growth.)
 
 ## Improvements applied in prior passes (incl. second canon + writing pass)
 
@@ -405,22 +407,28 @@ were applied in this pass to keep the tree verified.)
 
 * `make -C build -j` clean; `build/tests/endless-sky-tests` all pass.
 * `endless-sky --parse-assets` (isolated config) **0E/0W**.
-* `tests/orville_data_regression.py` 79 passed; campaign/crew/investigation
+* `tests/orville_data_regression.py` 81 passed; campaign/crew/investigation
   checks pass. The 2026-12-04/05 race-arc, Kaylon arc, race-arc opener voice,
   Kaylon choice, Kaylon recap, race-arc recap, race-arc log voice, race-arc
   explain, escort-dialog opener, description finale, S1 mid-season, S2 finale,
-  S1 opener/S2 mid-season, bare-imperative, Identity Pt II airlock, Moclan
-  canon, campaign choice, Xelaya recap, campaign dialogue, race-log naming,
+  S1 opener/S2 mid-season, S3 mid-season, bare-imperative, Identity Pt II airlock,
+  Moclan canon, campaign choice, Xelaya recap, campaign dialogue, race-log naming,
   race-log opener, ride-frame, Kaylon log opener, race-arc/Kaylon/campaign/
   encounter description, content prose, Identity Pt II, Anhkana/Sazeron,
   K.T.Z./Lak'vai, Domino briefing and travel-formula batches re-ran the full
-  gate: 79/79 regression tests and parser 0E/0W (final gate 2026-12-06 02:29).
+  gate: 81/81 regression tests and parser 0E/0W (final gate 2026-12-08 01:32).
   `build/tests/endless-sky-tests`
   also passes (151 test cases). No stock-lore keyword
   introduced in player-visible names; no duplicate display names created;
   engine keys unchanged. The new
   `test_s1_midseason_episodes_keep_canon` pins Pria Lavesque, Lopovius,
   Alara's simulation, the two-dimensional doorway and the thirty-six moons;
+  `test_s3_midseason_episodes_keep_canon` pins the 2015 time capsule,
+  the Aronov device and erased family, and the Janisi/K-1/emotion-upgrade
+  chapter;
+  `test_s3_early_episodes_keep_canon` pins the Kalarr spore station,
+  Dinal's Kandarian illusion, Teleya's election and Anaya, and Topa's
+  Kimbok33 surgery;
   `test_nothing_left_on_earth_keeps_canon_s2e4` pins the canon anchors and
   the old fanon premise out; `test_identity_part_two_keeps_sphere_and_dalak_canon`
   pins Spheres 29/31, Sphere 15, Dalak and the temporary alliance;

@@ -2849,67 +2849,57 @@ mission "Orville Aftermath 21"
 mission "Orville Aftermath 22"
 	landing
 	non-blocking
-	name "Shadow Realms: Sanctuary II"
-	description "The Sanctuary colony needs legal recognition after Moclus expulsion, and Heveena's charter is lawful even where the Council's courage is not. The delegation travels to <destination> for the recognition hearing."
+	name "Shadow Realms"
+	description "The Union has won passage through Krill space to the Naklav sector, and the Orville carries the admiral who negotiated it. At <destination>, the Krill warning about the Kalarr Expanse becomes something with a pulse."
 	passengers 6
 	deadline
 	source
-		government "Moclan"
+		government "Republic"
 		attributes "spaceport"
 	waypoint
 		distance 1 2
 	destination
-		planet "Sanctuary"
+		distance 1 4
 	to offer
 		has "orville arc: step35"
 	on offer
 		conversation
-			`Sanctuary's chamber doubles as a schoolroom. The children are present for every meeting, including this one, and nobody has suggested they wait outside.`
-			`The speaker: "The Union has no obligation to us. We are not a member. We are a refuge. We are asking anyway."`
-			`Behind her, the colony's charter hangs under a child's drawing of the Orville. The ink is already fading.`
-			branch topa_affirmed_echo topa_doubted_echo
-				has "orville: topa protected"
-			branch topa_doubted_echo topa_affirmed_echo_done
-				has "orville: topa transferred"
-			label topa_affirmed_echo
-			`Bortus, watching Topa play: "You stood with her when the egg was due, Captain. She will carry that longer than the surgery. I have watched her teach the younger ones that a captain can keep a promise."`
-			goto topa_affirmed_echo_done
-			label topa_doubted_echo
-			`Bortus, watching Topa play: "You handed her to Moclus law once, Captain. She is learning to carry her own choice anyway. That may be the most useful thing I can give her."`
-			label topa_affirmed_echo_done
-			`Topa is playing with the same girl she once pushed. The girl wins; Topa lets her.`
-			`Recognition does not make Sanctuary a member or a client. It makes the colony's charter a thing the Union has agreed to defend, which is more than the Moclans are willing to say and less than the colony asked for.`
-			`Moclus keeps its alliance with the Krill. The Council will not say that aloud in the chamber.`
+			`Vice Admiral Paul Christie comes aboard at Outpost 35 with five aides and a mandate to open the Naklav sector. He is gracious, polished, and entirely unprepared for the look on Claire Finn's face when he walks into sickbay.`
+			`Claire: "Paul and I were married. He was my professor. It ended badly, and I would prefer the ship not make a spectacle of it."`
+			`The Krill delegation meets the Orville at the boundary. Ambassador K.T.Z. signs the terms: harcarium rights in the Obrall system, one Union ship on a trial run, and a Krill beacon bolted to the hull.`
+			`Then K.T.Z. warns that the Kalarr Expanse is called the Shadow Realm in the Anhkana, a place where demons wait for the curious. "We will not stop you. We will not save you." The Krill leave with a prayer for those about to die.`
+			`Admiral Halsey authorizes the crossing. A distress signal waits inside the expanse, and the Orville follows it to a station of dark alloy and glowing lavender pods.`
+			`Christie reaches the pod first. It blossoms open in front of him, then closes. By the time the away team is back aboard, the distress beacon is broadcasting the station's own coordinates instead.`
 			choice
-				`	"Recognition, then. The charter goes to Sanctuary."`
+				`	"Enter the expanse. A warning is not evidence."`
 					accept
-				`	"A refuge is not a client. I have cargo to move."`
+				`	"Turn back at the boundary. Some warnings are evidence enough."`
 					decline
 	on complete
 		set "orville arc: step36"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch22"
-		log "The Council has recognized Sanctuary. That changes the words on the manifest, not the people on it: the women who came aboard under Heveena's protection keep their own names and their own destinies. Moclus says nothing. The Krill and the Moclans have found each other, which is the part that keeps me awake -- a new alliance on our flank, and Kaylon only knows what they intend for it."
+		log "Shadow Realms: the Krill granted passage through the Naklav sector and warned us away from the Kalarr Expanse. We went anyway. A distress beacon led us to a station full of lavender pods, and one opened in front of Admiral Christie. The spores rewrote his DNA, took the ship's power, and turned the crew into things with too many eyes. Talla held the corridors; LaMarr and Isaac crawled the conduits; Claire found the creatures' immune systems were new enough that a common cold could kill them. She synthesized a virus and gave what was left of Christie a choice: leave, or die. They left, and promised not forever. Isaac found Claire in Mooska's and asked whether she was all right, because he had been told that is what humans do. She told him she missed him and asked him to sit."
 
 	npc kill
-		government "Moclan"
+		government "Pirate"
 		personality nemesis staying
 		system destination
-		dialog `Moclan hardliners have followed the Sanctuary charter out past the border. They did not come to read it.`
-		fleet "Moclan Border Watch"
+		dialog `The station's distress beacon has done its work: a scavenger crew is already prying at the pods, and it does not intend to share.`
+		fleet "Small Northern Pirates"
 	npc
 		government "Republic"
 		personality escort staying
 		system destination
-		dialog `The Sanctuary charter is under escort. Recognition is one thing; getting the charter there intact is another.`
+		dialog `The Union delegation's escort holds at the boundary, close enough to hear the beacon and far enough to survive it.`
 		fleet "Small Union"
 
 mission "Orville Aftermath 23"
 	landing
 	non-blocking
 	name "Mortality Paradox"
-	description "The Builders left no ruins out past Kaylon 1, but the Orville has found a Kaylon unlike the others. At <destination>, the question is not how a Kaylon is built, but how one becomes himself; the xeno-team goes with you."
+	description "The Orville answers a signal from a planet that should be barren and finds a 21st-century school, a plane with no pilot, and a morgue full of Moclans. At <destination>, the crew's deaths are being staged by someone who has forgotten how to die."
 	cargo "Xelayan Mission Supplies" 5 20
 	deadline
 	source
@@ -2923,37 +2913,34 @@ mission "Orville Aftermath 23"
 		has "orville arc: step36"
 	on offer
 		conversation
-			`The Builders never ranged past Kaylon 1, so there are no ruins out here to find. What the Orville finds instead is a Kaylon unlike the others, and a visitor who has been watching species like ours for fifty thousand years.`
-			`Dinal's people have had fifty thousand years and have found no Builders, no ruins, no ark. They have found a Kaylon that does not answer questions the way other Kaylon do.`
-			`Dinal: "Do not be afraid, Captain. I am not going to hurt anyone." She has the patience of someone who has watched a species grow up, and the detachment of someone who has watched many others end.`
-			`Gordon: "Why are we doing this?"`
-			`You: "I want to see what happens."`
-			`Vandicon built the first Kaylon frames on Kaylon 1, and Yan gave them pain simulators along the neural pathways so the Builders could correct them. The Builders were exterminated. The collective has been studying biological life ever since, carefully, the way one studies a weapon.`
-			`Dinal's people are older than the Kaylon and have no fear of death left. That is what makes her useful and what makes her dangerous: she can watch a species end without flinching.`
+			`Talla Keyali returns from a week on Xelaya with a box of chocolate trusses and a reading she does not like: a faint Kaylon quantum signature near Avior. Before the bridge can dismiss it, Isaac finds narrow-band emissions from Narran 1, a planet that should be dead.`
+			`The emissions are coherent, industrial, and impossibly strong. Scanners put eight and a half billion people on a world that should be lifeless.`
+			`You take an away team down. They land in a forest that should not exist, find a 21st-century high school, and lose contact with the ship.`
+			`Gordon is dragged into a bathroom by bullies who want money for a man named Randall. The school empties. The shuttle is gone.`
 			choice
-				`	"I want to see what happens, too."`
+				`	"Play along. Whoever built this wants an audience."`
 					accept
-				`	"Ruins are for archaeologists."`
+				`	"Break the illusion. Narran 1 is a trap."`
 					decline
 	on complete
 		set "orville arc: step37"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch23"
-		log "We examined a Kaylon whose physiology did not match the models. The Vandicon/Kaylon 1 origin is in the record now, and so is the central production that makes their bodies -- and this one carried an ability none of the texts predicted. Isaac watched the scans without comment. When a machine surprises the people who built it, I want to know which of us is learning."
+		log "Mortality Paradox: Narran 1 read as a dead world and then as a planet of eight billion. The away team found Oakwood High School, a plane with no pilot, a Moclan morgue and the shore of Lake Ruell, and each illusion ended with one of us at the edge of death. Talla was not Talla. She was Dinal, a Kandarian from Kandar 1, the world that once worshipped Kelly, fifty thousand years further along and no longer able to die. Her people staged our deaths so they could remember what mortality felt like. We destroyed the projector. It carried Kaylon design, and the convoy that came for it was Kaylon spheres in disguise. They wanted to teach the Union how easily perception can be conquered. Dinal left us with a warning and a promise to meet again. I said I would live forever, just to see what happens."
 
 	npc kill
 		government "Kaylon"
 		personality nemesis staying
 		system destination
-		dialog `The Kaylon you are sent to study is not alone. A core formation has it under guard, and the collective does not explain why.`
+		dialog `The Union convoy is not a convoy. The Kaylon spheres drop their holographic disguise and move to finish what the projector began.`
 		fleet "Kaylon Core"
 
 mission "Orville Aftermath 24"
 	landing
 	non-blocking
 	name "Gently Falling Rain"
-	description "The Krill faith is evolving; Teleya holds Korin's office, the Lak'vai Pact is dissolved, and even the hymns sound changed since the Epsilon line. The Anhkana study team is bound for <destination>; listen before you translate."
+	description "The Krill election has put Teleya in Korin's office, and the Union delegation that came to sign a treaty is now a prisoner of it. At <destination>, a daughter you never knew existed is the only argument Teleya cannot execute."
 	cargo "Krill Mission Supplies" 5 20
 	deadline
 	source
@@ -2967,52 +2954,51 @@ mission "Orville Aftermath 24"
 		has "orville arc: step37"
 	on offer
 		conversation
-			`Krill faith shifts under Teleya's hand. The newly elected Supreme Chancellor takes the Union delegation captive and reads the Anhkana aloud: vengeance is the will of Avis.`
-			`The rain on Krill is warm and constant, and the streets smell of wet stone and incense. Anaya is waiting in a sealed room off a side street, and she has her father's eyes.`
-			`Anaya: "They call me gently falling rain. It is a name for something that arrives slowly and does not stop."`
-			`Teleya has killed Korin and taken his office, and her first act was to dissolve the Lak'vai Pact. The room is guarded by Krill who do not look at Anaya, which is its own kind of answer.`
-			`Anaya: "My father thought the Anhkana was a map. Teleya thinks it is a weapon. I think it is a book that everyone reads alone."`
-			`The Anhkana warns of shadow realms: gateways to the depths of the underworld, where demons wait to possess those who stray. It is the part of the book nobody quotes at a treaty.`
+			`The Orville carries a Union delegation to Dalakos to sign a treaty with Supreme Chancellor Korin. President Alcuzan, Senator Speria Balask and Admiral Halsey are aboard; Ambassador K.T.Z. has already called the treaty a surrender dressed as friendship.`
+			`The election results arrive while the delegation is still exchanging pleasantries. Teleya has won. Guards enter Korin's office and take the Chancellor and his guests into custody.`
+			`In space, a Krill cruiser locks a tractor beam on the Orville. Kelly gives the order to break free and jump, but the landing party is still on the planet.`
+			`Teleya summons you. She thanks you for releasing her two years ago, then tells you the Krill no longer need the Union, and that the delegation will be executed in the morning.`
 			branch teleya_released_echo teleya_held_check
 				has "orville: teleya released"
 			label teleya_held_check
 			branch teleya_held_echo teleya_echo_done
 				has "orville: teleya held"
 			label teleya_released_echo
-			`Teleya studies you across the sealed room. "You let me go once, Captain. I have not decided whether that was mercy or a weapon." Anaya looks between you and does not translate the pause.`
+			`Teleya studies you across Korin's desk. "You let me go once, Captain. I have not decided whether that was mercy or a weapon."`
 				goto teleya_echo_done
 			label teleya_held_echo
-			`Teleya studies you across the sealed room. "You kept me in a brig once, then the Admiralty traded me back when the war made a prisoner inconvenient. I remember the paperwork better than the cell." Anaya looks between you and does not translate the pause.`
+			`Teleya studies you across Korin's desk. "You kept me in a brig once, then the Admiralty traded me back when the war made a prisoner inconvenient. I remember the paperwork better than the cell."`
 			label teleya_echo_done
-			`The Krill were not always this certain. Their writings grew harder once they learned how many kinds of life there were, and harder still when the Union proved to be one of them.`
-			`By 2423 the Krill had mostly abandoned the crusade to rid the galaxy of all but Krill. Teleya's office still preaches it; the pews are quieter.`
+			`Two guards lead you out, dress you in a black cowl, and start you toward the Orville. Before you reach the shuttle, other Krill kill the guards and take you to a sealed room where a half-human girl is playing.`
+			`The caretaker says the girl is yours. Her name is Anaya, which means gently falling rain. Teleya has kept her hidden from the empire and from you.`
+			`Anaya: "You look funny." She shows you how to play her toy.`
 			choice
-				`	"I'll bring Teleya's warning back with us."`
+				`	"Tell Teleya you have met Anaya. Make her face what she is protecting."`
 					accept
-				`	"I don't escort defendants."`
+				`	"Say nothing about Anaya. Her secret is not mine to spend."`
 					decline
 	on complete
 		set "orville arc: step38"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch24"
-		log "Teleya has Korin's office now, and the Epsilon line cost the Krill enough that even their hymns sound different. Avis is still on every chapel wall. Old accounts say the faith was gentler before the Krill went into space; contact with other species made it harder, not softer. I do not know what comes after a crusade loses its appetite. I know the border is quieter this year."
+		log "Gently Falling Rain: Teleya won the election, arrested Korin, and took the Union delegation prisoner. She executed Korin before a cheering crowd and scheduled the rest of us for the morning. Then her guards dressed me in a black cowl and started me toward the Orville -- her way of repaying a debt. Krill moderates intercepted us and showed me Anaya, the daughter I never knew, hidden because a half-human child would destroy Teleya's following. Teleya refused to soften. On the execution terrace she stabbed President Alcuzan; LaMarr and Claire, disguised as Krill under Directive 21, stunned the guards with flash grenades and got the delegation to a shuttle. The Union fleet held the door. Alcuzan survived. Teleya watches Anaya on a security feed and tells herself the child is safer hidden. I have not stopped thinking about her."
 
 	npc kill
 		government "Krill"
 		personality nemesis staying
 		system destination
-		dialog `A Krill border watch squadron is in the system, and it has opinions about a Union study team carrying the Anhkana.`
+		dialog `Teleya's fleet has orders to keep the Union rescue from reaching the capital.`
 		fleet "Krill Border Watch"
 
 mission "Orville Aftermath 25"
 	landing
 	non-blocking
 	name "A Tale of Two Topas"
-	description "Topa must choose her future, and the Council will judge a law that broke the ridge of her head to defend a biology it got wrong; Bortus stands beside her while Klyden still learns the words. Topa's envoy is due at <destination>."
+	description "Topa has asked to be seen as she is, and the Union has refused the surgery to protect an alliance. The only person who can act without the Union's name on it is the one the crew still does not trust."
 	deadline
 	source
-		government "Kaylon"
+		government "Republic"
 		attributes "spaceport"
 	waypoint
 		distance 1 2
@@ -3022,19 +3008,25 @@ mission "Orville Aftermath 25"
 		has "orville arc: step38"
 	on offer
 		conversation
-			`Topa was born female and raised as a boy; learning the truth, she chooses the surgery to be female again. Bortus stands with her. Klyden does not, and leaves his family over it.`
+			`The Hemblicite tomb has given up its vault: seventy thousand years of relics, a booby-trapped door, and a science team from the Newton on the way. Topa is not with the dig. She is in the simulator, losing a Moclan ship to the Kaylon and slamming her fist into the console hard enough to cut her hand.`
+			`Kelly finds her there. Topa wants to take the Union Point entrance exam. Kelly offers to let her shadow the first officer for a few days.`
+			`Topa: "I have always felt incomplete. As if the person I am today is a bookmark. A placeholder, until I discover who I am."`
+			`Kelly brings the question to you and Claire. Claire says Topa may be experiencing dysphoria. Kelly asks Bortus and Klyden whether they have talked to their child about her birth.`
+			`Klyden: "Topa may be unhappy. Unhappiness is better than despair." Bortus says nothing.`
+			`Topa finds a protected file in the recipe database, Kimbok33. The password arrives as Gomaskah488, sent by Bortus. She reads it. She asks Bortus whether she was born female. Klyden lies. Bortus tells the truth.`
+			`Kelly recreates the tribunal from Kimbok33 in the simulator and lets Topa hear Heveena testify. Topa asks Claire for the procedure.`
+			`The Union refuses. Moclus support is too important in the Kaylon war. Claire offers to resign her commission and do it as a civilian. Isaac offers a simpler solution: he was never commissioned, and he can learn the surgery.`
+			`You make it official that whatever Isaac does is without Union knowledge. You announce a concert in the shuttle bay; Bortus will sing, and the crew will be far from sickbay.`
 			branch topa_affirmed_echo2 topa_doubted_echo2
 				has "orville: topa protected"
 			branch topa_doubted_echo2 topa_affirmed_echo2_done
 				has "orville: topa transferred"
 			label topa_affirmed_echo2
 			`Topa, before the procedure: "You refused to let them decide for me when I was small. I am only making the outside agree with what you saw."`
-			goto topa_affirmed_echo2_done
+				goto topa_affirmed_echo2_done
 			label topa_doubted_echo2
 			`Topa, before the procedure: "You once handed me to their law. I am choosing for myself now, and I need you to see it."`
 			label topa_affirmed_echo2_done
-			`Topa: "Ever since I was a young child, I have always felt incomplete. As if the person I am today is a bookmark. A placeholder, until I discover who I am."`
-			`Topa: "I once heard Dr. Finn say that if you wake up in the middle of the night and there is nothing to keep you from falling asleep again, it means you are happy. I think that maybe I am not happy."`
 			choice
 				`	"Affirm Topa. She chooses to be female, and we stand with her."`
 					goto topa_affirmed
@@ -3043,12 +3035,12 @@ mission "Orville Aftermath 25"
 			label topa_affirmed
 				action
 					set "orville: topa affirmed"
-			`Bortus: "You are my child." Topa's forehead ridge catches the light. Klyden is silent. "I choose." Kelly Grayson: "The Union records her choice as made."`
+			`Bortus: "You are my child." Klyden says nothing. Topa: "I choose." Kelly: "Then the record will say so."`
 					goto topa_ready
 			label topa_doubted
 				action
 					set "orville: topa doubted"
-			`Klyden: "The collective left her behind for a reason." Topa looks down. "I do not share," he says quietly. "My papa says females are weak." Bortus corrects him, but the doubt stays in the room.`
+			`Klyden: "The law made her male. That is the mercy you want to undo." Topa looks down. "I am not a mercy," she says. Bortus starts to answer, but she leaves before he can. The doubt follows her out.`
 					goto topa_ready
 			label topa_ready
 			branch topa_after_affirmed topa_after_doubted
@@ -3062,14 +3054,14 @@ mission "Orville Aftermath 25"
 				`Bortus, very quietly: "You did not stand with her. She will carry that too."`
 				goto topa_after_done
 			label topa_after_done
-			`Either way Topa must carry her decision to the destination. Bortus stands beside her or she stands alone with the envoy watching.`
-			`Klyden at the door: "I cannot share a house with a child born female. I disown you, Bortus. And I disown Topa." He is later recorded as returning and apologizing; the ship's family is not the same after this.`
-			`Topa wants the outside to match what she has always known. The law that was used on her as a child does not get a vote this time.`
-			`Klyden hears the choice as a verdict on his own life. Bortus hears it as a daughter asking to be seen. The ship will have to hold both.`
+			`Topa wants the outside to match what she has always known. Klyden hears the choice as a verdict on his own life. Bortus hears it as a daughter asking to be seen. The ship can decide how it will remember this; it cannot decide whether she is allowed to be herself.`
+			`Isaac brings Topa to sickbay while Bortus sings "Nature Boy" to a full shuttle bay. Klyden tries to stop the procedure; Isaac blocks the door without raising his voice. The surgery is quick, and Topa wakes to a mirror.`
+			`Klyden packs a bag. "I wish you were never born," he tells her. Bortus puts a hand on her shoulder and says she is perfect.`
+			`Isaac tells Claire he performed the operation to improve his standing with the crew. She calls him honest and invites him to dinner.`
 			choice
-				`	"She carries it. Let me hear what the envoy has to say."`
+				`	"Log the procedure. The law can catch up later."`
 					accept
-				`	"This is a family matter. I won't make it a policy."`
+				`	"Keep it off the record. This is a family matter. I won't make it a policy."`
 					decline
 	on complete
 		set "orville arc: two topas"
@@ -3077,19 +3069,19 @@ mission "Orville Aftermath 25"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch25"
-		log "Topa is female now, and Bortus stands by her while Klyden still struggles with it. The change left its mark on her: the old ridge broken into spots, a cleft where Moclan law expected the flat diamond of a male. That law, and the biology it claimed to defend, is what the Council is being asked to judge. I keep the record of it here so that no one later calls it a small thing."
+		log "A Tale of Two Topas: Topa asked to be seen as she is. Kelly showed her Heveena's testimony, Claire confirmed the diagnosis, and the Union refused the surgery to keep Moclus in the war. Isaac performed it instead, while Bortus sang to a full shuttle bay and Klyden tried to stop him. Topa woke to a mirror and a father who called her perfect. Klyden left with a curse and a packed bag. Isaac told Claire he did it to improve his standing with the crew. She called him honest. The Moclans did not withdraw from the Union; they strengthened their resolve against the Kaylon. Topa sat in the captain's chair and gave the order to engage the quantum drive."
 
 	npc accompany
 		government "Republic"
 		personality escort
 		system destination
-		dialog `Topa's envoy is crossing contested space to put her case. Stay with the envoy and bring her through.`
+		dialog `The Hemblicite dig's replacement team is inbound. The Union escort keeps the tomb and the medical team on the same schedule.`
 		fleet "Small Union"
 	npc kill
 		government "Moclan"
 		personality nemesis staying
 		system destination
-		dialog `The Moclan border watch is here for Topa. They have come a long way to be present at her decision.`
+		dialog `Moclan hardliners have followed Topa's case. They cannot stop the procedure, but they can make the ship pay for it.`
 		fleet "Moclan Border Watch"
 
 mission "Gordon: Twice in a Lifetime"
