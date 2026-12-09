@@ -506,6 +506,120 @@ class OrvilleDataRegression(unittest.TestCase):
             seen.add(name)
         self.assertEqual(seen, expected)
 
+    def test_job_briefs_keep_their_scenes_and_memorial_gate(self):
+        """Job boards must stay declarative and the memorial must wait.
+
+        The Union job boards still opened briefs on Carry/Get/Deliver and
+        carried unicode em dashes in dialogue.  The memorial commission was
+        also offered before the first Krill border raid whose dead it names.
+        Keep the job prose scene-first, keep em dashes out of player-visible
+        job text, and keep the memorial behind the raid that produced it.
+        """
+        files = (
+            "data/orville/jobs.txt",
+            "data/orville/encounters_storytelling.txt",
+            "data/zz-orville/union jobs.txt",
+            "data/zz-orville/early missions.txt",
+            "data/zz-orville/investigations.txt",
+            "data/zz-orville/diplomacy missions.txt",
+        )
+        verbs = {
+            "take", "carry", "bring", "haul", "deliver", "survey",
+            "recover", "escort", "transport",
+        }
+        commands = {
+            "ask", "begin", "choose", "close", "decide", "end", "find",
+            "fly", "follow", "get", "give", "go", "guard", "head", "hold",
+            "keep", "land", "leave", "let", "make", "meet", "move", "open",
+            "protect", "put", "reach", "read", "return", "send", "show",
+            "speak", "stand", "stop", "tell", "turn", "wait", "watch",
+        }
+        order = re.compile(
+            r"(?:^|[.!?;]\s+)(?:" + "|".join(sorted(verbs)) + r")\b"
+            r"[^.]{0,140}<destination>",
+            re.IGNORECASE,
+        )
+        imperative = re.compile(
+            r"(?:^|[.!?;]\s+)(?:" + "|".join(sorted(verbs)) + r")\s+"
+            r"(?:the|a|an|her|him|them|it|its|this|that|these|those|"
+            r"my|our|your|their)\b",
+            re.IGNORECASE,
+        )
+        em_dashes = []
+        orders = []
+        for relative in files:
+            path = ROOT / relative
+            for number, line in enumerate(
+                path.read_text(encoding="utf-8").splitlines(), 1
+            ):
+                if "\u2014" in line:
+                    em_dashes.append(f"{relative}:{number}")
+                match = re.match(r'^\s*description "(.*)"\s*$', line)
+                if not match:
+                    continue
+                description = match.group(1)
+                words = description.split()
+                if words and words[0].rstrip(",:.").lower() in verbs:
+                    orders.append(f"{relative}:{number}: opens {words[0]!r}")
+                if imperative.search(description) or order.search(description):
+                    orders.append(f"{relative}:{number}: transport order")
+                for sentence in re.split(r'(?<=[.!?;])\s+', description):
+                    sentence_words = sentence.split()
+                    if sentence_words and sentence_words[0].strip('"`').lower() in commands:
+                        orders.append(
+                            f"{relative}:{number}: command {sentence[:60]!r}"
+                        )
+        self.assertEqual(
+            em_dashes, [],
+            "player-visible job text must not use unicode em dashes: "
+            + "; ".join(em_dashes),
+        )
+        self.assertEqual(
+            orders, [],
+            "job briefs must state the situation, not issue orders: "
+            + "; ".join(orders),
+        )
+
+        blocks = {
+            name: "\n".join(lines)
+            for name, lines in mission_blocks(ROOT / "data/zz-orville/union jobs.txt")
+        }
+        memorial = blocks["Union Memorial Detail"]
+        self.assertIn('has "event: Krill border raid"', memorial)
+        self.assertLess(
+            memorial.index('has "event: Krill border raid"'),
+            memorial.index("random < 25"),
+            "the memorial must wait for the raid it commemorates",
+        )
+
+        descriptions = []
+        for relative in (
+            "data/zz-orville/union jobs.txt",
+            "data/zz-orville/early missions.txt",
+            "data/zz-orville/investigations.txt",
+            "data/zz-orville/diplomacy missions.txt",
+        ):
+            for line in (ROOT / relative).read_text(encoding="utf-8").splitlines():
+                match = re.match(r'^\s*description "(.*)"\s*$', line)
+                if match:
+                    descriptions.append((relative, match.group(1)))
+        counts = collections.Counter()
+        for _, description in descriptions:
+            words = re.findall(r"[A-Za-z0-9'<>-]+", description.lower())
+            for start in range(len(words) - 5):
+                counts[" ".join(words[start:start + 6])] += 1
+        repeated = {
+            phrase: count for phrase, count in counts.items() if count > 2
+        }
+        self.assertEqual(
+            repeated, {},
+            "job briefs repeat a six-word signature phrase: "
+            + ", ".join(
+                f"{phrase!r}={count}"
+                for phrase, count in sorted(repeated.items())
+            ),
+        )
+
     def test_expansion_outer_world_descriptions_belong_to_planets(self):
         path = ROOT / "data/zz-orville/orville expansion.txt"
         lines = path.read_text(encoding="utf-8").splitlines()
@@ -880,7 +994,8 @@ class OrvilleDataRegression(unittest.TestCase):
         offenders = []
         for name in (
             "kaylon arc.txt", "orville campaign.txt", "race arcs.txt",
-            "encounters_storytelling.txt",
+            "encounters_storytelling.txt", "kaylon campaign.txt",
+            "quartermaster.txt", "jobs.txt",
         ):
             path = ROOT / "data/orville" / name
             for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -945,6 +1060,9 @@ class OrvilleDataRegression(unittest.TestCase):
             "data/orville/kaylon arc.txt",
             "data/orville/orville campaign.txt",
             "data/orville/encounters_storytelling.txt",
+            "data/orville/kaylon campaign.txt",
+            "data/orville/quartermaster.txt",
+            "data/orville/jobs.txt",
         ):
             for line in (ROOT / relative).read_text(encoding="utf-8").splitlines():
                 match = re.match(r'^\s*description "(.*)"\s*$', line)
@@ -989,6 +1107,9 @@ class OrvilleDataRegression(unittest.TestCase):
             "data/orville/kaylon arc.txt",
             "data/orville/orville campaign.txt",
             "data/orville/encounters_storytelling.txt",
+            "data/orville/kaylon campaign.txt",
+            "data/orville/quartermaster.txt",
+            "data/orville/jobs.txt",
         ):
             for number, line in enumerate(
                 (ROOT / relative).read_text(encoding="utf-8").splitlines(), 1
@@ -1724,7 +1845,8 @@ class OrvilleDataRegression(unittest.TestCase):
         templated = []
         for name in (
             "kaylon arc.txt", "orville campaign.txt", "race arcs.txt",
-            "encounters_storytelling.txt",
+            "encounters_storytelling.txt", "kaylon campaign.txt",
+            "quartermaster.txt", "jobs.txt",
         ):
             path = ROOT / "data/orville" / name
             for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -1739,7 +1861,8 @@ class OrvilleDataRegression(unittest.TestCase):
         receipt_openers = []
         for name in (
             "kaylon arc.txt", "orville campaign.txt", "race arcs.txt",
-            "encounters_storytelling.txt",
+            "encounters_storytelling.txt", "kaylon campaign.txt",
+            "quartermaster.txt", "jobs.txt",
         ):
             path = ROOT / "data/orville" / name
             for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -2837,6 +2960,79 @@ class OrvilleDataRegression(unittest.TestCase):
         self.assertEqual(
             thin, [],
             "every world needs a description of at least 80 characters",
+        )
+
+    def test_planet_prose_drops_em_dashes_and_cloned_family_openings(self):
+        """Round 193-194: the largest cloned planet families were still live.
+
+        The previous guard compared whole bodies and stripped only a leading
+        name, so a template could survive by swapping the world name and
+        appending one unique clause.  The first-wave, northern-shipyard,
+        cratered-survey, airless-moon, snowfield, docking-arm, administrative-
+        capital, colony, frozen-moon, tracking-station, harbor, old-quarters,
+        shipyard-farm, Navidian, agricultural-strait, Janisi-emplacement,
+        glowing-port, frontier-port, temperate-convoy, coastal-interior,
+        Bruidian, furnace, sinkhole, wind and old-forest families all did
+        exactly that.  Their descriptions, many of their spaceports, and the
+        remaining unicode em dashes in the planet and expansion prose are now
+        gone.
+
+        The check is intentionally narrow: these are the shared frames that
+        were actually found in the player-visible text, not a ban on every
+        common phrase.  A frame may appear once as an intentional echo; a
+        second world using it means the template has returned.
+        """
+        paths = (
+            "data/orville/planets.txt",
+            "data/zz-orville/orville expansion.txt",
+        )
+        for relative in paths:
+            text = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertNotIn(
+                "\u2014", text,
+                f"{relative}: player-visible prose must use an ASCII dash",
+            )
+
+        text = (ROOT / "data/orville/planets.txt").read_text(encoding="utf-8")
+        frames = (
+            "settled in the first wave of expansion",
+            "shipyard that dominates the northern continent",
+            "bears the scars of a billion impacts",
+            "is an airless moon of grey regolith",
+            "has no permanent population",
+            "a cold bright world of snowfields",
+            "a sprawling complex of docking arms",
+            "heavily populated and industrially developed",
+            "deep space tracking station watches the",
+            "coats every crater rim",
+            "built around a deep natural harbor",
+            "Union administrative capital and a large commercial port",
+            "world on the union frontier its",
+            "union jurisdiction its deep space tracking",
+            "world under union administration the cities",
+            "the long seasons are marked by",
+            "the arrival and departure of the",
+            "the cities are on the coast because the interior",
+            "spaceport glows at night like",
+            "landing fields are ringed with emplacements",
+            "is a frontier world whose port",
+            "built to outlast the argument that founded",
+            "industry fills the northern continent agriculture the southern",
+            "the interior is farms and automated",
+            "the heat of the furnaces above",
+            "surface pocked with sinks and caverns",
+            "wind doesn't move it it screams",
+            "forests older than any settlement",
+        )
+        returned = sorted(
+            (frame, text.lower().count(frame.lower()))
+            for frame in frames
+            if text.lower().count(frame.lower()) > 1
+        )
+        self.assertEqual(
+            returned, [],
+            "a cloned planet-description frame returned: "
+            + ", ".join(f"{frame!r}={count}" for frame, count in returned),
         )
 
     def test_every_government_owning_a_world_has_a_full_hail_tier(self):

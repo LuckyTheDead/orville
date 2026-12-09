@@ -16,7 +16,7 @@
 
 mission "Union Crew Rotation"
 	name "The Relief Watch"
-	description "A Union station on <destination> has a full complement and a crew long past rotation. Carry the relief watch out and bring the off-duty crew home; the Council pays in standing, not credits."
+	description "A Union station on <destination> has a full complement and a crew long past rotation. The relief watch is waiting on the pad with its duffels, and the crew it replaces has been counting the days since the last supply run. The Council pays in standing, not credits."
 	job
 	repeat
 	passengers 2 6
@@ -40,7 +40,7 @@ mission "Union Crew Rotation"
 
 mission "Union Clinic Run"
 	name "Last Crate, Fast"
-	description "A frontier clinic on <destination> is down to its last crate of surgical supplies. The Health Directorate wants it moved fast and does not argue about who carries it."
+	description "A frontier clinic on <destination> is down to its last crate of surgical supplies. The Health Directorate has stopped asking which captain is available and started asking which one is already moving. The crate is sealed, temperature-logged, and late."
 	job
 	repeat
 	cargo "Medical Supplies" 6 18
@@ -65,7 +65,7 @@ mission "Union Clinic Run"
 
 mission "Union Survey Detail"
 	name "Holding Station"
-	description "The Survey Corps needs a ship to hold station over a stellar anomaly while its team runs a long scan. It is quiet work, and the Union keeps a list of captains who come back from quiet work."
+	description "The Survey Corps needs a ship to hold station over a stellar anomaly while its team runs a long scan. The work is quiet, the anomaly is not, and the Union keeps a short list of captains who come back from quiet work."
 	job
 	repeat
 	cargo "Union Expedition Supplies" 8 20
@@ -86,11 +86,11 @@ mission "Union Survey Detail"
 	on complete
 		"reputation: Republic" += 6
 		"union allocation" += 6
-		dialog "The survey team leader hands you a data crystal and a handwritten note. 'The anomaly is not on any chart,' she says. 'Now it is. Because of you. The note is for the cartographers — they like to know who was stubborn enough to stay.'"
+		dialog "The survey team leader hands you a data crystal and a handwritten note. 'The anomaly is not on any chart,' she says. 'Now it is. Because of you. The note is for the cartographers -- they like to know who was stubborn enough to stay.'"
 
 mission "Union Convoy Watch"
 	name "The Watch, Not the Hunt"
-	description "Union transports are moving through the border systems with a Krill squadron in the neighbourhood. The Council commissions captains to fly the watch, not to hunt: fly the route, keep the convoy together, come home."
+	description "Union transports are moving through the border systems with a Krill squadron in the neighbourhood. The Council wants a watch flown, not a hunt: the convoy stays together, the route stays covered, and the captain comes home with the same number of ships she left with."
 	job
 	repeat
 	passengers 1 3
@@ -119,7 +119,7 @@ mission "Union Convoy Watch"
 
 mission "Union Colonist Lift"
 	name "Housing Built, Nobody In It"
-	description "A colony on <destination> has housing built and no people in it. The Union moves colonists the way it moves everything else -- by commission, and by a captain who answers."
+	description "A colony on <destination> has housing built and no people in it. The Union moves colonists the way it moves everything else, by commission and by a captain who answers. The first families are already aboard, arguing about which deck has the better view."
 	job
 	repeat
 	passengers 6 15
@@ -143,7 +143,7 @@ mission "Union Colonist Lift"
 
 mission "Union Border Intercept"
 	name "Drive Them Off"
-	description "Krill raiders have been hitting unescorted traffic on the border. The Union does not commission bounty hunters; it commissions captains. Drive the raiders off and come back in one piece."
+	description "Krill raiders have been hitting unescorted traffic on the border. The Union does not commission bounty hunters; it commissions captains. The raiders are still out there, and the next convoy is due through the lane before the week is out."
 	job
 	repeat
 	to offer
@@ -166,7 +166,7 @@ mission "Union Border Intercept"
 
 mission "Union Relay Run"
 	name "Three Systems From Help"
-	description "A deep-space relay on <destination> has gone quiet and the ships that should fix it are three systems away. The Council would rather commission a captain it already trusts."
+	description "A deep-space relay on <destination> has gone quiet, and the ships that should fix it are three systems away. The Council would rather commission a captain it already trusts than wait for the tender to finish its route."
 	job
 	repeat
 	cargo "Drive Components" 5 15
@@ -193,7 +193,7 @@ mission "Union Relay Run"
 
 mission "Union: The Defector"
 	name "The Defector"
-	description "A Krill officer has asked for passage off the border under Union protection. The Theocracy calls it heresy. The Union calls it a person."
+	description "A Krill officer has asked for passage off the border under Union protection. The Theocracy calls it heresy. The Union calls it a person, and the officer is standing on the pad with one case and no escort."
 	landing
 	non-blocking
 	passengers 1 1
@@ -233,7 +233,7 @@ mission "Union: The Defector"
 
 mission "Union: The Quiet Freighter"
 	name "The Quiet Freighter"
-	description "A Union freighter stopped answering hails outside a border system. The Council wants a captain to look, and to bring back whoever is still aboard."
+	description "A Union freighter stopped answering hails outside a border system. The Council wants a captain to look, and whoever is still aboard matters more than the cargo."
 	landing
 	non-blocking
 	to offer
@@ -260,7 +260,7 @@ mission "Union: The Quiet Freighter"
 
 mission "Union: Diplomatic Pouch"
 	name "The Diplomatic Pouch"
-	description "Union Intelligence wants a sealed pouch carried to a border governor. It is not a weapon and it is not a letter. It is a question, and the Council would like an answer."
+	description "Union Intelligence has a sealed pouch for a border governor. It is not a weapon and it is not a letter. It is a question, and the Council would like an answer before the governor decides the silence is one."
 	landing
 	non-blocking
 	cargo "Union Diplomatic Pouch" 1 1

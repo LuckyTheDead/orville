@@ -1,9 +1,9 @@
-# Phase 5 — player-driven diplomacy.
+# Phase 5 -- player-driven diplomacy.
 #
 # These commissions exist to prove the political loop end to end: the player
 # takes a job, finishes it, and the galaxy's faction relationships move
 # permanently. Because relationships feed Government::AttitudeToward, that move
-# changes who is hostile to whom — patrols, escorts and combat follow without any
+# changes who is hostile to whom -- patrols, escorts and combat follow without any
 # further wiring.
 #
 # The conditions used here are exposed by PlayerInfo:
@@ -13,7 +13,7 @@
 
 mission "Union Backchannel to the Moclan"
 	name "Backchannel to Moclus"
-	description "Two Moclan officers have asked to talk without their government's letterhead attached. Getting them to <destination> and back without an audience is worth more than the flight pay: it is the first warm word between the Union and Moclus in a long while, and the Union settles it in allocation."
+	description "Two Moclan officers have asked to talk without their government's letterhead attached. The crossing to <destination> and back has to happen without an audience, which is worth more than the flight pay: it is the first warm word between the Union and Moclus in a long while, and the Union settles it in allocation."
 	job
 	to offer
 		has "first contract resolved"
@@ -37,7 +37,7 @@ mission "Union Backchannel to the Moclan"
 
 mission "Krill Border Incident"
 	name "Incident on the <destination> Corridor"
-	description "A Krill patrol has been burning Union drifters along the <destination> corridor. Command wants the sector enforced hard, whatever the chaplains call it. This will be remembered on the other side of the line, and the Council records it in standing."
+	description "A Krill patrol has been burning Union drifters along the <destination> corridor. Command wants the sector enforced hard, whatever the chaplains call it. The other side of the line will remember this, and the Council records it in standing."
 	job
 	repeat
 	to offer
@@ -64,7 +64,7 @@ mission "Krill Border Incident"
 
 mission "Border Ceasefire Initiative"
 	name "Terms Under Seal"
-	description "Both sides have lost enough ships that staffs are quietly looking for a way to stop. Carry the ceasefire terms to <destination> and bring back an answer; the Union settles the run in allocation and record."
+	description "Both sides have lost enough ships that staffs are quietly looking for a way to stop. The ceasefire terms are sealed and waiting for <destination>, and the answer has to come back with a signature the staffs can deny. The Union settles the run in allocation and record."
 	job
 	to offer
 		"galaxy war count" > 0

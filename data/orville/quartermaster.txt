@@ -69,7 +69,7 @@ mission "Union Service Milestone I"
 	landing
 	non-blocking
 	name "The Council's Acknowledgment"
-	description "The Union Council has tallied your service record at <origin>. Your allocation balance has earned an acknowledgment."
+	description "The Union Council has tallied your service at <origin>. The ledger shows an acknowledgment due, and the quartermaster has already signed the requisition."
 	source
 		government "Republic"
 	to offer
@@ -98,7 +98,7 @@ mission "Union Service Milestone II"
 	landing
 	non-blocking
 	name "The Council's Commendation"
-	description "The Union Council has commended your service record at <origin>. Your allocation balance has earned a commendation."
+	description "The Council has commended your service at <origin>. The commendation is not a medal; it is another line of requisition credit and a ledger that remembers who earned it."
 	source
 		government "Republic"
 	to offer
@@ -127,7 +127,7 @@ mission "Union Service Milestone III"
 	landing
 	non-blocking
 	name "The Council's Star"
-	description "The Union Council has entered a star in your service record at <origin>. Your allocation balance has earned the Council's Star."
+	description "A star has been entered beside your name at <origin>. The Council reserves it for charts, rescues, first contacts, and the cultures a captain left alone; the requisition office has opened the next column."
 	source
 		government "Republic"
 	to offer

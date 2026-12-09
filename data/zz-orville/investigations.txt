@@ -23,7 +23,7 @@ mission "Union Survey Derelict"
 	landing
 	non-blocking
 	name "Survey: The Derelict Drift"
-	description "A Union survey buoy off Retepsia has flagged a cluster of derelicts tumbling in deep space. Sweep every hulk with the long-range scanner and bring the readings home to Union Point."
+	description "A Union survey buoy off Retepsia has flagged a cluster of derelicts tumbling in deep space. Three hulks, no transponders, and a buoy that has been counting them longer than anyone has been listening. The readings belong at Union Point."
 	source
 		government "Republic"
 		attributes "spaceport"
@@ -79,7 +79,7 @@ mission "Union Survey Anomaly"
 	landing
 	non-blocking
 	name "Survey: The Kaylon Anomaly"
-	description "Long-range instruments pick up a coherent signal out past Kaylon that no one can classify. Approach, observe, and do not give it a reason to object."
+	description "Long-range instruments pick up a coherent signal out past Kaylon that no one can classify. Isaac will not call it a transmission and has stopped calling it noise. The survey office wants a look, not a fight."
 	source
 		government "Republic"
 		attributes "spaceport"
@@ -134,7 +134,7 @@ mission "Union Survey Field"
 	landing
 	non-blocking
 	name "Survey: The Ekos Rift"
-	description "Two frontier worlds show the same impossible mineral signature. Land on both, take the readings, and bring them back to the Union Point lab to be analysed."
+	description "Two frontier worlds show the same impossible mineral signature. Four hundred light years separate them, and the assay reports agree down to the decimal. The Union Point lab wants both readings, and Dr. Finn wants to know which one is lying."
 	source
 		government "Republic"
 		attributes "spaceport"
@@ -181,7 +181,7 @@ mission "Union Survey Wreck"
 	landing
 	non-blocking
 	name "Survey: The Sanctuary Wreck"
-	description "A warship went down in the Sanctuary system before the Moclus expulsion and never came home. Board her, recover the recorder, and bring it back."
+	description "A warship went down in the Sanctuary system before the Moclus expulsion and never came home. Moclus will not ask for her back, and the Union will not ask for her at all. Someone should, and the recorder is still in its cradle."
 	source
 		government "Republic"
 		attributes "spaceport"
@@ -225,7 +225,7 @@ mission "Union Survey Debrief"
 	landing
 	non-blocking
 	name "Debrief: The Survey Office"
-	description "Union Command has read the survey reports. There is one more question, and it wants it answered by the captain who flew them."
+	description "Union Command has read the survey reports. There is one more question, and it wants it answered by the captain who flew them. The table is already set with every reading you brought home."
 	source
 		government "Republic"
 		attributes "spaceport"
@@ -252,4 +252,4 @@ mission "Union Survey Debrief"
 		set "union survey: debriefed"
 		"union allocation" += 50
 		"reputation: Republic" += 15
-		log "Debriefed the Survey Office on the derelict drift, the Kaylon anomaly and the Ekos rift. Union Command has opened a fifth commission."
+		log "Debriefed the Survey Office on the derelict drift, the Kaylon anomaly, the Ekos rift and the Sanctuary wreck. Union Command has opened a fifth commission."

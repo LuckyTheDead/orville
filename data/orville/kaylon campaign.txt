@@ -78,7 +78,7 @@ mission "Kaylon: Wreck on the Border"
 	landing
 	non-blocking
 	name "A Hull Out of Formation"
-	description "A Kaylon unit dropped out of formation during the border fighting and is drifting derelict. The collective has noticed it too, and it has sent a denial detail to make sure nothing is left to salvage. Get there first, or get through."
+	description "A Kaylon unit dropped out of formation during the border fighting and is drifting derelict. The collective has noticed it too, and it has sent a denial detail to make sure nothing is left to salvage. The first hull to reach it decides what is left."
 	source
 		government "Republic"
 		attributes "spaceport"

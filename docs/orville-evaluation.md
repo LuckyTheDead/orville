@@ -12,7 +12,7 @@ do so better?
   older audit notes predate this clean run; see `docs/orville-philosophy.md`.)
 * Unit tests: `build/tests/endless-sky-tests` → **all passed**
   (151 test cases; the assertion count varies with the random seed).
-* Conversion checks: `tests/orville_data_regression.py` (**81 passed**),
+* Conversion checks: `tests/orville_data_regression.py` (**83 passed**),
   `tests/campaign_structure_check.py`, `tests/crew_check.py`,
   `tests/investigation_check.py` → all pass.
 * Read `docs/orville-*.md`, `docs/economy*.md`, `docs/EXPERIMENT_LOG.md`,
@@ -134,6 +134,10 @@ verified evidence trail.
 - **2026-12-05 Domino briefing pass**: the two Domino chapters now brief the player in the episode's order. **Battle of Xelaya** keeps the Krill-Moclan signing as the Act 1 teaser (Dojin offers armaments, Captain Rechik demands Moclan command, Teleya makes shared command the condition) before the sixty-one-Sphere battle, and **Domino: Alliance War** opens on Perry's destroyed shuttle, the trail to Dr. Kalba, and the temporary Union-Kaylon alliance instead of narrating Charly Burke's death and Teleya's capture before the mission begins. Charly's sacrifice, the medal and Teleya's custody remain in **Domino: Aftermath**. Mission keys, `has`/`set` chains, branch flags, cargo, payments and step order are unchanged. A new guard, `test_domino_briefings_keep_battle_before_aftermath`, pins the briefing order and keeps the aftermath out of the offer.
 - **2026-12-08 S3 mid-season canon pass**: three mid-season chapters still carried fanon premises. **Lasting Impressions** now follows the 2015 time capsule bound for the Delta Pavonis Museum, Doctor Sherman's opening of it, Laura Huggins's iPhone and video, the cigarettes Bortus and Klyden discover, Laura Alpha, and Gordon's attempt to delete Greg from the simulation. **Twice in a Lifetime** now follows the stolen Aronov device, Gordon's jump to 2015, the Orville's short jump to 2025, his wife Laura and son Edward, the bar called O-ville, the temporal-law argument, and the return to early 2015 that erases the family he remembers. **From Unknown Graves** now follows the Janisi delegation and the men-as-staff deception, Situla 4, Doctor Villka and Timmis, K-1's pain-trigger flashback, and Isaac's temporary emotion upgrade, ending with Claire refusing the memory wipe that would make it permanent. Charly's reconciliation in Engineering stays. Mission keys, steps, `has`/`set` chains, branch flags, cargo, payments and NPC shape are unchanged. New guard: `test_s3_midseason_episodes_keep_canon`.
 - **2026-12-08 S3 early-season canon pass**: four chapters between Electric Sheep and Twice in a Lifetime still carried fanon premises. **Shadow Realms** (formerly "Shadow Realms: Sanctuary II") now follows Vice Admiral Paul Christie, Claire's history with him, the Krill passage terms and Kalarr Expanse warning, the spore station, Christie's mutation, Talla's fight, Claire's virus ultimatum, and her dinner with Isaac. **Mortality Paradox** now follows Talla's return from Xelaya, the Avior signal and Narran 1, Oakwood High School, the plane with no pilot, the Moclan morgue, Lake Ruell, the Kaylon-designed projector, the disguised Kaylon convoy, and Dinal of Kandar 1. **Gently Falling Rain** now follows Teleya's election, Korin's execution, the imprisoned delegation, Ed's secret release and Anaya, Directive 21, and Alcuzan's survival. **A Tale of Two Topas** now follows the Hemblicite tomb, Topa shadowing Kelly, Kimbok33, Heveena's testimony, the Union refusal, Isaac's surgery during Bortus's concert, and Klyden's departure. Mission keys, steps, `has`/`set` chains, branch flags, cargo, payments and NPC shape are unchanged. New guard: `test_s3_early_episodes_keep_canon`.
+- **2026-12-08 encounter voice and chronology pass**: the 18 standalone encounters still shared one lecture register, and three post-war memorials were offered before the events they describe. Each mission now opens on a concrete scene with its own voice: the Kaylon probe's catalogue, the Krill pilgrim transport, the glowing rift's sample, the Moclan refusal, the Xelayan shield range, the Calivon boundary, the Retepsian migration, the Kaylon tribunal, the Gendel 3 survey, the land-for-protection offer, the rimward charts, the makers' library, the disabled raider, the unvisited moon, the Moclan asylum hearing, Burke's core, Isaac's transfer file, and Halsey's six frontier files. The raider scene distinguishes a summary cell from the Union's rehabilitation system. `Observer: Kaylon Witness` now waits for `event: kaylon arc 2 begins`; `Survey: Isaac Forgiveness` waits for `kaylon arc 2: ch24`; `Survey: Burke Sacrifice Remembrance` waits for `orville arc: ch17` (Draconis 427). All mission keys, cargo, payments, branch labels, `set` flags, choice targets and the other offer gates are unchanged. Em dashes were removed from the encounter prose.
+- **2026-12-08 zz-orville commission voice pass**: the ten early-game commissions, four survey investigations and three diplomacy jobs still opened their briefs on transport imperatives ("Carry the relief watch", "Sweep every hulk", "Approach, observe", "Land on both", "Board her", "Carry the ceasefire terms"), and the Survey debrief log listed only three of the four reports it claimed to have read. Each brief now states the situation and the stake in declarative prose, and the debrief log names the Sanctuary wreck. Mission keys, offer gates, cargo and passenger counts, payments, diplomacy/ceasefire effects, `set` conditions and branch structure are unchanged.
+- **2026-12-08 job board voice and memorial pass**: the 13 extra Union jobs and the 28 core job-board missions still shared a narrow register: most extra-Union briefs ended on "settles in service credit", one core brief opened on "Get the chain there unbroken", and the core jobs file carried ten unicode em dashes in dialogue. The extra commissions now open on their own local stake (the courier desk, the booked families, the season about to turn, the three committees, the clinic's last week, the slow freighter, the counting engines, the silent relay, the rim detail, the memorial flowers, the liaison rotation, the observer notebook), and the core jobs file's cold-chain and survey briefs are declarative. The census engines are explicitly crated as survey kits, the passenger scene names its actual destination instead of asserting a Kaylon star, and the provisional-observer visit and completion scenes no longer repeat the same opening. The three quartermaster milestones no longer share the "your allocation balance has earned" frame, and the Kaylon salvage brief no longer ends on "Get there first." The memorial commission now waits for `event: Krill border raid` before it offers flowers for the crews lost in that fighting; the other offer gates, mission keys, cargo, passenger counts, payments, branch structure and NPC shape are unchanged. New guard: `test_job_briefs_keep_their_scenes_and_memorial_gate`; the six-word and command-opening guards now cover the quartermaster, core jobs and Kaylon campaign files as well.
+- **2026-12-09 planet-description de-templating pass**: the existing `test_no_two_worlds_share_a_description_body` guard had only compared whole bodies and stripped a leading name, so a world could pass by swapping its name and appending one unique clause. The full wave rewrote 350 descriptions and 103 spaceports across 390 worlds. The first tier covered first-wave settlement, the northern shipyard, cratered survey worlds, airless moons, snowfields, docking-arm ports, administrative capitals, colony worlds, frozen crater moons, tracking-station worlds and harbor worlds. The second tier covered the single-shallow-sea old quarters, shipyard-and-farm worlds, Navidian delta camps, the industrial/agricultural strait worlds, Janisi emplacement worlds, glowing ports, frontier ports, temperate convoy worlds, coastal-interior colonies, Bruidian stone cities, furnace worlds, sinkhole worlds, screaming-wind deserts and old-forest worlds. Each now has its own scene and stake, grounded in its geography rather than a shared predicate; the largest remaining six-word run fell from 24 descriptions to 5. The final mechanical pass removed all 233 remaining unicode em dashes from `data/orville/planets.txt` and all 29 from `data/zz-orville/orville expansion.txt`. The five hardcoded "Mercer" references in the campaign's visible narration and dialogue were converted to "you" or first person, leaving only a production comment and the historical "Ed Mercer" line in the alternate-timeline recap. New guard: `test_planet_prose_drops_em_dashes_and_cloned_family_openings`, now pinning 29 shared frames; `test_no_two_worlds_share_a_description_body` remains in place for exact and name-swapped clones.
 
 ## Earlier 2026-12-01 pass (kept for history)
 
@@ -158,13 +162,14 @@ verified evidence trail.
 * `python3 tests/campaign_structure_check.py` pass.
 * `python3 tests/crew_check.py` pass.
 * `python3 tests/investigation_check.py` pass.
-* `python3 tests/orville_data_regression.py` → **81/81 OK**. (The suite stood
+* `python3 tests/orville_data_regression.py` → **83/83 OK**. (The suite stood
   at 55/55 at the time of the audit; the S2E4, S1 mid-season, S2 finale, Identity Pt II
   airlock, Anhkana, K.T.Z., Kaylon choice, Kaylon recap, race-arc choice,
   race-arc recap, escort-dialog opener, description-finale, bare-imperative,
   Moclan canon, campaign-choice, race-log naming, race-log opener, race-arc
   ride-frame, Kaylon-log opener, cross-mission dialogue, description, S3
-  mid-season, S3 early-season and Domino-briefing guards account for the growth.)
+  mid-season, S3 early-season, Domino-briefing, job-board and planet-prose
+  guards account for the growth.)
 
 ## Improvements applied in prior passes (incl. second canon + writing pass)
 
@@ -407,7 +412,7 @@ were applied in this pass to keep the tree verified.)
 
 * `make -C build -j` clean; `build/tests/endless-sky-tests` all pass.
 * `endless-sky --parse-assets` (isolated config) **0E/0W**.
-* `tests/orville_data_regression.py` 81 passed; campaign/crew/investigation
+* `tests/orville_data_regression.py` 83 passed; campaign/crew/investigation
   checks pass. The 2026-12-04/05 race-arc, Kaylon arc, race-arc opener voice,
   Kaylon choice, Kaylon recap, race-arc recap, race-arc log voice, race-arc
   explain, escort-dialog opener, description finale, S1 mid-season, S2 finale,
@@ -415,8 +420,10 @@ were applied in this pass to keep the tree verified.)
   Moclan canon, campaign choice, Xelaya recap, campaign dialogue, race-log naming,
   race-log opener, ride-frame, Kaylon log opener, race-arc/Kaylon/campaign/
   encounter description, content prose, Identity Pt II, Anhkana/Sazeron,
-  K.T.Z./Lak'vai, Domino briefing and travel-formula batches re-ran the full
-  gate: 81/81 regression tests and parser 0E/0W (final gate 2026-12-08 01:32).
+  K.T.Z./Lak'vai, Domino briefing, travel-formula, encounter voice/chronology,
+  zz-orville commission, job-board and planet-description batches re-ran the
+  full gate: 83/83 regression tests and parser 0E/0W
+  (final gate 2026-12-09 00:57).
   `build/tests/endless-sky-tests`
   also passes (151 test cases). No stock-lore keyword
   introduced in player-visible names; no duplicate display names created;

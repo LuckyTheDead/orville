@@ -66,7 +66,7 @@ planet "Kastra Reach"
 planet "Kastra Reach II"
 	attributes "uninhabited"
 	landscape land/badlands2
-	description `A scorched inner world, its dayside baked to glass by the system's fierce primary. Union survey drones found trace superconducting ore in the crust — not enough to mine, enough to mark the charts.`
+	description `A scorched inner world, its dayside baked to glass by the system's fierce primary. Union survey drones found trace superconducting ore in the crust -- not enough to mine, enough to mark the charts.`
 
 planet "Kastra Reach III"
 	attributes "uninhabited"
@@ -75,12 +75,12 @@ planet "Kastra Reach III"
 
 planet "Kastra Reach IV"
 	attributes "uninhabited"
-	description `A banded giant brooding at the system's edge. Its radiation belts fry unshielded electronics at two million kilometers. The Union navigation buoys are hardened — and replaced yearly.`
+	description `A banded giant brooding at the system's edge. Its radiation belts fry unshielded electronics at two million kilometers. The Union navigation buoys are hardened -- and replaced yearly.`
 
 planet "Kastra Reach IV a"
 	attributes "uninhabited" "moon"
 	landscape land/moon0
-	description `Inner moon, tidally locked, its trailing hemisphere pitted by the giant's radiation. A Union listening post operated here briefly — until the giant's magnetic flare cooked it.`
+	description `Inner moon, tidally locked, its trailing hemisphere pitted by the giant's radiation. A Union listening post operated here briefly -- until the giant's magnetic flare cooked it.`
 
 planet "Kastra Reach IV b"
 	attributes "uninhabited" "moon"
@@ -153,12 +153,12 @@ planet "Epsilon Reach"
 planet "Epsilon Reach II"
 	attributes "uninhabited"
 	landscape land/badlands2
-	description `Airless rock at the inner edge of the habitable zone. Its surface is a palimpsest of impacts — the oldest scars predate the Union by billions of years.`
+	description `Airless rock at the inner edge of the habitable zone. Its surface is a palimpsest of impacts -- the oldest scars predate the Union by billions of years.`
 
 planet "Epsilon Reach III"
 	attributes "uninhabited"
 	landscape land/desert3
-	description `Desert world with a thin CO2 atmosphere. Dust devils climb ten kilometers high, visible from orbit. The composition suggests ancient water — long gone.`
+	description `Desert world with a thin CO2 atmosphere. Dust devils climb ten kilometers high, visible from orbit. The composition suggests ancient water -- long gone.`
 
 planet "Epsilon Reach IV"
 	attributes "uninhabited"
@@ -167,17 +167,17 @@ planet "Epsilon Reach IV"
 planet "Epsilon Reach IV a"
 	attributes "uninhabited" "moon"
 	landscape land/moon0
-	description `Shepherd moon, grooved by ring resonance. Its surface is water ice so pure it sings under sensor scans. The Union marks it 'reserve — strategic resource.'`
+	description `Shepherd moon, grooved by ring resonance. Its surface is water ice so pure it sings under sensor scans. The Union marks it 'reserve -- strategic resource.'`
 
 planet "Epsilon Reach IV b"
 	attributes "uninhabited" "moon"
 	landscape land/moon0
-	description `Irregular moon, captured comet. Volatiles vent from its fissures when it nears periapsis. A Union probe sampled the plume — organic compounds, non-biological.`
+	description `Irregular moon, captured comet. Volatiles vent from its fissures when it nears periapsis. A Union probe sampled the plume -- organic compounds, non-biological.`
 
 planet "Epsilon Reach V"
 	attributes "uninhabited"
 	landscape land/snow4
-	description `Frozen super-Earth, its ice shell kilometers thick. Thermal vents hint at a subsurface ocean. The Union marked it 'biological potential — monitor only.' No landings permitted.`
+	description `Frozen super-Earth, its ice shell kilometers thick. Thermal vents hint at a subsurface ocean. The Union marked it 'biological potential -- monitor only.' No landings permitted.`
 
 system "Jintann Prime"
 	government "Republic"
@@ -242,16 +242,16 @@ planet "Jintann Prime"
 planet "Jintann Prime II"
 	attributes "uninhabited"
 	landscape land/badlands2
-	description `Barren rock, tide-locked to the primary. The terminator zone holds a Union emergency cache — fuel, air, a beacon. Never used. Checked annually.`
+	description `Barren rock, tide-locked to the primary. The terminator zone holds a Union emergency cache -- fuel, air, a beacon. Never used. Checked annually.`
 
 planet "Jintann Prime III"
 	attributes "uninhabited"
 	landscape land/desert3
-	description `Desert of crushed basalt, not sand. The wind doesn't move it — it screams over it. A Union survey team lost a lander here in 2415; the wreckage is a waypoint.`
+	description `Desert of crushed basalt, not sand. The wind doesn't move it -- it screams over it. A Union survey team lost a lander here in 2415; the wreckage is a waypoint.`
 
 planet "Jintann Prime IV"
 	attributes "uninhabited"
-	description `Pale banded giant, its storms slow and stately. A Union gas-mining platform operated in the upper atmosphere for three years — until the economics failed.`
+	description `Pale banded giant, its storms slow and stately. A Union gas-mining platform operated in the upper atmosphere for three years -- until the economics failed.`
 
 planet "Jintann Prime IV a"
 	attributes "uninhabited" "moon"
@@ -261,12 +261,12 @@ planet "Jintann Prime IV a"
 planet "Jintann Prime IV b"
 	attributes "uninhabited" "moon"
 	landscape land/moon0
-	description `Dark moon, carbon-rich. Its surface is a tar of complex organics. The Union marks it 'prebiotic chemistry — pristine.' No landings. Ever.`
+	description `Dark moon, carbon-rich. Its surface is a tar of complex organics. The Union marks it 'prebiotic chemistry -- pristine.' No landings. Ever.`
 
 planet "Jintann Prime V"
 	attributes "uninhabited"
 	landscape land/snow4
-	description `Ice dwarf at the system's edge. Its surface is nitrogen snow over water ice bedrock. A Krill navigation buoy orbits it — the Theocracy claims the outer system too.`
+	description `Ice dwarf at the system's edge. Its surface is nitrogen snow over water ice bedrock. A Krill navigation buoy orbits it -- the Theocracy claims the outer system too.`
 
 system "Jintann Gate"
 	government "Republic"
@@ -335,11 +335,11 @@ planet "Jintann Gate II"
 planet "Jintann Gate III"
 	attributes "uninhabited"
 	landscape land/desert3
-	description `Rust desert cut by ancient flood channels — water once ran here, briefly. The mineralogy suggests a past thick atmosphere. Gone now. The Union surveys it every decade.`
+	description `Rust desert cut by ancient flood channels -- water once ran here, briefly. The mineralogy suggests a past thick atmosphere. Gone now. The Union surveys it every decade.`
 
 planet "Jintann Gate IV"
 	attributes "uninhabited"
-	description `Gatekeeper giant, its gravity well anchoring the system's outer debris. The rings are faint, dust-thin — the giant ate its moons long ago.`
+	description `Gatekeeper giant, its gravity well anchoring the system's outer debris. The rings are faint, dust-thin -- the giant ate its moons long ago.`
 
 planet "Jintann Gate IV a"
 	attributes "uninhabited" "moon"
@@ -349,7 +349,7 @@ planet "Jintann Gate IV a"
 planet "Jintann Gate IV b"
 	attributes "uninhabited" "moon"
 	landscape land/moon0
-	description `Cratered moon, geologically dead. Its far side holds a Union deep-space array — shielded from the primary's noise. The data feeds the Jintann Gate observatories.`
+	description `Cratered moon, geologically dead. Its far side holds a Union deep-space array -- shielded from the primary's noise. The data feeds the Jintann Gate observatories.`
 
 planet "Jintann Gate V"
 	attributes "uninhabited"
@@ -419,31 +419,31 @@ planet "Gendel 3"
 planet "Gendel 3 II"
 	attributes "uninhabited"
 	landscape land/badlands2
-	description `Airless world where the first contact team's shuttle landed — briefly. The Gendelii ignored it. The landing strut marks are preserved under a force field.`
+	description `Airless world where the first contact team's shuttle landed -- briefly. The Gendelii ignored it. The landing strut marks are preserved under a force field.`
 
 planet "Gendel 3 III"
 	attributes "uninhabited"
 	landscape land/desert3
-	description `Desert of pale sand, rich in rare earths. The Gendelii don't mine — they consider the ground sacred. The Union respects the claim. Mostly.`
+	description `Desert of pale sand, rich in rare earths. The Gendelii don't mine -- they consider the ground sacred. The Union respects the claim. Mostly.`
 
 planet "Gendel 3 IV"
 	attributes "uninhabited"
-	description `Gas giant with a lopsided magnetosphere — the Gendelii homeworld orbits in its tail. The aurorae are visible from the surface. Spectacular. And radioactive.`
+	description `Gas giant with a lopsided magnetosphere -- the Gendelii homeworld orbits in its tail. The aurorae are visible from the surface. Spectacular. And radioactive.`
 
 planet "Gendel 3 IV a"
 	attributes "uninhabited" "moon"
 	landscape land/moon0
-	description `Moon where the Gendelii built their first orbital platform. It's abandoned now, a shrine. The Union leaves it alone. The platform's beacon still transmits — a prayer, not a signal.`
+	description `Moon where the Gendelii built their first orbital platform. It's abandoned now, a shrine. The Union leaves it alone. The platform's beacon still transmits -- a prayer, not a signal.`
 
 planet "Gendel 3 IV b"
 	attributes "uninhabited" "moon"
 	landscape land/moon0
-	description `Moon of ice and rock. The Gendelii call it 'the witness' — it watched the first contact. The Union survey found a Gendelii cairn at its north pole. No bodies. Just stones.`
+	description `Moon of ice and rock. The Gendelii call it 'the witness' -- it watched the first contact. The Union survey found a Gendelii cairn at its north pole. No bodies. Just stones.`
 
 planet "Gendel 3 V"
 	attributes "uninhabited"
 	landscape land/snow4
-	description `Ice-rock dwarf in a resonance orbit with IV. Its surface fractures and refreezes every orbit. The Union marks it 'unstable — navigation hazard.'`
+	description `Ice-rock dwarf in a resonance orbit with IV. Its surface fractures and refreezes every orbit. The Union marks it 'unstable -- navigation hazard.'`
 
 system "Union Point"
 	government "Republic"
@@ -517,7 +517,7 @@ planet "Union Point III"
 
 planet "Union Point IV"
 	attributes "uninhabited"
-	description `Gas giant where the academy practices orbital mechanics. The rings are a natural classroom — every resonance, every shepherd moon, every density wave. The cadets call it 'the final exam.'`
+	description `Gas giant where the academy practices orbital mechanics. The rings are a natural classroom -- every resonance, every shepherd moon, every density wave. The cadets call it 'the final exam.'`
 
 planet "Union Point IV a"
 	attributes "uninhabited" "moon"
@@ -599,11 +599,11 @@ planet "Tarazed Reach II"
 planet "Tarazed Reach III"
 	attributes "uninhabited"
 	landscape land/desert3
-	description `Desert where the Pact's border markers were calibrated. The sand holds the survey spikes — three meters deep, spaced to the millimeter. The Krill have their own spikes. They match.`
+	description `Desert where the Pact's border markers were calibrated. The sand holds the survey spikes -- three meters deep, spaced to the millimeter. The Krill have their own spikes. They match.`
 
 planet "Tarazed Reach IV"
 	attributes "uninhabited"
-	description `Giant at the crossroads of three lanes. Its Lagrange points hold the conference stations — neutral ground for Union, Krill, and independent delegations.`
+	description `Giant at the crossroads of three lanes. Its Lagrange points hold the conference stations -- neutral ground for Union, Krill, and independent delegations.`
 
 planet "Tarazed Reach IV a"
 	attributes "uninhabited" "moon"
@@ -618,7 +618,7 @@ planet "Tarazed Reach IV b"
 planet "Tarazed Reach V"
 	attributes "uninhabited"
 	landscape land/snow4
-	description `Ice world where the academy tests cold-weather operations. The academy's flagship runs a supply drop every winter. The cadets on the ground track it by sensor — or they don't eat.`
+	description `Ice world where the academy tests cold-weather operations. The academy's flagship runs a supply drop every winter. The cadets on the ground track it by sensor -- or they don't eat.`
 
 system "Lak'vai"
 	government "Krill"
@@ -681,7 +681,7 @@ planet "Lak'vai II"
 planet "Lak'vai III"
 	attributes "uninhabited"
 	landscape land/desert3
-	description `Desert where the Anhkana says the first pilgrim walked. The sand holds footprints — fossilized, ancient. The Krill guard the site. The Union respects the boundary.`
+	description `Desert where the Anhkana says the first pilgrim walked. The sand holds footprints -- fossilized, ancient. The Krill guard the site. The Union respects the boundary.`
 
 planet "Lak'vai IV"
 	attributes "uninhabited"
@@ -690,7 +690,7 @@ planet "Lak'vai IV"
 planet "Lak'vai IV a"
 	attributes "uninhabited" "moon"
 	landscape land/moon0
-	description `Moon where the first chapel was built — before the Krill had ships. The ruins are airless, preserved. Pilgrims visit in pressure suits. They pray in silence; the vacuum carries nothing.`
+	description `Moon where the first chapel was built -- before the Krill had ships. The ruins are airless, preserved. Pilgrims visit in pressure suits. They pray in silence; the vacuum carries nothing.`
 
 planet "Lak'vai IV b"
 	attributes "uninhabited" "moon"
@@ -700,5 +700,5 @@ planet "Lak'vai IV b"
 planet "Lak'vai V"
 	attributes "uninhabited"
 	landscape land/snow4
-	description `Frozen world where the Pact's deep-storage archives are kept. Treaty texts, sensor logs, the original scan data. The cold preserves data — and secrets.`
+	description `Frozen world where the Pact's deep-storage archives are kept. Treaty texts, sensor logs, the original scan data. The cold preserves data -- and secrets.`
 	description `Frozen world where the Anhkana says the unfaithful are sent. The Krill don't send anyone. The Union survey found no structures. The Krill say 'the faithful know the way.'`

@@ -35,7 +35,7 @@ mission "Union Crystal Shipment"
 		attributes "spaceport"
 		distance 2 6
 	on visit
-		dialog `The quartermaster runs a scanner over each <commodity>. "Facet count matches the manifest," she says. "The Corps checks the lattice at both ends. A flaw that survives the pressure of formation doesn't vanish in transit — better we find it here."`
+		dialog `The quartermaster runs a scanner over each <commodity>. "Facet count matches the manifest," she says. "The Corps checks the lattice at both ends. A flaw that survives the pressure of formation doesn't vanish in transit. Better we find it here."`
 	on complete
 		"reputation: Republic" += 5
 		dialog "You unload the <commodity> onto a waiting cargo droid. The quartermaster stamps your manifest, dated and witnessed, and the ink is still wet when the next slip prints. 'The fleet flies because you flew, Captain. The Council takes note.'"
@@ -63,7 +63,7 @@ mission "Quantum Component Haul"
 
 mission "Union Medical Run"
 	name "The Cold-Chain Run"
-	description "A clinic on <destination> has run short of <cargo>, and the Health Directorate does not haggle over a temperature log. Get the chain there unbroken, and the Directorate enters the run in your record."
+	description "A clinic on <destination> has run short of <cargo>, and the Health Directorate does not haggle over a temperature log. The chain has to arrive unbroken, and the Directorate enters the run in your record."
 	job
 	repeat
 	cargo "Medical Supplies" 10 40
@@ -99,7 +99,7 @@ mission "Union Medical Freight"
 		attributes "spaceport"
 		distance 2 6
 	on visit
-		dialog `The collective's technician verifies the <commodity> against the intake manifest. "Every dose is a promise kept," she says. "The collective settles in care, not coin — and there's stew on the intake deck tonight."`
+		dialog `The collective's technician verifies the <commodity> against the intake manifest. "Every dose is a promise kept," she says. "The collective settles in care, not coin, and there's stew on the intake deck tonight."`
 	on complete
 		"reputation: Republic" += 5
 		dialog "You deliver the <commodity> to a brightly lit workshop. The technicians unpack it before you have cleared the ramp. Above the intake desk a board tracks the clinic's quiet days; the collective's thanks follow you to the pad."
@@ -122,7 +122,7 @@ mission "Moclan Biotech Transfer"
 		attributes "spaceport"
 		distance 1 3
 	on visit
-		dialog `A Moclan technician verifies the <commodity> against a checklist. "Wasabi-cactus-glass diet logged," he says. "Ja'loja cycle marked. The mess hall serves protein blocks on cycle days — outsiders rarely return for seconds."`
+		dialog `A Moclan technician verifies the <commodity> against a checklist. "Wasabi-cactus-glass diet logged," he says. "Ja'loja cycle marked. The mess hall serves protein blocks on cycle days. Outsiders rarely return for seconds."`
 	on complete
 		"reputation: Moclan" += 3
 		payment 12000 90
@@ -148,7 +148,7 @@ mission "Moclan Alloy Freight"
 	on complete
 		"reputation: Moclan" += 2
 		payment 5000 35
-		dialog `The foundry foreman weighs the <commodity>, logs it, and pays you <payment>. "Acceptable," he says — and from a Moclan foreman, that is a commendation. The alloy goes into the keel jig without a word of thanks; none was expected.`
+		dialog `The foundry foreman weighs the <commodity>, logs it, and pays you <payment>. "Acceptable," he says, and from a Moclan foreman, that is a commendation. The alloy goes into the keel jig without a word of thanks; none was expected.`
 
 # ---- KRILL ---------------------------------------------------------------
 
@@ -172,7 +172,7 @@ mission "Krill Pilgrimage"
 	on complete
 		"reputation: Krill" += 3
 		payment 8000 70
-		dialog "The pilgrims disembark in silence, each touching a small Avis to their forehead as they pass you. <payment> is entered against the manifest. From the chapel square the Anhkana rises again — the same verse, one more turn through."
+		dialog "The pilgrims disembark in silence, each touching a small Avis to their forehead as they pass you. <payment> is entered against the manifest. From the chapel square the Anhkana rises again; the same verse, one more turn through."
 
 mission "Avis Scripture Delivery"
 	name "Scripture and Seals"
@@ -265,7 +265,7 @@ mission "Crildari Algae Convoy"
 	on complete
 		"reputation: Crildari" += 2
 		payment 5500 40
-		dialog `The Kamalid buyer holds a vial of the <commodity> up to the light, smiles, and pays you <payment>. "It glows," she says, delighted. "The guild will drink to this tonight — carefully, in thimblefuls." She pockets the vial like a jewel and waves you off down the lane.`
+		dialog `The Kamalid buyer holds a vial of the <commodity> up to the light, smiles, and pays you <payment>. "It glows," she says, delighted. "The guild will drink to this tonight, carefully, in thimblefuls." She pockets the vial like a jewel and waves you off down the lane.`
 
 mission "Retepsian Tribute Run"
 	name "Relics for the Long Drift"
@@ -305,7 +305,7 @@ mission "Retepsian Spice Freight"
 		attributes "spaceport"
 		distance 2 5
 	on visit
-		dialog `The collective's cook inhales the <commodity>. "These will do," she says. "Our elders seasoned the long drift with less. Hold the hatch a moment — the whole corridor will want a smell."`
+		dialog `The collective's cook inhales the <commodity>. "These will do," she says. "Our elders seasoned the long drift with less. Hold the hatch a moment. The whole corridor will want a smell."`
 	on complete
 		"reputation: Republic" += 2
 		payment 4500 30
@@ -446,7 +446,7 @@ mission "Convoy Ambush"
 		system destination
 		fleet "Large Krill Patrol"
 	on visit
-		dialog "The Krill broadcast their demand for submission as they close. The convoy master answers with a verse of the Anhkana and holds formation. 'If they want a hymn,' she says, 'they'll get one — with a broadside underneath.'"
+		dialog "The Krill broadcast their demand for submission as they close. The convoy master answers with a verse of the Anhkana and holds formation. 'If they want a hymn,' she says, 'they'll get one, with a broadside underneath.'"
 	on complete
 		"reputation: Republic" += 4
 		payment 30000 130
@@ -548,7 +548,7 @@ mission "Exotic Fauna Transport"
 
 mission "Union Survey Commission"
 	name "The Surveyor's Kit"
-	description "The Survey Corps has a charting commission beyond the rim and needs <cargo> delivered to <destination>. Bring the charts home: a chart that never returns is a chart the Corps must pay to make twice, and your record will show which kind of pilot you are."
+	description "The Survey Corps has a charting commission beyond the rim. Its <cargo> is crated for <destination>, and the charts have to come home: a chart that never returns is a chart the Corps must pay to make twice, and your record will show which kind of pilot you are."
 	job
 	repeat
 	cargo "Site Survey Kit" 1 3
@@ -562,11 +562,11 @@ mission "Union Survey Commission"
 		attributes "spaceport"
 		distance 2 6
 	on visit
-		dialog `The survey coordinator seals the <commodity> in a climate crate. "Bring the charts home," she says. "A chart that never comes back is a chart we paid for twice. Get the kit there in the case it left in."`
+		dialog `The survey coordinator meets the ramp with a sealed chart case. "The kit comes back in the case it left in," she says. "The Corps counts every instrument. A missing calibration rod costs more than the charter."`
 	on complete
 		"reputation: Republic" += 5
 		"union allocation" += 5
-		dialog `The survey coordinator seals the <commodity> in a climate crate. "Bring the charts home," she says, and marks your record. "The Corps has already filed you under reliable. Try not to make a liar of us."`
+		dialog `The survey coordinator takes the <commodity> and marks your record. "Charts home, case sealed," she says. "The Corps has already filed you under reliable. Try not to make a liar of us."`
 
 mission "Union Escort Commission"
 	name "Convoy, Cargo, and Trust"
@@ -659,15 +659,15 @@ mission "Union Census Transport"
 		attributes "spaceport"
 		distance 2 5
 	on visit
-		dialog `The census team argues over forms the whole way. "Moclan wasabi-cactus-glass diet skews the nutritional data," one says. "We'll need a footnote for ja'loja years — the forms have no box for a household that grows by egg."`
+		dialog `The census team argues over forms the whole way. "Moclan wasabi-cactus-glass diet skews the nutritional data," one says. "We'll need a footnote for ja'loja years; the forms have no box for a household that grows by egg."`
 	on complete
 		"reputation: Republic" += 5
 		"union allocation" += 5
-		dialog `The census lead signs for the <commodity> and counts the team off her slate. "Every household counted," she says. "No one missed, no one forgotten. A service planned for nobody is a service nobody gets — that's why we count twice."`
+		dialog `The census lead signs for the <commodity> and counts the team off her slate. "Every household counted," she says. "No one missed, no one forgotten. A service planned for nobody is a service nobody gets. That's why we count twice."`
 
 mission "Sanctuary Evacuation"
 	name "The Road to Sanctuary"
-	description "Sanctuary is a sovereign state under Union protection now, and its people still need a way home. Carry them and <cargo> to <destination>; the Council keeps the list of who flew, and the colonists keep it longer."
+	description "Sanctuary is a sovereign state under Union protection now, and its people still need a way home. The colonists and their <cargo> are booked for <destination>; the Council keeps the list of who flew, and the colonists keep it longer."
 	job
 	repeat
 	cargo "Medical Supplies" 15 40
@@ -686,4 +686,4 @@ mission "Sanctuary Evacuation"
 		dialog `A Sanctuary coordinator meets the ramp with a slate. "The Council recognized us," she says. "There are families still on the manifest. Get them here with the <commodity> and we will remember who flew. We do not forget easy."`
 	on complete
 		"reputation: Republic" += 8
-		dialog `A Sanctuary coordinator receives the <commodity> and helps the last family off your ramp. "The Council recognized us," she says. "You flew us home. The pad speakers are playing something old and Earth-made, and nobody has asked them to stop."`
+		dialog `A Sanctuary coordinator receives the <commodity> and helps the last family off your ramp. "You flew us home," she says. "The pad speakers are playing something old and Earth-made, and nobody has asked them to stop."`

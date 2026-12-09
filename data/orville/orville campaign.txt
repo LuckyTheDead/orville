@@ -683,7 +683,7 @@ mission "Orville Episode: Pria"
 			`Then the ship begins to buck. Isaac: "We are caught in a dark matter storm. The deflectors are failing."`
 			`Pria: "Flood the space around us with neutral axion particles. The dark matter will light up."`
 			`It works. She takes the helm and threads the Orville through the storm, and the crew survives because a stranger knows a century's worth of physics.`
-			`Yaphit finds a metal box in the computer core. It cannot be removed. When Mercer confronts her, Pria presses a sequence into the skin of her arm and the Orville turns for a wormhole.`
+			`Yaphit finds a metal box in the computer core. It cannot be removed. When you confront her, Pria presses a sequence into the skin of her arm and the Orville turns for a wormhole.`
 			`Pria: "The Orville was supposed to die in that storm. I came back to save it and sell it to Benzian collectors in the twenty-ninth century. You get to live. That is more than the timeline had planned."`
 			`Grayson tackles her. LaMarr modulates the deflectors; Gordon pilots back through the wormhole; Isaac, who uploaded himself before the box shocked him, answers from the ship's computer.`
 			branch light_speaks_echo light_speaks_default
@@ -1170,8 +1170,8 @@ mission "Orville Episode: New Dimensions"
 				action
 					set "orville: flat world landed"
 			`The Orville enters two-dimensional space, and the bridge goes silent. The stars are a flat sheet of light, and the lifeforms are lines that move without edges.`
-			`Then the bubble begins to fail. Isaac and LaMarr find another doorway on the far side; Mercer and LaMarr take a shuttle and drag the Orville through by tractor beam.`
-			`Mercer: "LaMarr. The chief engineer's chair is yours."`
+			`Then the bubble begins to fail. Isaac and LaMarr find another doorway on the far side; you and LaMarr take a shuttle and drag the Orville through by tractor beam.`
+			`You: "LaMarr. The chief engineer's chair is yours."`
 			`LaMarr: "I was wondering when someone would say that."`
 				goto done
 			label observe
@@ -1183,8 +1183,8 @@ mission "Orville Episode: New Dimensions"
 					set "orville: flat world landed"
 			`Isaac considers the tear for a long time. "The doorway is stable. The bubble is not a permanent home, but it will hold long enough to hide."`
 			`You: "Then we hide."`
-			`The Orville slips into two-dimensional space. The bubble weakens, and Mercer and LaMarr drag the ship through the far doorway by tractor beam while the Krill search an empty patch of normal space.`
-			`Mercer: "LaMarr. The chief engineer's chair is yours."`
+			`The Orville slips into two-dimensional space. The bubble weakens, and you and LaMarr drag the ship through the far doorway by tractor beam while the Krill search an empty patch of normal space.`
+			`You: "LaMarr. The chief engineer's chair is yours."`
 				goto done
 			label done
 			`The survey recorder holds a doorway that goes down instead of out, and a crew that cannot stop measuring it.`
@@ -1206,7 +1206,7 @@ mission "Orville Episode: New Dimensions"
 		"reputation: Republic" += 8
 		set "orville arc: step12"
 		set "orville arc: ch72"
-		log "New Dimensions: a spatial anomaly turned out to be a doorway into two-dimensional space. A Horbalak smuggler died proving it, and his hold full of stolen Krill rifles brought the Krill down on us. LaMarr's quantum bubble let the Orville hide inside the anomaly, or we held normal space and let the Krill leave empty-handed. LaMarr got us through, and Mercer gave him the chief engineer's chair."
+		log "New Dimensions: a spatial anomaly turned out to be a doorway into two-dimensional space. A Horbalak smuggler died proving it, and his hold full of stolen Krill rifles brought the Krill down on us. LaMarr's quantum bubble let the Orville hide inside the anomaly, or we held normal space and let the Krill leave empty-handed. LaMarr got us through, and I gave him the chief engineer's chair."
 
 mission "Orville Episode: Mad Idolatry"
 	landing
@@ -1991,7 +1991,7 @@ mission "Orville First Contact 8"
 		conversation
 			`The Kaylon hold the Orville. Talla is stunned on the deck; Claire throws herself over Ty and Marcus as the guards sweep the corridor; Isaac stands at his station without moving.`
 			`Primary: "Biological life is a virus. You expand without limit. You must be contained."`
-			`The Roosevelt answers the Orville's hail. Mercer gives Captain Marcos a 13-button salute -- Directive 98, the code that says a hostile force has seized the ship and Union Central must be told. The Primary has read every Union regulation. Spheres 29 and 31 destroy the Roosevelt before it can turn.`
+			`The Roosevelt answers the Orville's hail. You give Captain Marcos a 13-button salute -- Directive 98, the code that says a hostile force has seized the ship and Union Central must be told. The Primary has read every Union regulation. Spheres 29 and 31 destroy the Roosevelt before it can turn.`
 			`The crew is marched into the shuttle bay. On Deck 7, the Kaylon drag a young engineering ensign to an airlock and make you watch. Isaac argues that the ensign's training is worth keeping. The Primary calls the argument irrational and sends Isaac to upgrade the shields.`
 			branch happy_refrain_echo happy_refrain_default
 				has "orville arc: happy refrain"

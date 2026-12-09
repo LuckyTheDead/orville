@@ -3,11 +3,11 @@
 # The main campaign is deliberately one-quest-at-a-time, so between chapters the
 # board can look empty. These are ordinary Union commissions: small service
 # record gains (reputation), occasional allocation, no killing required. Most
-# are available from the first landing; two open up as the story moves.
+# are available from the first landing; a few open up as the story moves.
 
 mission "Union Courier Run"
 	name "The Sealed Pouch"
-	description "A sealed Union pouch needs carrying to <destination>. No manifest, no inspection, no questions; the courier office settles the run in service credit and a line in your record."
+	description "A sealed Union pouch is waiting at the courier desk for <destination>. No manifest, no inspection, no questions: the office pays in service credit and a line in your record, and the line is the part it cannot print more of."
 	job
 	repeat
 	cargo "Union Diplomatic Pouch" 1 1
@@ -22,11 +22,11 @@ mission "Union Courier Run"
 		distance 1 3
 	on complete
 		"reputation: Republic" += 2
-		dialog `The courier signs for the pouch without reading your name. "The Union runs because somebody carries the small things," she says, and stamps your service record. "Admiral Halsey once said the same thing about Arbor Day decorations — someone has to hang them."`
+		dialog `The courier signs for the pouch without reading your name. "The Union runs because somebody carries the small things," she says, and stamps your service record. "The big runs get the medals. The small ones keep the lights on."`
 
 mission "Union Passenger Run"
 	name "Berths for the Quiet"
-	description "Families, technicians and one insomnia-prone xenologist need berths to <destination>. The Transport Office keeps a list of captains who carry people gently, and settles in service credit."
+	description "Families, technicians and one insomnia-prone xenologist are booked for <destination>, and the Transport Office keeps a short list of captains who fly people gently. The office pays in service credit and in repeat bookings."
 	job
 	repeat
 	passengers 2 8 .9
@@ -40,14 +40,14 @@ mission "Union Passenger Run"
 		attributes "spaceport"
 		distance 1 4
 	on visit
-		dialog `A passenger presses her hand to the viewport. "I've never seen the Kaylon home star from this angle," she says. "The brochures don't prepare you for how small it looks up close."`
+		dialog `A passenger presses her hand to the viewport. "I've never seen <destination> from this angle," she says. "The brochures don't prepare you for how small it looks up close."`
 	on complete
 		"reputation: Republic" += 2
 		dialog `The last passenger lingers at the ramp. "You flew like someone who likes the quiet," she says. "I told the office so. Put me on your ship again if they ask."`
 
 mission "Union Charting Kit"
 	name "Kits Before the Season Turns"
-	description "A cartography team on <destination> has run out of survey spares. The Stellar Cartography Office wants its kits moved before the season turns, and releases allocation when the crates are counted."
+	description "A cartography team on <destination> has run out of survey spares with the season about to turn. The Stellar Cartography Office releases allocation when the crates are counted, and the team has already staked its next route on the count."
 	job
 	repeat
 	cargo "Site Survey Kit" 1 3
@@ -69,7 +69,7 @@ mission "Union Charting Kit"
 
 mission "Union Colony Resupply"
 	name "Behind Three Committees"
-	description "A rimward colony on <destination> has asked Union Central for ordinary stores. The request sits in a queue behind three committees and one captain; the colony settles in service credit."
+	description "A rimward colony on <destination> has asked Union Central for ordinary stores. The request has cleared three committees and is now waiting on one captain. The colony keeps its own ledger, and the flight goes in it."
 	job
 	repeat
 	cargo "Union Mission Supplies" 6 16
@@ -90,8 +90,8 @@ mission "Union Colony Resupply"
 		dialog `The colony quartermaster inventories every crate twice. "Union supply, Union care," he says, and adds your ship's name to the colony ledger. "Two counts, because the first one is always wrong. I intend to be the one who finds the mistake."`
 
 mission "Union Clinic Resupply"
-	name "No Please, Just Cold-Chain"
-	description "A clinic on <destination> needs cold-chain stores within the week, and the Health Directorate does not say please often. Allocation and record on delivery."
+	name "The Clinic's Week"
+	description "A clinic on <destination> has one week of cold-chain stores left. The Health Directorate does not say please often, and it does not need to: the temperature log will show whether the chain held. Allocation and record follow delivery."
 	job
 	repeat
 	cargo "Medical Supplies" 8 20
@@ -106,14 +106,14 @@ mission "Union Clinic Resupply"
 		attributes "spaceport"
 		distance 1 5
 	on visit
-		dialog `The clinic coordinator holds a vial up to the light and compares it with a faded colour chart. "Clear," she says. "The last delivery wasn't, and I spent a week explaining why. You're early. Let's keep it that way."`
+		dialog `The clinic coordinator holds a vial up to the light and compares it with a faded color chart. "Clear," she says. "The last delivery wasn't, and I spent a week explaining why. You're early. Let's keep it that way."`
 	on complete
 		"reputation: Republic" += 2
 		dialog `The clinic coordinator closes the log and finally looks up. "Every vial still in spec," she says. "The Directorate doesn't say thank you, so I will: you kept the chain intact."`
 
 mission "Union Merchant Escort"
 	name "A Uniform on the Lane"
-	description "A merchant skipper flying a slow freighter wants a uniform on the lane as far as <destination>. The Union answers with a captain, not a warship, and pays in standing."
+	description "A merchant skipper with a slow freighter has asked for a Union hull on the lane as far as <destination>. The Union answers with a captain, not a warship, and pays in standing."
 	job
 	repeat
 	passengers 1 2
@@ -139,7 +139,7 @@ mission "Union Merchant Escort"
 
 mission "Union Census Lift"
 	name "The Counting Engines"
-	description "The Census Office rotates its teams through the outer colonies and needs berths, cargo space for the counting engines, and a captain who does not mind forms. Settled in service credit."
+	description "The Census Office is rotating a team through the outer colonies. It needs berths, hold space for the counting engines in their sealed survey-kit crates, and a captain who does not mind forms. The office pays the run in service credit."
 	job
 	repeat
 	passengers 2 6 .85
@@ -157,11 +157,11 @@ mission "Union Census Lift"
 		dialog `The census team wheels the counting engines down the ramp and argues about the power draw. "If these miscount, we enumerate nobody," one says. "I've asked for a second pass on every ward."`
 	on complete
 		"reputation: Republic" += 2
-		dialog `A census clerk hands you the receipt in triplicate. "Households counted, services planned, union strengthened," she recites. "In that order. Sign here — the third copy is yours, if you want it."`
+		dialog `A census clerk hands you the receipt in triplicate. "Households counted, services planned, union strengthened," she recites. "In that order. Sign here. The third copy is yours, if you want it."`
 
 mission "Union Relay Repair"
 	name "One More Voice on the Lane"
-	description "A navigation relay beyond <destination> has gone quiet. The Engineering Directorate has the parts and needs a hull willing to fly them out; allocation and record on completion."
+	description "A navigation relay beyond <destination> has gone quiet. The Engineering Directorate has the parts and no hull to spare. Allocation and record follow completion."
 	job
 	repeat
 	cargo "Drive Components" 4 10
@@ -204,7 +204,7 @@ mission "Union Reserve Lift"
 
 mission "Union Rim Survey Support"
 	name "Spares Past the Rim"
-	description "A charting detail working past <destination> has asked for cold-weather spares and one more set of hands' worth of cargo space. The Corps releases allocation when the crate is logged."
+	description "A charting detail working past <destination> has asked for cold-weather spares and a hold with room to spare. The Corps releases allocation when the crate is logged."
 	job
 	repeat
 	cargo "Planetary Union Survey Supplies" 2 6
@@ -225,11 +225,12 @@ mission "Union Rim Survey Support"
 
 mission "Union Memorial Detail"
 	name "Flowers for the Names"
-	description "A colony on <destination> is dedicating a memorial to the crews lost in the border fighting. The Union sends flowers and one captain to fly them; the colony settles in service credit."
+	description "A colony on <destination> is dedicating a memorial to the crews lost in the border fighting. The Union sends flowers and one captain to fly them. The colony records the flight in its own book."
 	job
 	repeat
 	cargo "Union Mission Supplies" 2 6
 	to offer
+		has "event: Krill border raid"
 		random < 25
 	source
 		government "Republic"
@@ -239,14 +240,14 @@ mission "Union Memorial Detail"
 		attributes "spaceport"
 		distance 1 3
 	on visit
-		dialog `The flowers are packed in climate crates. "Arbor Day code," the quartermaster says. "Every root, every name. We don't let the names go out of order."`
+		dialog `The flowers are packed in climate crates. "Union memorial code," the quartermaster says. "Every root, every name. We don't let the names go out of order."`
 	on complete
 		"reputation: Republic" += 1
 		dialog `The dedication is short and well attended. Somebody reads the names. Somebody else reads yours, from the transport roster, and thanks you anyway. You stay until the last crate is empty.`
 
 mission "Union Border Liaison"
-	name "Liaisons, Talking Shop"
-	description "Two Union liaison officers are rotating through the border stations and need a lift to <destination>. They travel light, talk shop, and the Union settles in standing."
+	name "Talking Shop on the Line"
+	description "Two Union liaison officers are rotating through the border stations, and their next post is <destination>. They travel light, talk shop, and the Union enters the rotation in standing."
 	job
 	repeat
 	passengers 2 2
@@ -261,14 +262,14 @@ mission "Union Border Liaison"
 		attributes "spaceport"
 		distance 2 5
 	on visit
-		dialog `The liaisons debate Krill Anhkana hymn structure over rations. "Mathematically recursive," one says. "The acolytes will tell you it's a proof. I'm not qualified to argue."`
+		dialog `The liaisons spend the crossing comparing notes on border station politics. "The station commanders read the Council's letters before the admirals do," one says. "By the time a policy reaches the line, the line has already amended it."`
 	on complete
 		"reputation: Republic" += 3
 		dialog `The senior liaison files a one-line report: "Transport reliable; captain steady; border calm." It is filed under your name. "Don't let it go to your head," she adds. "I write that about everyone who survives the lane."`
 
 mission "Union Provisional Observers"
 	name "Observers on the Old Line"
-	description "With the provisional settlement holding, the Council rotates observers through the former battle line and wants a captain who has seen the border and lived. Allocation and record on completion."
+	description "With the provisional settlement holding, the Council rotates observers through the former battle line and asks for a captain who has seen the border and come back. Allocation and record follow completion."
 	job
 	repeat
 	passengers 3 6 .9
@@ -283,8 +284,8 @@ mission "Union Provisional Observers"
 		attributes "spaceport"
 		distance 2 5
 	on visit
-		dialog `An observer watches the border slide past the viewport. "Moclan cactus-wasabi-glass diet," she dictates. "Ja'loja cycles sync with harvest. Record both, or the log is useless."`
+		dialog `An observer watches the border slide past the viewport. "Moclan delegation size, Krill shrine traffic, Union patrol hours," she dictates. "Record all three, or the log is useless."`
 	on complete
 		"reputation: Republic" += 5
 		"union allocation" += 5
-		dialog `An observer watches the border slide past the viewport and writes without looking down. "Still there," she says. "Both sides. That is the whole finding. The Council will want it in one sentence."`
+		dialog `The observer closes her notebook without looking at it. "Still there," she says. "Both sides. That is the whole finding. The Council will want it in one sentence."`
