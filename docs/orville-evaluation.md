@@ -1,6 +1,6 @@
 # Orville conversion — evaluation and improvement log
 
-Date: 2026-12-01; updated 2026-12-08. Scope: does this Endless Sky project
+Date: 2026-12-01; updated 2026-12-09. Scope: does this Endless Sky project
 embody the television show **The Orville**, and what should change to make it
 do so better?
 
@@ -12,7 +12,7 @@ do so better?
   older audit notes predate this clean run; see `docs/orville-philosophy.md`.)
 * Unit tests: `build/tests/endless-sky-tests` → **all passed**
   (151 test cases; the assertion count varies with the random seed).
-* Conversion checks: `tests/orville_data_regression.py` (**83 passed**),
+* Conversion checks: `tests/orville_data_regression.py` (**85 passed**),
   `tests/campaign_structure_check.py`, `tests/crew_check.py`,
   `tests/investigation_check.py` → all pass.
 * Read `docs/orville-*.md`, `docs/economy*.md`, `docs/EXPERIMENT_LOG.md`,
@@ -138,6 +138,9 @@ verified evidence trail.
 - **2026-12-08 zz-orville commission voice pass**: the ten early-game commissions, four survey investigations and three diplomacy jobs still opened their briefs on transport imperatives ("Carry the relief watch", "Sweep every hulk", "Approach, observe", "Land on both", "Board her", "Carry the ceasefire terms"), and the Survey debrief log listed only three of the four reports it claimed to have read. Each brief now states the situation and the stake in declarative prose, and the debrief log names the Sanctuary wreck. Mission keys, offer gates, cargo and passenger counts, payments, diplomacy/ceasefire effects, `set` conditions and branch structure are unchanged.
 - **2026-12-08 job board voice and memorial pass**: the 13 extra Union jobs and the 28 core job-board missions still shared a narrow register: most extra-Union briefs ended on "settles in service credit", one core brief opened on "Get the chain there unbroken", and the core jobs file carried ten unicode em dashes in dialogue. The extra commissions now open on their own local stake (the courier desk, the booked families, the season about to turn, the three committees, the clinic's last week, the slow freighter, the counting engines, the silent relay, the rim detail, the memorial flowers, the liaison rotation, the observer notebook), and the core jobs file's cold-chain and survey briefs are declarative. The census engines are explicitly crated as survey kits, the passenger scene names its actual destination instead of asserting a Kaylon star, and the provisional-observer visit and completion scenes no longer repeat the same opening. The three quartermaster milestones no longer share the "your allocation balance has earned" frame, and the Kaylon salvage brief no longer ends on "Get there first." The memorial commission now waits for `event: Krill border raid` before it offers flowers for the crews lost in that fighting; the other offer gates, mission keys, cargo, passenger counts, payments, branch structure and NPC shape are unchanged. New guard: `test_job_briefs_keep_their_scenes_and_memorial_gate`; the six-word and command-opening guards now cover the quartermaster, core jobs and Kaylon campaign files as well.
 - **2026-12-09 planet-description de-templating pass**: the existing `test_no_two_worlds_share_a_description_body` guard had only compared whole bodies and stripped a leading name, so a world could pass by swapping its name and appending one unique clause. The full wave rewrote 350 descriptions and 103 spaceports across 390 worlds. The first tier covered first-wave settlement, the northern shipyard, cratered survey worlds, airless moons, snowfields, docking-arm ports, administrative capitals, colony worlds, frozen crater moons, tracking-station worlds and harbor worlds. The second tier covered the single-shallow-sea old quarters, shipyard-and-farm worlds, Navidian delta camps, the industrial/agricultural strait worlds, Janisi emplacement worlds, glowing ports, frontier ports, temperate convoy worlds, coastal-interior colonies, Bruidian stone cities, furnace worlds, sinkhole worlds, screaming-wind deserts and old-forest worlds. Each now has its own scene and stake, grounded in its geography rather than a shared predicate; the largest remaining six-word run fell from 24 descriptions to 5. The final mechanical pass removed all 233 remaining unicode em dashes from `data/orville/planets.txt` and all 29 from `data/zz-orville/orville expansion.txt`. The five hardcoded "Mercer" references in the campaign's visible narration and dialogue were converted to "you" or first person, leaving only a production comment and the historical "Ed Mercer" line in the alternate-timeline recap. New guard: `test_planet_prose_drops_em_dashes_and_cloned_family_openings`, now pinning 29 shared frames; `test_no_two_worlds_share_a_description_body` remains in place for exact and name-swapped clones.
+- **2026-12-09 race-arc log voice pass**: the 100 race-arc completion logs still carried the absolute-clause frame that the earlier opener pass introduced: 28 began with a dangling phrase ("Margins already full, ...", "Wrapped in cloth, ...", "Still warm, ...") before the subject arrived. Seventy logs were rewritten in all so each begins with its actor or the fact that changed, and six repeated cloth/crossed-out-code dialogue lines were varied in the Foundry, Trade, Keepers, Warning, Recruiter and archivist scenes. The logs now use 58 distinct first words, no opener more than eleven times, and no six-word run appears in more than two missions. New guard: `test_race_arc_logs_do_not_return_to_inverted_absolute_openers`, which pins the 28 removed first clauses; the transport-opener distribution guard remains. Keys, `has`/`set` chains, flags, cargo, payments and completion actions are unchanged.
+- **2026-12-09 campaign identity pass**: the S2 finale and the Janisi delegation still addressed the captain as "Ed" in 12 player-visible places even though the campaign uses the player's chosen name. The two `Ed:` speaker labels are now `<first>:`, Claire names the first date as Kelly's rather than "Ed's", narration and mission text use "you" or first person, and the Janisi scene makes the captain one of the luggage carriers. The historical 2414 line naming Ed Mercer remains as the one deliberate canon anchor, and production comments were left alone. New guard: `test_campaign_player_is_not_hardcoded_as_ed`; keys, steps, `has`/`set` chains, cargo, payments and branch structure are unchanged.
+- **2026-12-09 final planet-family pass**: the last five-world frame ("one of the busiest channels"), the four dune worlds, the four ash-and-slag worlds and the eight capital/administrative worlds still shared predicates. Their 21 descriptions and 13 spaceports now have their own geography and working detail: Vilmora's orbital yard over a ferry strait, Janisi Deep's cooled slag pad, Kurak's split upper and lower aprons, Nymij's seasonal camp terminal, Sargun II's pole-star berths and Thetan Reach III's waypoint beacon. No six-word frame now appears in four descriptions; the largest remaining frame is three. The planet guard's frame list now pins 34 shared openings. Keys, governments, economies and spaceport functions are unchanged.
 
 ## Earlier 2026-12-01 pass (kept for history)
 
@@ -162,7 +165,7 @@ verified evidence trail.
 * `python3 tests/campaign_structure_check.py` pass.
 * `python3 tests/crew_check.py` pass.
 * `python3 tests/investigation_check.py` pass.
-* `python3 tests/orville_data_regression.py` → **83/83 OK**. (The suite stood
+* `python3 tests/orville_data_regression.py` → **85/85 OK**. (The suite stood
   at 55/55 at the time of the audit; the S2E4, S1 mid-season, S2 finale, Identity Pt II
   airlock, Anhkana, K.T.Z., Kaylon choice, Kaylon recap, race-arc choice,
   race-arc recap, escort-dialog opener, description-finale, bare-imperative,
@@ -412,7 +415,7 @@ were applied in this pass to keep the tree verified.)
 
 * `make -C build -j` clean; `build/tests/endless-sky-tests` all pass.
 * `endless-sky --parse-assets` (isolated config) **0E/0W**.
-* `tests/orville_data_regression.py` 83 passed; campaign/crew/investigation
+* `tests/orville_data_regression.py` 85 passed; campaign/crew/investigation
   checks pass. The 2026-12-04/05 race-arc, Kaylon arc, race-arc opener voice,
   Kaylon choice, Kaylon recap, race-arc recap, race-arc log voice, race-arc
   explain, escort-dialog opener, description finale, S1 mid-season, S2 finale,
@@ -422,8 +425,8 @@ were applied in this pass to keep the tree verified.)
   encounter description, content prose, Identity Pt II, Anhkana/Sazeron,
   K.T.Z./Lak'vai, Domino briefing, travel-formula, encounter voice/chronology,
   zz-orville commission, job-board and planet-description batches re-ran the
-  full gate: 83/83 regression tests and parser 0E/0W
-  (final gate 2026-12-09 00:57).
+  full gate: 85/85 regression tests and parser 0E/0W
+  (final gate 2026-12-09 22:58).
   `build/tests/endless-sky-tests`
   also passes (151 test cases). No stock-lore keyword
   introduced in player-visible names; no duplicate display names created;
@@ -446,6 +449,9 @@ were applied in this pass to keep the tree verified.)
   mission briefs declarative and caps any one travel formula at three uses;
   `test_moclan_sanctuary_and_topas_choice_keep_canon_depth` pins
   Toren/Korick/Mersa and Topa's S3E5 explanation;
+  `test_race_arc_logs_do_not_return_to_transport_openers` and
+  `test_race_arc_logs_do_not_return_to_inverted_absolute_openers` keep the
+  race logs subject-first and varied;
   `test_kaylon_arc_logs_do_not_return_to_transport_openers` keeps the
   post-war logs from collapsing back onto Delivered/Brought openings;
   `test_race_arc_openers_do_not_share_a_ride_frame` keeps the nine opener
@@ -473,6 +479,8 @@ were applied in this pass to keep the tree verified.)
   `test_tomorrow_and_road_not_taken_keep_two_part_canon` keeps young Kelly,
   Vendek 2, beta-secretase, Alara/Yaphit, Bortus and the timeline reset in
   the S2 finale;
+  `test_campaign_player_is_not_hardcoded_as_ed` keeps the captain's chosen
+  name in the S2 finale and the Janisi delegation;
   `test_mission_briefs_do_not_open_on_bare_imperatives` keeps Get/Put/Fly/
   Return/Hold/Follow and the wider command vocabulary out of brief openings;
   `test_domino_briefings_keep_battle_before_aftermath` pins the Xelaya

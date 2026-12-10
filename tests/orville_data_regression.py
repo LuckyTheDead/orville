@@ -885,9 +885,10 @@ class OrvilleDataRegression(unittest.TestCase):
 
         The first voice pass varied the bodies but left 79 logs opening with
         Carried/Took/Brought/Delivered.  A second pass replaced those openings
-        with time, place, consequence, number and absolute-phrase
-        constructions.  Keep the old formula out and keep the first-word
-        distribution from collapsing onto one word again.
+        with time, place, consequence and number constructions, then drifted
+        into inverted absolute clauses.  A third pass made every log lead with
+        its subject or the fact that changed.  Keep the old formula out and
+        keep the first-word distribution from collapsing onto one word again.
         """
         path = ROOT / "data/orville/race arcs.txt"
         logs = []
@@ -920,6 +921,65 @@ class OrvilleDataRegression(unittest.TestCase):
         self.assertGreaterEqual(
             len(openers), 25,
             f"race-arc log openers are not varied enough: {len(openers)} first words",
+        )
+
+    def test_race_arc_logs_do_not_return_to_inverted_absolute_openers(self):
+        """A log should start with its subject, not a dangling modifier.
+
+        The second voice pass removed transport verbs by fronting time, place
+        and consequence clauses.  Twenty-eight logs then opened with a bare
+        absolute phrase ("Margins already full, ...") or a participial phrase
+        before the subject arrived.  That is a new template in the same slot.
+        These are the first clauses that were removed; a log now names its
+        actor or the fact that changed before any comma.
+        """
+        path = ROOT / "data/orville/race arcs.txt"
+        banned = {
+            "Margins already full",
+            "Original plan in hand",
+            "In the wrong form",
+            "Before the rain",
+            "Wrapped in cloth",
+            "Sites still unnamed",
+            "Shaft already sealed",
+            "Papers in order",
+            "Still listening",
+            "Count already running",
+            "Eleven years behind it",
+            "While the signal counted the asking",
+            "Lower doors still closed",
+            "Map already marked",
+            "After the bandages were counted",
+            "Ink still wet",
+            "Price already named",
+            "Foreman's count running",
+            "Billet already waiting",
+            "Hull count attached",
+            "At the master's chosen heat",
+            "Settlement still half-built",
+            "In name only",
+            "Billet still hot",
+            "Still warm",
+            "On their own terms",
+            "Older than the Dorahlian and still unexplained",
+            "No conditions beyond the fight",
+        }
+        offenders = []
+        for key, lines in mission_blocks(path):
+            log = next(
+                (line.strip()[5:-1] for line in lines
+                 if line.startswith("\t\tlog ")),
+                None,
+            )
+            if not log or "," not in log:
+                continue
+            first_clause = log.split(",", 1)[0].strip()
+            if first_clause in banned:
+                offenders.append(f"{key}: {first_clause}")
+        self.assertEqual(
+            offenders, [],
+            "race-arc logs returned to inverted absolute openers: "
+            + "; ".join(offenders),
         )
 
     def test_kaylon_arc_logs_do_not_return_to_transport_openers(self):
@@ -2963,7 +3023,7 @@ class OrvilleDataRegression(unittest.TestCase):
         )
 
     def test_planet_prose_drops_em_dashes_and_cloned_family_openings(self):
-        """Round 193-194: the largest cloned planet families were still live.
+        """Round 193-195: the largest cloned planet families were still live.
 
         The previous guard compared whole bodies and stripped only a leading
         name, so a template could survive by swapping the world name and
@@ -2972,7 +3032,8 @@ class OrvilleDataRegression(unittest.TestCase):
         capital, colony, frozen-moon, tracking-station, harbor, old-quarters,
         shipyard-farm, Navidian, agricultural-strait, Janisi-emplacement,
         glowing-port, frontier-port, temperate-convoy, coastal-interior,
-        Bruidian, furnace, sinkhole, wind and old-forest families all did
+        Bruidian, furnace, sinkhole, wind, old-forest, busy-channel, dune,
+        ash-and-slag, and the last capital/administrative families all did
         exactly that.  Their descriptions, many of their spaceports, and the
         remaining unicode em dashes in the planet and expansion prose are now
         gone.
@@ -3023,6 +3084,11 @@ class OrvilleDataRegression(unittest.TestCase):
             "surface pocked with sinks and caverns",
             "wind doesn't move it it screams",
             "forests older than any settlement",
+            "is one of the busiest channels",
+            "sea of dunes each crest sharp",
+            "scorched plain of ash and slag",
+            "industrial world with a union capital",
+            "industrial world with a union administrative",
         )
         returned = sorted(
             (frame, text.lower().count(frame.lower()))
@@ -3666,11 +3732,12 @@ class OrvilleDataRegression(unittest.TestCase):
         """The S2 finale must keep young Kelly and the alternate timeline.
 
         Tomorrow is not a time loop: a gravitational wave pulls a younger
-        Kelly seven years forward, she asks Ed for a second date, and Claire
-        wipes her memory before the accelerator sends her home. Her refusal
-        in 2414 creates the timeline of The Road Not Taken, where the Kaylon
-        won, Alara and Yaphit hold the Resistance cache, Bortus keeps the
-        crashed Orville alive, and Claire goes back through the black hole.
+        Kelly seven years forward, she asks the captain for a second date,
+        and Claire wipes her memory before the accelerator sends her home.
+        Her refusal in 2414 creates the timeline of The Road Not Taken, where
+        the Kaylon won, Alara and Yaphit hold the Resistance cache, Bortus
+        keeps the crashed Orville alive, and Claire goes back through the
+        black hole.
         """
         path = ROOT / "data/orville/orville campaign.txt"
         blocks = {name: "\n".join(lines) for name, lines in mission_blocks(path)}
@@ -3678,7 +3745,7 @@ class OrvilleDataRegression(unittest.TestCase):
         for marker in (
             'name "Tomorrow, and Tomorrow, and Tomorrow"',
             "younger Kelly Grayson", "Vendek 2", "quantum accelerator",
-            "Claire wiped her memory", "turned Ed down",
+            "Claire wiped her memory", "turned me down",
             'has "orville arc: step30"', 'set "orville arc: step31"',
             'set "orville arc: ch91"',
         ):
@@ -3692,8 +3759,9 @@ class OrvilleDataRegression(unittest.TestCase):
 
         road = blocks["Orville Episode: Road Not Taken"]
         for marker in (
-            'name "The Road Not Taken"', "Kelly turned Ed down", "Kaylon won",
-            "beta-secretase", "Alara Kitan", "Yaphit", "Bortus", "black hole",
+            'name "The Road Not Taken"', "Kelly turned down your second date",
+            "Kelly turned me down", "Kaylon won", "beta-secretase",
+            "Alara Kitan", "Yaphit", "Bortus", "black hole",
             "Claire", "said yes", 'has "orville arc: step31"',
             'set "orville arc: step32"', 'set "orville arc: ch92"',
         ):
@@ -3705,6 +3773,33 @@ class OrvilleDataRegression(unittest.TestCase):
         ):
             with self.subTest(road_contradiction=contradiction):
                 self.assertNotIn(contradiction, road)
+
+
+    def test_campaign_player_is_not_hardcoded_as_ed(self):
+        """The captain uses the player's chosen name, not Ed Mercer's.
+
+        The campaign casts the player in Mercer's role.  Older chapters used
+        bare "Ed" in narration, dialogue labels and logs, and the Janisi
+        delegation addressed the captain as Ed.  Only the historical canon
+        line that names Ed Mercer in 2414 may remain; production comments are
+        ignored.
+        """
+        path = ROOT / "data/orville/orville campaign.txt"
+        offenders = []
+        for number, line in enumerate(
+            path.read_text(encoding="utf-8").splitlines(), start=1
+        ):
+            if line.lstrip().startswith("#"):
+                continue
+            if "Ed Mercer" in line:
+                continue
+            if re.search(r"\b(?:Ed|Mercer)\b", line):
+                offenders.append(f"{number}: {line.strip()}")
+        self.assertEqual(
+            offenders, [],
+            "the campaign hardcodes the player as Ed/Mercer: "
+            + "; ".join(offenders),
+        )
 
 
     def test_s1_midseason_episodes_keep_canon(self):

@@ -489,7 +489,7 @@ mission "Orville Border Fire 2"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch2"
-		log "About a Girl: Bortus and Klyden's egg hatched female. They named her Topa. Moclan law calls that an error to be corrected, and Claire refused to perform the procedure. Bortus asked me to order it; I refused. The asteroid we cut saved Elnath 4; the child's future will not be settled so easily."
+		log "Bortus and Klyden's egg hatched female. They named her Topa. Moclan law calls that an error to be corrected, and Claire refused to perform the procedure. Bortus asked me to order it; I refused. The asteroid we cut saved Elnath 4; the child's future will not be settled so easily."
 
 	npc kill
 		government "Moclan"
@@ -589,7 +589,7 @@ mission "Orville Kaylon Signal 3"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch3"
-		log "About a Girl: the Moclan tribunal heard Bortus, Klyden, Alara, Gordon, Claire and me. We found Heveena in the mountains and brought her to testify; she revealed that Gondus Elden was a woman, and the gallery went silent. The arbitration council still ruled there was not sufficient cause to leave Topa as she was. What happened after the verdict is in the record, and I will not pretend it was a small thing."
+		log "The Moclan tribunal heard Bortus, Klyden, Alara, Gordon, Claire and me. We found Heveena in the mountains and brought her to testify; she revealed that Gondus Elden was a woman, and the gallery went silent. The arbitration council still ruled there was not sufficient cause to leave Topa as she was. What happened after the verdict is in the record, and I will not pretend it was a small thing."
 
 	npc kill
 		government "Moclan"
@@ -725,7 +725,7 @@ mission "Orville Episode: Pria"
 		"reputation: Republic" += 10
 		set "orville arc: step6"
 		set "orville arc: ch66"
-		log "Pria: a mining ship on a sun diver led us to Pria Lavesque, who knew a century's worth of physics and had no record in this one. She saved the Orville from a dark matter storm, then tried to sell it through a wormhole to collectors in the twenty-ninth century. We destroyed the wormhole and kept the ship, the century and the crew. Pria disappeared with it."
+		log "A mining ship on a sun diver led us to Pria Lavesque, who knew a century's worth of physics and had no record in this one. She saved the Orville from a dark matter storm, then tried to sell it through a wormhole to collectors in the twenty-ninth century. We destroyed the wormhole and kept the ship, the century and the crew. Pria disappeared with it."
 
 mission "Orville Border Fire 1"
 	landing
@@ -1002,7 +1002,7 @@ mission "Into the Fold: Xelaya Calling"
 		set "orville arc: ch69"
 		"reputation: Republic" += 10
 		set "orville arc: into the fold"
-		log "Into the Fold: Claire Finn took Ty and Marcus on a vacation shuttle to Arboreus Prime, with Isaac at the controls. Ty threw a game at the console, the shuttle fell into a class-two spatial fold, and the family crashed on one of thirty-six moons. Claire killed a survivor named Drogen to escape; Isaac kept the boys alive; the Orville followed the ion trail through the fold, or charted it from a safe distance. Three humans and one artificial life-form came home."
+		log "Claire Finn took Ty and Marcus on a vacation shuttle to Arboreus Prime, with Isaac at the controls. Ty threw a game at the console, the shuttle fell into a class-two spatial fold, and the family crashed on one of thirty-six moons. Claire killed a survivor named Drogen to escape; Isaac kept the boys alive; the Orville followed the ion trail through the fold, or charted it from a safe distance. Three humans and one artificial life-form came home."
 
 # --- Into the Fold: the shuttle's ion trail runs through the class-two fold ---
 
@@ -1066,7 +1066,7 @@ mission "Orville Episode: Cupid's Dagger"
 		"reputation: Republic" += 10
 		set "orville arc: step10"
 		set "orville arc: ch70"
-		log "Cupid's Dagger: peace talks between the Navarians and Bruidians over Lopovius, with Darulio reading the DNA in a birthing bucket. His Retepsian pheromones made half the crew fall for him and the ambassadors fall for each other. The DNA proved both species heirs of the same settlers; the ceasefire held. The two ambassadors left the bridge hand in hand."
+		log "Peace talks between the Navarians and Bruidians over Lopovius, with Darulio reading the DNA in a birthing bucket. His Retepsian pheromones made half the crew fall for him and the ambassadors fall for each other. The DNA proved both species heirs of the same settlers; the ceasefire held. The two ambassadors left the bridge hand in hand."
 
 	npc accompany
 		government "Republic"
@@ -1134,7 +1134,7 @@ mission "Orville Episode: Firestorm"
 		"reputation: Republic" += 8
 		set "orville arc: step11"
 		set "orville arc: ch71"
-		log "Firestorm: a plasma storm crushed Lieutenant Harrison Payne in Engineering, and Alara froze at the fire that might have saved him. She asked to resign; Isaac built her a simulation of the ship, the flames and the fear, and she walked through it, or we pulled her out before she could. The storm passed. The damage report lists one name that cannot be repaired, and Alara asked to take her station anyway."
+		log "A plasma storm crushed Lieutenant Harrison Payne in Engineering, and Alara froze at the fire that might have saved him. She asked to resign; Isaac built her a simulation of the ship, the flames and the fear, and she walked through it, or we pulled her out before she could. The storm passed. The damage report lists one name that cannot be repaired, and Alara asked to take her station anyway."
 
 mission "Orville Episode: New Dimensions"
 	landing
@@ -1206,7 +1206,7 @@ mission "Orville Episode: New Dimensions"
 		"reputation: Republic" += 8
 		set "orville arc: step12"
 		set "orville arc: ch72"
-		log "New Dimensions: a spatial anomaly turned out to be a doorway into two-dimensional space. A Horbalak smuggler died proving it, and his hold full of stolen Krill rifles brought the Krill down on us. LaMarr's quantum bubble let the Orville hide inside the anomaly, or we held normal space and let the Krill leave empty-handed. LaMarr got us through, and I gave him the chief engineer's chair."
+		log "A spatial anomaly turned out to be a doorway into two-dimensional space. A Horbalak smuggler died proving it, and his hold full of stolen Krill rifles brought the Krill down on us. LaMarr's quantum bubble let the Orville hide inside the anomaly, or we held normal space and let the Krill leave empty-handed. LaMarr got us through, and I gave him the chief engineer's chair."
 
 mission "Orville Episode: Mad Idolatry"
 	landing
@@ -1267,7 +1267,7 @@ mission "Orville Episode: Mad Idolatry"
 		set "orville ep: idolatry"
 		"reputation: Republic" += 8
 		set "orville arc: mad idolatry"
-		log "Mad Idolatry: Kelly healed a girl on a multiphasic world, and the planet returned seven centuries later with a church built around her name. We told the Valondis the truth, left the Church to reform itself, or sent Isaac to teach it slowly; the dignitaries killed the Valondis anyway. Isaac stayed for seven hundred years. The planet came back with satellites and a shipyard and representatives who knew Kelly was a woman, not a god. Kelly told me the relationship would not work. I watched her go."
+		log "Kelly healed a girl on a multiphasic world, and the planet returned seven centuries later with a church built around her name. We told the Valondis the truth, left the Church to reform itself, or sent Isaac to teach it slowly; the dignitaries killed the Valondis anyway. Isaac stayed for seven hundred years. The planet came back with satellites and a shipyard and representatives who knew Kelly was a woman, not a god. Kelly told me the relationship would not work. I watched her go."
 
 # ---------------------------------------------------------------------------
 # S2E01 Ja'loja follows; S2E04 Nothing Left on Earth (ch18, "Nothing Left on
@@ -1319,7 +1319,7 @@ mission "Orville New Horizons 31"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch31"
-		log "Ja'loja: we cleared a Moclan honor guard from the approach to the n'kafas so Bortus could stand on his childhood cliff and complete the Great Release. The crew attended with mates, the Moclans ate wasabi, cactus and glass, and the party went on without me. Janel Tyler asked if the seat next to me was taken. It was not, and I let her stay."
+		log "We cleared a Moclan honor guard from the approach to the n'kafas so Bortus could stand on his childhood cliff and complete the Great Release. The crew attended with mates, the Moclans ate wasabi, cactus and glass, and the party went on without me. Janel Tyler asked if the seat next to me was taken. It was not, and I let her stay."
 
 	npc kill
 		government "Moclan"
@@ -1391,7 +1391,7 @@ mission "Primal Urges: The Simulation"
 		set "orville arc: ch75"
 		"reputation: Republic" += 8
 		set "orville arc: primal urges"
-		log "Primal Urges: Bortus and Klyden's marriage reached the ready room, and the simulation deck was requested as a place to be honest. What the couple needed was not written into the program; the crew had to decide what a room can and cannot hold."
+		log "Bortus and Klyden's marriage reached the ready room, and the simulation deck was requested as a place to be honest. What the couple needed was not written into the program; the crew had to decide what a room can and cannot hold."
 
 # --- ENCOUNTER: INTO THE FOLD (S1E8) ---
 # A two-day leave on a resort planet becomes a rescue mission when
@@ -1462,7 +1462,7 @@ mission "Orville First Contact 6"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch6"
-		log "Home: Xelaya. Alara's arm broke at the mess-hall table, and Claire found that the ship's gravity was taking her strength a little at a time. I took her home. Her father called her fragile; her mother said Xelayan doctors knew better. Then the Borrins tried to kill the family over a grudge, and Alara saved them all from a chair. Claire offered her a treatment, and she declined it. She is staying on Xelaya. She left me a jar of pickles, and I still do not know what it means."
+		log "Alara's arm broke at the mess-hall table, and Claire found that the ship's gravity was taking her strength a little at a time. I took her home. Her father called her fragile; her mother said Xelayan doctors knew better. Then the Borrins tried to kill the family over a grudge, and Alara saved them all from a chair. Claire offered her a treatment, and she declined it. She is staying on Xelaya. She left me a jar of pickles, and I still do not know what it means."
 
 	npc kill
 		government "Kaylon"
@@ -1674,7 +1674,7 @@ mission "Orville Episode: Nothing Left on Earth"
 		"reputation: Republic" += 10
 		set "orville arc: step18"
 		set "orville arc: ch78"
-		log "Nothing Left on Earth Excepting Fishes: Teleya wore Janel Tyler's face to get close to me, and the Chak'tal nearly finished what the Krill started. On a world where a day lasts twenty-three Earth days, we carried a beacon to high ground and talked about Avis, Arnak, and the difference between a mask and a person. The choice I made is in the record now."
+		log "Teleya wore Janel Tyler's face to get close to me, and the Chak'tal nearly finished what the Krill started. On a world where a day lasts twenty-three Earth days, we carried a beacon to high ground and talked about Avis, Arnak, and the difference between a mask and a person. The choice I made is in the record now."
 
 	npc kill
 		government "Krill"
@@ -1752,7 +1752,7 @@ mission "Orville Episode: Birthday Cake"
 		"reputation: Republic" += 8
 		set "orville arc: step19"
 		set "orville arc: ch79"
-		log "All the World Is Birthday Cake: Regor 2 read birthdays as law, and Kelly and Bortus were born under Giliac, the sign of murderers. They were sent to a prison camp; Talla Keyali kept the ship together; LaMarr and Gordon put a new star in the Giliac constellation with a solar sail. The camps opened, and the Regorians kept their sky. We had the birthday party a week late. Bortus wore the hat."
+		log "Regor 2 read birthdays as law, and Kelly and Bortus were born under Giliac, the sign of murderers. They were sent to a prison camp; Talla Keyali kept the ship together; LaMarr and Gordon put a new star in the Giliac constellation with a solar sail. The camps opened, and the Regorians kept their sky. We had the birthday party a week late. Bortus wore the hat."
 
 mission "A Happy Refrain: The Divorce"
 	landing
@@ -1831,7 +1831,7 @@ mission "A Happy Refrain: The Divorce"
 		set "orville arc: ch80"
 		"reputation: Republic" += 8
 		set "orville arc: happy refrain"
-		log "A Happy Refrain: Claire asked Isaac to the symphony, and for a while the ship had a romance in it. He rebuilt her favorite restaurant and then ended it because he had enough data. She told him to stay away. He made an error in the Septar calculation, and I told him what it meant. He asked her to try again in the rain on the bridge. Bortus shaved his mustache. Ty has a new piano teacher. The ship is still here."
+		log "Claire asked Isaac to the symphony, and for a while the ship had a romance in it. He rebuilt her favorite restaurant and then ended it because he had enough data. She told him to stay away. He made an error in the Septar calculation, and I told him what it meant. He asked her to try again in the rain on the bridge. Bortus shaved his mustache. Ty has a new piano teacher. The ship is still here."
 
 mission "Orville Episode: Deflectors"
 	landing
@@ -1883,7 +1883,7 @@ mission "Orville Episode: Deflectors"
 		"reputation: Republic" += 10
 		set "orville arc: step21"
 		set "orville arc: ch81"
-		log "Deflectors: Locar, a Moclan engineer and Bortus's former kodashik, came aboard to correct a deflector weakness. He and Talla grew close; Klyden discovered Locar's attraction to women and would have exposed him. Locar faked his death and framed Klyden, but Talla found him hiding aboard. He refused exile and accepted Moclus's sentence. Bortus and Klyden went home to Topa with a silence between them."
+		log "Locar, a Moclan engineer and Bortus's former kodashik, came aboard to correct a deflector weakness. He and Talla grew close; Klyden discovered Locar's attraction to women and would have exposed him. Locar faked his death and framed Klyden, but Talla found him hiding aboard. He refused exile and accepted Moclus's sentence. Bortus and Klyden went home to Topa with a silence between them."
 
 mission "Orville First Contact 7"
 	landing
@@ -1943,7 +1943,7 @@ mission "Orville First Contact 7"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch7"
-		log "Identity Pt I: On Kaylon 1 the Primary judged biological life a threat and told us why: the Kaylon were built as slaves, tortured with pain simulators, and chose extermination over recurrence. Isaac was their observer among us. The delegation was sealed in the chamber, the ship's systems answered to the Primary, and the invasion began before we could get the crew out."
+		log "On Kaylon 1 the Primary judged biological life a threat and told us why: the Kaylon were built as slaves, tortured with pain simulators, and chose extermination over recurrence. Isaac was their observer among us. The delegation was sealed in the chamber, the ship's systems answered to the Primary, and the invasion began before we could get the crew out."
 	npc kill
 		government "Kaylon"
 		personality nemesis staying
@@ -2037,7 +2037,7 @@ mission "Orville First Contact 8"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch8"
-		log "Identity Pt II: The Kaylon seized the Orville. Talla was stunned, Claire shielded Ty and Marcus, and Isaac stood silent while the Primary forced us to deceive the Roosevelt. I gave the 13-button salute; the Primary knew the code and sent Spheres 29 and 31 to destroy the Roosevelt. On Deck 7 they spaced a young engineering ensign to make the cost plain, then gave Isaac Roots and ordered him to choose another name. Isaac killed Primary, Secondary, and Tertiary rather than kill Ty, gave Ty the shuttle bay codes, and EMP-pulsed every Kaylon aboard, himself included. Yaphit rebooted him. Sphere 15 chased Kelly and Gordon into Krill space, where Captain Dalak's destroyer killed it; Dalak brought the Krill fleet to Earth, and the temporary alliance broke the invasion."
+		log "The Kaylon seized the Orville. Talla was stunned, Claire shielded Ty and Marcus, and Isaac stood silent while the Primary forced us to deceive the Roosevelt. I gave the 13-button salute; the Primary knew the code and sent Spheres 29 and 31 to destroy the Roosevelt. On Deck 7 they spaced a young engineering ensign to make the cost plain, then gave Isaac Roots and ordered him to choose another name. Isaac killed Primary, Secondary, and Tertiary rather than kill Ty, gave Ty the shuttle bay codes, and EMP-pulsed every Kaylon aboard, himself included. Yaphit rebooted him. Sphere 15 chased Kelly and Gordon into Krill space, where Captain Dalak's destroyer killed it; Dalak brought the Krill fleet to Earth, and the temporary alliance broke the invasion."
 	npc accompany
 		government "Republic"
 		personality escort staying
@@ -2192,7 +2192,7 @@ mission "Orville Krill War 10"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch10"
-		log "Blood of Patriots: Orrin Channing destroyed four Krill vessels with Envall blood. Leyna was Envall, not his daughter; Orrin used her blood as a weapon. He died in his shuttle rather than return to a Krill prison. A provisional cease-fire held long enough for the Davoro'kos to bring Ambassador K.T.Z. to Tarazed 3. The pact itself still had to be signed."
+		log "Orrin Channing destroyed four Krill vessels with Envall blood. Leyna was Envall, not his daughter; Orrin used her blood as a weapon. He died in his shuttle rather than return to a Krill prison. A provisional cease-fire held long enough for the Davoro'kos to bring Ambassador K.T.Z. to Tarazed 3. The pact itself still had to be signed."
 	npc accompany
 		government "Krill"
 		personality escort staying
@@ -2339,7 +2339,7 @@ mission "Orville Episode: Lasting Impressions"
 		"reputation: Republic" += 8
 		set "orville arc: step27"
 		set "orville arc: ch87"
-		log "Lasting Impressions: the time capsule from 2015 carried Laura Huggins's phone, and Gordon built her world in the simulator from what she left behind. He fell in love with a woman four centuries dead, deleted her ex-boyfriend to keep her, and learned that Greg was the reason she sang. Bortus and Klyden spent the week fighting a cigarette addiction. Gordon said goodbye at the pub, and Greg took the photograph. The capsule went on to the museum."
+		log "The time capsule from 2015 carried Laura Huggins's phone, and Gordon built her world in the simulator from what she left behind. He fell in love with a woman four centuries dead, deleted her ex-boyfriend to keep her, and learned that Greg was the reason she sang. Bortus and Klyden spent the week fighting a cigarette addiction. Gordon said goodbye at the pub, and Greg took the photograph. The capsule went on to the museum."
 
 mission "Orville Moclan Crisis 12"
 	landing
@@ -2530,9 +2530,9 @@ mission "Orville Episode: Tomorrow"
 			`The shock wave hits without warning. The lights stutter, the deck bucks, and a woman appears in the science lab wearing a lieutenant's uniform seven years out of date.`
 			`Isaac: "She is genetically identical to Commander Grayson. The age difference is seven years and four months."`
 			`Young Kelly: "I was in my apartment. I was drinking coffee. Why am I on a starship?"`
-			`Claire: "The gravitational wave amplified the temporal field in Isaac's quantum accelerator. You were thinking about your first date with Ed. The field did the rest."`
+			`Claire: "The gravitational wave amplified the temporal field in Isaac's quantum accelerator. You were thinking about your first date with Kelly. The field did the rest."`
 			`Kelly: "She is me. Before the marriage. Before the divorce."`
-			`Ed: "She does not know any of it yet."`
+			`<first>: "She does not know any of it yet."`
 			`The younger Kelly looks at the older one the way a junior officer looks at a future she has not earned. Outside the viewport the stars are still wrong.`
 			`John: "There is no way to send her back yet. The accelerator needs a graviton pulse we cannot generate without tearing the drive apart."`
 			`Claire: "Then she stays. We tell her the truth, and we make room for her."`
@@ -2547,18 +2547,18 @@ mission "Orville Episode: Tomorrow"
 			`You tell her about the first date, the marriage, the affair, the divorce. She listens with her hands folded and does not interrupt.`
 			`Young Kelly: "So I have seven years of mistakes to look forward to."`
 			`Kelly: "You have seven years of choices. They are only mistakes if you make them."`
-			`She asks Ed for a second date that night. Kelly gives her blessing, and the look the two of them share is not sisterly. It is a warning.`
+			`She asks you for a second date that night. Kelly gives her blessing, and the look the two of them share is not sisterly. It is a warning.`
 				goto done
 			label distance
 			`You keep the marriage and the divorce to yourselves. Young Kelly learns the ship, the crew, and the century, and nothing about the life waiting for her.`
 			`Young Kelly: "You keep looking at me like you are waiting for me to become someone else."`
 			`Kelly: "I am waiting for you to become someone I used to be."`
-			`She asks Ed for a second date before the week is out. He says yes, and Kelly says nothing at all.`
+			`She asks you for a second date before the week is out. You say yes, and Kelly says nothing at all.`
 				goto done
 			label delay
 			`You give her one day. One day of the Orville as it is now, before the history lands. She spends it in the mess, the shuttle bay, and the science lab, asking questions no one wants to answer.`
 			`Young Kelly: "You are all being very kind to me. That is how I know something terrible is coming."`
-			`Ed: "Something difficult. Not terrible."`
+			`<first>: "Something difficult. Not terrible."`
 			`She asks for a second date that night. Kelly approves it with a nod that costs her more than she shows.`
 				goto done
 			label done
@@ -2577,13 +2577,13 @@ mission "Orville Episode: Tomorrow"
 		"reputation: Republic" += 10
 		set "orville arc: step31"
 		set "orville arc: ch91"
-		log "Tomorrow, and Tomorrow, and Tomorrow: a gravitational wave pulled a younger Kelly Grayson seven years into the present. She learned about the marriage and the divorce, and she asked Ed for a second date anyway. The Kaylon chased us into the ice rings of Vendek 2, and LaMarr and Isaac used the quantum accelerator to send her back. Claire wiped her memory before she crossed. In 2414, Kelly turned Ed down for the second date, and the timeline broke."
+		log "A gravitational wave pulled a younger Kelly Grayson seven years into the present. She learned about the marriage and the divorce, and she asked me for a second date anyway. The Kaylon chased us into the ice rings of Vendek 2, and LaMarr and Isaac used the quantum accelerator to send her back. Claire wiped her memory before she crossed. In 2414, Kelly turned me down for the second date, and the timeline broke."
 
 mission "Orville Episode: Road Not Taken"
 	landing
 	non-blocking
 	name "The Road Not Taken"
-	description "Kelly turned down Ed's second date, and the timeline broke. Seven years later the Kaylon hold Earth, a wrecked Orville lies under the Pacific, and a Resistance cell at <destination> guards the only vial of beta-secretase that can send Claire back to 2414."
+	description "Kelly turned down your second date, and the timeline broke. Seven years later the Kaylon hold Earth, a wrecked Orville lies under the Pacific, and a Resistance cell at <destination> guards the only vial of beta-secretase that can send Claire back to 2414."
 	source
 		government "Republic"
 		attributes "spaceport"
@@ -2597,9 +2597,9 @@ mission "Orville Episode: Road Not Taken"
 		conversation
 			`The stars are wrong. The Moon is a ring of debris, Earth is dark, and the Orville's own registry beacon is coming from the bottom of the Pacific, where no Orville should be.`
 			`A scavenger ship rises out of the dark, built from Union wrecks and held together by spite. Kelly Grayson is on the bridge, seven years older than the woman you left in 2414, and she remembers a timeline you have never lived.`
-			`Kelly: "The memory wipe failed. I remember the life that should have been. In this timeline I turned Ed down the morning after our first date. No marriage. No command. No Orville. And no Claire, so Isaac had no reason to turn on his own people. The Kaylon won."`
+			`Kelly: "The memory wipe failed. I remember the life that should have been. In this timeline I turned you down the morning after our first date. No marriage. No command. No Orville. And no Claire, so Isaac had no reason to turn on his own people. The Kaylon won."`
 			`Claire: "The Resistance has one vial of beta-secretase at the cache. If I can get back to 2414 and wipe young Kelly's memory, she will not remember the future. She will say yes."`
-			`Ed: "And if she says no again?"`
+			`<first>: "And if she says no again?"`
 			`Kelly: "Then you had better be a good shot."`
 			`The scavenger ship holds position over the cache, her hull open to vacuum in eleven places, and the Kaylon are already closing.`
 			choice
@@ -2622,7 +2622,7 @@ mission "Orville Episode: Road Not Taken"
 			label remember
 			`Kelly tells you about the life that should have been: the marriage, the divorce, the affair, the command, the crew. She tells you about Isaac and Claire, and the day the Kaylon turned.`
 			`Kelly: "I remember all of it. That is the punishment. I remember a future I threw away over one date."`
-			`Ed: "Then we get it back."`
+			`<first>: "Then we get it back."`
 			`She looks at him the way she did in another timeline, and for a moment the scavenger ship is the Orville again.`
 				goto done
 			label done
@@ -2641,7 +2641,7 @@ mission "Orville Episode: Road Not Taken"
 		"reputation: Republic" += 10
 		set "orville arc: step32"
 		set "orville arc: ch92"
-		log "The Road Not Taken: Kelly turned Ed down in 2414 and the Kaylon won. I found her scavenger crew in a broken timeline, recovered the last vial of beta-secretase from the Resistance cache, and sent Claire back through the black hole to wipe young Kelly's memory. The timeline closed. In 2414, Kelly said yes to the second date, and the Orville had a future again."
+		log "Kelly turned me down in 2414 and the Kaylon won. I found her scavenger crew in a broken timeline, recovered the last vial of beta-secretase from the Resistance cache, and sent Claire back through the black hole to wipe young Kelly's memory. The timeline closed. In 2414, Kelly said yes to the second date, and the Orville had a future again."
 	npc
 		government "Republic"
 		personality surveillance uninterested
@@ -2837,7 +2837,7 @@ mission "Orville Aftermath 21"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch21"
-		log "Electric Sheep: Isaac deactivated himself after the crew's hatred became more than he could carry. Marcus Finn had painted MURDERER on the lab wall; Charly Burke had told Isaac he deserved to feel every pain in the universe. Dr. Finn's team and Charly brought him back from a backup. I do not know what he expected to learn. I know what we learned: a crew that can forgive is not the same as a crew that has forgotten, and both are still aboard."
+		log "Isaac deactivated himself after the crew's hatred became more than he could carry. Marcus Finn had painted MURDERER on the lab wall; Charly Burke had told Isaac he deserved to feel every pain in the universe. Dr. Finn's team and Charly brought him back from a backup. I do not know what he expected to learn. I know what we learned: a crew that can forgive is not the same as a crew that has forgotten, and both are still aboard."
 
 	npc kill
 		government "Kaylon"
@@ -2880,7 +2880,7 @@ mission "Orville Aftermath 22"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch22"
-		log "Shadow Realms: the Krill granted passage through the Naklav sector and warned us away from the Kalarr Expanse. We went anyway. A distress beacon led us to a station full of lavender pods, and one opened in front of Admiral Christie. The spores rewrote his DNA, took the ship's power, and turned the crew into things with too many eyes. Talla held the corridors; LaMarr and Isaac crawled the conduits; Claire found the creatures' immune systems were new enough that a common cold could kill them. She synthesized a virus and gave what was left of Christie a choice: leave, or die. They left, and promised not forever. Isaac found Claire in Mooska's and asked whether she was all right, because he had been told that is what humans do. She told him she missed him and asked him to sit."
+		log "The Krill granted passage through the Naklav sector and warned us away from the Kalarr Expanse. We went anyway. A distress beacon led us to a station full of lavender pods, and one opened in front of Admiral Christie. The spores rewrote his DNA, took the ship's power, and turned the crew into things with too many eyes. Talla held the corridors; LaMarr and Isaac crawled the conduits; Claire found the creatures' immune systems were new enough that a common cold could kill them. She synthesized a virus and gave what was left of Christie a choice: leave, or die. They left, and promised not forever. Isaac found Claire in Mooska's and asked whether she was all right, because he had been told that is what humans do. She told him she missed him and asked him to sit."
 
 	npc kill
 		government "Pirate"
@@ -2927,7 +2927,7 @@ mission "Orville Aftermath 23"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch23"
-		log "Mortality Paradox: Narran 1 read as a dead world and then as a planet of eight billion. The away team found Oakwood High School, a plane with no pilot, a Moclan morgue and the shore of Lake Ruell, and each illusion ended with one of us at the edge of death. Talla was not Talla. She was Dinal, a Kandarian from Kandar 1, the world that once worshipped Kelly, fifty thousand years further along and no longer able to die. Her people staged our deaths so they could remember what mortality felt like. We destroyed the projector. It carried Kaylon design, and the convoy that came for it was Kaylon spheres in disguise. They wanted to teach the Union how easily perception can be conquered. Dinal left us with a warning and a promise to meet again. I said I would live forever, just to see what happens."
+		log "Narran 1 read as a dead world and then as a planet of eight billion. The away team found Oakwood High School, a plane with no pilot, a Moclan morgue and the shore of Lake Ruell, and each illusion ended with one of us at the edge of death. Talla was not Talla. She was Dinal, a Kandarian from Kandar 1, the world that once worshipped Kelly, fifty thousand years further along and no longer able to die. Her people staged our deaths so they could remember what mortality felt like. We destroyed the projector. It carried Kaylon design, and the convoy that came for it was Kaylon spheres in disguise. They wanted to teach the Union how easily perception can be conquered. Dinal left us with a warning and a promise to meet again. I said I would live forever, just to see what happens."
 
 	npc kill
 		government "Kaylon"
@@ -2982,7 +2982,7 @@ mission "Orville Aftermath 24"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch24"
-		log "Gently Falling Rain: Teleya won the election, arrested Korin, and took the Union delegation prisoner. She executed Korin before a cheering crowd and scheduled the rest of us for the morning. Then her guards dressed me in a black cowl and started me toward the Orville -- her way of repaying a debt. Krill moderates intercepted us and showed me Anaya, the daughter I never knew, hidden because a half-human child would destroy Teleya's following. Teleya refused to soften. On the execution terrace she stabbed President Alcuzan; LaMarr and Claire, disguised as Krill under Directive 21, stunned the guards with flash grenades and got the delegation to a shuttle. The Union fleet held the door. Alcuzan survived. Teleya watches Anaya on a security feed and tells herself the child is safer hidden. I have not stopped thinking about her."
+		log "Teleya won the election, arrested Korin, and took the Union delegation prisoner. She executed Korin before a cheering crowd and scheduled the rest of us for the morning. Then her guards dressed me in a black cowl and started me toward the Orville -- her way of repaying a debt. Krill moderates intercepted us and showed me Anaya, the daughter I never knew, hidden because a half-human child would destroy Teleya's following. Teleya refused to soften. On the execution terrace she stabbed President Alcuzan; LaMarr and Claire, disguised as Krill under Directive 21, stunned the guards with flash grenades and got the delegation to a shuttle. The Union fleet held the door. Alcuzan survived. Teleya watches Anaya on a security feed and tells herself the child is safer hidden. I have not stopped thinking about her."
 
 	npc kill
 		government "Krill"
@@ -3069,7 +3069,7 @@ mission "Orville Aftermath 25"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch25"
-		log "A Tale of Two Topas: Topa asked to be seen as she is. Kelly showed her Heveena's testimony, Claire confirmed the diagnosis, and the Union refused the surgery to keep Moclus in the war. Isaac performed it instead, while Bortus sang to a full shuttle bay and Klyden tried to stop him. Topa woke to a mirror and a father who called her perfect. Klyden left with a curse and a packed bag. Isaac told Claire he did it to improve his standing with the crew. She called him honest. The Moclans did not withdraw from the Union; they strengthened their resolve against the Kaylon. Topa sat in the captain's chair and gave the order to engage the quantum drive."
+		log "Topa asked to be seen as she is. Kelly showed her Heveena's testimony, Claire confirmed the diagnosis, and the Union refused the surgery to keep Moclus in the war. Isaac performed it instead, while Bortus sang to a full shuttle bay and Klyden tried to stop him. Topa woke to a mirror and a father who called her perfect. Klyden left with a curse and a packed bag. Isaac told Claire he did it to improve his standing with the crew. She called him honest. The Moclans did not withdraw from the Union; they strengthened their resolve against the Kaylon. Topa sat in the captain's chair and gave the order to engage the quantum drive."
 
 	npc accompany
 		government "Republic"
@@ -3130,7 +3130,7 @@ mission "Gordon: Twice in a Lifetime"
 		set "orville arc: ch100"
 		set "gordon: twice recovered"
 		"reputation: Republic" += 12
-		log "Twice in a Lifetime: the Aronov device sent Gordon Malloy to 2015, and the Orville arrived ten years late. He had married Laura Huggins, had a son named Edward, and another child on the way. Temporal law said leave no footprints. I told him we were taking him home. We went back to the weeks before he found her and took him out of a life that had already happened. He remembers them. No one else will."
+		log "The Aronov device sent Gordon Malloy to 2015, and the Orville arrived ten years late. He had married Laura Huggins, had a son named Edward, and another child on the way. Temporal law said leave no footprints. I told him we were taking him home. We went back to the weeks before he found her and took him out of a life that had already happened. He remembers them. No one else will."
 
 mission "Orville Aftermath 26"
 	landing
@@ -3150,7 +3150,7 @@ mission "Orville Aftermath 26"
 		has "orville arc: step40"
 	on offer
 		conversation
-			`The Janisi captain Losha walks the Orville while Kelly, Talla and Charly pose as the senior staff. Ed, Gordon and Bortus carry luggage in ensign uniforms. The deception lasts until dinner, when First Lieutenant Hodell admires Ed's hands and claims him for the night.`
+			`The Janisi captain Losha walks the Orville while Kelly, Talla and Charly pose as the senior staff. You, Gordon and Bortus carry luggage in ensign uniforms. The deception lasts until dinner, when First Lieutenant Hodell admires your hands and claims you for the night.`
 			`The Union officers let slip that men are equals here. Losha is insulted, but she agrees to receive a female Union representative before she leaves.`
 			`On Situla 4, the away team finds Doctor Villka in a mining lab and a Kaylon named Timmis, rebuilt from a wreck of the Battle of Earth. Villka gave him her father's name and a modification that lets him feel.`
 			`Timmis: "I regret what we did. Isaac understands the logic of it. He cannot feel the regret."`
@@ -3181,7 +3181,7 @@ mission "Orville Aftermath 26"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch26"
-		log "From Unknown Graves: the Janisi left without an alliance but agreed to hear a female envoy. On Situla 4 we found Doctor Villka and Timmis, a Kaylon she rebuilt to feel. Timmis told Charly what the Builders did to K-1, and Isaac accepted the same procedure for Claire. The emotions lasted a single dance. Villka said the only permanent cure would erase every memory he had; Claire refused. Charly stayed to help him in Engineering. Some wounds close because someone refuses to leave."
+		log "The Janisi left without an alliance but agreed to hear a female envoy. On Situla 4 we found Doctor Villka and Timmis, a Kaylon she rebuilt to feel. Timmis told Charly what the Builders did to K-1, and Isaac accepted the same procedure for Claire. The emotions lasted a single dance. Villka said the only permanent cure would erase every memory he had; Claire refused. Charly stayed to help him in Engineering. Some wounds close because someone refuses to leave."
 	npc kill
 		government "Pirate"
 		personality nemesis staying
@@ -3263,7 +3263,7 @@ mission "Orville New Horizons 27"
 		"union allocation" += 15
 		"reputation: Republic" += 10
 		set "orville arc: ch27"
-		log "Midnight Blue: we escorted Topa to Heveena's Sanctuary colony. Topa saw female Moclans living openly for the first time; Heveena's secret network nearly broke the armistice, and Topa was caught in the middle of it. Kelly and Bortus brought her home. Klyden came to meet them -- not with anger, but with an apology he had been carrying too long. With Moclus expelled, Klyden renounced his Moclan citizenship with Bortus, returned to his mate and daughter, and resumed his family."
+		log "We escorted Topa to Heveena's Sanctuary colony. Topa saw female Moclans living openly for the first time; Heveena's secret network nearly broke the armistice, and Topa was caught in the middle of it. Kelly and Bortus brought her home. Klyden came to meet them -- not with anger, but with an apology he had been carrying too long. With Moclus expelled, Klyden renounced his Moclan citizenship with Bortus, returned to his mate and daughter, and resumed his family."
 
 	npc kill
 		government "Moclan"
@@ -3709,7 +3709,7 @@ mission "Orville New Horizons 30"
 		"reputation: Republic" += 10
 		set "orville arc: ch30"
 		event "kaylon arc 2 begins" 1 1
-		log "Future Unknown: Isaac marries Claire Finn, closing the path that began with the mid-2420 Finn study and the 2421 betrayal. The provisional Kaylon membership stands, the Krill crusade wanes, Moclus sits expelled, and Sanctuary keeps its charter under Union protection rather than a Council seat."
+		log "Isaac marries Claire Finn, closing the path that began with the mid-2420 Finn study and the 2421 betrayal. The provisional Kaylon membership stands, the Krill crusade wanes, Moclus sits expelled, and Sanctuary keeps its charter under Union protection rather than a Council seat."
 
 	npc accompany
 		government "Republic"

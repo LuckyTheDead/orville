@@ -118,7 +118,7 @@ mission "Union The Recruiter 1"
 		conversation
 			`A Union recruiting officer paces the spaceport with a datapad full of names. "Pilots ready to sign," she says. "No shuttle to carry them."`
 			`She turns the datapad so you can see the list: names, colonies, and a column of waivers half filled in. "The outer colonies would rather be asked than drafted. I am asking."`
-			`The waivers are printed on paper because the outer colonies do not trust a form they cannot hold. One name has been crossed out and rewritten in a child's hand.`
+			`The waivers are printed on paper because the outer colonies do not trust a form they cannot hold. One name has been struck through and rewritten in a child's hand.`
 			`The recruiter's list has more names than the Navy has berths. She wants the ones who said yes, not the ones who were told.`
 			choice
 				`	"You have a list and I have a ship. Come aboard."`
@@ -159,7 +159,7 @@ mission "Union The Shipyard 2"
 		"reputation: Republic" += 10
 		"union allocation" += 10
 		set "union arc: ch2"
-		log "Sealed and intact, the alloy reached the shipyard. The quantum-drive housings can be cast now, and the rim's yards can stop borrowing excuses."
+		log "The sealed alloy reached the shipyard intact. The quantum-drive housings can be cast now, and the rim's yards can stop borrowing excuses."
 
 mission "Union The Families 3"
 	landing
@@ -228,7 +228,7 @@ mission "Union The Memorial 4"
 		"reputation: Republic" += 10
 		"union allocation" += 10
 		set "union arc: ch4"
-		log "In a plain crate, the ensign's plaque came home. A Union crew lost in the Krill war has a row in the cemetery now, and the only survivor has somewhere to put her grief."
+		log "A plain crate brought the ensign's plaque home. A Union crew lost in the Krill war has a row in the cemetery now, and the only survivor has somewhere to put her grief."
 
 mission "Union The Promise 5"
 	landing
@@ -373,7 +373,7 @@ mission "Moclan The Refusal 0"
 	on complete
 		payment 25000
 		set "moclan arc: ch0"
-		log "Every form in plain sight, the inspection team reached the Moclan gate. The colony read the inspection as occupation, and the refusal stands on the record."
+		log "The inspection team reached the Moclan gate with every form in plain sight. The colony read the inspection as occupation, and the refusal stands on the record."
 
 mission "Moclan The Officer 1"
 	landing
@@ -409,7 +409,7 @@ mission "Moclan The Foundry 2"
 	landing
 	non-blocking
 	name "The Specialist's Forge"
-	description "A Moclan weapons specialist needs a forge that can cast the alloy his ship requires, and only one world in Moclus can do it. The forge at <destination> has not taken a new commission in years."
+	description "A Moclan weapons specialist needs a forge that can cast the alloy his ship requires, and only one world on Moclus can do it. The forge at <destination> has not taken a new commission in years."
 	cargo "Moclan Mission Supplies" 5 20
 	deadline
 	source
@@ -423,7 +423,7 @@ mission "Moclan The Foundry 2"
 		conversation
 			`Heat rolls out of the foundry bay. "The forge is waiting," the Moclan weapons specialist says. "Do not keep it waiting."`
 			`The forge master does not look up from the mold. "The alloy cools on its own schedule," she says. "Be there when it does."`
-			`The mold is already packed with sand, and the forge master's hands are wrapped in cloth that has been mended more than once.`
+			`The mold is already packed with sand, and the forge master's hands are bound in cloth mended more than once.`
 			`The specialist's ship needs a casting that only this forge can make. The pour will not wait for a Union schedule.`
 			choice
 				`	"The weapons specialist goes to the forge. I will fly him."`
@@ -433,7 +433,7 @@ mission "Moclan The Foundry 2"
 	on complete
 		payment 33000
 		set "moclan arc: ch2"
-		log "Only one forge in the Moclus could cast the specialist's alloy, and the alloy reached it. The forge set the schedule; the ship will get its parts."
+		log "Only one forge on Moclus could cast the specialist's alloy, and the alloy reached it. The forge set the schedule; the ship will get its parts."
 
 mission "Moclan The Dispute 3"
 	landing
@@ -462,7 +462,7 @@ mission "Moclan The Dispute 3"
 	on complete
 		payment 37000
 		set "moclan arc: ch3"
-		log "Before either house arrived, the adjudicator stood on the seam claim. Two houses wanted a verdict and neither wanted its name second; the arbiter's day was enough."
+		log "Adjudicator stood on the seam claim before either house arrived. Two houses wanted a verdict and neither wanted its name second; the arbiter's day was enough."
 
 mission "Moclan The Deserter 4"
 	landing
@@ -500,7 +500,7 @@ mission "Moclan The Deserter 4"
 	on complete
 		payment 41000
 		set "moclan arc: ch4"
-		log "At the edge of Union space, the Moclan hunters picked up the deserter's trail. They had a warrant and no interest in why he ran; the Union will have to decide what its silence meant."
+		log "Moclan hunters picked up the deserter's trail at the edge of Union space. They had a warrant and no interest in why he ran; the Union will have to decide what its silence meant."
 
 mission "Moclan The Change 5"
 	landing
@@ -538,7 +538,7 @@ mission "Moclan The Change 5"
 	on complete
 		payment 45000
 		set "moclan arc: ch5"
-		log "Bag already open, the doctor walked into the Moclan colony. The sickness outran pride, and the colony asked for help before it asked for anything else."
+		log "Doctor walked into the Moclan colony with her bag already open. The sickness outran pride, and the colony asked for help before it asked for anything else."
 
 mission "Moclan The Mercy Ledger S1"
 	landing
@@ -578,7 +578,7 @@ mission "Moclan The Mercy Ledger S1"
 	on complete
 		payment 19000
 		set "moclan: mercy ledger"
-		log "Beside the refusal form, the registrar entered the refused colony's account. No occupation prelude was recorded; the ledger closed with both pages intact."
+		log "Registrar entered the refused colony's account beside the refusal form. No occupation prelude was recorded; the ledger closed with both pages intact."
 
 # ======================================================================
 # KRILL
@@ -644,7 +644,7 @@ mission "Krill The Chapel 0"
 	on complete
 		payment 25000
 		set "krill arc: ch0"
-		log "Before the next rain, the repair crew reached the roofless chapel. The timbers were blessed before they were raised, and the faithful have shelter."
+		log "Repair crew reached the roofless chapel before the next rain. The timbers were blessed before they were raised, and the faithful have shelter."
 
 mission "Krill The Scripture 1"
 	landing
@@ -703,7 +703,7 @@ mission "Krill The Chaplain 2"
 	on complete
 		payment 33000
 		set "krill arc: ch2"
-		log "While the graves were still open, the chaplain reached the frontier colony. He buried the dead and argued with the living about the war, and the Union filed what he said."
+		log "Chaplain reached the frontier colony while the graves were still open. He buried the dead and argued with the living about the war, and the Union filed what he said."
 
 mission "Krill The Tribute 3"
 	landing
@@ -733,7 +733,7 @@ mission "Krill The Tribute 3"
 	on complete
 		payment 37000
 		set "krill arc: ch3"
-		log "Crates still empty, the negotiator met the faithful on the frontier world. They brought willingness; the offering was counted honestly, and that was the point."
+		log "Negotiator met the faithful on the frontier world with the crates still empty. They brought willingness; the offering was counted honestly, and that was the point."
 
 mission "Krill The Heretic 4"
 	landing
@@ -853,7 +853,7 @@ mission "Krill The Survey Chapel S1"
 	on complete
 		payment 20000
 		set "krill: survey chapel"
-		log "Measured for repair, not possession: the chapel nave and roof timbers. The Anhkana was copied, not claimed; the chapel stays Krill when the work is done."
+		log "Survey crew measured the chapel nave and roof timbers for repair, not possession. They copied the Anhkana without claiming it; the chapel remains Krill."
 
 # ======================================================================
 # CALIVON
@@ -919,7 +919,7 @@ mission "Calivon The Swamp 0"
 	on complete
 		payment 25000
 		set "calivon arc: ch0"
-		log "Into the swamp the zoo released its marsh eel, while the survey team kept its distance. The collection wanted to know if it remembered home; it went into the water without looking back."
+		log "Zoo released its marsh eel into the swamp while the survey team kept its distance. The collection wanted to know if it remembered home; it went into the water without looking back."
 
 mission "Calivon The Specimen 1"
 	landing
@@ -948,7 +948,7 @@ mission "Calivon The Specimen 1"
 	on complete
 		payment 29000
 		set "calivon arc: ch1"
-		log "Sealed in a case, a living being left the Calivon zoo, and the collection watched the crate go. It stayed closed the whole way home."
+		log "A living being left the Calivon zoo sealed in a case, and the collection watched the crate go. It stayed closed the whole way home."
 
 mission "Calivon The Ancestor 2"
 	landing
@@ -1016,7 +1016,7 @@ mission "Calivon The Trade 3"
 	on complete
 		payment 37000
 		set "calivon arc: ch3"
-		log "Chained to her wrist, the sample case went with the Union broker into the Calivon trade. The materials were worth more than her ship, and the chain never came off."
+		log "Union broker went into the Calivon trade with the sample case chained to her wrist. The materials were worth more than her ship, and the chain never came off."
 
 mission "Calivon The Warning 4"
 	landing
@@ -1054,7 +1054,7 @@ mission "Calivon The Warning 4"
 	on complete
 		payment 41000
 		set "calivon arc: ch4"
-		log "Label still attached, the empty enclosure reached the Admiralty. The Calivon keep the Kaylon among what cannot be exhibited, and the warning now has a label older than the Union."
+		log "Empty enclosure reached the Admiralty with its label still attached. The Calivon keep the Kaylon among what cannot be exhibited, and the warning now has a label older than the Union."
 
 mission "Calivon The Memory 5"
 	landing
@@ -1091,7 +1091,7 @@ mission "Calivon The Memory 5"
 	on complete
 		payment 45000
 		set "calivon arc: ch5"
-		log "Unopened, the Calivon memory archive crossed into Union space. It holds a war the Union never named; the keepers watched it leave, and nobody opened it."
+		log "Calivon memory archive crossed into Union space unopened. It holds a war the Union never named; the keepers watched it leave, and nobody opened it."
 
 # ======================================================================
 # RETEPSIAN
@@ -1157,7 +1157,7 @@ mission "Retepsian The Hearth 0"
 	on complete
 		payment 25000
 		set "retepsian arc: ch0"
-		log "Before the ridge gave way, the repair crew reached the failing hearth-house. The household was asked before the beams were touched, and the commons has a roof again."
+		log "Repair crew reached the failing hearth-house before the ridge gave way. The household was asked before the beams were touched, and the commons has a roof again."
 
 mission "Retepsian The Tribute 1"
 	landing
@@ -1186,7 +1186,7 @@ mission "Retepsian The Tribute 1"
 	on complete
 		payment 29000
 		set "retepsian arc: ch1"
-		log "Knot still tight, the gift of spices entered the Retepsian house. The cloth was opened, the knot was a promise, and the house will remember how it arrived."
+		log "Gift of spices entered the Retepsian house with the knot still tight. The cloth was opened, the knot was a promise, and the house will remember how it arrived."
 
 mission "Retepsian The Wanderer 2"
 	landing
@@ -1253,7 +1253,7 @@ mission "Retepsian The Egg 3"
 	on complete
 		payment 37000
 		set "retepsian arc: ch3"
-		log "Under guard, the reliquary came home, and the founding charter with it. The house has its relic back, and the elder's blade is sheathed."
+		log "Reliquary came home under guard, and the founding charter with it. The house has its relic back, and the elder's blade is sheathed."
 
 mission "Retepsian The Dispute 4"
 	landing
@@ -1329,7 +1329,7 @@ mission "Retepsian The Alliance 5"
 	on complete
 		payment 45000
 		set "retepsian arc: ch5"
-		log "Bound in the house knot, the Retepsian yes reached the Union with its conditions. The houses will speak for themselves, and the elder checked the knot twice before it left the table."
+		log "Retepsian yes reached the Union bound in the house knot, with its conditions. The houses will speak for themselves, and the elder checked the knot twice before it left the table."
 
 # ======================================================================
 # XELAYAN
@@ -1395,7 +1395,7 @@ mission "Xelayan The Cadets 0"
 	on complete
 		payment 25000
 		set "xelayan arc: ch0"
-		log "Simulators still cold, the flight instructors reached the Xelayan academy. The cadets had never flown a Union ship; the first lesson was gentle, and the gravity did the rest."
+		log "Flight instructors reached the Xelayan academy with the simulators still cold. The cadets had never flown a Union ship; the first lesson was gentle, and the gravity did the rest."
 
 mission "Xelayan The Ring 1"
 	landing
@@ -1425,7 +1425,7 @@ mission "Xelayan The Ring 1"
 	on complete
 		payment 29000
 		set "xelayan arc: ch1"
-		log "Packed above the beams, the eevak stones reached the growing ring with the construction load. Some of it was for them; their nesting stones went in with the beams."
+		log "Eevak stones reached the growing ring packed above the construction load. Some of it was for them; their nesting stones went in with the beams."
 
 mission "Xelayan The Interpreter 2"
 	landing
@@ -1523,7 +1523,7 @@ mission "Xelayan The Shipyard 4"
 	on complete
 		payment 41000
 		set "xelayan arc: ch4"
-		log "Notebook in hand and no tools, the Xelayan engineer walked the Union yards. She wanted to read a quantum drive, not take one; the inspection ran both ways."
+		log "Xelayan engineer walked the Union yards with a notebook and no tools. She wanted to read a quantum drive, not take one; the inspection ran both ways."
 
 mission "Xelayan The Homeworld 5"
 	landing
@@ -1560,7 +1560,7 @@ mission "Xelayan The Homeworld 5"
 	on complete
 		payment 45000
 		set "xelayan arc: ch5"
-		log "For the first time, the Union ship's bell rang on the Xelayan homeworld. They had never had one; now it hangs where the gravity remembers it."
+		log "Union ship's bell rang on the Xelayan homeworld for the first time. They had never had one; now it hangs where the gravity remembers it."
 
 mission "Xelayan The Mercy Cadets S1"
 	landing
@@ -1663,7 +1663,7 @@ mission "Thetan The Lineage 0"
 	on complete
 		payment 25000
 		set "meridian arc: ch0"
-		log "Scroll already open, the genealogist and the survey team reached the Thetan line. The scroll set the pace, and the copy carries a blank column at the end."
+		log "Genealogist and the survey team reached the Thetan line with the scroll already open. The scroll set the pace, and the copy carries a blank column at the end."
 
 	on decline
 	on fail
@@ -1723,7 +1723,7 @@ mission "Thetan The Assembly 2"
 	on complete
 		payment 33000
 		set "meridian arc: ch2"
-		log "On the first day it had met in a decade, the Union's question reached the Thetan assembly. The voting began after we left."
+		log "Union's question reached the Thetan assembly on the first day it had met in a decade. The voting began after we left."
 
 mission "Thetan The Smiths 3"
 	landing
@@ -1753,7 +1753,7 @@ mission "Thetan The Smiths 3"
 	on complete
 		payment 37000
 		set "meridian arc: ch3"
-		log "Photographs instead of blueprints, the survey team came to the Smiths. The Smiths held the hammer and decided the pattern."
+		log "Survey team came to the Smiths with photographs instead of blueprints. The Smiths held the hammer and decided the pattern."
 
 mission "Thetan The Blades 4"
 	landing
@@ -1783,7 +1783,7 @@ mission "Thetan The Blades 4"
 	on complete
 		payment 41000
 		set "meridian arc: ch4"
-		log "While the Blades tested its reach, the architect stood on the new duelling ground. It is measured in blade-lengths, and the scroll will record who built it."
+		log "Architect stood on the new duelling ground while the Blades tested its reach. It is measured in blade-lengths, and the scroll will record who built it."
 
 mission "Thetan The Treaty 5"
 	landing
@@ -1813,7 +1813,7 @@ mission "Thetan The Treaty 5"
 	on complete
 		payment 45000
 		set "meridian arc: ch5"
-		log "At the end of a full day's reading, the Thetan treaty was signed. The genealogical style is the constitution, and the Union read all of it before the seal."
+		log "Treaty was signed at the end of a full day's reading. The genealogical style is the constitution, and the Union read all of it before the seal."
 
 # ======================================================================
 # NAVIDIAN -- canon species, Union survey contact (not a sovereign power)
@@ -1879,7 +1879,7 @@ mission "Navidian The Camp 0"
 	on complete
 		payment 25000
 		set "orfan arc: ch0"
-		log "Between two moves, the survey team entered the Navidian camp. The camp shifts with the seasons; we charted the river, not the tents."
+		log "We entered the Navidian camp between two moves. The camp shifts with the seasons; we charted the river, not the tents."
 
 	on decline
 	on fail
@@ -1970,7 +1970,7 @@ mission "Navidian The Wounded 3"
 	on complete
 		payment 37000
 		set "orfan arc: ch3"
-		log "Before the camp moved, the Union medical team reached the wounded Navidian. The settlement asked, which they do not usually do; by morning the camp was gone, and the asking was left behind."
+		log "Medical team reached the wounded Navidian before the camp moved. The settlement asked, which they do not usually do; by morning the camp was gone, and the asking was left behind."
 
 mission "Navidian The Map 4"
 	landing
@@ -2000,7 +2000,7 @@ mission "Navidian The Map 4"
 	on complete
 		payment 41000
 		set "orfan arc: ch4"
-		log "Creases still set, the Navidian memory map reached the Union cartographers. The route is charted, the camps are not, and the guide can still find the river by touch."
+		log "Memory map reached the Union cartographers with its creases still set. The route is charted, the camps are not, and the guide can still find the river by touch."
 
 mission "Navidian The Pact 5"
 	landing
@@ -2030,7 +2030,7 @@ mission "Navidian The Pact 5"
 	on complete
 		payment 45000
 		set "orfan arc: ch5"
-		log "Without a permanent address attached, the Navidian answer reached the Union. They have no permanent anything, so the treaty will have to be built the same way."
+		log "Navidian answer reached the Union without a permanent address attached. They have no permanent anything, so the treaty will have to be built the same way."
 
 # ======================================================================
 # HEMBLICITE -- canon species, Union survey contact (not a sovereign power)
@@ -2096,7 +2096,7 @@ mission "Hemblicite The Precision 0"
 	on complete
 		payment 25000
 		set "botwin arc: ch0"
-		log "Within tolerance the component arrived, and the Hemblicite measured it twice. Then they measured the crate; the paperwork rode below."
+		log "Component arrived within tolerance, and the Hemblicite measured it twice. Then they measured the crate; the paperwork rode below."
 
 	on decline
 	on fail
@@ -2149,7 +2149,7 @@ mission "Hemblicite The Keepers 2"
 			`The Hemblicite archivist sets down a case labeled twice and sealed once. "The old archive is full," she says. "We do not discard a line."`
 			`Behind her, the Keepers are already carrying boxes. "Every line gets kept," the archivist says. "Even the boring ones. Especially the boring ones."`
 			`The new archive was built for a century. The Keepers have already filled the first room with one family's correspondence.`
-			`The archive case is labeled twice, once in ink and once in a code that has been crossed out and rewritten. The archivist checks both labels against a third list.`
+			`The archive case is labeled twice, once in ink and once in a code that has been corrected twice. The archivist checks both labels against a third list.`
 			choice
 				`	"Bring the cases aboard. Every line gets kept."`
 					accept
@@ -2158,7 +2158,7 @@ mission "Hemblicite The Keepers 2"
 	on complete
 		payment 33000
 		set "botwin arc: ch2"
-		log "Labels facing up, the cases reached the Keepers. Every line was recorded, and every line was checked against the index."
+		log "Cases reached the Keepers with their labels facing up. Every line was recorded, and every line was checked against the index."
 
 mission "Hemblicite The Forgeholds 3"
 	landing
@@ -2188,7 +2188,7 @@ mission "Hemblicite The Forgeholds 3"
 	on complete
 		payment 37000
 		set "botwin arc: ch3"
-		log "Review notes already marked, the engineers reached the Forgeholds. The design review took longer than the flight; the foundries are works of art, and they know it."
+		log "Engineers reached the Forgeholds with their review notes already marked. The design review took longer than the flight; the foundries are works of art, and they know it."
 
 mission "Hemblicite The Visit 4"
 	landing
@@ -2247,7 +2247,7 @@ mission "Hemblicite The Contract 5"
 	on complete
 		payment 45000
 		set "botwin arc: ch5"
-		log "Precise to the gram, the contract reached the Admiralty. It will be honored to the gram; the Hemblicite have the work."
+		log "Contract reached the Admiralty precise to the gram. It will be honored to the gram; the Hemblicite have the work."
 
 # ======================================================================
 # REGORIAN -- canon species, Union survey contact (not a sovereign power)
@@ -2345,7 +2345,7 @@ mission "Regorian The Artifact 1"
 	on complete
 		payment 29000
 		set "tandoga arc: ch1"
-		log "Still working, the Regorian artifact crossed the border. The report says what it does, not what the Union hopes it does."
+		log "Regorian artifact crossed the border still working. The report says what it does, not what the Union hopes it does."
 
 mission "Regorian The Survey 2"
 	landing
@@ -2374,13 +2374,13 @@ mission "Regorian The Survey 2"
 	on complete
 		payment 33000
 		set "tandoga arc: ch2"
-		log "Inside the line they drew, the one world the Regorian opened was surveyed. The team claimed nothing beyond it."
+		log "One world the Regorian opened was surveyed inside the line they drew. The team claimed nothing beyond it."
 
 mission "Regorian The Trade 3"
 	landing
 	non-blocking
 	name "The Unnamed Trade"
-	description "The Regorian trade in things the Union has no names for, and the delegation has been asked to learn the names before it quotes a price. The delegation at <destination> has one appointment to learn them, and no authority to guess."
+	description "The Regorians trade in things the Union has no names for, and the delegation has been asked to learn the names before it quotes a price. The delegation at <destination> has one appointment to learn them, and no authority to guess."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2394,7 +2394,7 @@ mission "Regorian The Trade 3"
 		conversation
 			`The Regorian guard waves you through with open palms. "Papers slow trust," she says. "Samples are faster."`
 			`The trade delegation carries a blank price sheet and three objects the Union has no names for. "Learn the names first," the guard says. "A price before a name is a theft with arithmetic."`
-			`The three unnamed objects are wrapped in cloth that has been folded differently for each one. The delegation has been told not to unwrap them in the same order.`
+			`Each of the three unnamed objects is folded in its own cloth, differently from the others. The delegation has been told not to unwrap them in the same order.`
 			`Three wrapped objects sit in a row, each folded differently. The price sheet stays blank until the delegation has learned what it is buying.`
 			choice
 				`	"The delegation rides along. The border opens without a treaty."`
@@ -2404,7 +2404,7 @@ mission "Regorian The Trade 3"
 	on complete
 		payment 37000
 		set "tandoga arc: ch3"
-		log "Without names attached, the Regorian trade goods entered the Union. They trade in things the Union has no words for; the naming stayed with them."
+		log "Regorian trade goods entered the Union without names attached. They trade in things the Union has no words for; the naming stayed with them."
 
 mission "Regorian The Warning 4"
 	landing
@@ -2463,7 +2463,7 @@ mission "Regorian The Pact 5"
 	on complete
 		payment 45000
 		set "tandoga arc: ch5"
-		log "Neither yes nor no, the Regorian answer reached the Union. The border is the answer, and the Union logged it as final."
+		log "Regorian answer reached the Union as neither yes nor no. The border is the answer, and the Union logged it as final."
 
 # ======================================================================
 # DORAHLIAN -- canon species, Union survey contact (not a sovereign power)
@@ -2529,7 +2529,7 @@ mission "Dorahlian The Offer 0"
 	on complete
 		payment 25000
 		set "kael arc: ch0"
-		log "Margins already full, the broker carried the file into the Dorahlian house. The annotations outnumbered the request, and every opinion was read in order."
+		log "The broker carried the file into the Dorahlian house with every margin filled. The annotations outnumbered the request, and every opinion was read in order."
 
 	on decline
 	on fail
@@ -2590,7 +2590,7 @@ mission "Dorahlian The Relic 2"
 	on complete
 		payment 33000
 		set "kael arc: ch2"
-		log "Older than the Dorahlian and still unexplained, the relic reached the Seat. Nobody knows what it does; the three forms were ready anyway."
+		log "The relic reached the Seat older than the Dorahlian and still unexplained. Nobody knows what it does; the three forms were ready anyway."
 
 mission "Dorahlian The Ship 3"
 	landing
@@ -2620,7 +2620,7 @@ mission "Dorahlian The Ship 3"
 	on complete
 		payment 37000
 		set "kael arc: ch3"
-		log "Original plan in hand, the repair crew reached the damaged Dorahlian ship. They copied it and did not improve it; the Ship remembers both."
+		log "Repair crew reached the damaged Dorahlian ship with the original plan in hand. They copied it and did not improve it; the Ship remembers both."
 
 mission "Dorahlian The Envoy 4"
 	landing
@@ -2649,7 +2649,7 @@ mission "Dorahlian The Envoy 4"
 	on complete
 		payment 41000
 		set "kael arc: ch4"
-		log "In the wrong form, the Union's invitation reached the Dorahlian house. The registrar objected, then answered the question anyway."
+		log "The Union's invitation reached the Dorahlian house in the wrong form. The registrar objected, then answered the question anyway."
 
 mission "Dorahlian The Answer 5"
 	landing
@@ -2744,7 +2744,7 @@ mission "Nyxian The Dig 0"
 	on complete
 		payment 25000
 		set "goth arc: ch0"
-		log "Before the rain, the survey equipment reached the Nyxian dig. The site was catalogued and not claimed; the Nyxian watched, and the fragment stayed theirs."
+		log "Survey equipment reached the Nyxian dig before the rain. The site was catalogued and not claimed; the Nyxian watched, and the fragment stayed theirs."
 
 	on decline
 	on fail
@@ -2776,7 +2776,7 @@ mission "Nyxian The Ruin 1"
 	on complete
 		payment 29000
 		set "goth arc: ch1"
-		log "Wrapped in cloth, the artifact came out of the Nyxian ruin. It is from a war the Union never heard of; the diggers went deeper, and nobody asked what it remembers."
+		log "Nyxian artifact came out of the ruin wrapped in cloth. It is from a war the Union never heard of; the diggers went deeper, and nobody asked what it remembers."
 
 mission "Nyxian The Map 2"
 	landing
@@ -2806,7 +2806,7 @@ mission "Nyxian The Map 2"
 	on complete
 		payment 33000
 		set "goth arc: ch2"
-		log "Sites still unnamed, the Nyxian map reached the Union cartographers. The ruins are marked but not named; the sites stay anonymous, and the map remembers who talked."
+		log "Nyxian map reached the Union cartographers with its sites still unnamed. The ruins are marked but not named; the sites stay anonymous, and the map remembers who talked."
 
 mission "Nyxian The Warning 3"
 	landing
@@ -2836,7 +2836,7 @@ mission "Nyxian The Warning 3"
 	on complete
 		payment 37000
 		set "goth arc: ch3"
-		log "Shaft already sealed, the Nyxian warning reached the Admiralty. The machine under their world was not the first to wake."
+		log "Nyxian warning reached the Admiralty after the shaft was sealed. The machine under their world was not the first to wake."
 
 mission "Nyxian The Trade 4"
 	landing
@@ -2865,7 +2865,7 @@ mission "Nyxian The Trade 4"
 	on complete
 		payment 41000
 		set "goth arc: ch4"
-		log "Papers in order, the trade delegation met the Nyxian. Every piece had a provenance, and the last column of the ledger asked what the buyer was not allowed to ask."
+		log "Trade delegation met the Nyxian with its papers in order. Every piece had a provenance, and the last column of the ledger asked what the buyer was not allowed to ask."
 
 mission "Nyxian The Pact 5"
 	landing
@@ -2895,7 +2895,7 @@ mission "Nyxian The Pact 5"
 	on complete
 		payment 45000
 		set "goth arc: ch5"
-		log "No conditions beyond the fight, the Nyxian answer reached the Union. They will fight the Kaylon; they have fought worse, and the ruins remember each war."
+		log "Nyxian answer reached the Union with no conditions beyond the fight. They will fight the Kaylon; they have fought worse, and the ruins remember each war."
 
 # ======================================================================
 # ELDORIAN -- canon species, Union survey contact (not a sovereign power)
@@ -2993,7 +2993,7 @@ mission "Eldorian The Structure 1"
 	on complete
 		payment 29000
 		set "them arc: ch1"
-		log "Still listening, the Eldorian structure fragment crossed the border. They built it to hear, not to fight; the signal kept counting."
+		log "Eldorian structure fragment crossed the border still listening. They built it to hear, not to fight; the signal kept counting."
 
 mission "Eldorian The Survey 2"
 	landing
@@ -3023,7 +3023,7 @@ mission "Eldorian The Survey 2"
 	on complete
 		payment 33000
 		set "them arc: ch2"
-		log "Count already running, the survey team crossed the line. The Eldorian scout's ears are older than the Union's early warning, and they did not stop for the survey."
+		log "Survey team crossed the line with the count already running. The Eldorian scout's ears are older than the Union's early warning, and they did not stop for the survey."
 
 mission "Eldorian The Warning 3"
 	landing
@@ -3053,7 +3053,7 @@ mission "Eldorian The Warning 3"
 	on complete
 		payment 37000
 		set "them arc: ch3"
-		log "Eleven years behind it, the recording of silence reached the Admiralty. The Eldorian signal stopped counting; the silence is the warning."
+		log "A recording of silence reached the Admiralty eleven years late. The Eldorian signal stopped counting; the silence is the warning."
 
 mission "Eldorian The Envoy 4"
 	landing
@@ -3083,7 +3083,7 @@ mission "Eldorian The Envoy 4"
 	on complete
 		payment 41000
 		set "them arc: ch4"
-		log "While the signal counted the asking, the Union's question reached the Eldorian. The arrival was counted separately; the answer was the difference."
+		log "Eldorian signal counted the Union's question as it arrived. The arrival was counted separately; the answer was the difference."
 
 mission "Eldorian The Answer 5"
 	landing
@@ -3211,7 +3211,7 @@ mission "Frizzian The Ruin 1"
 	on complete
 		payment 29000
 		set "silurian arc: ch1"
-		log "Lower doors still closed, the artifact came up from the Frizzian ruin. It is from a war older than the Union; the map stayed folded."
+		log "Frizzian artifact came up from the ruin with its lower doors still closed. It is from a war older than the Union; the map stayed folded."
 
 mission "Frizzian The Survey 2"
 	landing
@@ -3270,7 +3270,7 @@ mission "Frizzian The Warning 3"
 	on complete
 		payment 37000
 		set "silurian arc: ch3"
-		log "Map already marked, the healer's warning reached the Admiralty. The machines that dig do not close what they open, and one door is still open."
+		log "Healer's warning reached the Admiralty with the map already marked. The machines that dig do not close what they open, and one door is still open."
 
 mission "Frizzian The Envoy 4"
 	landing
@@ -3300,7 +3300,7 @@ mission "Frizzian The Envoy 4"
 	on complete
 		payment 41000
 		set "silurian arc: ch4"
-		log "After the bandages were counted, the envoy went below to the Frizzians. Then the doors, then the words; the question waited until the counting finished."
+		log "The envoy went below to the Frizzians after the bandages were counted. Then the doors, then the words; the question waited until the counting finished."
 
 mission "Frizzian The Answer 5"
 	landing
@@ -3330,7 +3330,7 @@ mission "Frizzian The Answer 5"
 	on complete
 		payment 45000
 		set "silurian arc: ch5"
-		log "Ink still wet, the Frizzian yes came up to the surface. They had been waiting for the question longer than anyone knew; the new door on the map is theirs to open."
+		log "Frizzian yes came up to the surface with its ink still wet. They had been waiting for the question longer than anyone knew; the new door on the map is theirs to open."
 
 # ======================================================================
 # SARGUN -- canon species, Union survey contact (not a sovereign power)
@@ -3396,7 +3396,7 @@ mission "Sargun The Pride 0"
 	on complete
 		payment 25000
 		set "bender arc: ch0"
-		log "Price already named, the Union broker entered the Sargun foundry. The foreman set the pace, and the chalk marks kept the count honest."
+		log "The Union broker entered the Sargun foundry with the price already named. The foreman set the pace, and the chalk marks kept the count honest."
 
 	on decline
 	on fail
@@ -3457,7 +3457,7 @@ mission "Sargun The Relic 2"
 	on complete
 		payment 33000
 		set "bender arc: ch2"
-		log "Foreman's count running, the relic crossed the foundry heat. He still counts its billets in his sleep; the count is the only prayer the forge accepts."
+		log "The relic crossed the foundry heat while the foreman's count ran. He still counts its billets in his sleep; the count is the only prayer the forge accepts."
 
 mission "Sargun The Warning 3"
 	landing
@@ -3477,7 +3477,7 @@ mission "Sargun The Warning 3"
 		conversation
 			`The Sargun foreman counts billets twice, scowls at the tally, and counts again. "Steel does not lie," he says. "People do. The count is how we find out which is which."`
 			`The warning comes with a count of billets and a promise of hulls. "The Sargun build what they say," the foreman says. "We do not promise what we cannot count."`
-			`The billet book is open to a page where the count has been crossed out and rewritten three times. The final number is circled.`
+			`The billet book is open to a page where the count has been amended three times. The final number is circled.`
 			`The final number is circled three times. The Admiralty can argue with the count, but not with the billets stacked behind it.`
 			choice
 				`	"The yards need this warning. They will build what they count."`
@@ -3516,7 +3516,7 @@ mission "Sargun The Envoy 4"
 	on complete
 		payment 41000
 		set "bender arc: ch4"
-		log "Billet already waiting, the Union's question entered the Sargun foundry. The foreman had set it aside for the answer, and the ship's name went into the forge record."
+		log "Union's question entered the Sargun foundry with a billet already waiting. The foreman had set it aside for the answer, and the ship's name went into the forge record."
 
 mission "Sargun The Answer 5"
 	landing
@@ -3545,7 +3545,7 @@ mission "Sargun The Answer 5"
 	on complete
 		payment 45000
 		set "bender arc: ch5"
-		log "Hull count attached, the Sargun yes reached the Union. The Union takes the word; the Sargun take the work, and the billet is still warm."
+		log "Sargun yes reached the Union with the hull count attached. The Union takes the word; the Sargun take the work, and the billet is still warm."
 
 # ======================================================================
 # JANISI -- canon species, Union survey contact (not a sovereign power)
@@ -3611,7 +3611,7 @@ mission "Janisi The Forge 0"
 	on complete
 		payment 25000
 		set "tzenketh arc: ch0"
-		log "At the master's chosen heat, the survey alloy reached the Janisi forge. He watched the pattern; the metal remembers who hurried it."
+		log "Survey alloy reached the Janisi forge at the master's chosen heat. He watched the pattern; the metal remembers who hurried it."
 
 	on decline
 	on fail
@@ -3643,7 +3643,7 @@ mission "Janisi The Settlers 1"
 	on complete
 		payment 29000
 		set "tzenketh arc: ch1"
-		log "Settlement still half-built, the observer reached the Janisi settlers. They are the first civilians in a generation, and they did not ask for a teacher; the notebook stayed open."
+		log "The observer reached the Janisi settlers with the settlement still half-built. They are the first civilians in a generation, and they did not ask for a teacher; the notebook stayed open."
 
 mission "Janisi The Memorial 2"
 	landing
@@ -3663,7 +3663,7 @@ mission "Janisi The Memorial 2"
 		conversation
 			`A Janisi forge-master lifts a billet the color of sunset from the coals. "The fallen go home to fire," he says. "Carry them with respect."`
 			`The fallen are wrapped for fire, not burial. "The forge receives them," the master says. "The pattern continues. The names go into the next steel."`
-			`The fallen are wrapped in cloth that has been marked with the pattern of the forge, not the names of the dead. The names will go into the next steel.`
+			`The fallen are wrapped in forge-marked cloth, not in the names of the dead. The names will go into the next steel.`
 			choice
 				`	"Bring the fallen to the forge. The pattern continues there."`
 					accept
@@ -3672,7 +3672,7 @@ mission "Janisi The Memorial 2"
 	on complete
 		payment 33000
 		set "tzenketh arc: ch2"
-		log "In name only, the Janisi fallen came to the forge. They burn their dead and do not leave them on a field; the names go into the next steel."
+		log "Janisi fallen came to the forge in name only. They burn their dead and do not leave them on a field; the names go into the next steel."
 
 mission "Janisi The Probe 3"
 	landing
@@ -3702,7 +3702,7 @@ mission "Janisi The Probe 3"
 	on complete
 		payment 37000
 		set "tzenketh arc: ch3"
-		log "Billet still hot, the old probe reached the Janisi forge-master. It remembers a weapon; the test will decide whether memory is enough."
+		log "The old probe reached the Janisi forge-master with the billet still hot. It remembers a weapon; the test will decide whether memory is enough."
 
 mission "Janisi The Warning 4"
 	landing
@@ -3732,7 +3732,7 @@ mission "Janisi The Warning 4"
 	on complete
 		payment 41000
 		set "tzenketh arc: ch4"
-		log "Still warm, the forge-master's terms reached the Admiralty. It is less a warning than a description of what the forge will do; the weapon is already chosen."
+		log "Forge-master's terms reached the Admiralty still warm. It is less a warning than a description of what the forge will do; the weapon is already chosen."
 
 mission "Janisi The Pact 5"
 	landing
@@ -3762,6 +3762,6 @@ mission "Janisi The Pact 5"
 	on complete
 		payment 45000
 		set "tzenketh arc: ch5"
-		log "On their own terms, the Janisi answer reached the Union. They will fight the Kaylon, and the tested billet has a place on the shelf."
+		log "Janisi answer reached the Union on their own terms. They will fight the Kaylon, and the tested billet has a place on the shelf."
 
 

@@ -2284,8 +2284,8 @@ planet "Ember Reaches"
 
 planet "Ember Threshold"
 	"display name" "Vilmora"
-	description `Vilmora is one of the older frontier worlds, its northern continent given to industry and its southern to agriculture. The narrow strait between them is one of the busiest channels in the sector, and the orbital yard services the whole neighborhood.`
-	spaceport `The spaceport is a practical affair, grown around its landing field. The docks run all night to the rhythm of the cranes.`
+	description `Vilmora's northern continent makes freight and its southern continent grows it, and both must cross the same narrow strait. The orbital yard hangs above that bottleneck, close enough for its welders to see the ferry lights on either coast. Old families on both shores still argue about which side built the first crane.`
+	spaceport `The docks grew around a landing field that has been widened three times and never moved. Cranes work all night, and the ferry schedule is posted beside the tide board.`
 
 
 
@@ -3482,8 +3482,8 @@ planet "Greenwater"
 
 planet "Gresku Fodar"
 	"display name" "Janisi Deep"
-	description `Janisi Deep is a world of the Janisi whose surface is a scorched plain of ash and slag where metal has been smelted since before the Union was founded. The pad is poured metal and the dock crew wear filter masks.`
-	spaceport `Ash and slag stretch to the horizon, laid down by smelters older than the Union itself. The pad is a slab of poured metal; the dock crew wear filter masks and speak in the short sentences of people who work beside open furnaces.`
+	description `Centuries of smelting have left Janisi Deep under a grey crust of ash and slag. The oldest furnace on the surface still runs, and the landing pad is a cooled slab of its own output. Crews wear filter masks because the air tastes of iron, and the foreman's bell can be heard through the hull.`
+	spaceport `The pad is poured metal, level only where the slag was allowed to cool. Dock crews wear filter masks and guide ships in with hand signals when the furnace wind drowns the radio.`
 
 
 
@@ -4286,8 +4286,8 @@ planet "Kapnos"
 
 planet "Karek Fornati"
 	"display name" "Velos"
-	description `Velos is a Janisi world -- surface a scorched plain of ash and slag where they've smelted metal since before the Union. Industry north, agriculture south, and a strait thick with traffic. The forges remember every hand.`
-	spaceport `Docking arms hang over a slag-canyon furnace that has burned for a century; the heat is deliberate.`
+	description `Velos keeps its furnaces on the northern continent and its fields on the southern, with a working strait between them. The forges remember every hand: shift marks are cut into the same three gates, and new workers are told to find their family's line before they touch a billet.`
+	spaceport `Docking arms hang over a slag canyon whose furnace has burned for a century. The heat is deliberate; the crews time their walks between casts.`
 
 
 
@@ -5582,8 +5582,8 @@ planet "New Argentina"
 
 planet "New Austria"
 	"display name" "Kurak"
-	description `Kurak is a mining colony, a full industrial world with a Union capital office and a major commercial port. The mine shafts open onto the lower apron; the capital's traffic uses the upper one, and the two rarely mix.`
-	spaceport `Kurak's mine shafts open onto the lower apron; the capital's traffic uses the upper one and the two rarely mix.`
+	description `Kurak stacks its work vertically. Mine shafts open onto the lower apron, the capital's couriers use the upper field, and the ore lift is the only thing that crosses both. The two traffic patterns rarely meet, which is how the port likes it.`
+	spaceport `The lower apron smells of rock dust and hydraulic oil; the upper field smells of coffee and fresh paint. Follow the signs, not the crowd.`
 
 
 
@@ -6148,7 +6148,7 @@ planet "Omanet"
 planet "Orodens"
 	government "Republic"
 	"display name" "Lera"
-	description `Lera is a mining colony, a major industrial world with a Union administrative center and a busy commercial port. The berths are assigned before a ship asks, and the queues move on the ore's schedule.`
+	description `Lera's port runs on the ore calendar. Berths are assigned before a ship asks, and the queues move when the smelter opens, not when the tower calls. The administrative center sits uphill from the docks, close enough to see the schedule and far enough to avoid the dust.`
 
 
 
@@ -6275,8 +6275,8 @@ planet "Outpost Leto"
 
 planet "Outpost Pilos"
 	"display name" "Nymij"
-	description `Nymij is a Navidian world whose camps follow the seasons across a northern industrial belt and a southern agricultural one. The narrow strait is one of the busiest channels in the region, and the port smells of cooking fuel and animal hide.`
-	spaceport `The terminal is a patchwork of fabric and cable, rebuilt wherever the camp settles. Berths are scarce, and the ships that wait for them are patient.`
+	description `Nymij's camps move with the seasons, north to the industrial belt in the cold months and south to the farms when the ground thaws. The strait between is never empty for long. The port smells of cooking fuel and animal hide, and its terminal is rebuilt wherever the camp settles.`
+	spaceport `The terminal is a patchwork of fabric and cable, staked to a new patch of ground each season. Berths are scarce, and the ships that wait for them have learned to be patient.`
 
 
 
@@ -7010,8 +7010,8 @@ planet "Ring of Friendship"
 
 planet "Ring of Power"
 	"display name" "Ligo"
-	description `Ligo is a frontier colony, a crowded industrial world with a Union capital and a large commercial harbor. The ring of platforms above is the port's outer berth; the colony below is its workforce.`
-	spaceport `Cargo moves first; the ledgers fill in when there is time.`
+	description `Ligo's harbor is the colony's engine, and the ring of platforms above it is the outer berth. The colony below supplies the crews, the machine shops and the patience that keep the ring working. From the water, the platforms look like a second sky with docking lights.`
+	spaceport `Cargo moves first; the ledgers fill in when there is time. The ring assigns berths by orbit, and the harbor assigns them by draft, and neither office envies the other.`
 	spaceport `Ligo's older pads are worn smooth by the colony's first freighters; the new terminal sits a kilometre back from them.`
 
 
@@ -7219,7 +7219,7 @@ planet "Sandswell"
 
 planet "Sandy Two"
 	"display name" "Mynuri"
-	description `Mynuri's industry runs on a single shallow sea, where the old quarters still keep the survey grid. The strait is one of the busiest channels in the sector, and the shipyard traffic predates the modern port.`
+	description `Mynuri built its industry on the one shallow sea it has. The old quarters still follow the first survey grid, and the shipyard traffic predates the modern port by generations. Every new pier is measured against the old grid before it is allowed to touch the water.`
 	spaceport `Fuel, spares, and a clerk with a checklist are the whole service. The berths are worn smooth by ships that have been coming here since before the grid was redrawn.`
 
 
@@ -7456,7 +7456,7 @@ planet "Sela"
 
 planet "Selefkar Refinery"
 	"display name" "Ulmudd"
-	description `Ulmudd is a Janisi world whose surface is a scorched plain of ash and slag, laid down by smelters older than the Union. The refinery's berths take the ore barges and the crews speak in short sentences beside the furnaces.`
+	description `Ulmudd exists to turn ore into metal. The refinery's berths take the barges that feed it, and the crews speak in short sentences beside the furnaces. The slag is stacked in terraces, and the newest terrace is never the highest for long.`
 
 
 
@@ -7583,8 +7583,8 @@ planet "Servian"
 
 planet "Sessiliki Far"
 	"display name" "Lorea"
-	description `Lorea is a Janisi world whose surface is a scorched plain of ash and slag where they have smelted metal since before the Union was founded. The dock crew wear filter masks and the pad is poured metal.`
-	spaceport `The plain of ash runs right up to the pad, the product of centuries of continuous smelting. Dock crews wave you to a berth between the slag heaps; the furnaces that made this landscape are still burning behind them.`
+	description `Lorea's ground is slag, poured and cooled over centuries of smelting. The dock crew wear filter masks, and the pad is a slab of metal that still holds the heat of the last pour. The furnaces behind the port are older than the Union and have never been allowed to go cold.`
+	spaceport `Dock crews wave ships between slag heaps while the furnaces behind them throw a red glow across the pad. The air tastes of sulfur, and the ground is warm through your boots.`
 
 
 
@@ -7647,8 +7647,8 @@ planet "Shadow of Leaves"
 
 planet "Shadowed Valley"
 	"display name" "Vesar"
-	description `Vesar is a research colony, a heavily built-up industrial world with a Union administrative office and a large commercial spaceport. The port keeps a running tally of every approach; the research colony behind it runs quieter than the docks, but both watch the same lanes.`
-	spaceport `Your transponder is on the board before you call the tower; the commercial port keeps a running tally of every approach. The research colony behind it runs quieter than the docks, but both watch the same lanes.`
+	description `Vesar watches two kinds of traffic. The commercial port keeps a running tally of every approach, while the research colony behind it runs quieter than the docks. Both watch the same lanes, and neither advertises what it sees.`
+	spaceport `Your transponder is on the board before you call the tower. The clerk asks which gate you want, then assigns the other one anyway.`
 	spaceport `Every merchant in the sector seems to stop here, and the clerks verify it all.`
 
 
@@ -7697,8 +7697,8 @@ planet "Shassa-Wyra-Orrou"
 
 planet "Shifting Sand"
 	"display name" "Vorane"
-	description `Vorane is a frontier colony, a dense industrial world with a Union capital office and a commercial port. The dunes move, and the port is rebuilt on the same lines each season.`
-	spaceport `A port that gets a ship back on its way; everything else can wait.`
+	description `Vorane's dunes bury the road to the port every season. The port is rebuilt on the same lines each time, and the survey stakes are reset from the old grid. The colony's industry is dense enough that no one suggests moving.`
+	spaceport `A port that gets a ship back on its way; everything else can wait. The apron is graded before dawn, and the dunes are already moving by noon.`
 
 
 
@@ -7809,8 +7809,8 @@ planet "Sies Upi"
 
 planet "Silo of Ablodab"
 	"display name" "Ireor"
-	description `Ireor is an industrial colony, a major industrial world with a Union administrative seat and a large working port. Freighters queue two deep behind the outer buoys while the fuel derricks idle; cargo moves before anyone thinks to make a ship welcome.`
-	spaceport `Freighters queue two deep behind the industrial colony's outer buoys, and the fuel derricks never idle. This is a working port first and a doorway second; cargo moves before anyone thinks to make you welcome.`
+	description `Ireor is a working port before it is a capital. Freighters queue two deep behind the outer buoys, the fuel derricks never idle, and cargo moves before anyone thinks to make a ship welcome. The administrative seat handles what the harbor cannot.`
+	spaceport `The outer buoys are numbered, not named. Follow the number the tower gives you, keep clear of the derricks, and do not expect anyone to ask how your flight was.`
 
 
 
@@ -8005,7 +8005,7 @@ planet "Solace"
 
 planet "Solima Skarati"
 	"display name" "Nyren"
-	description `Nyren's people live below the furnace heat, in Janisi cities cut into the rock beneath the northern industrial belt and the southern farms. The strait above is one of the busiest channels, and the forges below never stop.`
+	description `Nyren lives below the furnace heat, in Janisi cities cut into the rock beneath the northern industrial belt and the southern farms. The strait above is busy, but the forges below never stop. The lift down is the only place where the two halves of the world meet.`
 	spaceport `The berth is a surface shaft-head, and the cargo is measured against the notch of the forges. The people who load it work in shifts timed to the heat.`
 
 
@@ -8149,7 +8149,7 @@ planet "Staja-Kella-Oa"
 
 planet "Starcross"
 	"display name" "Cygnet"
-	description `Cygnet is an agricultural colony, a full industrial world with a Union capital and a large commercial landing. Harvest freight and the capital's couriers use different gates, and the clerks point each ship to the right one without being asked.`
+	description `Cygnet's harvest and its capital share a landing field but not a gate. Harvest freight uses the broad western pads, couriers use the narrow eastern strip, and the clerks point each ship to the right one without being asked. The wind carries ozone and the smell of cut grain.`
 	spaceport `The pads are worn smooth by a century of landings, and the wind carries the smell of ozone and freight.`
 	spaceport `Cygnet's harvest freight and the capital's couriers use different gates; the clerks will point you to the right one without being asked.`
 
@@ -9107,7 +9107,7 @@ planet "Vara Ke'stai"
 
 planet "Vara Kehi'ki"
 	"display name" "Hagen"
-	description `Hagen is an agricultural world on the Union frontier. The north is given to industry and the south to farms, and the strait between is one of the busiest channels. The tower is always awake.`
+	description `Hagen's north makes the machines its south needs, and the strait between them carries the parts both ways. The tower is always awake, and the harvesters ride low outbound and high inbound. The colony measures a good year by how few ships wait at anchor.`
 	spaceport `The register is always open; the tower is always awake. Outbound the harvesters ride low; inbound they ride high.`
 
 
@@ -9203,8 +9203,8 @@ planet "Varu K'prai"
 
 planet "Varu Mer'ek"
 	"display name" "Doir"
-	description `Doir is an industrial colony, a crowded industrial world with a Union administrative center and a large commercial dockyard. Its works run three shifts; the plain working dock exists mainly to keep their freight out of the capital's terminal.`
-	spaceport `Doir's works run three shifts; the plain working dock exists mainly to keep their freight out of the capital's terminal.`
+	description `Doir's foundries run three shifts, and the plain working dock exists mainly to keep their freight out of the capital's terminal. The administrative center gets the clean traffic; the dock gets the ore, the cranes and the noise. Both are busy, and only one is quiet.`
+	spaceport `The working dock takes the ore barges and the night shifts. The capital terminal takes the visitors and the complaints.`
 
 
 
@@ -9968,8 +9968,8 @@ planet "Bender II"
 	"display name" "Sargun II"
 	attributes "uninhabited"
 	landscape land/dune3
-	description `Sargun II is a sea of dunes, each crest sharp as a blade. The dunes are magnetic, and a compass is a dead weight here. Union surveyors here steer by star-sight and dead reckoning.`
-	spaceport `Compasses spin uselessly in the magnetic dunes, so the berths are aligned by the stars instead. Survey teams navigate by star sight and by the beacon; the port warns every newcomer to mark their trail.`
+	description `Sargun II's dunes stand in knife-edged ranks, and their sand carries enough charge to make a compass useless. Union surveyors steer by star-sight and dead reckoning, marking each camp with a stake and a bearing. The dunes move slowly, but they move.`
+	spaceport `Berths are aligned to the pole star, not to the dunes. The port warns every newcomer to mark a trail and to trust the beacon more than the compass.`
 
 
 
@@ -10055,8 +10055,8 @@ planet "Botwin League II"
 	"display name" "Hemblicite League II"
 	attributes "uninhabited"
 	landscape land/dune3
-	description `Hemblicite League II is a sea of dunes, each crest sharp as a blade. Magnetic sand turns every compass into a toy. The survey teams navigate by eye and star-chart, nothing else.`
-	spaceport `Hemblicite League II's dunes are sharp as blades and magnetic enough to spin a compass. The pad is a cleared square on the hardpan between crests; the beacon's pulse is steady ground, not the sand.`
+	description `Hemblicite League II's survey grid stops where the dunes begin. The sand carries a charge that turns compasses into toys, so survey teams navigate by eye and star-chart and record every crest twice. The Hemblicite do not consider this a hardship; they consider it a measurement problem.`
+	spaceport `The pad is a cleared square on the hardpan between crests. The beacon's pulse is steady ground, not the sand, and the Hemblicite check it against the chart before they let a ship down.`
 
 
 
@@ -11141,7 +11141,7 @@ planet "Meridian Collective III"
 	"display name" "Thetan Reach III"
 	attributes "uninhabited"
 	landscape land/dune3
-	description `Thetan Reach III is a sea of dunes, each crest sharp as a blade. The sand carries a charge that leaves compasses spinning for nothing. Union crews take their bearings from the stars, since instruments lie.`
+	description `Thetan Reach III is a waypoint, not a home. Its dunes carry a charge that leaves compasses spinning, and Union crews take bearings from the stars because the instruments lie. The only permanent structure is the beacon, and it has outlasted every attempt to build beside it.`
 	spaceport `Ships land on Thetan Reach III only when they must. The regolith is load-bearing; the air is not. The beacon signals with clockwork regularity: 'Union beacon. No services. Proceed at own risk.'`
 
 
@@ -11803,7 +11803,7 @@ planet "Silurians III"
 	"display name" "Frizzian III"
 	attributes "uninhabited"
 	landscape land/dune5
-	description `Frizzian III is a sea of dunes, each crest sharp as a blade. Compasses fail in the dunes; the sand is magnetic enough to spin them. Survey work is done by star-sight; the ground refuses instruments.`
+	description `Frizzian III's dunes erase tracks within a day. The sand is magnetic enough to spin a compass, so survey work is done by star-sight and by landmarks on the ridge. The Frizzian maps of the surface are redrawn every season because the ground refuses to hold still.`
 	spaceport `Frizzian III's magnetic dunes make compasses useless within a kilometer of the surface. The pad is marked by visual beacons only, and approach control talks pilots down by the landmarks on the ridge.`
 
 
