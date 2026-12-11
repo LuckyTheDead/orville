@@ -12,7 +12,7 @@ do so better?
   older audit notes predate this clean run; see `docs/orville-philosophy.md`.)
 * Unit tests: `build/tests/endless-sky-tests` → **all passed**
   (151 test cases; the assertion count varies with the random seed).
-* Conversion checks: `tests/orville_data_regression.py` (**85 passed**),
+* Conversion checks: `tests/orville_data_regression.py` (**88 passed**),
   `tests/campaign_structure_check.py`, `tests/crew_check.py`,
   `tests/investigation_check.py` → all pass.
 * Read `docs/orville-*.md`, `docs/economy*.md`, `docs/EXPERIMENT_LOG.md`,
@@ -141,6 +141,9 @@ verified evidence trail.
 - **2026-12-09 race-arc log voice pass**: the 100 race-arc completion logs still carried the absolute-clause frame that the earlier opener pass introduced: 28 began with a dangling phrase ("Margins already full, ...", "Wrapped in cloth, ...", "Still warm, ...") before the subject arrived. Seventy logs were rewritten in all so each begins with its actor or the fact that changed, and six repeated cloth/crossed-out-code dialogue lines were varied in the Foundry, Trade, Keepers, Warning, Recruiter and archivist scenes. The logs now use 58 distinct first words, no opener more than eleven times, and no six-word run appears in more than two missions. New guard: `test_race_arc_logs_do_not_return_to_inverted_absolute_openers`, which pins the 28 removed first clauses; the transport-opener distribution guard remains. Keys, `has`/`set` chains, flags, cargo, payments and completion actions are unchanged.
 - **2026-12-09 campaign identity pass**: the S2 finale and the Janisi delegation still addressed the captain as "Ed" in 12 player-visible places even though the campaign uses the player's chosen name. The two `Ed:` speaker labels are now `<first>:`, Claire names the first date as Kelly's rather than "Ed's", narration and mission text use "you" or first person, and the Janisi scene makes the captain one of the luggage carriers. The historical 2414 line naming Ed Mercer remains as the one deliberate canon anchor, and production comments were left alone. New guard: `test_campaign_player_is_not_hardcoded_as_ed`; keys, steps, `has`/`set` chains, cargo, payments and branch structure are unchanged.
 - **2026-12-09 final planet-family pass**: the last five-world frame ("one of the busiest channels"), the four dune worlds, the four ash-and-slag worlds and the eight capital/administrative worlds still shared predicates. Their 21 descriptions and 13 spaceports now have their own geography and working detail: Vilmora's orbital yard over a ferry strait, Janisi Deep's cooled slag pad, Kurak's split upper and lower aprons, Nymij's seasonal camp terminal, Sargun II's pole-star berths and Thetan Reach III's waypoint beacon. No six-word frame now appears in four descriptions; the largest remaining frame is three. The planet guard's frame list now pins 34 shared openings. Keys, governments, economies and spaceport functions are unchanged.
+- **2026-12-10 campaign logbook pass**: thirty-one of the fifty campaign completion logs began by repeating the mission title ("About a Girl: ...", "Pria: ...", "Firestorm: ...", "Majority Rule: ..."), so the ending screen read like a stack of file headings rather than the captain's journal. The prefixes are gone; four entries that compressed mutually exclusive branches into "did this, or did that" lists now report the outcome without the join, and eleven "The" openers were recast around their subjects. The 50 logs now use 30 distinct first words, no opener more than six times, and no six-word run anywhere. New guard: `test_campaign_logs_do_not_open_with_their_mission_titles`. Mission keys, steps, `has`/`set` chains, cargo, payments, branch labels and completion actions are unchanged.
+- **2026-12-10 beacon-spaceport pass**: thirty-four frontier worlds still shared one spaceport paragraph in four variants -- "Ships land on X only when they must. The regolith is stable/firm/load-bearing/slow to shift; the cold/vacuum/atmosphere is not. The beacon transmits ... 'Union beacon. No services. Proceed at own risk.'" All thirty-four now have their own approach, hazard and beacon voice: Theta Draconis 4's moving crevasse shelf, Leri's thin ice shelf, Loa's wind-rebuilt meridian ridge, Lesi's north-pole hard edge, Luni's lit winter ridge, Merax's crevasse-split glacier, Thetan Reach III's compass-spinning dunes, and the rest. Four additional pre-existing spaceport frames were varied. Spaceport six-word frames shared by three worlds fell from 49 to 0; the largest remaining is two. New guard: `test_spaceport_prose_has_no_three_world_shared_frame`; the planet frame list now pins eight removed beacon phrases. The description surface followed in the next pass. Keys, governments, economies and planet attributes are unchanged.
+- **2026-12-10 planet-description break-set pass**: fifty-seven six-word description frames were still shared by exactly three worlds each across 83 planets -- Union-frontier industry, Janisi foundries, Calivon zoo worlds, shipyards, tracking stations, agricultural straits, old-quarter ports, underground cities, frozen moons and dune worlds. A twenty-five-world break-set (Tsumar, Ghoran, Lodo, Aldon, Xanion, Leff, Kinya, Kur, Bruidian Outpost, Veyik, Beldon, Caelia, Cinder, Leep, Ulmara, Halana, Kanda, Lawa, Zeholan, Luki, Olon, Yllon, Nyxian II, Sheets, Navidian Drift III) now gives each family its own geography and working detail. No six-word description or spaceport frame is shared by three worlds anywhere in the file; the largest is two. New guard: `test_planet_description_prose_has_no_three_world_shared_frame`. Keys, governments, economies and planet attributes are unchanged.
 
 ## Earlier 2026-12-01 pass (kept for history)
 
@@ -165,14 +168,16 @@ verified evidence trail.
 * `python3 tests/campaign_structure_check.py` pass.
 * `python3 tests/crew_check.py` pass.
 * `python3 tests/investigation_check.py` pass.
-* `python3 tests/orville_data_regression.py` → **85/85 OK**. (The suite stood
+* `python3 tests/orville_data_regression.py` → **88/88 OK**. (The suite stood
   at 55/55 at the time of the audit; the S2E4, S1 mid-season, S2 finale, Identity Pt II
   airlock, Anhkana, K.T.Z., Kaylon choice, Kaylon recap, race-arc choice,
   race-arc recap, escort-dialog opener, description-finale, bare-imperative,
   Moclan canon, campaign-choice, race-log naming, race-log opener, race-arc
   ride-frame, Kaylon-log opener, cross-mission dialogue, description, S3
-  mid-season, S3 early-season, Domino-briefing, job-board and planet-prose
-  guards account for the growth.)
+  mid-season, S3 early-season, Domino-briefing, job-board, planet-prose,
+  campaign-identity, campaign-logbook, spaceport-frame and description-frame
+  guards account for
+  the growth.)
 
 ## Improvements applied in prior passes (incl. second canon + writing pass)
 
@@ -415,7 +420,7 @@ were applied in this pass to keep the tree verified.)
 
 * `make -C build -j` clean; `build/tests/endless-sky-tests` all pass.
 * `endless-sky --parse-assets` (isolated config) **0E/0W**.
-* `tests/orville_data_regression.py` 85 passed; campaign/crew/investigation
+* `tests/orville_data_regression.py` 88 passed; campaign/crew/investigation
   checks pass. The 2026-12-04/05 race-arc, Kaylon arc, race-arc opener voice,
   Kaylon choice, Kaylon recap, race-arc recap, race-arc log voice, race-arc
   explain, escort-dialog opener, description finale, S1 mid-season, S2 finale,
@@ -424,9 +429,12 @@ were applied in this pass to keep the tree verified.)
   race-log opener, ride-frame, Kaylon log opener, race-arc/Kaylon/campaign/
   encounter description, content prose, Identity Pt II, Anhkana/Sazeron,
   K.T.Z./Lak'vai, Domino briefing, travel-formula, encounter voice/chronology,
-  zz-orville commission, job-board and planet-description batches re-ran the
-  full gate: 85/85 regression tests and parser 0E/0W
-  (final gate 2026-12-09 22:58).
+  zz-orville commission, job-board, planet-description, campaign-identity,
+  final planet-family, campaign-logbook, beacon-spaceport and description
+  break-set batches re-ran
+  the full gate:
+  88/88 regression tests and parser 0E/0W
+  (final gate 2026-12-10 23:59).
   `build/tests/endless-sky-tests`
   also passes (151 test cases). No stock-lore keyword
   introduced in player-visible names; no duplicate display names created;
@@ -481,6 +489,12 @@ were applied in this pass to keep the tree verified.)
   the S2 finale;
   `test_campaign_player_is_not_hardcoded_as_ed` keeps the captain's chosen
   name in the S2 finale and the Janisi delegation;
+  `test_campaign_logs_do_not_open_with_their_mission_titles` keeps the fifty
+  campaign logbook entries opening on the event, not the mission heading;
+  `test_spaceport_prose_has_no_three_world_shared_frame` keeps any six-word
+  spaceport frame out of three worlds;
+  `test_planet_description_prose_has_no_three_world_shared_frame` keeps any
+  six-word description frame out of three worlds;
   `test_mission_briefs_do_not_open_on_bare_imperatives` keeps Get/Put/Fly/
   Return/Hold/Follow and the wider command vocabulary out of brief openings;
   `test_domino_briefings_keep_battle_before_aftermath` pins the Xelaya

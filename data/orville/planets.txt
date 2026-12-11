@@ -449,7 +449,7 @@ planet "Aqra-Kvel-Taaq"
 planet "Arabia"
 	"display name" "Theta Draconis 4"
 	description `Theta Draconis 4 is a blue-white glacier world, and the only safe landing is the plateau above the southern crevasse fields. The Union beacon marks the route and warns that the ice is always moving.`
-	spaceport `Ships land on Theta Draconis 4 only when they must. The regolith is stable; the cold is not. The beacon transmits without variation: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `The southern crevasse field moves under the plateau every winter, and the pad is re-surveyed each spring. The Union beacon marks the safe line in pulses, then recites the same short list: no fuel, no repairs, no rescue. A ship that comes down here is on its own from the moment the gear touches ice.`
 
 
 
@@ -1407,7 +1407,7 @@ planet "Cipi"
 planet "Clark"
 	"display name" "Leri"
 	description `Leri's snowfields run to the horizon, broken by blue ice and hidden cracks. Ships set down on the eastern plateau; the rest of the surface is crevasse country.`
-	spaceport `Ships land on Leri only when they must. The regolith is stable; the vacuum is not. The beacon transmits on a loop: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Leri's eastern plateau is a shelf of blue ice with cracks running beneath it like veins. The beacon counts down the approach in a flat voice, warns that the shelf is thinner than it looks, and signs off with the standard no-services notice. Beyond the pad, the snowfields are crevasse country and the map is only a rumor.`
 
 
 
@@ -1438,7 +1438,7 @@ planet "Clink"
 
 planet "Cloudfire"
 	"display name" "Bruidian Outpost"
-	description `Bruidian Outpost is a Bruidian world of blunt, heavy cities that were built to settle an argument and have outlasted every attempt to reopen it. The spaceport is a slab of the same material, and the ground crew are as unhurried as the architecture.`
+	description `Bruidian Outpost was founded to settle a boundary argument and has spent every century since refusing to reopen it. Its cities are blocks of the same heavy stone, built low and wide against the wind. The spaceport is a slab of that stone, and the ground crew treat every landing as a formality that was already agreed.`
 	description `The climate is temperate and wet, and the merchant convoys give the year its shape.`
 	spaceport `The berths are cut into grey stone; a Bruidian groundskeeper patches the apron each season and tells you the stone is winning.`
 
@@ -1647,7 +1647,7 @@ planet "Darkcloak"
 
 planet "Darkmetal"
 	"display name" "Tsumar"
-	description `Tsumar is a Bruidian world -- its spaceport a blunt slab of a building, ugly and nearly indestructible. The weather is mild and wet, and the calendar is the convoy schedule. The Bruidian cities are built to be repaired, not replaced.`
+	description `Tsumar's rain arrives on a schedule the Bruidians do not bother to name, and every roof on the world is pitched to shed it. The capital keeps time by the convoy bell instead of the sun; when the bell rings, the repair crews change shifts and the markets close. Nothing here is replaced while it can still be mended.`
 	spaceport `Filtered grey light keeps the halls dim even at local noon. The Bruidian measure patience in how long a corridor stays unpainted.`
 
 
@@ -1710,7 +1710,7 @@ planet "Darkwaste"
 
 planet "Deadman's Cove"
 	"display name" "Kanda"
-	description `Kanda sits on the Union frontier, a core world whose spaceport is a sprawl of docking arms and repair bays. The repair bays line the approach, and the clerks process arrivals by bay number rather than by name.`
+	description `Kanda's repair yards line the approach to the port, and the clerks assign arrivals by bay number instead of by name. The system is efficient, impersonal, and quietly famous among pilots who have limped in with a damaged hull. The frontier starts beyond the last bay.`
 	spaceport `Both sides of the approach are stacked with repair cradles and spare hull plate. The tower assigns a bay before the ship has finished braking.`
 
 
@@ -1727,7 +1727,7 @@ planet "Deadman's Cove"
 planet "Deep"
 	"display name" "Loa"
 	description `Rust-coloured dunes cross Loa in slow, wind-carved ridges. Noon throws the sand into glare; night splits it with cold. A Union beacon marks the prime meridian.`
-	spaceport `Ships land on Loa only when they must. The regolith is stable; the atmosphere is not. The beacon transmits steadily: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `The prime meridian beacon on Loa sits on a ridge that the wind rebuilds every season. Landing means a long glide over rust dunes and a short, hard set-down on a pad half buried in sand. The beacon has no services to offer and says so in the same breath as the coordinates.`
 
 
 
@@ -1967,7 +1967,7 @@ planet "Dokimi Range"
 
 planet "Double Haze"
 	"display name" "Veyik"
-	description `Veyik is an industrial world under Union administration. A shallow sea touches the cities, and their oldest quarters keep the survey grid. The shipyard turns out everything from shuttles to cruisers.`
+	description `Veyik's shipyard fills the horizon above a shallow sea, and the oldest districts on the shore still follow the first survey grid. The yard builds shuttles, haulers and cruisers on the same slips, retooling between contracts. A Union administrator signs the work orders; the shipwrights sign the hulls.`
 	spaceport `The tower has your clearance before you finish saying who you are. The port has been here longer than the town.`
 
 
@@ -2236,7 +2236,7 @@ planet "Elthe"
 
 planet "Ember Gegno"
 	"display name" "Lawa"
-	description `Lawa's desert is crushed basalt, not sand, and the wind screams over it for kilometres. Nothing grows here, and nothing has ever needed to.`
+	description `Lawa's desert is crushed basalt, not sand, and the wind carries it against the hull like a file. Nothing grows on the surface, and nothing has ever needed to; the only life is in the sealed stations and the ships that supply them. The wind is the planet's only weather.`
 	spaceport `Basalt dust, not sand, covers the landing field; the wind screams across it and carries for kilometres. The beacon is set low behind a rock lip, and crews raise the mast before they can hear their own tower.`
 
 
@@ -2301,7 +2301,7 @@ planet "Ember Threshold"
 planet "Ember Twilight"
 	"display name" "Lesi"
 	description `Across Lesi the rust dunes move like a sea gone still. The noon shimmer blinds; after dark the ground cracks. A Union beacon marks the north pole.`
-	spaceport `Ships land on Lesi only when they must. The regolith is stable; the glare is not. The beacon transmits in a monotone: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Lesi's north-pole beacon is the only hard edge in a sea of rust. The pad is scraped clear by the wind, then buried again before the next ship comes. The beacon gives coordinates, a wind reading, and the usual warning that there is nothing here but the beacon itself.`
 
 
 
@@ -2316,7 +2316,7 @@ planet "Ember Twilight"
 
 planet "Ember Wormhole"
 	"display name" "Beldon"
-	description `Beldon is a frontier colony of crowded industrial cities, its northern continent given over to factories and its southern to farms. The narrow strait between them is one of the busiest shipping channels in Union space, and the administrative capital sits at its mouth.`
+	description `Beldon's northern factories and southern farms meet at a narrow strait, and the administrative capital sits at the mouth of it like a lock keeper. The colony is crowded, loud, and convinced it is about to become important. Every convoy that passes through the strait is counted by three offices, none of which share their figures.`
 	spaceport `Traders come from across the sector, and nothing passes the desk unchecked. The stone of the old quay is worn by boots and tires, but the inspection booth is new.`
 
 
@@ -2585,7 +2585,7 @@ planet "Exotic Metal Garden"
 
 planet "Factory of Eblumab"
 	"display name" "Zeholan"
-	description `Zeholan is an industrial moon of black rock and pale ice, lit by the glare of its giant parent. Nitrogen frost coats the crater rims, and sunlight never reaches the surface; the factory's output feeds the Union fleet.`
+	description `Zeholan is an industrial moon of black rock and pale ice, lit by the glare of its giant parent and never by the sun. Nitrogen frost coats the crater rims, and the factory's output feeds the Union fleet from sealed presses below the surface. The moon has no weather, only the factory's exhaust and the parent's light.`
 	spaceport `No ceremony here: the manifest is checked, stamped, and you are waved through. The factory whistle marks the shifts.`
 
 
@@ -2871,7 +2871,7 @@ planet "Firelode"
 
 planet "Firka Tesk"
 	"display name" "Ghoran"
-	description `Ghoran is a Janisi world -- oldest foundries here, guarded by kinetic batteries. The north is for making, the south for growing, and the strait between is the sector's busiest water. The forges never sleep.`
+	description `Ghoran's oldest furnaces sit behind kinetic batteries that have not fired in a century, and the smelters still run on heat stored in the rock. The northern workshops pass their finished plate south to farms planted in the ash, and the channel below the works is thick with barges. A Ghoran smith can tell the age of a casting by the color of its first cooling.`
 	spaceport `You land on the industrial northern continent, a short run from the strait that keeps the sector's cargo moving. Foundry glow lights the terminal at all hours, and the batteries on the ridge never stop tracking arrivals.`
 
 
@@ -2920,7 +2920,7 @@ planet "Flowing Fields"
 planet "Follower"
 	"display name" "Lemis"
 	description `Lemis is a cold, bright world where the glaciers are the map. The western plateau is the one landing the survey certified, and the beacon repeats the warning with every pass.`
-	spaceport `Ships land on Lemis only when they must. The regolith is stable; the static is not. The beacon transmits to no one in particular: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `The certified pad on Lemis is a western shelf above the glaciers, and the static makes the beacon sound older than it is. Approach is by instrument and patience. Once down, there is no fuel, no dock crew, and no reason to stay longer than the survey requires.`
 
 
 
@@ -3579,7 +3579,7 @@ planet "Hammer of Debrugt"
 planet "Harmony"
 	"display name" "Lidu"
 	description `Lidu is an agricultural world, its northern continent devoted to industry and its southern to agriculture, with a narrow strait among the busiest shipping channels. The Union deep-space station above watches the lanes.`
-	spaceport `Sooner or later everyone comes through, and the clerks check it all. The tracking data is the real commodity.`
+	spaceport `Sooner or later everyone comes through, and the clerks check it all. The commodity here is the tracking data, sold by the packet.`
 
 
 
@@ -3611,7 +3611,7 @@ planet "Haven"
 
 planet "Haze"
 	"display name" "Luki"
-	description `Luki's cities cling to the coast, leaving the interior to the crops and mills that feed the orbital yards. The Union industrial world's spaceport sprawls across the shore.`
+	description `Luki's cities cling to the coast, and the interior is given over to the crops and mills that feed the orbital yards. The Union industrial world's spaceport sprawls across the shore, half of it built on pilings over the water. The haze is not weather; it is the mills, and the locals have stopped noticing it.`
 	spaceport `A noisy, well-lit dock that never shuts and never sleeps. The shipyard whistle marks the shifts.`
 
 
@@ -3692,7 +3692,7 @@ planet "Hephaestus"
 	government "Republic"
 	"display name" "Cheron"
 	description `Cheron is all rust sand and slow ridges. At midday it glares; at midnight it splits. A Union beacon marks the south pole.`
-	spaceport `Ships land on Cheron only when they must. The regolith is stable; the bombardment is not. The beacon transmits endlessly: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Cheron's south-pole marker stands on a ridge of rust sand that the noon glare turns into a white blade. The landing is a controlled drop onto a pad that has not been swept in months. The beacon repeats its warning between bursts of static: no services, no shelter, and nobody to patch a hull.`
 
 
 
@@ -3739,7 +3739,7 @@ planet "Hespair"
 planet "Hestia"
 	"display name" "Lohr"
 	description `Lohr's glacier fields are beautiful from orbit and treacherous at ground level. The only permitted pad is a shelf above the ice; the rest of the world is left to the weather.`
-	spaceport `Ships land on Lohr only when they must. The regolith is stable; the air is not. The beacon transmits with clockwork regularity: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Lohr's only permitted pad is a shelf of rock above the glacier fields, wide enough for one ship and no margin. The beacon guides the approach in a slow, patient tone, then reminds the pilot that the weather decides when the ship leaves. There is no dock, no fuel line, and no one to argue with.`
 
 
 
@@ -3883,7 +3883,7 @@ planet "Icefall"
 	government "Republic"
 	"display name" "Less"
 	description `Less is a world of snow and blue ice, with a single landing shelf above the ice fields. The Union beacon is the only structure for a thousand kilometers.`
-	spaceport `Ships land on Less only when they must. The regolith is firm; the radiation is not. The beacon broadcasts: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `The landing shelf on Less is a blue-white terrace above the ice fields, and the radiation forecast is part of every approach. The beacon marks the shelf, repeats the forecast, and offers nothing else. A ship that needs repairs here has chosen the wrong world.`
 
 
 
@@ -3915,7 +3915,7 @@ planet "Icelake"
 planet "Iconil"
 	"display name" "Kyra"
 	description `The dunes of Kyra creep westward in rust-coloured waves. Noon sets them alight; night freezes them brittle. A Union beacon marks the zero longitude.`
-	spaceport `Ships land on Kyra only when they must. The regolith is firm; the cold is not. The beacon broadcasts without variation: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Kyra's zero-longitude beacon stands where the dunes creep west, and the pad is a swept rectangle that the sand reclaims by degrees. The beacon transmits a bearing, a wind speed, and the fact that no services exist. The rest is up to the pilot and the weather.`
 
 
 
@@ -4028,7 +4028,7 @@ planet "Illbo Elo"
 planet "Independance"
 	"display name" "Kufta"
 	description `Kufta's chasm fields cut through the glaciers like old scars. The plateau above them is the only safe place to land, and the beacon has been repeating that fact for decades.`
-	spaceport `Ships land on Kufta only when they must. The regolith is firm; the vacuum is not. The beacon broadcasts on a loop: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Kufta's plateau is a narrow shelf above the chasm fields, and the beacon has been repeating its approach since before the current charts. The landing is straightforward; the vacuum is not. There is no fuel, no repair bay, and no shelter beyond the ship itself.`
 
 
 
@@ -4077,7 +4077,7 @@ planet "Inmost Blue"
 planet "Into White"
 	"display name" "Wesea"
 	description `Wesea is a white world of fracture fields and wind-packed snow. The landing shelf is above the fractures; the rest of the surface is a maze of blue crevasses.`
-	spaceport `Ships land on Wesea only when they must. The regolith is firm; the atmosphere is not. The beacon broadcasts steadily: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Wesea's landing shelf sits above a maze of blue fractures, and the wind-packed snow hides the edges. The beacon talks the ship down in clipped steps, then recites the no-services warning. The surface beyond the shelf is not a place to walk.`
 
 
 
@@ -4222,7 +4222,7 @@ planet "Kaeyin"
 	government "Republic"
 	"display name" "Karida"
 	description `Long rust waves cross Karida. The sun makes a mirror of them; the cold makes a mosaic of cracks. A Union beacon marks the eastern rim.`
-	spaceport `Ships land on Karida only when they must. The regolith is firm; the glare is not. The beacon broadcasts in a monotone: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Karida's eastern-rim beacon stands on a dune that the sun turns into a mirror at noon. The pad is marked by reflective stakes, and the approach is made on glare and instrument. The beacon offers coordinates and a warning; it does not offer fuel, water, or a crew.`
 
 
 
@@ -4479,7 +4479,7 @@ planet "Khosa-Kella-Oa"
 planet "Ki Patek Ka"
 	"display name" "Quiren"
 	description `Quiren is an agricultural world on the Union frontier. Along a single shallow sea the cities stand, old quarters pegged to the survey. The spaceport is a sprawling installation.`
-	spaceport `The port never closes because the harvest ships work around the clock, and the lights stay up over the shallow sea. The old quarters still follow the survey grid; the harbourmaster knows every hull that ties up here.`
+	spaceport `The port never closes because the harvest ships work around the clock, and the lights stay up over the shallow sea. The first survey grid still holds the old quarters; the harbourmaster knows every hull that ties up here.`
 
 
 
@@ -4589,7 +4589,7 @@ planet "Kraken Station"
 
 planet "Kua-Oa-Aava"
 	"display name" "Xanion"
-	description `Xanion is a Calivon world administered by the zoo-keepers, with a Union observer flag flying beside the Calivon standard. The cities line the coast, while the interior grows and refines what the orbital habitats need.`
+	description `Xanion's Calivon keepers run the world as a collection with a working economy attached: coastal cities, inland farms, and refineries that feed the orbital habitats. A Union observer flag flies beside the Calivon standard, and both are checked for fading every month. The zoo-keepers consider the arrangement a display of good order; the Union considers it a lease.`
 	spaceport `Clerks check every manifest twice on this zoo-keeper world, where the coastal cities exist to feed the habitats above. The pads are old and worn smooth by generations of supervised arrivals; the interior is given over to crops and machines, not visitors.`
 
 
@@ -4685,7 +4685,7 @@ planet "Laki Nemparu"
 planet "Lenz's Loop"
 	"display name" "Epsilon Canum"
 	description `Epsilon Canum's dunes are the colour of old blood, marching in slow ranks. Heat shimmers at noon; frost splits stone by night. A Union beacon marks the western rim.`
-	spaceport `Ships land on Epsilon Canum only when they must. The regolith is firm; the static is not. The beacon broadcasts to no one in particular: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `The western-rim marker on Epsilon Canum is a beacon on a ridge of old-blood sand, and the frost splits the pad a little more each winter. The beacon gives a bearing and a temperature, then says plainly that there are no services. The nearest help is a long way off.`
 
 
 
@@ -4717,7 +4717,7 @@ planet "Letis'sei"
 planet "Leviathan Station"
 	"display name" "Luni"
 	description `Luni's northern crevasse fields are visible from orbit, blue lines under the snow. The ridge above them is the only safe pad, and the Union keeps it lit through the long winter.`
-	spaceport `Ships land on Luni only when they must. The regolith is firm; the bombardment is not. The beacon broadcasts endlessly: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Luni's ridge pad is kept lit through the long winter, a single line of lights above the northern crevasse fields. The beacon warns of meteor scatter and recommends a daylight approach. No fuel, no repairs, no station crew -- the name is aspirational.`
 
 
 
@@ -4749,7 +4749,7 @@ planet "Lichen"
 planet "Limejog"
 	"display name" "Zephande"
 	description `Zephande is a cold, bright world of snowfields and glacier ice. The southern crevasse fields make the plateau the only landing; the beacon marks the approach and nothing else.`
-	spaceport `Ships land on Zephande only when they must. The regolith is firm; the air is not. The beacon broadcasts with clockwork regularity: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Zephande's southern crevasse fields leave one plateau fit for landing, and the beacon marks it with a slow pulse. The air is thin enough that the approach feels like a glide. There are no services on the plateau, and the beacon says so without apology.`
 
 
 
@@ -4846,7 +4846,7 @@ planet "Mabatham"
 planet "Maelstrom"
 	"display name" "Kolvo"
 	description `Slow waves of rust sand travel over Kolvo. Noon drowns the eye in light; night leaves the ground starved and cracked. A Union beacon marks the equator line.`
-	spaceport `Ships land on Kolvo only when they must. The regolith is slow to shift; the radiation is not. The beacon repeats: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Kolvo's equatorial beacon sits on a pad that the slow rust waves uncover and bury by turns. Radiation makes the approach a timed run, and the beacon counts the window aloud. It offers no services and no shelter, and the window does not reopen.`
 
 
 
@@ -5007,7 +5007,7 @@ planet "Masada"
 planet "Maspa-Viir-Kella"
 	"display name" "Merax"
 	description `Merax's eastern glacier is split by crevasse fields and covered in old snow. The ridge above it is the certified landing, and the Union beacon repeats the same warning to every ship.`
-	spaceport `Ships land on Merax only when they must. The regolith is slow to shift; the cold is not. The beacon repeats without variation: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Merax's eastern glacier is split by crevasses, and the ridge above it is the only certified pad. The beacon repeats a warning about the cold and a shorter one about services: there are none. Landing here is a decision to bring everything you need.`
 
 
 
@@ -5376,7 +5376,7 @@ planet "Muninn Station"
 
 planet "Muspel"
 	"display name" "Olon"
-	description `Olon's northern industry is built on the ruins of the first wave. The southern farms are hydroponic, stacked in towers. The strait between them carries the sector's busiest shipping channel -- measured in tonnage per hour.`
+	description `Olon's northern industry is built on the ruins of the first wave, and its southern farms are hydroponic towers stacked like shelves. The strait between them is measured in tonnage per hour, and the harbor master keeps the tally on a board that is never fully erased. The first wave is still visible in the foundations.`
 	spaceport `Every arrival and departure goes into the tally; nothing slips past unrecorded. The real record of the colony is the harbourmaster's log.`
 
 
@@ -5614,7 +5614,7 @@ planet "New Boston"
 
 planet "New Britain"
 	"display name" "Kur"
-	description `Kur is an industrial world on the Union frontier. Cities line the shallow sea; the oldest quarters still run to survey lines. The spaceport is a sprawling works.`
+	description `Kur's cities sit in a chain along a shallow sea, and the oldest districts still obey the survey lines drawn before the first factory opened. The spaceport is a sprawl of works that has swallowed three villages and kept their street names. On Kur, a new building is expected to explain which old one it replaced.`
 	spaceport `The pad changes hands without ever going cold. The shipyard whistle marks the day.`
 
 
@@ -5795,7 +5795,7 @@ planet "New Switzerland"
 planet "New Tibet"
 	"display name" "Lese"
 	description `Lese is a high, cold world of snow and blue ice, with a western plateau above the crevasse fields. Landing anywhere else is a gamble the Union does not insure.`
-	spaceport `Ships land on Lese only when they must. The regolith is slow to shift; the vacuum is not. The beacon repeats on a loop: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Lese's western plateau is high, cold, and above the crevasse fields, and the beacon marks it as the only insured landing. The approach is long and the air is thin. The beacon offers no fuel, no repairs, and no opinion about the weather.`
 
 
 
@@ -6020,7 +6020,7 @@ planet "Oberon Station"
 
 planet "Oblivion"
 	"display name" "Leff"
-	description `Leff is a mining planet whose northern continent pours out industry while the southern farms feed the crews. The narrow strait between them is among the busiest shipping channels, and a deep-space tracking station keeps watch over the approaches.`
+	description `Leff's northern continent is a lattice of mine heads and smelters, and its southern continent grows the food that keeps the miners fed. The channel between them is never quiet; ore barges and grain haulers pass in opposite directions all day. A deep-space station in far orbit tracks every hull that enters the system and files the count with the harbor master.`
 	spaceport `Controllers have the transponder before the approach call is finished. Freighters stack two deep on the strait, waiting for the ore docks to clear.`
 
 
@@ -6084,7 +6084,7 @@ planet "Ogmur"
 
 planet "Ogmur's Siphon"
 	"display name" "Yllon"
-	description `Yllon is a research world on the Union frontier, its industry in the north and its farms in the south. The narrow strait carries the sector's busiest traffic, and Ogmur's Siphon watches every lane that feeds it.`
+	description `Yllon is a research world on the Union frontier, with its industry in the north and its farms in the south. The narrow strait between them carries the sector's busiest traffic, and Ogmur's Siphon watches every lane that feeds it. The station's name is older than the Union, and nobody has been able to explain it.`
 	spaceport `Everything the outer colonies send through comes here, and it keeps the cranes busy. The research data is the real export.`
 
 
@@ -6100,7 +6100,7 @@ planet "Ogmur's Siphon"
 
 planet "Okoity"
 	"display name" "Ulmara"
-	description `Ulmara's Hemblicite districts were laid out by cartographers who treated a street corner as a promise. The port is precise to the minute, and the old quarters still follow the original grid.`
+	description `Ulmara's Hemblicite districts were laid out by cartographers who treated a street corner as a promise, and the survey markers are still polished by hand. The port runs to the minute, and the old quarters keep the original grid even where newer streets ignore it. A visitor who is late is not lost; they are simply early for the next appointment.`
 	spaceport `Mooring rings are stamped with the year they were set, and the harbor master expects them back in the same condition.`
 
 
@@ -6164,7 +6164,7 @@ planet "Orodens"
 planet "Osaeli"
 	"display name" "Rimehold"
 	description `Rimehold is a glacier world, its surface a slow river of ice under snow. The ridge above the glacier fields is the only landing the survey will certify.`
-	spaceport `Ships land on Rimehold only when they must. The regolith is slow to shift; the atmosphere is not. The beacon repeats steadily: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Rimehold's ridge is a dark line above a glacier that moves like a slow river, and the beacon marks the only landing the survey will certify. The atmosphere is the hazard, not the ice. There is no dock crew, no fuel, and no shelter once the ship is down.`
 
 
 
@@ -6339,7 +6339,7 @@ planet "Palarei"
 planet "Palatine"
 	"display name" "Elas"
 	description `On Elas the dunes run red and unhurried. The shimmer at noon is blinding; the cold after dark is a hammer. A Union marker marks the equator.`
-	spaceport `Ships land on Elas only when they must. The regolith is slow to shift; the glare is not. The beacon repeats in a monotone: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Elas's equatorial marker stands on a red dune that shimmers at noon and cracks after dark. The pad is a swept rectangle, and the beacon gives a bearing, a temperature, and a warning. No services, no shelter, no repair: the list is short and final.`
 
 
 
@@ -6355,7 +6355,7 @@ planet "Palatine"
 planet "Palos"
 	"display name" "Luve"
 	description `Luve wears a skin of rust dunes, shifting a little each season. Midday glare, midnight cracks. A Union marker marks the prime meridian.`
-	spaceport `Ships land on Luve only when they must. The regolith is slow to shift; the static is not. The beacon repeats to no one in particular: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Luve's prime-meridian marker is a beacon on a rust dune that shifts a little each season. The static makes the approach read like a conversation with someone far away. The beacon has no services to offer and no news to share, only the coordinates and the warning.`
 
 
 
@@ -6545,7 +6545,7 @@ planet "Pincian"
 planet "Placatious"
 	"display name" "Lubar"
 	description `Ridge after rust ridge crosses Lubar. By day the sand throws heat back at the sky; by night it draws tight and splits. A Union marker marks the north pole.`
-	spaceport `Ships land on Lubar only when they must. The regolith is slow to shift; the bombardment is not. The beacon repeats endlessly: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Lubar's north-pole beacon is set into a ridge of rust stone, and the pad is cleared by hand once a year. The beacon counts the approach through the heat shimmer, then warns of meteor scatter. There is no fuel, no water, and no one to meet the ship.`
 
 
 
@@ -6674,7 +6674,7 @@ planet "Pug Wormhole"
 planet "Pugglemug"
 	"display name" "Kauri"
 	description `The dunes of Kauri pace the horizon in rust. Noon shimmers; night fractures the stone beneath. A Union marker marks the south pole.`
-	spaceport `Ships land on Kauri only when they must. The regolith is slow to shift; the air is not. The beacon repeats with clockwork regularity: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Kauri's south-pole marker stands above a dune sea that fractures in the cold. The pad is a flat of packed sand, and the beacon's voice is thin in the thin air. It offers coordinates and a warning: no services, no shelter, and nothing to fix.`
 
 
 
@@ -6882,7 +6882,7 @@ planet "Refuge of Belugt"
 
 planet "Rekat Moraski"
 	"display name" "Caelia"
-	description `Caelia is a Janisi world of underground cities under a surface of furnaces, its streets cut deep enough that the heat never reaches them. The foundry shifts change on a bell that carries down the shafts.`
+	description `Caelia's cities are cut into the rock beneath a surface of open furnaces, and the streets are deep enough that the heat arrives as a rumor. Foundry shifts change on a bell that travels down the shafts and through the market levels. The surface is for work; the underground is for living.`
 
 
 
@@ -6963,7 +6963,7 @@ planet "Retilie"
 planet "Reunion"
 	government "Republic"
 	"display name" "Halana"
-	description `Halana's industrial tracking station watches the converging routes. The climate is mild and misty, long seasons are paced by the convoys, and the station's dish is the tallest structure on the planet.`
+	description `Halana's climate is mild and misty, and its long seasons are marked by the convoys that pass through the converging routes overhead. The tracking station's dish is the tallest structure on the planet, taller than the capital's tower and older than the capital. The station keeps its own calendar; the rest of the world follows it.`
 	spaceport `The port keeps all hours, and nothing lifts without a line in the book. The station's dish is the tallest structure on the planet.`
 
 
@@ -7044,7 +7044,7 @@ planet "Ring of Wisdom"
 planet "Rolion"
 	"display name" "Lemar"
 	description `Lemar's ice fields are cut by hidden cracks and lit by a pale sun. The ridge above them is the one safe pad; the beacon warns that the surface is never still.`
-	spaceport `Ships land on Lemar only when they must. The regolith is load-bearing; the radiation is not. The beacon signals: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Lemar's ridge pad is the only safe landing above the ice fields, and the pale sun never quite warms it. Radiation makes the approach a matter of timing, and the beacon marks the window. There is no fuel, no repair crew, and no reason to linger.`
 
 
 
@@ -7503,7 +7503,7 @@ planet "Seli'het"
 
 planet "Separa Tiklar"
 	"display name" "Aldon"
-	description `Aldon is a Janisi world -- cities built underground. One continent of farmland, broken by old-growth forest covers the planet. At night the spaceport is the only bright thing for miles.`
+	description `Aldon's cities are cut into the bedrock beneath a single broad continent, and the farmland above is stitched with old-growth forest the Janisi refuse to clear. At night the only light on the surface is the spaceport, which the underground districts treat as a necessary intrusion. The forest is older than the cities, and everyone knows it.`
 	spaceport `The field is cut into hardpan and lit from one end, the glow visible from the forested far side of the continent. The city lies underground; you berth at the rim and descend with the shift crews as the lights come on.`
 
 
@@ -7958,7 +7958,7 @@ planet "Slylandro"
 planet "Smuggler's Den"
 	"display name" "Karos"
 	description `Karos is dune country: rust, glare, and a cold that finds every seam. The ridges drift but never leave. A Union marker marks the zero longitude.`
-	spaceport `Ships land on Karos only when they must. The regolith is load-bearing; the cold is not. The beacon signals without variation: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Karos's zero-longitude marker is a beacon on a dune ridge, and the pad is a swept square that the wind keeps trying to erase. The beacon gives coordinates and a warning, and nothing else. The name on the chart is the only hospitality the world offers.`
 
 
 
@@ -8118,7 +8118,7 @@ planet "Splashdown"
 planet "Ssil Vida"
 	"display name" "Nyxian Crossing"
 	description `Nyxian Crossing is a cold world of snowfields and chasm ice, with a single ridge above the fractures. The Union beacon is the only sign that anyone has landed here.`
-	spaceport `Ships land on Nyxian Crossing only when they must. The regolith is load-bearing; the vacuum is not. The beacon signals on a loop: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Nyxian Crossing's single ridge is the only landing above the chasm ice, and the beacon marks it with a cold, steady light. The vacuum is the hazard, and the approach is flown by instrument. There are no services on the ridge, and no one to call if the ship fails.`
 
 
 
@@ -8150,7 +8150,7 @@ planet "Staja-Kella-Oa"
 planet "Starcross"
 	"display name" "Cygnet"
 	description `Cygnet's harvest and its capital share a landing field but not a gate. Harvest freight uses the broad western pads, couriers use the narrow eastern strip, and the clerks point each ship to the right one without being asked. The wind carries ozone and the smell of cut grain.`
-	spaceport `The pads are worn smooth by a century of landings, and the wind carries the smell of ozone and freight.`
+	spaceport `A century of landings has polished the pads, and the wind carries the smell of ozone and freight.`
 	spaceport `Cygnet's harvest freight and the capital's couriers use different gates; the clerks will point you to the right one without being asked.`
 
 
@@ -8330,7 +8330,7 @@ planet "Sundive"
 
 planet "Sundrinker"
 	"display name" "Lodo"
-	description `Lodo is an agricultural colony, heavily populated and industrial, with most of its people on the coast. The interior is given to farms and automated mines that feed the orbital yards.`
+	description `Lodo packs its population into coastal cities and leaves the interior to machines: grain elevators, ore pits, and automated haulers that run all night. The orbital yards depend on both harvests, and the coast depends on the yards. A Lodo family can trace its apartment block to the mine that paid for it.`
 	spaceport `No frills here. Fuel, spares, and a clerk with a checklist. Grain hulls leave full and return empty, every trip.`
 
 
@@ -8523,7 +8523,7 @@ planet "Thshybothro"
 planet "Thule"
 	government "Republic"
 	"display name" "Kinya"
-	description `Kinya's port is a run of docking arms and repair shops, the only thing on the continent that never sleeps. The cranes beat the hours, and the night shift works by their rhythm.`
+	description `Kinya's port is a line of docking arms along a basalt shore, with repair shops built into the cliff behind them. The cranes work through the night because the ore ships do, and the night shift has its own cooks, its own clinic, and its own version of the schedule. The rest of the continent is dark by comparison.`
 	spaceport `The port is loud, lit, and open around the clock to the beat of the cranes.`
 
 
@@ -8945,7 +8945,7 @@ planet "Vail"
 
 planet "Valhalla"
 	"display name" "Leep"
-	description `Leep is an education colony, heavily populated and industrial. From above it is farmland and old wood with one bright spaceport; the academies teach the history the core worlds forget.`
+	description `Leep's academies are scattered through farmland and old wood, with one bright spaceport holding the whole colony together. The schools teach the histories the core worlds have edited out of their own curricula, and they teach them to anyone who can pay the tuition or work the kitchens. The planet is crowded, green, and stubbornly bookish.`
 	spaceport `Patient ships queue for scarce berths under an unflappable harbourmaster. The student freighters arrive heavy with questions.`
 
 
@@ -9269,7 +9269,7 @@ planet "Veiuye"
 	government "Republic"
 	"display name" "Ondrel"
 	description `Across Ondrel the sand is the colour of rust and always moving. Sunlight shimmers off it; darkness cracks it. A Union marker marks the eastern rim.`
-	spaceport `Ships land on Ondrel only when they must. The regolith is load-bearing; the atmosphere is not. The beacon signals steadily: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Ondrel's eastern-rim marker stands in sand that never stops moving, and the pad is a rectangle the wind redraws. The atmosphere is thin but real, and the beacon warns of dust in the intakes. No fuel, no repairs, no shelter -- the beacon's list is the whole settlement.`
 
 
 
@@ -9445,7 +9445,7 @@ planet "Vyraa-Giiq-Sora"
 planet "Vyraa-Viir-Kella"
 	"display name" "Galoma"
 	description `Slow red dunes occupy Galoma. At noon the surface dances with heat; at night it is a floor of broken stone. A Union marker marks the western rim.`
-	spaceport `Ships land on Galoma only when they must. The regolith is load-bearing; the glare is not. The beacon signals in a monotone: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Galoma's western-rim marker is a beacon above slow red dunes, and the noon heat makes the horizon swim. The pad is a cleared shelf of broken stone. The beacon gives a bearing and the usual warning: no fuel, no dock, no repair bay.`
 
 
 
@@ -9526,7 +9526,7 @@ planet "Watcher"
 planet "Wayfarer"
 	"display name" "Lann"
 	description `Lann is an industrial world on the Union frontier. Cities line one shallow sea, and the oldest quarters keep the survey grid. Tracking here reaches deep; nothing moves the lanes unseen.`
-	spaceport `Cranes and work lights carry on into the small hours, every night. The tracking data is the real business.`
+	spaceport `Cranes and work lights carry on into the small hours, every night. What the port really sells is a clear picture of the lanes.`
 
 
 
@@ -9781,7 +9781,7 @@ planet "Yiia Iyr"
 planet "Yniu Eiu"
 	"display name" "Frizzian Hold"
 	description `Frizzian Hold holds a sea of rust sand in slow march. The glare comes at midday; the cracking comes with the stars. A Union marker marks the equator line.`
-	spaceport `Ships land on Frizzian Hold only when they must. The regolith is load-bearing; the static is not. The beacon signals to no one in particular: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Frizzian Hold's equatorial marker stands on a sea of rust sand, and the static turns the beacon into a whisper. The pad is a flat of packed dune, marked by stakes. The beacon offers coordinates, a warning, and no services of any kind.`
 
 
 
@@ -9934,7 +9934,7 @@ planet "Alibar IV a"
 	"display name" "Cinder"
 	attributes "uninhabited" "moon"
 	landscape land/badlands0
-	description `A frozen moon of black rock and blue ice, lit by its parent's glare. The Alibaran survey cache here is still sealed.`
+	description `Cinder's surface is a crust of dark stone under a shell of blue ice, and its parent's light never quite reaches the canyon floors. The Alibaran cache is still sealed in the rock, and the Union has not decided whether opening it would count as archaeology or trespass. The ice moves a few centimeters each year, which is enough to keep the entrance hidden.`
 
 
 
@@ -10781,7 +10781,7 @@ planet "Goth II"
 	"display name" "Nyxian II"
 	attributes "uninhabited"
 	landscape land/canyon4
-	description `Basalt and salt scar the canyon floors of Nyxian II in white against red. The beacon has stood here a million years and is the only mark anyone has left.`
+	description `Nyxian II's canyon floors are white salt against red basalt, and a beacon on the ridge is the only structure for a thousand kilometers. It has stood for a million years, and its signal is older than every chart in the Union. The planet is otherwise empty, which the beacon does not seem to mind.`
 	spaceport `The landing beacon is the only mark anyone has made in generations. The canyon floors are basalt and salt, white scars on red rock; the port keeps the beacon lit as if someone might still be coming.`
 
 
@@ -10938,7 +10938,7 @@ planet "Kael IV b"
 	"display name" "Sheets"
 	attributes "uninhabited" "moon"
 	landscape land/snow1
-	description `Nitrogen frost sheets this small moon; nothing falls as snow, it simply settles out of the dark. The dust beneath is fine as flour and clings to every seal.`
+	description `Sheets is a small moon sheathed in nitrogen frost, and nothing falls there as snow; the frost simply settles out of the dark. The dust beneath it is fine enough to find every seal and cling there. Survey crews call the surface the sheet and do not stay long.`
 
 
 
@@ -11124,7 +11124,7 @@ planet "Meridian Collective II"
 	attributes "uninhabited"
 	landscape land/canyon4
 	description `Thetan Reach II's canyons are white with salt at the bottom and black with basalt above. One landing beacon, a million years old, is the only human mark.`
-	spaceport `Ships land on Thetan Reach II only when they must. The regolith is load-bearing; the bombardment is not. The beacon signals endlessly: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Thetan Reach II's salt canyons leave one ancient beacon on the rim, and the pad is a shelf of basalt above the white floor. The beacon is older than the charts and transmits on a frequency nobody maintains. It promises nothing: no services, no shelter, no explanation for the salt.`
 
 
 
@@ -11142,7 +11142,7 @@ planet "Meridian Collective III"
 	attributes "uninhabited"
 	landscape land/dune3
 	description `Thetan Reach III is a waypoint, not a home. Its dunes carry a charge that leaves compasses spinning, and Union crews take bearings from the stars because the instruments lie. The only permanent structure is the beacon, and it has outlasted every attempt to build beside it.`
-	spaceport `Ships land on Thetan Reach III only when they must. The regolith is load-bearing; the air is not. The beacon signals with clockwork regularity: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Thetan Reach III's charged dunes spin every compass on approach, so the beacon is the only reliable bearing. The pad is a leveled shelf beside it, and the structure has outlasted every attempt to build a settlement. The beacon offers coordinates and a warning; there is nothing else here to offer.`
 
 
 
@@ -11312,7 +11312,7 @@ planet "Orfan Tribes II"
 	attributes "uninhabited"
 	landscape land/dune3
 	description `Blood-coloured dunes run to every horizon on Navidian Drift II. The iron content is high enough to interfere with sensors. The Union marks it 'navigation hazard -- natural.'`
-	spaceport `Ships land on Navidian Drift II only when they must. The regolith is settled; the radiation is not. The beacon emits: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Navidian Drift II's blood-red dunes interfere with sensors, and the beacon is the only signal that cuts through. The pad is a marked flat on the drift, and the approach follows the beacon and the eye. No services, no shelter, no repair -- the Union marks the hazard and leaves the rest to the pilot.`
 
 
 
@@ -11329,8 +11329,8 @@ planet "Orfan Tribes III"
 	"display name" "Navidian Drift III"
 	attributes "uninhabited"
 	landscape land/canyon7
-	description `Navidian Drift III's canyons choke on red dust that eats hull paint in hours. The prospectors call it the ledger; it keeps every debt.`
-	spaceport `Ships land on Navidian Drift III only when they must. The regolith is settled; the cold is not. The beacon emits without variation: 'Union beacon. No services. Proceed at own risk.'`
+	description `Navidian Drift III's canyons fill with red dust that strips hull paint in hours, and the prospectors have stopped pretending it is a temporary inconvenience. They call the dust the ledger because it records every debt the wind is owed. The only safe landing is a shelf above the canyon floor, and even that must be swept.`
+	spaceport `Navidian Drift III's red dust eats hull paint in hours, and the pad is a cleared shelf above the canyon floor. The beacon warns of the dust and the cold, then gives the coordinates. There is no dock crew, no fuel, and no way to keep the dust out of the ship.`
 
 
 
@@ -11873,7 +11873,7 @@ planet "Successor Houses II"
 	attributes "uninhabited"
 	landscape land/mountain8
 	description `Calivon II's iron ridges stand stripped to bare ore. Rare earths draw claim-stakers despite the radiation, and the stakes are set quickly and checked from orbit.`
-	spaceport `Ships land on Calivon II only when they must. The regolith is settled; the vacuum is not. The beacon emits on a loop: 'Union beacon. No services. Proceed at own risk.'`
+	spaceport `Calivon II's iron ridges are stripped to bare ore, and the pad is a claim stake's width above the radiation line. The beacon marks the approach and warns that the stakes are checked from orbit, not on the ground. No services, no shelter, no rescue -- the claim is the only thing waiting.`
 
 
 

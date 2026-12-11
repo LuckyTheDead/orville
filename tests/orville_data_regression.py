@@ -3022,8 +3022,73 @@ class OrvilleDataRegression(unittest.TestCase):
             "every world needs a description of at least 80 characters",
         )
 
+    def test_planet_description_prose_has_no_three_world_shared_frame(self):
+        """Round 198: fifty-seven description frames were shared by three.
+
+        The remaining clones ran through foundry worlds, zoo worlds, shipyard
+        worlds, tracking stations, underground Janisi cities, frozen moons,
+        agricultural straits and old-quarter ports.  Rewriting a twenty-five-
+        world break-set -- one world from each family -- removed every one;
+        the largest remaining description frame belongs to two worlds.  This
+        guard keeps any six-word description frame from returning in three.
+        """
+        text = (ROOT / "data/orville/planets.txt").read_text(encoding="utf-8")
+        blocks = re.split(r'(?m)^(?=planet ")', text)[1:]
+        frames = collections.defaultdict(set)
+        for block in blocks:
+            key = re.match(r'planet "([^"]+)"', block).group(1)
+            match = re.search(r"(?m)^\tdescription `([^`]*)`$", block)
+            if not match:
+                continue
+            words = re.findall(r"[a-z0-9']+", match.group(1).lower())
+            for index in range(len(words) - 5):
+                frames[" ".join(words[index:index + 6])].add(key)
+        shared = sorted(
+            (frame, sorted(keys))
+            for frame, keys in frames.items()
+            if len(keys) >= 3
+        )
+        self.assertEqual(
+            shared, [],
+            "three or more descriptions share a six-word frame: "
+            + "; ".join(f"{frame!r}={keys}" for frame, keys in shared[:5]),
+        )
+
+    def test_spaceport_prose_has_no_three_world_shared_frame(self):
+        """Round 197: thirty-four frontier spaceports were one boilerplate.
+
+        The beacon worlds shared four variants of the same paragraph: land
+        only when necessary, the regolith is stable/firm/load-bearing/slow to
+        shift, and the beacon transmits "Union beacon. No services. Proceed
+        at own risk."  All thirty-four now have their own approach, hazard
+        and beacon voice, and the largest remaining spaceport frame belongs
+        to two worlds.  This guard keeps any six-word spaceport frame from
+        returning in three.
+        """
+        text = (ROOT / "data/orville/planets.txt").read_text(encoding="utf-8")
+        blocks = re.split(r'(?m)^(?=planet ")', text)[1:]
+        frames = collections.defaultdict(set)
+        for block in blocks:
+            key = re.match(r'planet "([^"]+)"', block).group(1)
+            match = re.search(r"(?m)^\tspaceport `([^`]*)`$", block)
+            if not match:
+                continue
+            words = re.findall(r"[a-z0-9']+", match.group(1).lower())
+            for index in range(len(words) - 5):
+                frames[" ".join(words[index:index + 6])].add(key)
+        shared = sorted(
+            (frame, sorted(keys))
+            for frame, keys in frames.items()
+            if len(keys) >= 3
+        )
+        self.assertEqual(
+            shared, [],
+            "three or more spaceports share a six-word frame: "
+            + "; ".join(f"{frame!r}={keys}" for frame, keys in shared[:5]),
+        )
+
     def test_planet_prose_drops_em_dashes_and_cloned_family_openings(self):
-        """Round 193-195: the largest cloned planet families were still live.
+        """Round 193-197: the largest cloned planet families were still live.
 
         The previous guard compared whole bodies and stripped only a leading
         name, so a template could survive by swapping the world name and
@@ -3033,10 +3098,10 @@ class OrvilleDataRegression(unittest.TestCase):
         shipyard-farm, Navidian, agricultural-strait, Janisi-emplacement,
         glowing-port, frontier-port, temperate-convoy, coastal-interior,
         Bruidian, furnace, sinkhole, wind, old-forest, busy-channel, dune,
-        ash-and-slag, and the last capital/administrative families all did
-        exactly that.  Their descriptions, many of their spaceports, and the
-        remaining unicode em dashes in the planet and expansion prose are now
-        gone.
+        ash-and-slag, the last capital/administrative families, and the
+        thirty-four-world beacon spaceport all did exactly that.  Their
+        descriptions, many of their spaceports, and the remaining unicode em
+        dashes in the planet and expansion prose are now gone.
 
         The check is intentionally narrow: these are the shared frames that
         were actually found in the player-visible text, not a ban on every
@@ -3089,6 +3154,14 @@ class OrvilleDataRegression(unittest.TestCase):
             "scorched plain of ash and slag",
             "industrial world with a union capital",
             "industrial world with a union administrative",
+            "only when they must the regolith",
+            "union beacon no services proceed",
+            "proceed at own risk",
+            "the regolith is stable",
+            "the regolith is firm",
+            "the regolith is slow to shift",
+            "the regolith is load bearing",
+            "the regolith is settled",
         )
         returned = sorted(
             (frame, text.lower().count(frame.lower()))
@@ -3798,6 +3871,46 @@ class OrvilleDataRegression(unittest.TestCase):
         self.assertEqual(
             offenders, [],
             "the campaign hardcodes the player as Ed/Mercer: "
+            + "; ".join(offenders),
+        )
+
+
+    def test_campaign_logs_do_not_open_with_their_mission_titles(self):
+        """Round 196: thirty-one campaign logs repeated the mission name.
+
+        The logbook read as a stack of file headings -- "About a Girl: ...",
+        "Pria: ...", "Firestorm: ..." -- before the captain's journal entry
+        began.  The title prefixes are gone, so no log may lead with its
+        mission name, the part of that name or mission key before the colon,
+        or any of those followed by a period.  Mission keys, `has`/`set`
+        chains, cargo, payments and completion actions are unchanged.
+        """
+        path = ROOT / "data/orville/orville campaign.txt"
+        offenders = []
+        for key, lines in mission_blocks(path):
+            block = "\n".join(lines)
+            name_match = re.search(r'^\tname "(.*)"$', block, re.MULTILINE)
+            log_match = re.search(r'^\t\tlog "(.*)"$', block, re.MULTILINE)
+            if not (name_match and log_match):
+                continue
+            name = name_match.group(1).strip()
+            log = log_match.group(1).strip().lower()
+            prefixes = {
+                name,
+                name.split(":", 1)[0].strip(),
+                key.split(":", 1)[0].strip(),
+            }
+            for prefix in prefixes:
+                if len(prefix) < 5:
+                    continue
+                if log.startswith(prefix.lower() + ":") or log.startswith(
+                    prefix.lower() + "."
+                ):
+                    offenders.append(f"{key}: {log[:70]}")
+                    break
+        self.assertEqual(
+            offenders, [],
+            "campaign logs still repeat their mission title: "
             + "; ".join(offenders),
         )
 
