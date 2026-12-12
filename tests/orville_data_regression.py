@@ -843,6 +843,113 @@ class OrvilleDataRegression(unittest.TestCase):
             f"race-arc openers reuse the ride frame {count} times",
         )
 
+    def test_race_arc_dialogue_does_not_share_a_three_mission_frame(self):
+        """Round 199: eight survey branches all began "The survey logs...".
+
+        The survey choice in each arc opened with the same formula, then
+        named a local detail.  Each branch now has its own cadence, and the
+        only six-word frames left in race-arc dialogue belong to two missions:
+        the Moclan legal formula and the Eldorian listening motif.  Keep any
+        other six-word run from spreading to three missions.
+        """
+        path = ROOT / "data/orville/race arcs.txt"
+        frames = collections.defaultdict(set)
+        for key, lines in mission_blocks(path):
+            for line in lines:
+                text = line.strip()
+                if not (text.startswith("`") and text.endswith("`")):
+                    continue
+                body = text[1:-1]
+                if body.startswith("\t"):
+                    continue
+                words = re.findall(r"[a-z0-9']+", body.lower())
+                for index in range(len(words) - 5):
+                    frames[" ".join(words[index:index + 6])].add(key)
+        shared = sorted(
+            (frame, sorted(keys))
+            for frame, keys in frames.items()
+            if len(keys) >= 3
+        )
+        self.assertEqual(
+            shared, [],
+            "three or more race-arc missions share a six-word frame: "
+            + "; ".join(f"{frame!r}={keys}" for frame, keys in shared[:5]),
+        )
+
+    def test_campaign_dialogue_does_not_share_a_three_mission_frame(self):
+        """Round 200: three recaps repeated Isaac's commission status.
+
+        The Domino aftermath, provisional membership and finale scenes all
+        stated that Isaac was never officially recommissioned, and the three
+        quartermaster milestones all used the same "entered in your service
+        record" sentence.  Each now says the same canon fact in its own scene
+        voice: Isaac returned his provisional commission, serves as a
+        civilian, and the Union never restored it.  Keep any six-word frame
+        from returning in three campaign or quartermaster missions.
+        """
+        frames = collections.defaultdict(set)
+        for relative in (
+            "data/orville/orville campaign.txt",
+            "data/orville/quartermaster.txt",
+        ):
+            for key, lines in mission_blocks(ROOT / relative):
+                for line in lines:
+                    text = line.strip()
+                    if not (text.startswith("`") and text.endswith("`")):
+                        continue
+                    body = text[1:-1]
+                    if body.startswith("\t"):
+                        continue
+                    words = re.findall(r"[a-z0-9']+", body.lower())
+                    for index in range(len(words) - 5):
+                        frames[" ".join(words[index:index + 6])].add(key)
+        shared = sorted(
+            (frame, sorted(keys))
+            for frame, keys in frames.items()
+            if len(keys) >= 3
+        )
+        self.assertEqual(
+            shared, [],
+            "three or more campaign/quartermaster missions share a frame: "
+            + "; ".join(f"{frame!r}={keys}" for frame, keys in shared[:5]),
+        )
+
+    def test_union_requisition_descriptions_do_not_share_a_three_item_frame(self):
+        """Round 201: forty-two requisition items used one Council formula.
+
+        Fourteen ship and outfit descriptions opened with "Issued by Union
+        Council requisition ...", and most quartermaster notes repeated the
+        same "allocated for" construction.  Each item now describes the hull
+        or outfit's actual job, and the discovery-gated scanners no longer
+        share one release clause.  Keep any six-word frame out of three
+        requisition descriptions.
+        """
+        path = ROOT / "data/orville/governments.txt"
+        descriptions = []
+        for line in path.read_text(encoding="utf-8").splitlines():
+            match = re.match(r'^\s*description "(.*)"\s*$', line)
+            if match:
+                descriptions.append(match.group(1))
+        self.assertEqual(
+            len(descriptions), 42,
+            "Union requisition item count changed",
+        )
+        frames = collections.defaultdict(set)
+        for index, body in enumerate(descriptions):
+            words = re.findall(r"[a-z0-9']+", body.lower())
+            for start in range(len(words) - 5):
+                frames[" ".join(words[start:start + 6])].add(index)
+        shared = sorted(
+            (frame, sorted(keys))
+            for frame, keys in frames.items()
+            if len(keys) >= 3
+        )
+        self.assertEqual(
+            shared, [],
+            "three or more requisition descriptions share a frame: "
+            + "; ".join(f"{frame!r}={keys}" for frame, keys in shared[:5]),
+        )
+
     def test_escort_join_dialogs_vary_their_openers(self):
         """The npc-join scene must not open with "The ..." in every mission.
 

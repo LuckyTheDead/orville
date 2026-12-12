@@ -1,6 +1,6 @@
 # Orville conversion — evaluation and improvement log
 
-Date: 2026-12-01; updated 2026-12-09. Scope: does this Endless Sky project
+Date: 2026-12-01; updated 2026-12-11. Scope: does this Endless Sky project
 embody the television show **The Orville**, and what should change to make it
 do so better?
 
@@ -12,7 +12,7 @@ do so better?
   older audit notes predate this clean run; see `docs/orville-philosophy.md`.)
 * Unit tests: `build/tests/endless-sky-tests` → **all passed**
   (151 test cases; the assertion count varies with the random seed).
-* Conversion checks: `tests/orville_data_regression.py` (**88 passed**),
+* Conversion checks: `tests/orville_data_regression.py` (**91 passed**),
   `tests/campaign_structure_check.py`, `tests/crew_check.py`,
   `tests/investigation_check.py` → all pass.
 * Read `docs/orville-*.md`, `docs/economy*.md`, `docs/EXPERIMENT_LOG.md`,
@@ -144,6 +144,9 @@ verified evidence trail.
 - **2026-12-10 campaign logbook pass**: thirty-one of the fifty campaign completion logs began by repeating the mission title ("About a Girl: ...", "Pria: ...", "Firestorm: ...", "Majority Rule: ..."), so the ending screen read like a stack of file headings rather than the captain's journal. The prefixes are gone; four entries that compressed mutually exclusive branches into "did this, or did that" lists now report the outcome without the join, and eleven "The" openers were recast around their subjects. The 50 logs now use 30 distinct first words, no opener more than six times, and no six-word run anywhere. New guard: `test_campaign_logs_do_not_open_with_their_mission_titles`. Mission keys, steps, `has`/`set` chains, cargo, payments, branch labels and completion actions are unchanged.
 - **2026-12-10 beacon-spaceport pass**: thirty-four frontier worlds still shared one spaceport paragraph in four variants -- "Ships land on X only when they must. The regolith is stable/firm/load-bearing/slow to shift; the cold/vacuum/atmosphere is not. The beacon transmits ... 'Union beacon. No services. Proceed at own risk.'" All thirty-four now have their own approach, hazard and beacon voice: Theta Draconis 4's moving crevasse shelf, Leri's thin ice shelf, Loa's wind-rebuilt meridian ridge, Lesi's north-pole hard edge, Luni's lit winter ridge, Merax's crevasse-split glacier, Thetan Reach III's compass-spinning dunes, and the rest. Four additional pre-existing spaceport frames were varied. Spaceport six-word frames shared by three worlds fell from 49 to 0; the largest remaining is two. New guard: `test_spaceport_prose_has_no_three_world_shared_frame`; the planet frame list now pins eight removed beacon phrases. The description surface followed in the next pass. Keys, governments, economies and planet attributes are unchanged.
 - **2026-12-10 planet-description break-set pass**: fifty-seven six-word description frames were still shared by exactly three worlds each across 83 planets -- Union-frontier industry, Janisi foundries, Calivon zoo worlds, shipyards, tracking stations, agricultural straits, old-quarter ports, underground cities, frozen moons and dune worlds. A twenty-five-world break-set (Tsumar, Ghoran, Lodo, Aldon, Xanion, Leff, Kinya, Kur, Bruidian Outpost, Veyik, Beldon, Caelia, Cinder, Leep, Ulmara, Halana, Kanda, Lawa, Zeholan, Luki, Olon, Yllon, Nyxian II, Sheets, Navidian Drift III) now gives each family its own geography and working detail. No six-word description or spaceport frame is shared by three worlds anywhere in the file; the largest is two. New guard: `test_planet_description_prose_has_no_three_world_shared_frame`. Keys, governments, economies and planet attributes are unchanged.
+- **2026-12-11 race-arc survey-branch pass**: the eight survey choices still shared the same "The survey logs the ..." opener, and the Eldorian and Nyxian Warning briefs shared an identical "belongs in front of the Admiralty at <destination>" sentence. The eight branches now each close on their own local record -- the academy flyway, the family scroll, the river delta, the yard tolerances, the annotated registry, the signal count, the chalked foundry count, the tally on the forge door -- and the Warning sentence was recast. Twelve other cloned constructions across the Moclan, Sargun, Regorian, Navidian, Nyxian, Calivon, Union and Retepsian arcs were varied; the repetition that remained is deliberate, such as the Moclan legal formula and the Eldorian listening line at two uses. Brief-level six-word frames shared by two missions fell from six to zero, and no six-word frame now appears in three race-arc missions. The last player-visible em dash in `hails.txt` became a colon, and the Retepsian "We do not chase. We arrive." threat now speaks with the house and ledger. New guard: `test_race_arc_dialogue_does_not_share_a_three_mission_frame`. Keys, labels, `has`/`set` chains, flags, cargo, payments and mission structure are unchanged.
+- **2026-12-11 campaign/quartermaster dialogue pass**: three end-of-war recaps repeated "never officially recommissioned as a Union officer" for Isaac, and the Topa surgery scene said he "was never commissioned," contradicting his provisional commission and later resignation. The five Isaac lines now state the canon plainly in their own scene voices: he returned his provisional commission after the war, is a civilian, and the Union never restored it; the surgery scene says he is already a civilian and no Union regulation binds his hands. The three quartermaster milestones no longer share "is entered in your service record"; each log and dialog records its reward differently. Two cross-culture hail formulas ("That is the whole of the..." and the Janisi/Olix "not leave a hull to the...") were varied; the remaining three-use hail frames sit inside one culture or government family. New guard: `test_campaign_dialogue_does_not_share_a_three_mission_frame`. Keys, steps, `has`/`set` chains, flags, cargo, payments and mission structure are unchanged.
+- **2026-12-11 Union requisition catalog pass**: forty-two shipyard and outfitter descriptions in `data/orville/governments.txt` had repeated the same "Issued by Union Council requisition" formula fourteen times, and most quartermaster notes followed "a X, allocated for Y." Each hull and outfit now describes its actual job in its own voice: the Argosy's survey endurance, the Aerie's convoy record, the Arrow's first-arrival speed, the Clipper's passenger schedule, the Container Transport's outer-route patience, the Blackbird's high-risk charting, the Corvette's post-Draconis response, the Cruiser's independent command, the Firebird's screening role, the carrier's responsibility for the wing, and the discovery-gated scanners' separate release stories. No six-word frame appears in three requisition descriptions. New guard: `test_union_requisition_descriptions_do_not_share_a_three_item_frame`. Item keys, categories, allocation costs, limits, delays, rank/discovery requirements and all requisition mechanics are unchanged.
 
 ## Earlier 2026-12-01 pass (kept for history)
 
@@ -168,16 +171,16 @@ verified evidence trail.
 * `python3 tests/campaign_structure_check.py` pass.
 * `python3 tests/crew_check.py` pass.
 * `python3 tests/investigation_check.py` pass.
-* `python3 tests/orville_data_regression.py` → **88/88 OK**. (The suite stood
+* `python3 tests/orville_data_regression.py` → **91/91 OK**. (The suite stood
   at 55/55 at the time of the audit; the S2E4, S1 mid-season, S2 finale, Identity Pt II
   airlock, Anhkana, K.T.Z., Kaylon choice, Kaylon recap, race-arc choice,
   race-arc recap, escort-dialog opener, description-finale, bare-imperative,
   Moclan canon, campaign-choice, race-log naming, race-log opener, race-arc
   ride-frame, Kaylon-log opener, cross-mission dialogue, description, S3
   mid-season, S3 early-season, Domino-briefing, job-board, planet-prose,
-  campaign-identity, campaign-logbook, spaceport-frame and description-frame
-  guards account for
-  the growth.)
+  campaign-identity, campaign-logbook, spaceport-frame, description-frame,
+  race-arc dialogue-frame, campaign dialogue-frame and requisition-formula
+  guards account for the growth.)
 
 ## Improvements applied in prior passes (incl. second canon + writing pass)
 
@@ -363,7 +366,7 @@ were applied in this pass to keep the tree verified.)
   (leave / don't feed idolatry / scan-no-trace); removed invented crashed
   **Kaylon** god + beacon + planting-calendar + Kaylon combat. Non-interference
   kept; "we didn't interfere but were changed."
-* **Isaac status reconciled wording.** Canon: Isaac deactivated himself, was reactivated by Charly Burke (S3E5), served through the war, and was **never officially recommissioned** as a Union officer; he remains on the bridge as a civilian. Campaign text now states this consistently; `orville arc chN` remains non-show-order (read `orville arc: stepN`).
+* **Isaac status reconciled wording.** Canon: Isaac deactivated himself, was reactivated by Charly Burke (S3E5), served through the war, returned his provisional commission, and was **never officially recommissioned** as a Union officer; he remains on the bridge as a civilian. Campaign text now states this consistently, including the Topa surgery scene; `orville arc chN` remains non-show-order (read `orville arc: stepN`).
 * **Kaylon arc/campaign hygiene + writing.** `kaylon campaign.txt`: `npc`→
   **`npc kill`** (matches "fight, not pickup" claim + Kaylon no-sell/no-gift);
   Kaylon **own naming** (`names "kaylon"`, new `phrase "kaylon"`; not Union
@@ -420,7 +423,7 @@ were applied in this pass to keep the tree verified.)
 
 * `make -C build -j` clean; `build/tests/endless-sky-tests` all pass.
 * `endless-sky --parse-assets` (isolated config) **0E/0W**.
-* `tests/orville_data_regression.py` 88 passed; campaign/crew/investigation
+* `tests/orville_data_regression.py` 91 passed; campaign/crew/investigation
   checks pass. The 2026-12-04/05 race-arc, Kaylon arc, race-arc opener voice,
   Kaylon choice, Kaylon recap, race-arc recap, race-arc log voice, race-arc
   explain, escort-dialog opener, description finale, S1 mid-season, S2 finale,
@@ -430,11 +433,11 @@ were applied in this pass to keep the tree verified.)
   encounter description, content prose, Identity Pt II, Anhkana/Sazeron,
   K.T.Z./Lak'vai, Domino briefing, travel-formula, encounter voice/chronology,
   zz-orville commission, job-board, planet-description, campaign-identity,
-  final planet-family, campaign-logbook, beacon-spaceport and description
-  break-set batches re-ran
-  the full gate:
-  88/88 regression tests and parser 0E/0W
-  (final gate 2026-12-10 23:59).
+  final planet-family, campaign-logbook, beacon-spaceport, description
+  break-set, race-arc survey-branch, campaign/quartermaster and Union
+  requisition catalog batches re-ran the full gate:
+  91/91 regression tests and parser 0E/0W
+  (final gate 2026-12-11 09:31).
   `build/tests/endless-sky-tests`
   also passes (151 test cases). No stock-lore keyword
   introduced in player-visible names; no duplicate display names created;

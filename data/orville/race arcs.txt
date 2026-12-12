@@ -290,7 +290,7 @@ mission "Union The Survey Aftermath S1"
 		not "union: survey aftermath"
 	on offer
 		conversation
-			`The survey team leader is waiting by the airlock, mud still on her boots. "Damage charted, no flags planted," she says. "The colony keeps its own triage."`
+			`The survey team leader is waiting by the airlock, mud still on her boots. "Damage charted, no flags planted," she says. "The colony runs its own triage."`
 			`She unrolls a coast map with the storm track still wet on it. "The relief file needs this coast surveyed. We chart; we do not claim. The colony decides what gets rebuilt."`
 			`The map's storm track ends at a schoolhouse with the roof half gone. The survey team has marked it twice, once for the file and once for themselves.`
 			choice
@@ -422,7 +422,7 @@ mission "Moclan The Foundry 2"
 	on offer
 		conversation
 			`Heat rolls out of the foundry bay. "The forge is waiting," the Moclan weapons specialist says. "Do not keep it waiting."`
-			`The forge master does not look up from the mold. "The alloy cools on its own schedule," she says. "Be there when it does."`
+			`The forge master keeps her eyes on the mold. "The alloy cools on its own schedule," she says. "Be there when it does."`
 			`The mold is already packed with sand, and the forge master's hands are bound in cloth mended more than once.`
 			`The specialist's ship needs a casting that only this forge can make. The pour will not wait for a Union schedule.`
 			choice
@@ -937,7 +937,7 @@ mission "Calivon The Specimen 1"
 		has "calivon arc: ch0"
 	on offer
 		conversation
-			`A Calivon keeper rests one hand on a warm crate. "Specimen inside," he says. "Do not open it. The last curious courier became part of an exhibit."`
+			`A Calivon keeper keeps one hand on a warm crate. "Specimen inside," he says. "Do not open it. The last curious courier became part of an exhibit."`
 			`The crate shifts on its own. "Alive and unpublished," the keeper says. "The collection does not usually return property. Your Union asked. The collection is curious what happens next."`
 			`The crate has air holes drilled in a pattern that looks decorative until you count them. There are exactly enough for one being to breathe.`
 			choice
@@ -1175,7 +1175,7 @@ mission "Retepsian The Tribute 1"
 		has "retepsian arc: ch0"
 	on offer
 		conversation
-			`The Retepsian elder weighs a pouch of spices in one hand and a ledger in the other. "Food is the least of it," he says. "The house will remember how it arrived."`
+			`The Retepsian elder weighs a pouch of spices in one hand and a ledger in the other. "Food is the least of it," he says. "The house remembers how a gift arrives."`
 			`The spices are wrapped in ceremonial cloth and packed without a seal. "A gift that cannot be opened is an insult," the steward says. "A gift that arrives late is a debt."`
 			`The spice pouch is tied with a knot the steward calls a promise. He will not retie it, even when the wrapping slips.`
 			choice
@@ -1377,7 +1377,7 @@ mission "Xelayan The Cadets 0"
 			label cadets_survey
 				action
 					set "xelayan: cadets survey"
-			`The survey logs the academy flyway; the cadets watch from the heavy platform.`
+			`The academy flyway goes into the record by name and bearing. On the heavy platform, the cadets track the shuttle with their eyes and keep their hands off the rail.`
 					goto cadets_ready
 			label cadets_ready
 			`The instructors are aboard; heavy gravity makes every lesson count either way.`
@@ -1611,7 +1611,7 @@ mission "Thetan The Lineage 0"
 	landing
 	non-blocking
 	name "The Lineage"
-	description "A Thetan genealogist has unrolled a family scroll that serves as the Thetan constitution. The survey has copied the lineage and claims no authority over it; the genealogist will read the scroll aloud before he lets it travel. He will stand at <destination>, and the copy will stay a copy."
+	description "A Thetan genealogist has unrolled a family scroll that serves as the Thetan constitution. The survey has copied the lineage and claims no authority over it; the genealogist will read the scroll aloud before he lets it travel. He will be at <destination>, and the copy will stay a copy."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -1645,7 +1645,7 @@ mission "Thetan The Lineage 0"
 			label lineage_survey
 				action
 					set "meridian: lineage survey"
-			`The survey logs the family scroll. The genealogist adds the survey's name to the blank column.`
+			`The family scroll is copied in full, margins and all. The genealogist reads the survey's name aloud, then writes it into the blank column herself.`
 				goto lineage_ready
 			label lineage_ready
 			`The genealogist keeps the scroll strapped to her chest, not stored in the hold.`
@@ -1861,7 +1861,7 @@ mission "Navidian The Camp 0"
 			label camp_survey
 				action
 					set "navidian: camp survey"
-			`The survey logs the delta. The guide watches the water, not the instruments.`
+			`The delta is recorded as a route, not a boundary. The guide keeps her eyes on the water while the recorder runs.`
 				goto camp_ready
 			label camp_ready
 			`The team boards with the dugouts already loaded; the camp is waiting for the river to decide.`
@@ -2020,7 +2020,7 @@ mission "Navidian The Pact 5"
 		conversation
 			`The Navidian guide counts tents, marks a slate, then recounts. "If the river takes one, I need to know before we do."`
 			`The Union offer of a permanent trading post is written on waterproof paper. "The camp answered with a lesson about seasons," the guide says. "The camp has already moved on."`
-			`The lesson is written on a strip of waterproof paper and tied to a fish hook. The guide says the river will deliver it faster than any courier.`
+			`The lesson is inked on a strip of waterproof paper and tied to a fish hook. The guide says the river will deliver it faster than any courier.`
 			`The lesson is tied to a fish hook and waiting for the river. The Union can take the answer or leave the offer on the bank.`
 			choice
 				`	"Note the lesson about seasons. A permanent post is a human idea."`
@@ -2078,7 +2078,7 @@ mission "Hemblicite The Precision 0"
 			label precision_survey
 				action
 					set "hemblicite: precision survey"
-			`The survey logs the yard tolerances. The engineer adds a note in the margin: "Measured twice."`
+			`The yard tolerances go into the log to the second decimal. The engineer reads the entry, writes "Measured twice" in the margin, and signs under it.`
 				goto precision_ready
 			label precision_ready
 			`The component rides in three layers of foam. The engineer's second signature is still wet.`
@@ -2301,7 +2301,7 @@ mission "Regorian The First Contact 0"
 			`The team boards. The guard's salute is repeated at every checkpoint, and no one explains it twice.`
 			`The open-palm salute is older than the Regorian border. It began as a way to show a stranger that the hand that could hold a weapon was empty. The Regorian still use it for friends; they use it for enemies too, which is the point.`
 			choice
-				`	"Take the xenology team to the border. No claims go with them."`
+				`	"The xenology team is bound for the border. No claims go with them."`
 					accept
 				`	"A xenology team can wait at the border. I have no first-contact mandate."`
 					goto tandoga_declined
@@ -2423,8 +2423,8 @@ mission "Regorian The Warning 4"
 	on offer
 		conversation
 			`The Regorian guard shows open palms, but his eyes stay on the horizon. "The warning is real," he says. "The border may not stay open."`
-			`The warning is a single sentence and a map of ground the Builders measured before the Kaylon came. "They dig where the ground is already thin," the guard says. "Your Admiralty should know which worlds are thin."`
-			`The map is drawn on a sheet of material that folds without creasing. The guard keeps one corner under his palm, as if the ground might move.`
+			`The warning is a single sentence and a map of ground the Builders measured before the Kaylon came. "They dig where the ground is already thin," the guard says. "The Admiralty needs to hear which worlds are thin."`
+			`The map is inked on a sheet of material that folds without creasing. The guard keeps one corner under his palm, as if the ground might move.`
 			choice
 				`	"The Admiralty will hear it. Builders' work is not a guess."`
 					accept
@@ -2511,7 +2511,7 @@ mission "Dorahlian The Offer 0"
 			label offer_survey
 				action
 					set "dorahlian: offer survey"
-			`The survey logs the registry. The Dorahlian add four pages of comment to the log before the shuttle clears the pad.`
+			`The registry is copied, and the Dorahlian annotate it before the shuttle clears the pad: four pages, both sides, each objection numbered.`
 				goto offer_ready
 			label offer_ready
 			`The broker climbs aboard with a satchel of petitions. The registrar enters the ship's name in the house book, then adds a note about the entry.`
@@ -2782,7 +2782,7 @@ mission "Nyxian The Map 2"
 	landing
 	non-blocking
 	name "The Unopened Ruins"
-	description "The Nyxian map shows ruins they have not yet excavated; the cartographers have been asked to copy it without naming the sites. The Union cartographers at <destination> will make the copy."
+	description "The Nyxian map shows ruins they have not yet excavated; the cartographers have been asked to copy it without naming the sites. At <destination>, the Union cartographers will make the copy."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2812,7 +2812,7 @@ mission "Nyxian The Warning 3"
 	landing
 	non-blocking
 	name "The Second Waking"
-	description "The Nyxian dug up something under their own world, and it was not the first machine to wake in the dark. Their warning belongs in front of the Admiralty at <destination>, not in a sealed shaft."
+	description "The Nyxian dug up something under their own world, and it was not the first machine to wake in the dark. The Admiralty needs this warning at <destination>, not in a sealed shaft."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -2824,7 +2824,7 @@ mission "Nyxian The Warning 3"
 		has "goth arc: ch2"
 	on offer
 		conversation
-			`The Nyxian archaeologist brushes dust from a stone that should not exist, then slows when she notices you watching. "Some finds stay buried," she says.`
+			`The Nyxian archaeologist wipes dust from a stone that should not exist, then slows when she notices you watching. "Some finds stay buried," she says.`
 			`The warning is carved onto a shard older than the Union. "It was not the first machine to wake," the archaeologist says. "It learned the same appetite for computation, and the shaft is sealed."`
 			`The shard's carving is worn smooth in the center, where generations of Nyxian thumbs have traced the warning without reading it aloud.`
 			`Whatever woke beneath the Nyxian world was made before the Kaylon and learned the same appetite for computation. The shaft is sealed; the warning is not.`
@@ -2856,7 +2856,7 @@ mission "Nyxian The Trade 4"
 		conversation
 			`The Nyxian archaeologist slides a tagged fragment across the table. "Trade, not trust," she says. "The ruin keeps the rest."`
 			`The delegation carries a provenance ledger and no assumptions. "Ask after every piece," the archaeologist says. "The ruin keeps its own time, and it does not forgive a careless buyer."`
-			`The provenance ledger has a column for the ruin, a column for the piece, and a column for what the buyer is not allowed to ask. The last column is the widest.`
+			`The provenance ledger has a column for the ruin, a column for the piece, and a column for the questions a buyer may not ask. The last column is the widest.`
 			choice
 				`	"The trade delegation will meet people with old wars."`
 					accept
@@ -2943,7 +2943,7 @@ mission "Eldorian The Signal 0"
 			label signal_survey
 				action
 					set "eldorian: signal survey"
-			`The survey logs the signal's interval. The Eldorian watch the recorders, not the border.`
+			`The signal's interval is entered as a count. The Eldorian watch the recorders; the border is not theirs to watch.`
 				goto signal_ready
 			label signal_ready
 			`The message is aboard. The scout stays at the airlock until the ship's counter stops changing.`
@@ -3217,7 +3217,7 @@ mission "Frizzian The Survey 2"
 	landing
 	non-blocking
 	name "The Healer's Satchel"
-	description "A Frizzian healer's satchel smells of herbs and old stone, and the survey's map has more doors than the ruin has. The team reaches the ruin on <destination>."
+	description "A Frizzian healer's satchel smells of herbs and old stone, and the survey's map promises more doors than the ruin can hold. The team reaches the ruin on <destination>."
 	cargo "Planetary Union Survey Supplies" 5 20
 	deadline
 	source
@@ -3259,7 +3259,7 @@ mission "Frizzian The Warning 3"
 	on offer
 		conversation
 			`The Frizzian healer unfolds a ruin map scarred with old markings and taps a door. "This one was not here yesterday," she says. "Neither was the digging on the other side."`
-			`The warning is the ruin's, and the ruin is patient. "Machines that dig do not close what they open," the healer says. "Your Admiralty should know which door is still open."`
+			`The warning is the ruin's, and the ruin is patient. "Machines that dig do not close what they open," the healer says. "The Admiralty should hear which door is still open."`
 			`The healer marks the door on the map, then marks a second door that is not on the map. She does not explain the second mark.`
 			`Machines that dig do not close what they open. The Kaylon close doors behind them. The Frizzians know which kind of digging follows a closed door.`
 			choice
@@ -3378,7 +3378,7 @@ mission "Sargun The Pride 0"
 			label pride_survey
 				action
 					set "sargun: pride survey"
-			`The survey logs the foundry. The foreman adds the survey's name to the chalk marks.`
+			`The foundry goes into the log by shift and output. The foreman chalks the survey's name beside the count, then adds his own initials under it.`
 				goto pride_ready
 			label pride_ready
 			`The broker boards with the contract case. The foreman does not watch the broker; he watches the case.`
@@ -3476,7 +3476,7 @@ mission "Sargun The Warning 3"
 	on offer
 		conversation
 			`The Sargun foreman counts billets twice, scowls at the tally, and counts again. "Steel does not lie," he says. "People do. The count is how we find out which is which."`
-			`The warning comes with a count of billets and a promise of hulls. "The Sargun build what they say," the foreman says. "We do not promise what we cannot count."`
+			`The warning comes with a count of billets and a promise of hulls. "The Sargun build what they say," he says. "We do not promise what we cannot count."`
 			`The billet book is open to a page where the count has been amended three times. The final number is circled.`
 			`The final number is circled three times. The Admiralty can argue with the count, but not with the billets stacked behind it.`
 			choice
@@ -3593,7 +3593,7 @@ mission "Janisi The Forge 0"
 			label forge_survey
 				action
 					set "janisi: forge survey"
-			`The survey logs the smelting pattern. The forge-master adds a tally mark to the door frame.`
+			`The smelting pattern is recorded heat by heat. The forge-master marks the door frame with a tally, as the forge counts every survey before this one.`
 				goto forge_ready
 			label forge_ready
 			`The alloy is aboard. The forge-master's tally marks go back farther than the yard's records.`

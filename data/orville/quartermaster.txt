@@ -91,8 +91,8 @@ mission "Union Service Milestone I"
 	on accept
 		"union allocation" += 25
 		set "union: service milestone 1"
-		log "The Council's Acknowledgment: the Union has tallied your service and entered an acknowledgment in your record (+25 union allocation)."
-		dialog `The Council's acknowledgment is entered in your service record: +25 union allocation.`
+		log "The Council's Acknowledgment: the Union has tallied your service and logged the acknowledgment (+25 union allocation)."
+		dialog `The Council's acknowledgment goes into your record: +25 union allocation.`
 
 mission "Union Service Milestone II"
 	landing
@@ -120,8 +120,8 @@ mission "Union Service Milestone II"
 	on accept
 		"union allocation" += 50
 		set "union: service milestone 2"
-		log "The Council's Commendation: the Union has commended your service and entered a commendation in your record (+50 union allocation)."
-		dialog `The Council's commendation is entered in your service record: +50 union allocation.`
+		log "The Council's Commendation: the Union has commended your service and set the commendation in the ledger (+50 union allocation)."
+		dialog `The Council's commendation is recorded: +50 union allocation.`
 
 mission "Union Service Milestone III"
 	landing
@@ -149,5 +149,5 @@ mission "Union Service Milestone III"
 	on accept
 		"union allocation" += 100
 		set "union: service milestone 3"
-		log "The Council's Star: the Union has entered a star in your service record (+100 union allocation)."
-		dialog `The Council's Star is entered in your service record: +100 union allocation.`
+		log "The Council's Star: the Union has set a star beside your name (+100 union allocation)."
+		dialog `The Council's Star joins the others in your record: +100 union allocation.`

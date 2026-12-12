@@ -125,8 +125,8 @@ government "Republic"
 		allocation name "union allocation"
 		requisition
 			ship "Argosy"
-				description "Heavy survey transport for deep-space charting commissions. Issued by Union Council requisition to captains taking survey and survey-adjacent orders."
-				justification "Quartermaster's note: a charting hull for survey commissions where range and cargo matter more than speed."
+				description "Built for deep-space charting, with the range to stay out and the hold to bring the survey home. The quartermaster releases it for commissions where the nearest dock is a rumor."
+				justification "Quartermaster's note: range and hold space first, speed last. A survey that runs out of either comes home early."
 				category "Survey"
 				allocation 20
 				limit 1
@@ -134,8 +134,8 @@ government "Republic"
 				requires
 					has "license: Pilot's"
 			ship "Aerie"
-				description "Escort and patrol frigate for border commissions. Issued by Union Council requisition after the opening border emergency is resolved."
-				justification "Quartermaster's note: an escort frigate, released once the border emergency has settled and the Council trusts the patrol record."
+				description "An escort frigate with the patrol record to prove it. Released once the opening border emergency has settled and the Council can spare a hull for someone else's crossing."
+				justification "Quartermaster's note: a frigate for captains who have already brought a convoy home. The Council does not lend escorts to strangers."
 				category "Escort"
 				allocation 30
 				limit 1
@@ -144,8 +144,8 @@ government "Republic"
 					has "license: Pilot's"
 					has "orville arc: ch1"
 			ship "Arrow"
-				description "Fast interceptor for border patrol and convoy escort. Issued by Union Council requisition once the border emergency is behind you and the Union trusts your patrol record."
-				justification "Quartermaster's note: a fast interceptor, reserved for convoy escort and border patrol with a proven service record."
+				description "A fast interceptor for convoy escort and border patrol. The Council releases it after the border emergency, when speed matters more than the weight of the hull."
+				justification "Quartermaster's note: built to arrive first and leave last. Issued to captains with a patrol record, not a racing trophy."
 				category "Patrol"
 				allocation 45
 				limit 1
@@ -157,8 +157,8 @@ government "Republic"
 				reputation 20
 				limit 1
 			ship "Clipper"
-				description "Light union transport for courier and passenger commissions. Issued by Union Council requisition for captains who carry people as carefully as cargo."
-				justification "Quartermaster's note: a light transport, allocated for courier and passenger work where schedule matters more than tonnage."
+				description "A light transport for couriers and passengers. The quartermaster signs it out to captains who understand that a schedule is part of the cargo."
+				justification "Quartermaster's note: small hold, short turnarounds, no room for a missed departure. Passenger work is the point."
 				category "Transport"
 				allocation 25
 				limit 1
@@ -168,8 +168,8 @@ government "Republic"
 					has "orville arc: ch3"
 					"union rank" >= 1
 			ship "Container Transport"
-				description "Union heavy freighter for long-haul logistics. Issued by Union Council requisition to keep the outer colonies supplied."
-				justification "Quartermaster's note: a heavy freighter, allocated for long-haul logistics where the colony's patience is the schedule."
+				description "A heavy freighter for the long hauls that keep outer colonies supplied. Its clock is set by the colony's need, not the shipyard's convenience."
+				justification "Quartermaster's note: slow, roomy and hard to replace. The outer routes get the hulls that can wait out a bad season."
 				category "Transport"
 				allocation 35
 				limit 1
@@ -179,8 +179,8 @@ government "Republic"
 					has "orville arc: ch4"
 					"union rank" >= 1
 			ship "Auxiliary"
-				description "Union auxiliary survey vessel for extended charting details. Issued by Union Council requisition after the first deep surveys."
-				justification "Quartermaster's note: an auxiliary survey hull, allocated for extended charting details away from the fleet."
+				description "A survey vessel for extended charting details away from the fleet. It carries its own workshop because the fleet will not be there when something breaks."
+				justification "Quartermaster's note: a survey hull with enough spares to finish the detail alone. Issued after the first deep surveys proved the need."
 				category "Survey"
 				allocation 22
 				limit 1
@@ -190,8 +190,8 @@ government "Republic"
 					has "orville arc: ch5"
 					"union rank" >= 1
 			ship "Blackbird"
-				description "Union survey scout for high-risk charting. Issued by Union Council requisition after the Xelayan accords."
-				justification "Quartermaster's note: a survey scout, allocated for high-risk charting where the charts come back changed."
+				description "A survey scout for high-risk charting. The quartermaster releases it after the Xelayan accords, when the Union needs charts more than it needs another warship."
+				justification "Quartermaster's note: fast enough to run, sturdy enough to come back with the readings. High-risk work, quiet hull."
 				category "Survey"
 				allocation 26
 				limit 1
@@ -201,8 +201,8 @@ government "Republic"
 					has "orville arc: ch6"
 					"union rank" >= 1
 			ship "Falcon"
-				description "Union falcon scout for quick reconnaissance. Issued by Union Council requisition for captains who look first and shoot second."
-				justification "Quartermaster's note: a falcon scout, allocated for reconnaissance where speed is the weapon."
+				description "A scout for quick reconnaissance. The Council issues it to captains who look first and shoot second, and to very few others."
+				justification "Quartermaster's note: speed is the weapon. A Falcon that has to fight has already lost the reconnaissance."
 				category "Survey"
 				allocation 24
 				limit 1
@@ -212,8 +212,8 @@ government "Republic"
 					has "orville arc: ch6"
 					"union rank" >= 1
 			ship "Corvette"
-				description "Union corvette for escort and rapid response. Issued by Union Council requisition after the Draconis aftermath."
-				justification "Quartermaster's note: a corvette, allocated for escort and rapid response with a proven record."
+				description "An escort and rapid-response hull. Released after the Draconis aftermath, when the Union learned how quickly a quiet lane can become a front."
+				justification "Quartermaster's note: a proven escort for captains with a proven record. The Corvette is not a first command."
 				category "Escort"
 				allocation 34
 				limit 1
@@ -223,8 +223,8 @@ government "Republic"
 					has "orville arc: ch7"
 					"union rank" >= 2
 			ship "Enforcer"
-				description "Union enforcer for patrol and interdiction. Issued by Union Council requisition for the border lanes."
-				justification "Quartermaster's note: an enforcer, allocated for patrol and interdiction where the law travels with you."
+				description "A patrol and interdiction hull for the border lanes. It carries the law where the law has to travel with a captain."
+				justification "Quartermaster's note: built for the long watch and the short stop. Issued to captains who can tell the difference."
 				category "Patrol"
 				allocation 38
 				limit 1
@@ -234,8 +234,8 @@ government "Republic"
 					has "orville arc: ch9"
 					"union rank" >= 2
 			ship "Frigate"
-				description "Union frigate for fleet escort commissions. Issued by Union Council requisition to captains holding a Union commission."
-				justification "Quartermaster's note: a frigate, allocated for fleet escort commissions under a Union commission."
+				description "A fleet escort for Union commissions. The quartermaster releases it to captains whose commission is already on the registry and whose escort work is already on the record."
+				justification "Quartermaster's note: a fleet hull for fleet work. The Council registers captains before it registers their escorts."
 				category "Escort"
 				allocation 48
 				limit 1
@@ -246,8 +246,8 @@ government "Republic"
 					"union rank" >= 3
 					"reputation: Republic" >= 30
 			ship "Bulk Freighter"
-				description "Union heavy cruiser for blockade and line commissions. Issued by Union Council requisition to captains holding a cruiser commission."
-				justification "Quartermaster's note: a heavy cruiser, allocated for blockade and line commissions under the Council's highest standing."
+				description "A heavy cruiser for blockade and line commissions. It is a wall with engines, and the Council issues it only to captains holding a cruiser commission."
+				justification "Quartermaster's note: the line does not move for a lightweight. Heavy hulls answer to the highest standing."
 				category "Cruiser"
 				allocation 70
 				limit 1
@@ -262,8 +262,8 @@ government "Republic"
 					# is already proven by holding the rank.
 					"reputation: Republic" >= 150
 			ship "Cruiser"
-				description "Union cruiser for independent patrol commissions. Issued by Union Council requisition deep into the campaign."
-				justification "Quartermaster's note: a cruiser, allocated for independent patrol commissions once the Union trusts your command."
+				description "A cruiser for independent patrol commissions. Released deep into the campaign, when the Union trusts a captain to be its presence without a fleet behind him."
+				justification "Quartermaster's note: independent command is the point. The Council releases a cruiser when the record says it can travel alone."
 				category "Cruiser"
 				allocation 62
 				limit 1
@@ -276,8 +276,8 @@ government "Republic"
 					# already requires 150 standing.
 					"reputation: Republic" >= 150
 			ship "Firebird"
-				description "Union carrier escort for auxiliary wings. Issued by Union Council requisition to captains holding an auxiliary commission."
-				justification "Quartermaster's note: a carrier escort, allocated for auxiliary wings under an auxiliary commission."
+				description "A carrier escort for auxiliary wings. The quartermaster issues it under an auxiliary commission, where the job is to keep the wing alive, not to lead it."
+				justification "Quartermaster's note: a screening hull for auxiliary work. The wing gets the glory; the Firebird gets the missiles."
 				category "Escort"
 				allocation 46
 				limit 1
@@ -288,8 +288,8 @@ government "Republic"
 					"union rank" >= 4
 					"reputation: Republic" >= 60
 			ship "Carrier"
-				description "Union carrier for wing command. Issued by Union Council requisition to captains holding a carrier commission."
-				justification "Quartermaster's note: a carrier, allocated for wing command under a carrier commission. The Union registers captains, not ships."
+				description "A carrier for wing command. The Council releases it under a carrier commission and expects the captain to bring the wing home, not just the hull."
+				justification "Quartermaster's note: command is a responsibility. The Union registers captains, not ships."
 				category "Carrier"
 				allocation 80
 				limit 1
@@ -300,8 +300,8 @@ government "Republic"
 					"union rank" >= 5
 					"reputation: Republic" >= 90
 			outfit "Hyperdrive"
-				description "Quantum steering drive for survey work beyond mapped space. Issued by Union Council requisition after the first Deep survey commissions."
-				justification "Quartermaster's note: quantum steering for work beyond mapped space; issued with the first deep survey commissions."
+				description "A quantum steering drive for survey work beyond mapped space. Issued after the first Deep survey commissions, when the charts ran out before the fuel did."
+				justification "Quartermaster's note: steering for the places where the map ends. Issued with the first deep survey commissions."
 				category "Drive"
 				allocation 15
 				limit 1
@@ -310,8 +310,8 @@ government "Republic"
 					has "license: Pilot's"
 					has "orville arc: ch3"
 			outfit "X1050 Ion Engines"
-				description "Union X1050 ion engines, issued as a matched pair for hulls that need more thrust without a refit. Union Council requisition for commissioned captains."
-				justification "Quartermaster's note: a matched ion engine set, drawn against the Council's production like any other Union issue."
+				description "A matched pair of ion engines for hulls that need more thrust without a refit. The quartermaster draws them against the Council's production like any other Union issue."
+				justification "Quartermaster's note: a matched set, not a spare. Both engines or neither."
 				category "Drive"
 				allocation 14
 				limit 1
@@ -320,8 +320,8 @@ government "Republic"
 					has "license: Pilot's"
 					has "orville arc: ch3"
 			outfit "Fusion Reactor"
-				description "High-output reactor for long deployments. Issued by Union Council requisition after the archive survey begins."
-				justification "Quartermaster's note: a high-output reactor for long deployments away from Union supply."
+				description "A high-output reactor for long deployments. Released after the archive survey begins, when the Union's stations are farther apart than its patience."
+				justification "Quartermaster's note: power for the long silence between supply stops. Issued when the deployment outlasts the dock."
 				category "Power"
 				allocation 12
 				limit 2
@@ -331,8 +331,8 @@ government "Republic"
 					has "orville arc: ch4"
 					"union rank" >= 2
 			outfit "Liquid Helium Cooler"
-				description "Quantum cooling unit for extended weapons duty. Issued by Union Council requisition for survey ships running hot."
-				justification "Quartermaster's note: a quantum cooling unit, allocated for extended weapons duty on survey hulls."
+				description "A quantum cooling unit for extended weapons duty. The quartermaster issues it to survey ships that have learned how hot a quiet lane can get."
+				justification "Quartermaster's note: cooling for ships that keep their guns warm. Survey hulls included."
 				category "Cooling"
 				allocation 10
 				limit 2
@@ -341,8 +341,8 @@ government "Republic"
 					has "license: Pilot's"
 					has "orville arc: ch3"
 			outfit "Afterburner"
-				description "Union impulse afterburner for pursuit and evasion. Issued by Union Council requisition for patrol commissions."
-				justification "Quartermaster's note: an impulse afterburner, allocated for pursuit and evasion on patrol commissions."
+				description "A Union impulse afterburner for pursuit and evasion. Issued for patrol commissions, where the difference between the two is often a second of thrust."
+				justification "Quartermaster's note: one burst, one decision. Patrol captains learn both before they draw it."
 				category "Drive"
 				allocation 14
 				limit 1
@@ -352,8 +352,8 @@ government "Republic"
 					has "orville arc: ch4"
 					"union rank" >= 2
 			outfit "Cargo Expansion"
-				description "Union cargo bay expansion for logistics commissions. Issued by Union Council requisition for supply runs."
-				justification "Quartermaster's note: a cargo bay expansion, allocated for logistics commissions where the hold is the mission."
+				description "A cargo bay expansion for logistics commissions. The quartermaster issues it for supply runs, where the hold is the mission and the schedule is the enemy."
+				justification "Quartermaster's note: more hold, less excuse. Issued to captains who have already flown the route."
 				category "Transport"
 				allocation 8
 				limit 2
@@ -362,8 +362,8 @@ government "Republic"
 					has "license: Pilot's"
 					has "orville arc: ch2"
 			outfit "Ramscoop"
-				description "Union quantum intake scoop for self-sufficient deployments. Issued by Union Council requisition for deep survey work."
-				justification "Quartermaster's note: a quantum intake scoop, allocated for deep survey work where the fuel dock is a rumor."
+				description "A quantum intake scoop for self-sufficient deployments. Released for deep survey work, where the fuel dock is a rumor and the scoop is the plan."
+				justification "Quartermaster's note: fuel from the space between stops. The deep survey does not carry a tanker."
 				category "Drive"
 				allocation 10
 				limit 1
@@ -372,8 +372,8 @@ government "Republic"
 					has "license: Pilot's"
 					has "orville arc: ch3"
 			outfit "Fuel Pod"
-				description "Union Dysonium tank for extended range. Issued by Union Council requisition for long patrols."
-				justification "Quartermaster's note: a Dysonium tank, allocated for long patrols beyond the supply lanes."
+				description "A Dysonium tank for extended range. Issued for long patrols beyond the supply lanes, where the reserve is the difference between a report and a rescue."
+				justification "Quartermaster's note: range in a can. The supply lanes do not reach every patrol."
 				category "Power"
 				allocation 8
 				limit 2
@@ -382,8 +382,8 @@ government "Republic"
 					has "license: Pilot's"
 					has "orville arc: ch2"
 			outfit "D14-RN Shield Generator"
-				description "Union deflector shield (light) for escort and survey hulls. Issued by Union Council requisition after the border emergency."
-				justification "Quartermaster's note: a light deflector shield, allocated for escort and survey hulls that must survive the first hit."
+				description "A light deflector shield for escort and survey hulls. Released after the border emergency, when the first hit stopped being hypothetical."
+				justification "Quartermaster's note: enough shield to survive the first hit and leave. The second hit is the captain's problem."
 				category "Shields"
 				allocation 12
 				limit 2
@@ -393,8 +393,8 @@ government "Republic"
 					has "orville arc: ch4"
 					"union rank" >= 1
 			outfit "S-270 Regenerator"
-				description "Union regenerator (compact) for sustained engagements. Issued by Union Council requisition for patrol commanders."
-				justification "Quartermaster's note: a compact regenerator, allocated for sustained engagements on patrol commissions."
+				description "A compact regenerator for sustained engagements. The quartermaster issues it to patrol commanders who expect the fight to last longer than the briefing."
+				justification "Quartermaster's note: repairs between volleys, not after the war. Compact enough for a patrol hull."
 				category "Shields"
 				allocation 10
 				limit 2
@@ -404,8 +404,8 @@ government "Republic"
 					has "orville arc: ch5"
 					"union rank" >= 2
 			outfit "Beam Laser"
-				description "Union plasma cannon for ship-to-ship commissions. Issued by Union Council requisition for armed patrol work."
-				justification "Quartermaster's note: a plasma cannon, allocated for armed patrol work where the warning shot is the argument."
+				description "A Union plasma cannon for ship-to-ship commissions. Issued for armed patrol work, where the warning shot is the argument and the second shot is the answer."
+				justification "Quartermaster's note: a cannon for the patrol lane. The Council does not issue it for parades."
 				category "Weapons"
 				allocation 14
 				limit 4
@@ -415,8 +415,8 @@ government "Republic"
 					has "orville arc: ch6"
 					"union rank" >= 2
 			outfit "Anti-Missile Turret"
-				description "Union point-defense turret for convoy escort. Issued by Union Council requisition for escort commissions."
-				justification "Quartermaster's note: a point-defense turret, allocated for convoy escort where the merchant's life is the mission."
+				description "A point-defense turret for convoy escort. The quartermaster issues it where the merchant's life is the mission and the missile is the deadline."
+				justification "Quartermaster's note: point defense for the hull that cannot dodge. The convoy gets the credit."
 				category "Defenses"
 				allocation 12
 				limit 4
@@ -425,8 +425,8 @@ government "Republic"
 					has "license: Pilot's"
 					has "orville arc: ch6"
 			outfit "Local Map"
-				description "Union stellar chart of the local sector. Issued by Union Council requisition with the first courier commissions."
-				justification "Quartermaster's note: a stellar chart, allocated with the first courier commissions."
+				description "A Union stellar chart of the local sector. Issued with the first courier commissions, when a captain's route is only as good as the chart under the coffee cup."
+				justification "Quartermaster's note: the local lanes, corrected to the last courier report. Fold it before the ink wears."
 				category "Sensors"
 				allocation 6
 				limit 1
@@ -435,8 +435,8 @@ government "Republic"
 					has "license: Pilot's"
 					has "orville arc: ch1"
 			outfit "Cargo Scanner"
-				description "Union long-range sensor scanner for survey and customs work. Issued by Union Council requisition for charting details."
-				justification "Quartermaster's note: a long-range sensor scanner, allocated for survey and customs work."
+				description "A long-range sensor scanner for survey and customs work. The quartermaster issues it for charting details, where the first reading decides the next week."
+				justification "Quartermaster's note: a long look before a close approach. Survey and customs both need the same patience."
 				category "Sensors"
 				allocation 8
 				limit 1
@@ -445,8 +445,8 @@ government "Republic"
 					has "license: Pilot's"
 					has "orville arc: ch2"
 			outfit "Asteroid Scanner"
-				description "Union planetary survey scanner for resource charting. Issued by Union Council requisition for survey commissions."
-				justification "Quartermaster's note: a planetary survey scanner, allocated for resource charting on survey commissions."
+				description "A planetary survey scanner for resource charting. Issued for survey commissions, where a promising rock is worth more than a fast one."
+				justification "Quartermaster's note: a resource chart begins with a second look. Issued to survey captains on the long detail."
 				category "Sensors"
 				allocation 10
 				limit 1
@@ -455,8 +455,8 @@ government "Republic"
 					has "license: Pilot's"
 					has "orville arc: ch5"
 			outfit "Brig"
-				description "Union rehabilitation facility for detained crews. Issued by Union Council requisition."
-				justification "Quartermaster's note: a rehabilitation facility, allocated for detained crews. "
+				description "A Union rehabilitation facility for detained crews. The quartermaster issues it where a captain has to hold people without turning the hold into a punishment cell."
+				justification "Quartermaster's note: secure berths for detainees, not a dungeon. The Union's terms apply even here."
 				category "Transport"
 				allocation 8
 				limit 2
@@ -465,8 +465,8 @@ government "Republic"
 					has "license: Pilot's"
 					has "orville arc: ch4"
 			outfit "Bunk Room"
-				description "Union crew quarters for long deployments. Issued by Union Council requisition for ships with a full complement."
-				justification "Quartermaster's note: crew quarters, allocated for long deployments with a full complement."
+				description "Union crew quarters for long deployments. Issued for ships with a full complement, because a tired crew is a liability the quartermaster cannot requisition away."
+				justification "Quartermaster's note: berths for the whole complement. Long deployments are decided by sleep as much as fuel."
 				category "Transport"
 				allocation 6
 				limit 4
@@ -475,8 +475,8 @@ government "Republic"
 					has "license: Pilot's"
 					has "orville arc: ch3"
 			outfit "Navy License"
-				description "Union commission, carried in the ship's registry and checked by the dockyard. Issued by Union Council requisition after the border emergency."
-				justification "Quartermaster's note: a Union commission, issued by requisition after the border emergency. The Council registers captains, not ships."
+				description "A Union commission carried in the ship's registry and checked by the dockyard. Released after the border emergency, when the Union needs captains it can name."
+				justification "Quartermaster's note: a commission for the registry. The Council registers captains, not ships."
 				category "Commission"
 				allocation 25
 				limit 1
@@ -486,8 +486,8 @@ government "Republic"
 					has "orville arc: ch2"
 					"union rank" >= 2
 			outfit "Navy Auxiliary License"
-				description "Union auxiliary commission for support hulls. Issued by Union Council requisition with the first auxiliary commissions."
-				justification "Quartermaster's note: an auxiliary commission, issued with the first auxiliary commissions."
+				description "A Union auxiliary commission for support hulls. Issued with the first auxiliary commissions, where the work is escort, supply and the quiet half of a campaign."
+				justification "Quartermaster's note: support work with a Union commission behind it. The auxiliary is not a lesser hull."
 				category "Commission"
 				allocation 20
 				limit 1
@@ -497,8 +497,8 @@ government "Republic"
 					has "orville arc: ch3"
 					"union rank" >= 3
 			outfit "Navy Cruiser License"
-				description "Union cruiser commission for heavy hulls. Issued by Union Council requisition after the Draconis aftermath."
-				justification "Quartermaster's note: a cruiser commission, issued after the Draconis aftermath. Heavy hulls answer to the Council."
+				description "A Union cruiser commission for heavy hulls. Released after the Draconis aftermath, when the line needed captains who could hold it."
+				justification "Quartermaster's note: heavy hulls answer to the Council. The commission is the weight behind the tonnage."
 				category "Commission"
 				allocation 40
 				limit 1
@@ -508,8 +508,8 @@ government "Republic"
 					has "orville arc: ch8"
 					"union rank" >= 4
 			outfit "Navy Carrier License"
-				description "Union carrier commission for wing command. Issued by Union Council requisition deep into the campaign."
-				justification "Quartermaster's note: a carrier commission, issued deep into the campaign. Command is a responsibility."
+				description "A Union carrier commission for wing command. Released deep into the campaign, when a captain has earned the right to bring others home."
+				justification "Quartermaster's note: a wing is not a hangar count. The commission says the Council trusts the captain with the return trip."
 				category "Commission"
 				allocation 60
 				limit 1
@@ -519,15 +519,15 @@ government "Republic"
 					has "orville arc: ch10"
 					"union rank" >= 5
 			supplies "Union Crystals" 10
-				description "Resonance crystals for survey instruments and drive tuning. Allocated by the Union Council to commissioned captains on long deployments."
-				justification "Quartermaster's note: resonance crystals, allocated to commissioned captains on long deployments."
+				description "Resonance crystals for survey instruments and drive tuning. Allocated to commissioned captains on long deployments, where a mistuned drive is a long walk home."
+				justification "Quartermaster's note: crystals for the instruments and the drive. The long deployment does not carry a spare shipyard."
 				category "Stores"
 				allocation 2
 				requires
 					has "license: Pilot's"
 			supplies "Drive Components" 15
-				description "Quantum drive components for the Union shipyards. Allocated by the Union Council to keep the fleet flying."
-				justification "Quartermaster's note: quantum drive components, allocated for the Union shipyards."
+				description "Quantum drive components for the Union shipyards. Allocated to keep the fleet flying, and to remind captains that the supply chain reaches farther than the front."
+				justification "Quartermaster's note: yard stock, not cargo. The fleet's next hull depends on this crate."
 				category "Stores"
 				allocation 4
 				requires
@@ -536,8 +536,8 @@ government "Republic"
 			# Discovery-gated issues: the quartermaster releases these only to
 			# captains who have brought a survey home (data/zz-orville/investigations.txt).
 			outfit "Outfit Scanner"
-				description "Union long-range outfit scanner, released only to a captain who has swept a deep-space derelict field and brought the readings home."
-				justification "Quartermaster's note: released on the strength of the Retepsia derelict survey."
+				description "A Union long-range outfit scanner. Released only after a captain has swept a deep-space derelict field and brought the readings home."
+				justification "Quartermaster's note: released on the strength of the Retepsia derelict survey. The scanner has already paid for itself."
 				category "Sensors"
 				allocation 15
 				limit 1
@@ -546,8 +546,8 @@ government "Republic"
 					has "license: Pilot's"
 					has "discovery: derelict drift"
 			outfit "Tactical Scanner"
-				description "Union tactical scanner, released only to a captain who has observed a live anomaly without provoking it."
-				justification "Quartermaster's note: released on the strength of the Kaylon anomaly observation."
+				description "A Union tactical scanner. The quartermaster releases it to a captain who has observed a live anomaly without provoking it."
+				justification "Quartermaster's note: released on the strength of the Kaylon anomaly observation. The lesson was patience."
 				category "Sensors"
 				allocation 18
 				limit 1
@@ -556,8 +556,8 @@ government "Republic"
 					has "license: Pilot's"
 					has "discovery: kaylon anomaly"
 			outfit "Asteroid Scanner"
-				description "Union planetary survey scanner, released only to a captain whose field survey has been analysed by the Union Point lab."
-				justification "Quartermaster's note: released on the strength of the Ekos rift field survey."
+				description "A Union planetary survey scanner. Reserved for a captain whose field survey has been analysed by the Union Point lab."
+				justification "Quartermaster's note: released on the strength of the Ekos rift field survey. The lab has read the data; the captain gets the tool."
 				category "Survey Array"
 				allocation 10
 				limit 1
@@ -566,8 +566,8 @@ government "Republic"
 					has "license: Pilot's"
 					has "discovery: ekos rift"
 			ship "Scout"
-				description "Union survey scout, released only to a captain who has boarded a wrecked warship and brought her recorder home."
-				justification "Quartermaster's note: released on the strength of the Sanctuary wreck recovery."
+				description "A Union survey scout. The quartermaster signs it over after a captain has boarded a wrecked warship and brought her recorder home."
+				justification "Quartermaster's note: released on the strength of the Sanctuary wreck recovery. The hull is small; the proof is not."
 				category "Survey"
 				allocation 30
 				limit 1

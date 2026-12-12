@@ -3015,7 +3015,7 @@ mission "Orville Aftermath 25"
 			`Klyden: "Topa may be unhappy. Unhappiness is better than despair." Bortus says nothing.`
 			`Topa finds a protected file in the recipe database, Kimbok33. The password arrives as Gomaskah488, sent by Bortus. She reads it. She asks Bortus whether she was born female. Klyden lies. Bortus tells the truth.`
 			`Kelly recreates the tribunal from Kimbok33 in the simulator and lets Topa hear Heveena testify. Topa asks Claire for the procedure.`
-			`The Union refuses. Moclus support is too important in the Kaylon war. Claire offers to resign her commission and do it as a civilian. Isaac offers a simpler solution: he was never commissioned, and he can learn the surgery.`
+			`The Union refuses. Moclus support is too important in the Kaylon war. Claire offers to resign her commission and do it as a civilian. Isaac offers a simpler solution: he is already a civilian, and no Union regulation binds his hands.`
 			`You make it official that whatever Isaac does is without Union knowledge. You announce a concert in the shuttle bay; Bortus will sing, and the crew will be far from sickbay.`
 			branch topa_affirmed_echo2 topa_doubted_echo2
 				has "orville: topa protected"
@@ -3562,7 +3562,7 @@ mission "Orville New Horizons 29"
 			`Teleya is captured and the Krill fleet broken, their raids thinning. Moclus is not readmitted, and Sanctuary remains under Union protection.`
 			`Kelly: "Teleya's in Sickbay."`
 			`Kelly: "After Claire's done with her, Talla's gonna take her to the Brig."`
-			`The Kaylon fought at Draconis 427 and have asked for nothing. Isaac serves on the bridge, but he was never officially recommissioned as a Union officer.`
+			`The Kaylon fought at Draconis 427 and have asked for nothing. Isaac is a civilian again; the Union never restored his commission, and he still stands the bridge watch.`
 			choice
 				`	"There is a tone that tells the truth. Use it."`
 					accept
@@ -3605,7 +3605,7 @@ mission "Orville Resolution 20"
 		has "orville arc: step46"
 	on offer
 		conversation
-			`The Kaylon joined the Union as provisional members in 2422, with the opportunity to earn full membership. Isaac served on the Orville's bridge but was never officially recommissioned as a Union officer.`
+			`The Kaylon joined the Union as provisional members in 2422, with the opportunity to earn full membership. Isaac returned his provisional commission after the war and has stood the bridge watch without one since.`
 			`The Council chamber votes by a margin nobody calls comfortable. Provisional membership, with the opportunity to earn the rest, is the most the Union can give a species that spent a year trying to end it.`
 			`Isaac: "I am no longer connected to the synchronisation matrix. I am, in the sense your law uses, a private citizen. I do not know what to do with that."`
 			`You: "You could start by sitting down."`
@@ -3628,7 +3628,7 @@ mission "Orville Resolution 20"
 		"reputation: Republic" += 10
 		set "orville arc: ch20"
 		set "kaylon arc: complete"
-		log "Kaylon provisional membership is a seat at the table and not a vote. Isaac has handed back his commission and stays on my bridge as a civilian. There was no armistice to sign; the fighting stopped because Charly Burke's sacrifice at Draconis 427 forced the Primary to recount what biological life is worth. I have learned to be careful with the word peace. I will log what we have: a world still standing, and a former enemy willing to argue in our council chamber."
+		log "Kaylon provisional membership is a seat at the table and not a vote. Isaac has handed back his provisional commission and stays on my bridge as a civilian. There was no armistice to sign; the fighting stopped because Charly Burke's sacrifice at Draconis 427 forced the Primary to recount what biological life is worth. I have learned to be careful with the word peace. I will log what we have: a world still standing, and a former enemy willing to argue in our council chamber."
 
 	npc kill
 		government "Kaylon"
@@ -3742,7 +3742,7 @@ mission "Orville New Horizons 34"
 		has "orville arc: step48"
 	on offer
 		conversation
-			`The Council chamber hears it all: provisional membership for the Kaylon, the expulsion of Moclus, protection for Sanctuary, and a Krill crusade winding down. Isaac was never officially recommissioned as a Union officer -- he serves on the bridge as a civilian, and Claire married him. Charly Burke co-authored the weapon that ended the war.`
+			`The Council chamber hears it all: provisional membership for the Kaylon, the expulsion of Moclus, protection for Sanctuary, and a Krill crusade winding down. Isaac now keeps the bridge watch as a civilian, and Claire married him. Charly Burke co-authored the weapon that ended the war.`
 			branch finale_mercy_path finale_cold_path
 				has "orville: topa affirmed"
 			label finale_cold_path
